@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-11-28T12:09:32",
+  "last_checked": "2026-11-30T12:10:03",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -86,5 +86,22 @@
       }
     ]
   },
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "Mistral 3 family launched Dec 2, 2026: Ministral dense models (3B, 8B, 14B) plus Mistral Large 3 (675B parameters, 41B active MoE)—Mistral's 'most capable release yet' under Apache 2.0, available cloud/datacenter/edge",
+        "subject_key": "NEW",
+        "about": "my_company",
+        "valence": "front_foot",
+        "substantial": true,
+        "why_new": "Tracked claims mention Devstral 2/Small 2 (coding-specific) and Vibe, but no Mistral 3 family or Mistral Large 3. This is a major multi-tier model family launch with a new flagship announced after Nov 28 cutoff; replaces prior generation and extends from edge to frontier.",
+        "source_hint": "https://www.c-sharpcorner.com/news/mistral-unveils-mistral-3-a-new-generation-of-open-models-scaling-from-edge-to-frontier-ai"
+      }
+    ],
+    "since": "2026-11-28",
+    "my_since": "2026-11-28",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
+  }
 }
