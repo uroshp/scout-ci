@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-11-30T12:15:11",
+  "last_checked": "2026-12-01T12:15:32",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -53,22 +53,5 @@
       }
     ]
   },
-  "last_check_reason": "scheduled",
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "Snap officially ends $400 million partnership with Perplexity (news published ~November 29-30, 2026)",
-        "subject_key": "NEW",
-        "about": "perplexity",
-        "valence": "back_foot = bad for us / good for them",
-        "substantial": true,
-        "why_new": "Partnership loss not tracked in existing subjects. A $400 million integration channel and distribution deal announced in November 2025 is now being shut down. This is a material defection/contract cancellation dated after the Nov 28 cutoff.",
-        "source_hint": "PYMNTS, news aggregators reporting on Snap's decision to end AI partnership"
-      }
-    ],
-    "since": "2026-11-28",
-    "my_since": "2026-11-28",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
-  }
+  "last_check_reason": "scheduled"
 }
