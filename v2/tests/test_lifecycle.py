@@ -157,6 +157,12 @@ class TheTwoBugsTurnRed(unittest.TestCase):
         st = _by_id(lifecycle.check_card(tr))
         self.assertEqual(st["D1"], ["fail"])
 
+    def test_the_repair_pass_is_not_eval_lane_work(self):
+        # 2026-12-01: the first morning the repair pass ran, the audit went RED on a role
+        # that was never meant for the lanes. An unknown role still fails.
+        self.assertEqual(lifecycle.roles_without_spec(["triage", "retry-agent"]), [])
+        self.assertEqual(lifecycle.roles_without_spec(["triage", "mystery"]), ["mystery"])
+
     def test_general_card_skips_the_focus_group(self):
         tr = _trace(focused=False, focus="", focus_terms=[], prompts_with_focus={})
         st = _by_id(lifecycle.check_card(tr))

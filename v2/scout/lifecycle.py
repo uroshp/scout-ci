@@ -36,7 +36,7 @@ import sys
 from datetime import datetime, timedelta
 
 from scout import config, selfserve, store
-from scout.rolespecs import ROLE_SPECS
+from scout.rolespecs import NON_EVAL_ROLES, ROLE_SPECS
 from scout.schema import normalize_subject_key
 from scout.sensors.vocab import PRODUCT_QUERIES
 
@@ -228,6 +228,11 @@ def assemble(stamp: str, rows: list[dict] | None = None, calls: list[dict] | Non
 
 
 # --- the trace ------------------------------------------------------------------------------------
+def roles_without_spec(captured_roles) -> list:
+    """Captured roles the eval lanes cannot score: no spec, and not a declared non-eval role."""
+    return sorted(r for r in captured_roles if r not in ROLE_SPECS and r not in NON_EVAL_ROLES)
+
+
 def _calls_by_role(calls: list[dict]) -> dict:
     out: dict = {}
     for c in calls:
@@ -328,7 +333,7 @@ def trace_card(card: dict) -> dict:
         "grounding": {"kept": kept, "cut": cut, "records": len(card["shadow"]), "results": results_n},
         "decisions": decisions, "alerts": alerts, "claims_touched": len(touched),
         "evals": {"captured_roles": captured_roles,
-                  "roles_without_spec": sorted(r for r in captured_roles if r not in ROLE_SPECS),
+                  "roles_without_spec": roles_without_spec(captured_roles),
                   "shadow_records": len(card["shadow"]), "dismissal_records": len(card["dismissals"]),
                   "decision_logs": len(card["propagation"]), "filter_records": len(card["filter"]),
                   "pack_versions": sorted({str(c.get("judgment_version")) for c in card["calls"] if c.get("judgment_version")}),

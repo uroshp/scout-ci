@@ -396,6 +396,11 @@ ROLE_SPECS = {
                   "primary_model": lambda: config.SUBAGENT_MODEL, "output_reserve": 1024},
 }
 
+# Roles whose calls are recorded for cost but are NOT eval-lane work: tool-driven repair
+# passes with no fixed answer a second model could be scored against. The lifecycle audit
+# does not ask a spec of them.
+NON_EVAL_ROLES = frozenset({"retry-agent"})
+
 EXACT_ROLES = tuple(r for r, s in ROLE_SPECS.items() if not s.get("tools_on"))
 TOOLS_ON_ROLES = tuple(r for r, s in ROLE_SPECS.items() if s.get("tools_on"))
 
