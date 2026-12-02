@@ -1082,15 +1082,15 @@
   },
   {
     "subject_key": "salesforce-slack | parent-stability-risk",
-    "claim": "The parent-company distraction risk behind Slack has eased sharply. In fiscal Q2 (ended July 31, 2026) Salesforce beat Wall Street with revenue of $11.35 billion and adjusted EPS of $5.90 against $3.27 expected, raised full-year revenue guidance to $46.1 to $46.4 billion, and reported Agentforce annualized revenue topping $1.5 billion, up 240% year over year. The stock jumped about 18% on the results, narrowing a year-to-date loss that had reached roughly a third earlier in 2026. CEO Marc Benioff said 'This is not the SaaSpocalypse.' Slack still runs under interim CPO Rob Seaman after Denise Dresser's December 2025 exit.",
+    "claim": "Slack's parent company is on stronger footing than it was earlier in 2026. Salesforce posted record fiscal Q3 revenue of $11.6 billion, up 13% year over year, though $470 million of that came from the Informatica acquisition. It raised the midpoint of its full-year revenue guidance by $75 million to $46.25 billion to $46.40 billion. Growth is slowing into Q4, where Salesforce guided to 8% to 10%. Reps should drop the argument that Salesforce is too distracted to invest in Slack. Its results show the opposite.",
     "claim_type": "fact",
     "section": "snapshot",
     "zone": null,
     "order": 2,
-    "source_url": "https://www.cnbc.com/2026/08/26/salesforce-crm-q2-earnings-report-2027.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Salesforce shares soared 18% in trading on Thursday after the cloud software vendor reported results and issued guidance that surpassed Wall Street projections.",
-    "as_of": "2026-08-27",
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "Revenue of $11.6 billion, up 13% Y/Y and in CC, including $470 million Informatica contribution",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_3da4ae3ed49b",
     "verified": true,
@@ -1098,19 +1098,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-08-28",
+      "fetched_at": "2026-12-02",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.cnbc.com/2026/08/26/salesforce-anthropic-partnership-claudeforce.html",
-        "source_tier": "reputable_secondary",
+        "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-20261202.htm",
+        "source_tier": "primary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "filing"
       }
     ],
-    "source_class": "news"
+    "source_class": "filing"
   },
   {
     "subject_key": "salesforce-slack | product-bundling",
@@ -1402,5 +1402,28 @@
       }
     ],
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "slack | slackbot-adoption",
+    "claim": "Slack is winning new customers faster and Slackbot usage is climbing. In Salesforce's fiscal Q3 (ended October 31, 2026), Slack new logos grew 41% year over year, and Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Salesforce reported both figures in its December 2, 2026 earnings release. Reps should stop describing Slack as a stalled product. Slack is adding customers, and its AI agent now has a real user base. Teams' counter is scale: Microsoft 365 Copilot had 20 million paid enterprise seats by April 2026, roughly ten times Slackbot's monthly users.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "Slackbot reached over 2 million monthly active users, up 75% quarter-over-quarter",
+    "as_of": "2026-12-02",
+    "confidence": "high",
+    "id": "c_1c0acc651d0b",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-02",
+      "detail": null
+    },
+    "source_class": "filing"
   }
 ]
