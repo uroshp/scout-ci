@@ -2,13 +2,13 @@
 
 ## Executive Summary
 
-**AWS cut its rented model's price, but Google still owns the chip and the model underneath it.**
+**AWS now undercuts Flash on per-token price, so sell the workload on owned silicon.**
 
-On August 3, 2026, AWS dropped Bedrock on-demand prices for OpenAI's GPT-5.6 Luna 80% to \$0.20 per million input tokens and \$1.20 per million output tokens, closing the raw per-token gap with Gemini Flash, though AWS is still renting that model from OpenAI on largely sold-out Trainium capacity.
+AWS cut Bedrock's on-demand price for OpenAI's GPT-5.6 Luna 80% on August 3, 2026 to \$0.20 input and \$1.20 output per million tokens, while Gemini Flash goes from \$0.75 and \$3.75 to \$1.50 and \$7.50 on January 1, 2027, and AWS is still renting that model from OpenAI on largely sold-out Trainium capacity.
 
-**Soundbite:** "AWS can discount a model it rents whenever it wants. Price your real workload volume on Gemini Flash against Bedrock's new rate and compare the total bill on owned infrastructure rather than a single price line."
+**Soundbite:** "Bedrock's per-token price is lower, and I'll say so up front. Let's run your real monthly volume at the 2027 Flash rates next to Bedrock's and compare the total bill on infrastructure Google owns, including the TPUs that train Gemini."
 
-**So what:** Score the deal on total workload cost on owned silicon, rather than a single per-token price point AWS can cut again tomorrow on a model it doesn't own. ([aws.amazon.com](https://aws.amazon.com/blogs/aws/aws-weekly-roundup-price-reduction-of-gpt-models-in-bedrock-cloudwatch-managed-collectors-for-prometheus-metrics-and-more-august-3-2026/))
+**So what:** Price the deal at the 2027 Flash rates of \$1.50 and \$7.50, not the introductory ones, then make the case on total workload cost, TPU scale and Gemini model velocity. ([cloud.google.com](https://cloud.google.com/vertex-ai/generative-ai/pricing))
 
 AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.
 
@@ -85,8 +85,8 @@ On August 24, 2026, Google Cloud announced a strategic partnership with Verizon.
 
 - Unlike AWS, Google Cloud applies automatic sustained-use discounts to eligible attached GPUs as monthly usage rises (no upfront commitment required), on top of optional committed-use discounts. This is a structural flexibility advantage for variable AI workloads. ([cloud.google.com](https://cloud.google.com/compute/gpus-pricing))
 - Effective October 7, 2026, AWS raised EC2 Capacity Block prices for ML by 15% on every listed Nvidia tier. B300 goes from \$14.04 to \$16.146 per GPU-hour and B200 from \$12.355 to \$14.208. H200 (P5e) goes from \$5.97 to \$6.866 and H100 (P5) from \$5.191 to \$5.970. This is AWS's third Capacity Block increase of 2026, after about 15% in January and about 20% on July 1. Because each hike compounds on the last, reserved H200 capacity now costs well over 50% more than it did at the start of the year. On-Demand and Savings Plans prices did not change. ([aws.amazon.com](https://aws.amazon.com/ec2/capacityblocks/pricing/))
-- Google's pitch that shifting about 80% of workloads to Gemini Flash could save enterprises \$1B plus annually now runs on Gemini 3.8 Flash, launched September 2, 2026 at the same \$0.75 per million input tokens and \$3.75 per million output tokens as 3.7 Flash, holding through December 31, 2026 before rising to \$1.50 and \$7.50 on January 1, 2027. AWS narrowed the raw per-token gap on August 3, 2026 by cutting Bedrock prices for OpenAI's GPT-5.6 Luna 80% to \$0.20 per million input tokens and \$1.20 per million output tokens, but that price cut is AWS discounting a model it resells from OpenAI, so the number to compare is full workload cost on owned infrastructure, rather than one AWS-set list price. ([blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/))
 - On August 3, 2026, AWS cut Bedrock on-demand inference prices for OpenAI's GPT-5.6 models, effective July 30: GPT-5.6 Luna dropped 80% to \$0.20 per million input tokens and \$1.20 per million output tokens, and GPT-5.6 Terra dropped 20%. AWS calls Luna one of the most affordable frontier-class models available. ([aws.amazon.com](https://aws.amazon.com/blogs/aws/aws-weekly-roundup-price-reduction-of-gpt-models-in-bedrock-cloudwatch-managed-collectors-for-prometheus-metrics-and-more-august-3-2026/))
+- Gemini 3.8, 3.7 and 3.6 Flash cost \$0.75 input and \$3.75 output per 1M tokens through December 31, 2026. From January 1, 2027, standard pricing of \$1.50 input and \$7.50 output applies, and cached input rises from \$0.075 to \$0.15 per 1M tokens. ([cloud.google.com](https://cloud.google.com/vertex-ai/generative-ai/pricing))
 
 ## Competitive Battlecard
 
@@ -124,9 +124,9 @@ On August 27, 2026, Clearlake Capital Group signed a strategic partnership givin
 
 **Google ships frontier model gains faster than buyers can finish evaluating the last one.**
 
-On September 2, 2026, Google released Gemini 3.8 Flash, its third Flash-tier model in six weeks after 3.7 Flash landed just three weeks earlier. 3.8 Flash holds the exact same price as 3.7 Flash, \$0.75 per million input tokens and \$3.75 per million output tokens through the end of 2026, while its DeepSWE v1.1 long-horizon coding score climbs to 73.7% from 65.3%. It went live at once across the Gemini app, Gemini Enterprise, Google AI Studio, the Gemini API, Android Studio, Google Antigravity and AI Mode in Google Search, not a staged rollout.
+On September 2, 2026, Google released Gemini 3.8 Flash, its third Flash-tier model in six weeks after 3.7 Flash landed just three weeks earlier. Its DeepSWE v1.1 long-horizon coding score climbs to 73.7% from 65.3%, and it went live at once across the Gemini app, Gemini Enterprise, Google AI Studio, the Gemini API, Android Studio, Google Antigravity and AI Mode in Google Search, not a staged rollout. Introductory Flash pricing of \$0.75 input and \$3.75 output per million tokens ends December 31, 2026. From January 1, 2027, standard pricing of \$1.50 input and \$7.50 output applies, double today's rates.
 
-**Soundbite:** Google has shipped three Flash upgrades in six weeks at the same price, each one better at coding than the last, so your model keeps improving without your bill moving. ([blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/))
+**Soundbite:** Google has shipped three Flash upgrades in six weeks, each better at coding than the last. Flash costs \$0.75 input and \$3.75 output per million tokens through December 31, then \$1.50 and \$7.50 from January 1, so let's price your deal at the 2027 rates. ([cloud.google.com](https://cloud.google.com/vertex-ai/generative-ai/pricing))
 
 ### Where it's a fight
 
@@ -203,6 +203,12 @@ Not exclusive: Anthropic itself states Claude is available on all three major cl
 AWS holds ~28% share to Google's 14% (Synergy), and that is true today. But Google Cloud's Q3 2026 revenue rose 103% year over year to \$30.7B, and its growth has climbed from 63% in Q1 to 103% in Q3. Cloud operating income rose to \$11.1B from \$3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions. The safe pick three to five years out is the platform winning on AI economics and owning its own model, and it is also profitable at scale.
 
 **So what:** Concede the current-share point, then lead with Q3: 103% growth and \$11.1B in quarterly operating income, and ask the buyer which platform they want to be on in three to five years. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
+
+**"Flash doubles in January, and Bedrock's Luna is already at \$0.20. Why would I stay on Gemini Flash?"**
+
+The buyer is right about the numbers. Flash is \$0.75 input and \$3.75 output per 1M tokens through December 31, 2026, then \$1.50 and \$7.50 from January 1, 2027, and cached input goes from \$0.075 to \$0.15. Bedrock's Luna is \$0.20 and \$1.20. A per-token price covers only one line of the bill. Google released three Flash models in six weeks, 3.8 Flash scores 73.7% on DeepSWE v1.1 coding against 65.3% for 3.7, and the workload runs on the same TPU hardware that trains Gemini, at single-fabric scale to 1M+ chips.
+
+**So what:** Put the 2027 Flash rates on the table yourself, build the buyer's cost model at \$1.50 and \$7.50, then walk through the coding gains and TPU scale that the model delivers on those rates. ([cloud.google.com](https://cloud.google.com/vertex-ai/generative-ai/pricing))
 
 ## Cut Log
 

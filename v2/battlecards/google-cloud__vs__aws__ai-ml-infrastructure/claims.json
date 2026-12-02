@@ -1,17 +1,25 @@
 [
   {
     "subject_key": "google-cloud vs aws | ai-infra-growth | q1-2026",
-    "claim": "**AWS cut its rented model's price, but Google still owns the chip and the model underneath it.**\n\nOn August 3, 2026, AWS dropped Bedrock on-demand prices for OpenAI's GPT-5.6 Luna 80% to $0.20 per million input tokens and $1.20 per million output tokens, closing the raw per-token gap with Gemini Flash, though AWS is still renting that model from OpenAI on largely sold-out Trainium capacity.\n\n**Soundbite:** \"AWS can discount a model it rents whenever it wants. Price your real workload volume on Gemini Flash against Bedrock's new rate and compare the total bill on owned infrastructure rather than a single price line.\"\n\n**So what:** Score the deal on total workload cost on owned silicon, rather than a single per-token price point AWS can cut again tomorrow on a model it doesn't own.",
+    "claim": "**AWS now undercuts Flash on per-token price, so sell the workload on owned silicon.**\n\nAWS cut Bedrock's on-demand price for OpenAI's GPT-5.6 Luna 80% on August 3, 2026 to $0.20 input and $1.20 output per million tokens, while Gemini Flash goes from $0.75 and $3.75 to $1.50 and $7.50 on January 1, 2027, and AWS is still renting that model from OpenAI on largely sold-out Trainium capacity.\n\n**Soundbite:** \"Bedrock's per-token price is lower, and I'll say so up front. Let's run your real monthly volume at the 2027 Flash rates next to Bedrock's and compare the total bill on infrastructure Google owns, including the TPUs that train Gemini.\"\n\n**So what:** Price the deal at the 2027 Flash rates of $1.50 and $7.50, not the introductory ones, then make the case on total workload cost, TPU scale and Gemini model velocity.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 0,
-    "as_of": "2026-08-03",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_df2638986581",
     "verified": true,
-    "updated_on": "2026-08-04",
-    "derived_from": "c_34f71f686923"
+    "updated_on": "2026-12-02",
+    "derived_from": "c_7e6887a81c34",
+    "provenance": {
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_7e6887a81c34",
+      "stamped_on": "2026-12-02",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "google-cloud vs aws | vertical-integration-edge | current",
@@ -438,17 +446,35 @@
   },
   {
     "subject_key": "google-cloud | list-price | gemini-flash-token-economics",
-    "claim": "Google's pitch that shifting about 80% of workloads to Gemini Flash could save enterprises $1B plus annually now runs on Gemini 3.8 Flash, launched September 2, 2026 at the same $0.75 per million input tokens and $3.75 per million output tokens as 3.7 Flash, holding through December 31, 2026 before rising to $1.50 and $7.50 on January 1, 2027. AWS narrowed the raw per-token gap on August 3, 2026 by cutting Bedrock prices for OpenAI's GPT-5.6 Luna 80% to $0.20 per million input tokens and $1.20 per million output tokens, but that price cut is AWS discounting a model it resells from OpenAI, so the number to compare is full workload cost on owned infrastructure, rather than one AWS-set list price.",
-    "claim_type": "interpretation",
-    "section": "pricing",
+    "claim": "Google Cloud's introductory Flash pricing of $0.75 input and $3.75 output per 1M tokens for Gemini 3.8 Flash, 3.7 Flash and 3.6 Flash ends December 31, 2026. Starting January 1, 2027, standard pricing of $1.50 input and $7.50 output per 1M tokens applies, so input and output rates double. Cached input also doubles, from $0.075 to $0.15 per 1M tokens, per Google's Agent Platform pricing page.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 2,
-    "as_of": "2026-09-02",
-    "confidence": "medium",
+    "order": 1,
+    "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "source_tier": "primary",
+    "evidence_excerpt": "Starting January 1, 2027, standard pricing of $1.5 / $7.5 per 1M tokens input / output will apply.",
+    "as_of": "2026-12-02",
+    "confidence": "high",
     "id": "c_7e6887a81c34",
     "verified": true,
-    "derived_from": "c_37405faa45f0",
-    "updated_on": "2026-09-23"
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-02",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://emergent.sh/learn/gemini-3-7-flash-pricing",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   },
   {
     "subject_key": "battlecard | win | tpu-silicon-scale",
@@ -1461,17 +1487,25 @@
   {
     "id": "c_c5be284bfc39",
     "subject_key": "battlecard | win | gemini-flash-first-party-velocity",
-    "claim": "**Google ships frontier model gains faster than buyers can finish evaluating the last one.**\n\nOn September 2, 2026, Google released Gemini 3.8 Flash, its third Flash-tier model in six weeks after 3.7 Flash landed just three weeks earlier. 3.8 Flash holds the exact same price as 3.7 Flash, $0.75 per million input tokens and $3.75 per million output tokens through the end of 2026, while its DeepSWE v1.1 long-horizon coding score climbs to 73.7% from 65.3%. It went live at once across the Gemini app, Gemini Enterprise, Google AI Studio, the Gemini API, Android Studio, Google Antigravity and AI Mode in Google Search, not a staged rollout.\n\n**Soundbite:** Google has shipped three Flash upgrades in six weeks at the same price, each one better at coding than the last, so your model keeps improving without your bill moving.",
+    "claim": "**Google ships frontier model gains faster than buyers can finish evaluating the last one.**\n\nOn September 2, 2026, Google released Gemini 3.8 Flash, its third Flash-tier model in six weeks after 3.7 Flash landed just three weeks earlier. Its DeepSWE v1.1 long-horizon coding score climbs to 73.7% from 65.3%, and it went live at once across the Gemini app, Gemini Enterprise, Google AI Studio, the Gemini API, Android Studio, Google Antigravity and AI Mode in Google Search, not a staged rollout. Introductory Flash pricing of $0.75 input and $3.75 output per million tokens ends December 31, 2026. From January 1, 2027, standard pricing of $1.50 input and $7.50 output applies, double today's rates.\n\n**Soundbite:** Google has shipped three Flash upgrades in six weeks, each better at coding than the last. Flash costs $0.75 input and $3.75 output per million tokens through December 31, then $1.50 and $7.50 from January 1, so let's price your deal at the 2027 rates.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 5,
-    "as_of": "2026-09-02",
-    "updated_on": "2026-09-23",
+    "as_of": "2026-12-02",
+    "updated_on": "2026-12-02",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_37405faa45f0",
-    "persona": "technical_evaluator"
+    "derived_from": "c_7e6887a81c34",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_7e6887a81c34",
+      "stamped_on": "2026-12-02",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "aws | launch | bedrock-gpt6-2026-09",
@@ -1768,5 +1802,51 @@
       "detail": null
     },
     "source_class": "news"
+  },
+  {
+    "id": "c_7e6887a81c34",
+    "subject_key": "google-cloud | list-price | gemini-flash-token-economics",
+    "claim": "Gemini 3.8, 3.7 and 3.6 Flash cost $0.75 input and $3.75 output per 1M tokens through December 31, 2026. From January 1, 2027, standard pricing of $1.50 input and $7.50 output applies, and cached input rises from $0.075 to $0.15 per 1M tokens.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 5,
+    "as_of": "2026-12-02",
+    "updated_on": "2026-12-02",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_7e6887a81c34",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_7e6887a81c34",
+      "stamped_on": "2026-12-02",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_12a1e9444ae4",
+    "subject_key": "objection | gemini-flash-price-doubles-2027 | current",
+    "claim": "**\"Flash doubles in January, and Bedrock's Luna is already at $0.20. Why would I stay on Gemini Flash?\"**\n\nThe buyer is right about the numbers. Flash is $0.75 input and $3.75 output per 1M tokens through December 31, 2026, then $1.50 and $7.50 from January 1, 2027, and cached input goes from $0.075 to $0.15. Bedrock's Luna is $0.20 and $1.20. A per-token price covers only one line of the bill. Google released three Flash models in six weeks, 3.8 Flash scores 73.7% on DeepSWE v1.1 coding against 65.3% for 3.7, and the workload runs on the same TPU hardware that trains Gemini, at single-fabric scale to 1M+ chips.\n\n**So what:** Put the 2027 Flash rates on the table yourself, build the buyer's cost model at $1.50 and $7.50, then walk through the coding gains and TPU scale that the model delivers on those rates.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 6,
+    "as_of": "2026-12-02",
+    "updated_on": "2026-12-02",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_7e6887a81c34",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_7e6887a81c34",
+      "stamped_on": "2026-12-02",
+      "source_class": "company_statement"
+    }
   }
 ]

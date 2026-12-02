@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-01T12:09:19",
+  "last_checked": "2026-12-02T12:13:46",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -37,13 +37,5 @@
     ],
     "job_boards": []
   },
-  "last_check_reason": "scheduled",
-  "unresolved_subjects": [
-    "slack | list-price"
-  ],
-  "unresolved_signals": [
-    "Slack discloses Enterprise+ pricing publicly at $45/month annual (Nov 2-3, 2026) — previously unlisted as 'Contact sales'"
-  ],
-  "unresolved_since": "2026-11-30",
-  "unresolved_attempts": 1
+  "last_check_reason": "scheduled"
 }
