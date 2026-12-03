@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-02T12:16:31",
+  "last_checked": "2026-12-03T12:07:15",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -86,5 +86,22 @@
       }
     ]
   },
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "Mistral releases Mistral 3 model family with Ministral (14B, 8B, 3B) and Mistral Large 3 on December 2, 2026, described as 'best performance-to-cost ratio in their category'",
+        "subject_key": "mistral | flagship-product | developer-agents",
+        "about": "my_company",
+        "valence": "front_foot",
+        "substantial": true,
+        "why_new": "Mistral 3 family is a new generation released Dec 2, 2026, extending the developer/agent stack beyond the tracked Devstral 2/Small 2 models. Includes new Ministral variants and a multimodal Mistral Large 3 frontier model, plus nine offline-capable customizable smaller models—a material expansion of the enterprise sovereignty portfolio.",
+        "source_hint": "euronews.com/2025/12/02/mistral-europes-ai-champion-releases-new-smaller-frontier-models-heres-what-to-know"
+      }
+    ],
+    "since": "2026-12-02",
+    "my_since": "2026-12-02",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
+  }
 }

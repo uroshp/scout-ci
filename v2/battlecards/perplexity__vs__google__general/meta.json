@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-02T12:21:55",
+  "last_checked": "2026-12-03T12:11:54",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -53,22 +53,5 @@
       }
     ]
   },
-  "last_check_reason": "scheduled",
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "Perplexity closes $500M funding round in early December 2026, valuation rises to $9B",
-        "subject_key": "NEW",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Funding round dated December 2026 (on/after cutoff), not reflected in tracked subjects (most recent Perplexity entry tracks June 2026 $20B valuation). Funding rounds are always material category. NOTE: Conflicting reports on valuation ($9B vs. $20B); if this is a down round, it's significantly more material as a strategy/financial inflection.",
-        "source_hint": "Bloomberg (reported by PYMNTS and TechCrunch), December 2026"
-      }
-    ],
-    "since": "2026-12-01",
-    "my_since": "2026-12-01",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
-  }
+  "last_check_reason": "scheduled"
 }

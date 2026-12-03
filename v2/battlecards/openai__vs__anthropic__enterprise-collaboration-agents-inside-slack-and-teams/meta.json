@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-02T12:20:22",
+  "last_checked": "2026-12-03T12:10:01",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -22,5 +22,22 @@
     "f_5f950a67716a"
   ],
   "monitored": true,
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "OpenAI launches 'Shipmas': 12-day announcement event starting December 5, 2026, featuring Sora (text-to-video model) and reasoning model (GPT-6 Astra variant)",
+        "subject_key": "NEW",
+        "about": "my_company",
+        "valence": "front_foot",
+        "substantial": true,
+        "why_new": "Shipmas is a major corporate product-launch event starting December 5, 2026 (after Dec 2 cutoff), featuring new AI capabilities (Sora text-to-video, reasoning model, additional announced products). Not reflected in current tracked claims. Represents significant momentum in OpenAI's product roadmap.",
+        "source_hint": "heise.de (OpenAI plans 12 AI announcements), eweek.com (OpenAI 2026 roadmap), cryptobriefing.com"
+      }
+    ],
+    "since": "2026-12-02",
+    "my_since": "2026-12-02",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
+  }
 }
