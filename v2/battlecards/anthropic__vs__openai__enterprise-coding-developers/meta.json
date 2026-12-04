@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-03T12:03:28",
+  "last_checked": "2026-12-04T12:04:03",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -84,22 +84,5 @@
       }
     ]
   },
-  "last_check_reason": "scheduled",
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "Lyft deployed Claude via Amazon Bedrock with 87% support resolution time reduction (AWS re:Invent, December 1-5, 2026)",
-        "subject_key": "NEW",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Specific Lyft enterprise deployment via Amazon Bedrock with concrete ROI metrics (87% support resolution time improvement) demonstrates production-scale adoption and tangible business value. Not reflected in existing tracked subjects, which report aggregate adoption data but not specific high-ROI customer deployments.",
-        "source_hint": "AWS re:Invent 2025 (Dec 1–5, 2026); Anthropic announcements"
-      }
-    ],
-    "since": "2026-12-02",
-    "my_since": "2026-12-02",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
-  }
+  "last_check_reason": "scheduled"
 }

@@ -1373,15 +1373,15 @@
   },
   {
     "subject_key": "slack | regional-ai-inference",
-    "claim": "Starting in November 2026, Slack customers in Japan can ask Slack support to keep the prompts and responses of Slack's built-in AI features inside Japan, processed in Osaka or Tokyo. The option covers the new versions of the Business+ and Enterprise+ plans, and only the workspace or org primary owner can turn it on. Slack says Japan is the first region and more will follow in the coming months. Slack does not fall back to another region: if the chosen region cannot process an AI request, the request fails. AI region routing is a separate setting from Slack's existing data residency for stored data.",
+    "claim": "Since December 2026, Slack customers in the EU can keep the prompts and responses of Slack's built-in AI inside the EU. This adds to the Japan option that launched in November. Requests run on endpoints in France, Germany, Ireland, Italy, Spain and Sweden. Slack does not fall back to another region, so a request fails if it cannot be processed in the EU. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. For EU buyers this means Slack AI can now meet an in-region processing requirement, so reps can no longer count EU AI residency as a Microsoft-only advantage.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 1,
     "source_url": "https://slack.com/help/articles/56414332905363-Set-up-regional-AI-inference-for-Slack",
     "source_tier": "primary",
-    "evidence_excerpt": "Starting in November 2026, customers in Japan can contact Slack support to request regional AI inference.",
-    "as_of": "2026-11-18",
+    "evidence_excerpt": "Customers in the EU and Japan can contact Slack support to request regional AI inference.",
+    "as_of": "2026-12-04",
     "confidence": "high",
     "id": "c_2f0e45c69287",
     "verified": true,
@@ -1389,12 +1389,12 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-11-18",
+      "fetched_at": "2026-12-04",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://slack.com/help/articles/57144403395987-Set-up-regional-inference-for-native-Slack-AI-features",
+        "source_url": "https://slack.com/help/articles/115004846068-Slack-updates-and-changes",
         "source_tier": "primary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -1425,5 +1425,51 @@
       "detail": null
     },
     "source_class": "filing"
+  },
+  {
+    "subject_key": "microsoft-teams | agentic-users",
+    "claim": "Microsoft's Teams update for October to December 2026 announces Agentic Users. AI agents get their own identities and permissions through Microsoft Entra, can be found by name, added to chats, channels and meetings, and @mentioned like colleagues. Unlike agents that act on behalf of a single user, Agentic Users can proactively contribute to conversations and workflows. IT admins keep control over agent access and activity. The post says Microsoft is introducing the feature and gives no general availability date.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/whats-new-in-microsoft-teams--october---december-2026/4572650",
+    "source_tier": "primary",
+    "evidence_excerpt": "enabling AI agents to collaborate alongside people with their own identities, access, and organizational oversight",
+    "as_of": "2026-12",
+    "confidence": "high",
+    "id": "c_74fb6a58ef3a",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-04",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_2eacd1992aad",
+    "subject_key": "slack | objection | eu-ai-residency",
+    "claim": "**\"Slack AI can now keep our prompts and responses inside the EU, so residency is no longer a reason to pick Teams.\"**\n\nThat is true since December 2026: Slack AI now runs on EU endpoints. The conditions are narrow. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. Meanwhile, Microsoft 365 Copilot reached 20 million paid enterprise seats by April 2026, so for most large M365 customers Teams-native AI is already in daily use.\n\n**So what:** Concede that Slack now offers EU AI residency. Ask which Slack plan they are on and who their primary owner is. Then position Teams as one Microsoft 365 license where Copilot is already running alongside meetings, calling, chat and files.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 9,
+    "as_of": "2026-12-04",
+    "updated_on": "2026-12-04",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_2f0e45c69287",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://slack.com/help/articles/56414332905363-Set-up-regional-AI-inference-for-Slack",
+      "source_tier": "primary",
+      "as_of": "2026-12-04",
+      "fact_id": "c_2f0e45c69287",
+      "stamped_on": "2026-12-04",
+      "source_class": "company_statement"
+    }
   }
 ]
