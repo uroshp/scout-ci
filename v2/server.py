@@ -280,6 +280,30 @@ def _rc_login_page(error: str = "", nxt: str = "/") -> str:
     return _doc(body, title="Agent Scout RC", page_type=None, ask=False)
 
 
+def _denied(ip: str) -> bool:
+    """True when the connecting address is on the refuse list (config.DENY_ADDRESSES)."""
+    import ipaddress
+    try:
+        addr = ipaddress.ip_address((ip or "").strip())
+    except ValueError:
+        return False
+    for entry in config.DENY_ADDRESSES:
+        try:
+            if addr in ipaddress.ip_network(entry, strict=False):
+                return True
+        except (ValueError, TypeError):
+            continue                                       # a bad entry or a v4/v6 mismatch
+    return False
+
+
+@app.before_request
+def _deny_listed():
+    """Refuse a listed address before any page is built. The health check stays open."""
+    if config.DENY_ADDRESSES and request.path != "/healthcheck" and _denied(_client_ip()):
+        return Response("", status=403, mimetype="text/plain")
+    return None
+
+
 @app.before_request
 def _rc_gate():
     if not config.RC_PASSWORD:

@@ -406,6 +406,12 @@ MONITOR_SIGNAL_GAP_H = float(os.environ.get("SCOUT_MONITOR_SIGNAL_GAP_H", "18"))
 ASK_VISITOR_QUOTA = int(os.environ.get("SCOUT_ASK_VISITOR_QUOTA", "6"))
 ASK_IP_PER_MIN = int(os.environ.get("SCOUT_ASK_IP_PER_MIN", "6"))
 ASK_QUOTA_BYPASS_CIDS = [c.strip() for c in os.environ.get("SCOUT_ASK_QUOTA_BYPASS_CIDS", "").split(",") if c.strip()]
+# Addresses and ranges the site refuses outright (comma-separated; an address or a CIDR range).
+# For a machine that hammers the site on a timer. The default is the monitor that began loading
+# the home page every five minutes on 2026-12-06; SCOUT_DENY_ADDRESSES replaces the list with
+# no deploy of code.
+DENY_ADDRESSES = tuple(a.strip() for a in os.environ.get(
+    "SCOUT_DENY_ADDRESSES", "193.29.182.15").split(",") if a.strip())
 REQUEST_IP_PER_MIN = int(os.environ.get("SCOUT_REQUEST_IP_PER_MIN", "3"))
 REQUEST_IP_PER_DAY = int(os.environ.get("SCOUT_REQUEST_IP_PER_DAY", "10"))
 # The in-page Ask panel renders only when SCOUT_ASK=1 (production stays byte-identical until the
