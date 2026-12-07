@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-11-30T12:06:31",
+  "last_checked": "2026-12-07T12:06:12",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -27,7 +27,9 @@
     "f_a17112a0a505",
     "f_500a8b037a38",
     "f_a14ca6d3bb17",
-    "f_df38eb2ab7fb"
+    "f_df38eb2ab7fb",
+    "f_3e36c6204922",
+    "f_fd7ad50e0eb4"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",

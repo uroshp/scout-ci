@@ -69,26 +69,26 @@
   },
   {
     "subject_key": "competitive-verdict | superman-key-person-risk | current",
-    "claim": "**Superman's momentum rests heavily on one person.**\n\nJames Gunn writes it and directs it, and he runs the studio that releases it. He out-earned his title star twenty-to-one. That's concentration risk: the entire DCU reset is a bet on a single creative, rebuilt on the wreckage of a slate that lost an estimated $1.1 to 1.2B in 2023.\n\n**So what:** When the buyer is really asking about stability, point out Batman stands on its own, while Superman rides on one person and one reboot.",
+    "claim": "**Superman's studio leadership was just replaced.**\n\nSkydance removed James Gunn and Peter Safran as heads of DC Studios effective December 1 and put Jeremy Latcham in charge. Gunn still directs Man of Tomorrow (July 9, 2027), but Latcham now runs the slate around it, and the DCU plan Superman anchors is up for revision.\n\n**Soundbite:** *\"Superman's own studio just replaced the people who built its plan. Our sequel keeps its creative team.\"*\n\n**So what:** When the buyer asks about stability, say the DCU Superman anchors has new leadership and an open plan, while The Batman Part II still has Gunn and Safran producing it.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "source_url": "https://variety.com/2025/film/news/superman-success-budget-cast-salaries-1236462393/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Gunn was by far the highest earner, pulling down 20 times more than David Corenswet (Superman/Clark Kent) and Rachel Brosnahan (Lois Lane), who each earned $750,000 to Gunn's $15 million, according to sources",
-    "as_of": "2025-07-16",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_bf12d966b240",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-07",
+    "derived_from": "c_bd28c8e8a807",
+    "provenance": {
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "the batman 2022 | worldwide-gross | lifetime",
@@ -138,26 +138,26 @@
   },
   {
     "subject_key": "dc film universes | continuity structure | current",
-    "claim": "The two properties live in separate continuities: Superman anchors Gunn's rebooted DCU ('Gods and Monsters' phase), while The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe.",
-    "claim_type": "fact",
+    "claim": "The two properties live in separate continuities: Superman anchors the rebooted DCU ('Gods and Monsters' phase), which since December 1, 2026 is run by Jeremy Latcham as president and chief creative officer after Skydance removed James Gunn and Peter Safran. The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 2,
-    "source_url": "https://deadline.com/2025/07/james-gunn-matt-reeves-the-batman-ii-script-finished-1236451553/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "separate from Reeves' 'Batman Epic Crime Saga', which includes The Batman (2022)",
-    "as_of": "2025-07-07",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_5732d1aa32af",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-07",
+    "derived_from": "c_bd28c8e8a807",
+    "provenance": {
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "the batman part ii | release-date | current",
@@ -518,51 +518,51 @@
   },
   {
     "subject_key": "superman | inherited-franchise-damage | current",
-    "claim": "**Superman is rebuilding on a recently burned franchise.**\n\nThe DCU reset follows a 2023 slate that cost an estimated $1.1 to 1.2B and collapsed commercially. Gunn is restoring trust, but the shared universe carries inherited damage and reboot fatigue that Batman's standalone track simply doesn't share.\n\n**Soundbite:** *\"Superman is the first chapter of a universe that just lost over a billion dollars. Batman doesn't carry that baggage into the room.\"*",
+    "claim": "**Superman is rebuilding on a recently burned franchise, and the rebuild just changed hands.**\n\nThe DCU reset follows a 2023 slate that cost an estimated $1.1 to 1.2B and collapsed commercially. Gunn was restoring trust, but Skydance removed him as studio head on December 1. Per a Hollywood Reporter account, Skydance felt Superman lacked the pop culture impact it should have had. Batman's standalone track carries none of this.\n\n**Soundbite:** *\"Superman is the first chapter of a universe that lost over a billion dollars, and its owner just replaced the studio heads. Batman doesn't carry that into the room.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 2,
-    "source_url": "https://variety.com/2023/film/news/the-flash-box-office-dc-blue-beetle-aquaman-1235650170/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "The production budgets and likely marketing spends for these four films will cost between $1.1 billion and $1.2 billion in total, according to experts outside the studio.",
-    "as_of": "2023-06-20",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_32333a27bc6f",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "exec_top_down",
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-07",
+    "derived_from": "c_bd28c8e8a807",
+    "provenance": {
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "superman | key-person-concentration | current",
-    "claim": "**The whole Superman bet runs through one person.**\n\nGunn writes and directs the film and runs DC Studios, and he out-earns his star 20-to-1. That's enormous key-person concentration: if his attention or the slate slips, there's no obvious second engine. Batman's success was built by a different filmmaker on a separate track.\n\n**Soundbite:** *\"The whole Superman plan rides on James Gunn staying. Batman has delivered hits under many directors.\"*",
+    "claim": "**The whole Superman bet ran through one person, and he was just removed from the top job.**\n\nGunn writes and directs Superman and out-earns his star 20-to-1. Effective December 1, Skydance removed him as head of DC Studios. Jeremy Latcham now runs the slate, Gunn still directs Man of Tomorrow, and the DCU plan is up for revision. Batman's success was built by a different filmmaker on a separate track.\n\n**Soundbite:** *\"Superman's plan was built around James Gunn, and his studio just took him out of the boss's chair. Batman has delivered hits under many directors.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 3,
-    "source_url": "https://variety.com/2025/film/news/superman-success-budget-cast-salaries-1236462393/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Gunn was by far the highest earner, pulling down 20 times more than David Corenswet (Superman/Clark Kent) and Rachel Brosnahan (Lois Lane), who each earned $750,000 to Gunn's $15 million, according to sources",
-    "as_of": "2025-07-16",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_391669b5e27f",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "exec_top_down",
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-07",
+    "derived_from": "c_bd28c8e8a807",
+    "provenance": {
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "superman 2025 | critic-sentiment | current",
@@ -704,49 +704,49 @@
   },
   {
     "subject_key": "the batman | dcu-exclusion-objection | current",
-    "claim": "**\"Batman isn't even in the main DC Universe. It's a sidelined Elseworlds story.\"**\n\nDC labels our Batman 'DC-Elseworlds,' outside Gunn's DCU. That gives it creative freedom, and it is the Batman with a release date: February 18, 2028. Filming paused on October 5 and has resumed. The DCU's own Batman, 'The Brave and the Bold,' has no cast and no date.\n\n**So what:** Outside the DCU, The Batman is insulated from the reboot's risks, and it is the only Batman story with a date on the calendar. Say filming is back under way, then point to the date.",
+    "claim": "**\"Batman isn't even in the main DC Universe. It's a sidelined Elseworlds story.\"**\n\nDC labels our Batman 'DC-Elseworlds,' outside the DCU. That gives it creative freedom, and it is the Batman with a release date: February 18, 2028. Filming paused on October 5 and has resumed. The DCU's own Batman, 'The Brave and the Bold,' has no cast and no date. On December 1 Skydance replaced the DCU's studio heads, which puts the DCU plan up for revision, while Gunn and Safran remain producers on The Batman Part II.\n\n**So what:** Outside the DCU, The Batman is insulated from the reboot's risks, and the DCU just showed one: new leadership and an open plan. Say filming is back under way, then point to the date.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 1,
-    "as_of": "2026-10-26",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_1b50f1567ffd",
     "verified": true,
     "persona": "exec_top_down",
     "source_class": "news",
-    "updated_on": "2026-11-02",
-    "derived_from": "c_a72ca7c3a5f1",
+    "updated_on": "2026-12-07",
+    "derived_from": "c_bd28c8e8a807",
     "provenance": {
-      "source_url": "https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/",
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-10-26",
-      "fact_id": "c_a72ca7c3a5f1",
-      "stamped_on": "2026-11-02",
-      "source_class": "unknown"
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
     }
   },
   {
     "subject_key": "the batman | sequel-momentum-gap-objection | current",
-    "claim": "**\"Superman has visible momentum (Man of Tomorrow is filming) and Batman has nothing new until 2028.\"**\n\nThe gap is real. Our sequel is dated February 18, 2028, about seven months behind Man of Tomorrow's planned July 2027 date. Our own filming paused on October 5 and has since resumed, with Steven Soderbergh helping complete principal photography, and the studio still holds the date. The original grossed $772M on a deliberate timeline.\n\n**So what:** Concede the seven-month gap and say filming is back under way with the date unchanged. Then pivot to track record: the original made $772M, and Batman stands on its own without a shared universe.\n",
+    "claim": "**\"Superman has visible momentum (Man of Tomorrow is filming) and Batman has nothing new until 2028.\"**\n\nThe gap is real. Our sequel is dated February 18, 2028, about seven months behind Man of Tomorrow's July 9, 2027 date. Our own filming paused on October 5 and has since resumed, with Steven Soderbergh helping complete principal photography, and the studio still holds the date. Man of Tomorrow now opens under new studio boss Jeremy Latcham, who runs the slate around it and whose plans for the DCU are still open. The original Batman grossed $772M on a deliberate timeline.\n\n**So what:** Concede the seven-month gap and say filming is back under way with the date unchanged. Then point out that Man of Tomorrow's studio just changed leadership, while Batman's original made $772M and stands on its own without a shared universe.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 2,
-    "as_of": "2026-10-26",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_5850718f858c",
     "verified": true,
     "persona": "exec_top_down",
-    "derived_from": "c_a72ca7c3a5f1",
-    "updated_on": "2026-11-02",
+    "derived_from": "c_bd28c8e8a807",
+    "updated_on": "2026-12-07",
     "provenance": {
-      "source_url": "https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/",
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-10-26",
-      "fact_id": "c_a72ca7c3a5f1",
-      "stamped_on": "2026-11-02",
-      "source_class": "unknown"
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
     }
   },
   {
@@ -956,16 +956,16 @@
   },
   {
     "subject_key": "competitive-verdict | superman-key-person-risk | current | fact",
-    "claim": "**Superman's leadership contracts run out before its sequel opens.**\n\nBloomberg reported that James Gunn's and Peter Safran's contracts to run DC Studios expire in April 2027. Man of Tomorrow opens on July 9, 2027, three months later. After the merger, Skydance's David Ellison told the pair to keep going but did not give them new deals. So the man who writes and directs Superman and runs the studio behind it has no signed mandate past April. Whether he stays will likely depend on how a film still in post-production performs.",
+    "claim": "**Superman's sequel opens under a new studio boss.**\n\nSkydance removed James Gunn and Peter Safran as heads of DC Studios effective December 1, 2026, and put former Marvel executive Jeremy Latcham in charge as president and chief creative officer. Gunn still directs Man of Tomorrow for July 9, 2027, but Latcham now runs the slate around it and reports to Skydance's film chiefs. /Film cites a Hollywood Reporter account that Skydance felt Superman lacked the pop culture impact a film like that should have. That puts the whole DCU plan Superman anchors up for revision. Gunn and Safran remain producers on The Batman Part II, so our sequel keeps its creative team.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 4,
-    "source_url": "https://cosmicbook.news/gunn-safran-contracts-april-2027",
+    "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "James Gunn and Peter Safran’s contracts as the heads of DC Studios expire in April 2027, according to Bloomberg",
-    "as_of": "2026-10-02",
-    "confidence": "medium",
+    "evidence_excerpt": "Gunn and Safran are stepping down from their leadership roles effect Dec. 1, four years after taking over the job to much fanfare.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
     "persona": null,
     "id": "c_bd28c8e8a807",
     "verified": true,
@@ -973,9 +973,41 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-11-09",
+      "fetched_at": "2026-12-07",
       "detail": null
     },
-    "source_class": "unknown"
+    "corroboration": [
+      {
+        "source_url": "https://slashfilm.com/2337377/superman-actor-david-corenswet-james-gunn-dc-studios-exit-reaction",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_64375e5c679b",
+    "subject_key": "audience-lead | exec_top_down | c_08d48d129ca9",
+    "claim": "**Superman's studio has new leadership; Batman Part II keeps its producers and its February 2028 date.**\n\nSkydance removed James Gunn and Peter Safran as heads of DC Studios effective December 1 and put Jeremy Latcham in charge of the slate. Gunn still directs Man of Tomorrow for July 9, 2027, but the plan around it is now Latcham's to revise. Gunn and Safran remain producers on The Batman Part II, which resumed filming after its October pause. Man of Tomorrow still reaches theaters first.\n\n**Soundbite:** \"The studio behind Superman changed leadership this month. Our sequel's producers are the same, and its date is still February 18, 2028.\"\n\n**So what:** Open with the leadership change, then concede that Man of Tomorrow arrives first and that Batman's filming paused and resumed. Do not guess at what Latcham will change.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 4,
+    "as_of": "2026-12-01",
+    "updated_on": "2026-12-07",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_bd28c8e8a807",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_bd28c8e8a807",
+      "stamped_on": "2026-12-07",
+      "source_class": "news"
+    }
   }
 ]

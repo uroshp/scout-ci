@@ -22,25 +22,35 @@ The 2025 film took only 42.7% of its gross from overseas, and analysts openly ca
 
 **So what:** In any international-first or global conversation, Batman is the safer travel bet. Make geography an explicit part of the pitch, because it's a gap Superman cannot easily close. ([variety.com](https://variety.com/2025/film/news/superman-success-budget-cast-salaries-1236462393/))
 
-**Superman's momentum rests heavily on one person.**
+**Superman's studio leadership was just replaced.**
 
-James Gunn writes it and directs it, and he runs the studio that releases it. He out-earned his title star twenty-to-one. That's concentration risk: the entire DCU reset is a bet on a single creative, rebuilt on the wreckage of a slate that lost an estimated \$1.1 to 1.2B in 2023.
+Skydance removed James Gunn and Peter Safran as heads of DC Studios effective December 1 and put Jeremy Latcham in charge. Gunn still directs Man of Tomorrow (July 9, 2027), but Latcham now runs the slate around it, and the DCU plan Superman anchors is up for revision.
 
-**So what:** When the buyer is really asking about stability, point out Batman stands on its own, while Superman rides on one person and one reboot. ([variety.com](https://variety.com/2025/film/news/superman-success-budget-cast-salaries-1236462393/))
+**Soundbite:** *"Superman's own studio just replaced the people who built its plan. Our sequel keeps its creative team."*
+
+**So what:** When the buyer asks about stability, say the DCU Superman anchors has new leadership and an open plan, while The Batman Part II still has Gunn and Safran producing it. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
+
+**Superman's studio has new leadership; Batman Part II keeps its producers and its February 2028 date.**
+
+Skydance removed James Gunn and Peter Safran as heads of DC Studios effective December 1 and put Jeremy Latcham in charge of the slate. Gunn still directs Man of Tomorrow for July 9, 2027, but the plan around it is now Latcham's to revise. Gunn and Safran remain producers on The Batman Part II, which resumed filming after its October pause. Man of Tomorrow still reaches theaters first.
+
+**Soundbite:** "The studio behind Superman changed leadership this month. Our sequel's producers are the same, and its date is still February 18, 2028."
+
+**So what:** Open with the leadership change, then concede that Man of Tomorrow arrives first and that Batman's filming paused and resumed. Do not guess at what Latcham will change. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
 
 ## Snapshot
 
 - The Batman (2022), directed by Matt Reeves and starring Robert Pattinson, grossed \$772.8M worldwide: \$369.8M domestic and \$403.0M international (52% of the total from overseas). ([boxofficemojo.com](https://www.boxofficemojo.com/title/tt1877830/))
 - James Gunn's Superman (2025), starring David Corenswet, grossed \$618.7M worldwide: \$354.2M domestic and \$264.5M international, with only 42.7% of the total coming from overseas. ([boxofficemojo.com](https://www.boxofficemojo.com/title/tt5950044/))
-- The two properties live in separate continuities: Superman anchors Gunn's rebooted DCU ('Gods and Monsters' phase), while The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe. ([deadline.com](https://deadline.com/2025/07/james-gunn-matt-reeves-the-batman-ii-script-finished-1236451553/))
+- The two properties live in separate continuities: Superman anchors the rebooted DCU ('Gods and Monsters' phase), which since December 1, 2026 is run by Jeremy Latcham as president and chief creative officer after Skydance removed James Gunn and Peter Safran. The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
 - Production on The Batman Part II has resumed after the October 5, 2026 pause. Steven Soderbergh is helping complete the final weeks of principal photography while director Matt Reeves attends to a family matter, and Reeves is reported to retake the reins when the film enters post-production. The release date is still February 18, 2028, after three delays. ([entertainmentnow.com](https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/))
 
 ## Recent Strategic Moves
 
-- Paramount closed its roughly \$110B purchase of Warner Bros. Discovery on October 6, 2026, and renamed the combined company Skydance. David Ellison is chairman and CEO, and Ynon Kreiz, the former Mattel CEO, is co-CEO running day-to-day operations. Warner Bros. releases both Superman and The Batman, so Skydance now makes the slate and budget calls for both franchises. The new company has committed to at least 30 theatrical films a year, each with a minimum 45-day theatrical window, and is targeting at least \$6 billion in synergies within three years. Cost targets that size usually bring a slate review. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002041610/000110465926113913/tm2626659d7_ex99-1.htm))
-- **Superman's leadership contracts run out before its sequel opens.**
+- **Superman's sequel opens under a new studio boss.**
 
-Bloomberg reported that James Gunn's and Peter Safran's contracts to run DC Studios expire in April 2027. Man of Tomorrow opens on July 9, 2027, three months later. After the merger, Skydance's David Ellison told the pair to keep going but did not give them new deals. So the man who writes and directs Superman and runs the studio behind it has no signed mandate past April. Whether he stays will likely depend on how a film still in post-production performs. ([cosmicbook.news](https://cosmicbook.news/gunn-safran-contracts-april-2027))
+Skydance removed James Gunn and Peter Safran as heads of DC Studios effective December 1, 2026, and put former Marvel executive Jeremy Latcham in charge as president and chief creative officer. Gunn still directs Man of Tomorrow for July 9, 2027, but Latcham now runs the slate around it and reports to Skydance's film chiefs. /Film cites a Hollywood Reporter account that Skydance felt Superman lacked the pop culture impact a film like that should have. That puts the whole DCU plan Superman anchors up for revision. Gunn and Safran remain producers on The Batman Part II, so our sequel keeps its creative team. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
+- Paramount closed its roughly \$110B purchase of Warner Bros. Discovery on October 6, 2026, and renamed the combined company Skydance. David Ellison is chairman and CEO, and Ynon Kreiz, the former Mattel CEO, is co-CEO running day-to-day operations. Warner Bros. releases both Superman and The Batman, so Skydance now makes the slate and budget calls for both franchises. The new company has committed to at least 30 theatrical films a year, each with a minimum 45-day theatrical window, and is targeting at least \$6 billion in synergies within three years. Cost targets that size usually bring a slate review. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002041610/000110465926113913/tm2626659d7_ex99-1.htm))
 - Man of Tomorrow wrapped principal photography on August 26, 2026, a full year before its July 9, 2027 release. James Gunn announced the final day of shooting on Threads, putting Superman's sequel into post-production while our Batman Part II is not due until February 2028. ([deadline.com](https://deadline.com/2026/08/superman-man-of-tomorrow-wraps-filming-1237051326/))
 - Supergirl (2026) confirmed a soft \$40M domestic opening on June 26, the low end of tracking and below 2023's The Flash (\$55M), on a reported \$170M to \$186M production budget. It drew a B- CinemaScore, under the A- Superman earned a year earlier, plus 57% on Rotten Tomatoes and a 52% PostTrak definite-recommend. It stands as the DCU's first box-office stumble under James Gunn, denting the momentum story the competitor leans on. ([deadline.com](https://deadline.com/2026/06/box-office-supergirl-toy-story-5-1236968254/))
 - Supergirl's pre-release tracking kept sliding into its June 26 opening. By June 21, NRG had its three-day domestic debut at \$51M (reported by Puck's Matthew Belloni), and a June 19 BoxOfficeTheory read put the midpoint near \$48M in a \$39M to \$51M range, down from a \$65M earlier forecast. Because Toy Story 5 opened to \$160M the weekend prior, Supergirl is now projected to lose its own opening frame to that film's second weekend. Superman debuted to \$125M last July, so Supergirl is tracking at roughly 40% of its predecessor on a comparable budget. ([ca.news.yahoo.com](https://ca.news.yahoo.com/supergirl-opening-weekend-tracking-number-192338832.html))
@@ -76,17 +86,17 @@ A named analyst called Superman's \$95M international opening disappointing, and
 
 **Soundbite:** *"If your audience is worldwide, Batman has already proven he plays everywhere. Superman just showed he struggles past the U.S. border."* ([variety.com](https://variety.com/2025/film/news/superman-success-budget-cast-salaries-1236462393/))
 
-**Superman is rebuilding on a recently burned franchise.**
+**Superman is rebuilding on a recently burned franchise, and the rebuild just changed hands.**
 
-The DCU reset follows a 2023 slate that cost an estimated \$1.1 to 1.2B and collapsed commercially. Gunn is restoring trust, but the shared universe carries inherited damage and reboot fatigue that Batman's standalone track simply doesn't share.
+The DCU reset follows a 2023 slate that cost an estimated \$1.1 to 1.2B and collapsed commercially. Gunn was restoring trust, but Skydance removed him as studio head on December 1. Per a Hollywood Reporter account, Skydance felt Superman lacked the pop culture impact it should have had. Batman's standalone track carries none of this.
 
-**Soundbite:** *"Superman is the first chapter of a universe that just lost over a billion dollars. Batman doesn't carry that baggage into the room."* ([variety.com](https://variety.com/2023/film/news/the-flash-box-office-dc-blue-beetle-aquaman-1235650170/))
+**Soundbite:** *"Superman is the first chapter of a universe that lost over a billion dollars, and its owner just replaced the studio heads. Batman doesn't carry that into the room."* ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
 
-**The whole Superman bet runs through one person.**
+**The whole Superman bet ran through one person, and he was just removed from the top job.**
 
-Gunn writes and directs the film and runs DC Studios, and he out-earns his star 20-to-1. That's enormous key-person concentration: if his attention or the slate slips, there's no obvious second engine. Batman's success was built by a different filmmaker on a separate track.
+Gunn writes and directs Superman and out-earns his star 20-to-1. Effective December 1, Skydance removed him as head of DC Studios. Jeremy Latcham now runs the slate, Gunn still directs Man of Tomorrow, and the DCU plan is up for revision. Batman's success was built by a different filmmaker on a separate track.
 
-**Soundbite:** *"The whole Superman plan rides on James Gunn staying. Batman has delivered hits under many directors."* ([variety.com](https://variety.com/2025/film/news/superman-success-budget-cast-salaries-1236462393/))
+**Soundbite:** *"Superman's plan was built around James Gunn, and his studio just took him out of the boss's chair. Batman has delivered hits under many directors."* ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
 
 ### Where it's a fight
 
@@ -122,15 +132,15 @@ Production has not stopped. It resumed after the October 5 pause, with Steven So
 
 **"Batman isn't even in the main DC Universe. It's a sidelined Elseworlds story."**
 
-DC labels our Batman 'DC-Elseworlds,' outside Gunn's DCU. That gives it creative freedom, and it is the Batman with a release date: February 18, 2028. Filming paused on October 5 and has resumed. The DCU's own Batman, 'The Brave and the Bold,' has no cast and no date.
+DC labels our Batman 'DC-Elseworlds,' outside the DCU. That gives it creative freedom, and it is the Batman with a release date: February 18, 2028. Filming paused on October 5 and has resumed. The DCU's own Batman, 'The Brave and the Bold,' has no cast and no date. On December 1 Skydance replaced the DCU's studio heads, which puts the DCU plan up for revision, while Gunn and Safran remain producers on The Batman Part II.
 
-**So what:** Outside the DCU, The Batman is insulated from the reboot's risks, and it is the only Batman story with a date on the calendar. Say filming is back under way, then point to the date. ([entertainmentnow.com](https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/))
+**So what:** Outside the DCU, The Batman is insulated from the reboot's risks, and the DCU just showed one: new leadership and an open plan. Say filming is back under way, then point to the date. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
 
 **"Superman has visible momentum (Man of Tomorrow is filming) and Batman has nothing new until 2028."**
 
-The gap is real. Our sequel is dated February 18, 2028, about seven months behind Man of Tomorrow's planned July 2027 date. Our own filming paused on October 5 and has since resumed, with Steven Soderbergh helping complete principal photography, and the studio still holds the date. The original grossed \$772M on a deliberate timeline.
+The gap is real. Our sequel is dated February 18, 2028, about seven months behind Man of Tomorrow's July 9, 2027 date. Our own filming paused on October 5 and has since resumed, with Steven Soderbergh helping complete principal photography, and the studio still holds the date. Man of Tomorrow now opens under new studio boss Jeremy Latcham, who runs the slate around it and whose plans for the DCU are still open. The original Batman grossed \$772M on a deliberate timeline.
 
-**So what:** Concede the seven-month gap and say filming is back under way with the date unchanged. Then pivot to track record: the original made \$772M, and Batman stands on its own without a shared universe. ([entertainmentnow.com](https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/))
+**So what:** Concede the seven-month gap and say filming is back under way with the date unchanged. Then point out that Man of Tomorrow's studio just changed leadership, while Batman's original made \$772M and stands on its own without a shared universe. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
 
 **"Batman talent burns out: Ben Affleck called the role 'a really excruciating experience' and quit the genre."**
 
