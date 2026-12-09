@@ -1032,5 +1032,37 @@
       "stamped_on": "2026-12-09",
       "source_class": "filing"
     }
+  },
+  {
+    "subject_key": "the batman part ii | reeves-first-look-deal",
+    "claim": "On December 8, 2026, Warner Bros. Pictures signed a three-year first-look film deal with Matt Reeves and his 6th & Idaho banner, starting January 1, 2027. The deal brings 6th & Idaho's feature slate back to Warner Bros. after an earlier deal expired in 2025. Reeves is still directing, co-writing and producing The Batman Part II, dated February 18, 2028. Deadline reports that future DC projects for Reeves and producing partner Lynn Harris are still to be determined.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://deadline.com/2026/12/batman-matt-reeves-warner-bros-deal-1237244709/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The three-year deal commences on Jan. 1, 2027 for Reeves and his producing partner Lynn Harris.",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "id": "c_80f5a6d0b196",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://variety.com/2026/film/news/warner-bros-batman-matt-reeves-first-look-deal-1236969440/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
   }
 ]

@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T09:28:41",
+  "last_checked": "2026-12-09T18:58:34",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -30,7 +30,8 @@
     "f_df38eb2ab7fb",
     "f_3e36c6204922",
     "f_fd7ad50e0eb4",
-    "f_23f7fcf0e3c9"
+    "f_23f7fcf0e3c9",
+    "f_37479fa6281c"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -41,5 +42,35 @@
   "catchup_done": [
     "f_500a8b037a38",
     "f_df38eb2ab7fb"
-  ]
+  ],
+  "search_mode": "extended",
+  "play_rank": {
+    "order": [
+      "superman | inherited-franchise-damage | current",
+      "superman | key-person-concentration | current",
+      "superman | international-box-office-weakness | current",
+      "the batman | franchise-standalone-strength | current"
+    ],
+    "warning": null,
+    "lead": "superman | inherited-franchise-damage | current",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "ranked_on": "2026-12-09",
+    "basis": "0db7a1fa41338ca6",
+    "seen": {
+      "the batman | franchise-standalone-strength | current": "079a64a929",
+      "superman | dcu-momentum-reset | current": "eec3426d04",
+      "superman | domestic-milestone-300m | current": "a722e4632b",
+      "superman | international-box-office-weakness | current": "1b8026012f",
+      "superman | inherited-franchise-damage | current": "8c41395507",
+      "superman | key-person-concentration | current": "33a7f504b7"
+    },
+    "reasons": {
+      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, and a Hollywood Reporter account says Skydance felt Superman lacked pop culture impact; this sits on top of a 2023 slate that lost an estimated $1.1 to 1.2B, so it puts money and risk in front of the buyer with proof only days old.",
+      "superman | key-person-concentration | current": "Skydance removed Gunn from the top job effective December 1, 2026, Jeremy Latcham now runs the slate and the DCU plan is up for revision, so the buyer can see that the Superman bet depended on one person.",
+      "superman | international-box-office-weakness | current": "A named analyst called Superman's $95M international opening disappointing in July 2025, and under 43% of its gross came from abroad, an independent number any economic buyer with a worldwide audience can use."
+    },
+    "rationale": "This is the card's first ranking. The two plays built on the December 1, 2026 leadership change lead because they are the most recent and carry the biggest money and risk, and the July 2025 international numbers come third. The 2023 standalone-strength play rests on an undated analyst quote and stays below them. No warning is needed: Supergirl's weak June 2026 opening counts against Superman's momentum, and the domestic $300M fight is a 2025 point the rep can answer without going on the defensiv",
+    "judged_by": "claude-opus-5-5"
+  }
 }
