@@ -51,7 +51,8 @@ class PageCeiling(unittest.TestCase):
                 self.assertEqual(self._get("198.51.100.7").status_code, 200)
 
     def test_the_shipped_ceiling_is_far_above_a_person(self):
-        self.assertGreaterEqual(config.PAGE_IP_PER_MIN, 20)
+        # per process; a page every four seconds for a full minute, all on one process, to reach it
+        self.assertGreaterEqual(config.PAGE_IP_PER_MIN, 15)
 
 
 class OneVisitorPerAddress(unittest.TestCase):

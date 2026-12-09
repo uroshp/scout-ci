@@ -414,11 +414,13 @@ if _deny_env is None:
     from scout.denylist import ADDRESSES as DENY_ADDRESSES
 else:
     DENY_ADDRESSES = tuple(a.strip() for a in _deny_env.split(",") if a.strip())
-# Page loads one address may make in a minute. A person never comes near it; a burst (469 loads
-# in 76 seconds from one address on 2026-12-08) gets an empty 429 past it. 0 turns it off.
-PAGE_IP_PER_MIN = int(os.environ.get("SCOUT_PAGE_IP_PER_MIN", "30"))
+# Page loads one address may make in a minute, counted per server process. The image runs two
+# (v2/Dockerfile), so an address gets about 30 a minute: a person never comes near it, and a
+# burst (469 loads in 76 seconds from one address on 2026-12-08) gets an empty 429 past it.
+# 0 turns it off.
+PAGE_IP_PER_MIN = int(os.environ.get("SCOUT_PAGE_IP_PER_MIN", "15"))
 # One address is one new visitor in analytics inside this many seconds, however many page loads
-# it makes without a visitor cookie. 0 turns it off.
+# it makes without a visitor cookie (also per process). 0 turns it off.
 NEW_VISITOR_WINDOW_S = int(os.environ.get("SCOUT_NEW_VISITOR_WINDOW_S", "1800"))
 REQUEST_IP_PER_MIN = int(os.environ.get("SCOUT_REQUEST_IP_PER_MIN", "3"))
 REQUEST_IP_PER_DAY = int(os.environ.get("SCOUT_REQUEST_IP_PER_DAY", "10"))
