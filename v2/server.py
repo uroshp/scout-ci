@@ -280,6 +280,27 @@ def _rc_login_page(error: str = "", nxt: str = "/") -> str:
     return _doc(body, title="Agent Scout RC", page_type=None, ask=False)
 
 
+_DENY_PARSED = {}                                          # the list as given -> parsed networks, by IP version
+
+
+def _deny_networks(entries) -> dict:
+    """The refuse list parsed once per distinct list, split by IP version. A bad entry is skipped."""
+    import ipaddress
+    key = tuple(entries)
+    nets = _DENY_PARSED.get(key)
+    if nets is None:
+        nets = {4: [], 6: []}
+        for entry in key:
+            try:
+                net = ipaddress.ip_network(str(entry).strip(), strict=False)
+            except (ValueError, TypeError):
+                continue
+            nets[net.version].append(net)
+        _DENY_PARSED.clear()                               # one list is live at a time
+        _DENY_PARSED[key] = nets
+    return nets
+
+
 def _denied(ip: str) -> bool:
     """True when the connecting address is on the refuse list (config.DENY_ADDRESSES)."""
     import ipaddress
@@ -287,13 +308,7 @@ def _denied(ip: str) -> bool:
         addr = ipaddress.ip_address((ip or "").strip())
     except ValueError:
         return False
-    for entry in config.DENY_ADDRESSES:
-        try:
-            if addr in ipaddress.ip_network(entry, strict=False):
-                return True
-        except (ValueError, TypeError):
-            continue                                       # a bad entry or a v4/v6 mismatch
-    return False
+    return any(addr in net for net in _deny_networks(config.DENY_ADDRESSES)[addr.version])
 
 
 @app.before_request
