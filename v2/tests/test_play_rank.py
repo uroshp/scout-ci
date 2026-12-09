@@ -302,3 +302,28 @@ class TheWorkflow(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class TheEvalLanes(unittest.TestCase):
+    """The 12/9 rehearsal's audit went RED on one rule: the ranking step ran and was captured, but
+    under a role with no spec (D1). Every model step has a spec, so the lanes can read its output."""
+
+    ROLES_THE_REHEARSAL_CAPTURED = ["audience_author", "audience_judge", "author", "judge", "lead_election", "materiality",
+                                    "my_facts", "play_rank", "reformat", "rewrite", "route", "screen", "screen_sample", "triage"]
+
+    def test_every_role_the_rehearsal_captured_has_a_spec(self):
+        from scout import lifecycle
+        self.assertEqual(lifecycle.roles_without_spec(self.ROLES_THE_REHEARSAL_CAPTURED), [])
+
+    def test_the_ranking_verdict_parses_into_a_lead_and_the_plays_after_it(self):
+        from scout import rolespecs
+        spec = rolespecs.ROLE_SPECS["play_rank"]
+        out = spec["parse"]("```json\n" + json.dumps(dict(VERDICT, warning="they | distribution")) + "\n```")
+        self.assertEqual(out["items"], {"win | barclays": "lead", "win | old-b": "top", "win | old-a": "top"})
+        self.assertEqual(out["extra"]["warning"], "they | distribution")
+        self.assertEqual(out["abstain"], {})
+        self.assertEqual(set(out["items"].values()) - set(spec["label_set"]), set())
+        self.assertEqual(spec["primary_model"](), config.PLAY_RANK_MODEL)
+        self.assertIsNone(spec["parse"]("no json here"))
+        self.assertEqual(spec["parse"]('{"top": []}')["abstain"], {"*": "wrong_type"})
+        self.assertIn("top", spec["schema"]()["required"])

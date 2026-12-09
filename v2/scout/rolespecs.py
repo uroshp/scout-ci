@@ -61,6 +61,14 @@ def _election_schema():
         "rationale": {"type": "string"}}, "required": ["winner_subject_key", "margin", "rationale"]}
 
 
+def _play_rank_schema():
+    return {"type": "object", "properties": {
+        "top": {"type": "array", "items": {"type": "string"}},
+        "warning": {"type": ["string", "null"]},
+        "reasons": {"type": "object"},
+        "rationale": {"type": "string"}}, "required": ["top", "warning", "rationale"]}
+
+
 def _persona_schema():
     return {"type": "object", "properties": {"persona": {"type": "string", "enum": list(schema.PERSONAS)}},
             "required": ["persona"]}
@@ -196,6 +204,26 @@ def parse_election(text):
     else:
         abstain["margin"] = "off_vocab" if isinstance(mg, str) else ("missing_key" if mg is None else "wrong_type")
     return {"items": items, "abstain": abstain, "extra": {"winner_subject_key": d.get("winner_subject_key")}}
+
+
+def parse_play_rank(text):
+    """The play ranking (2026-12-09): a label per play the judge put on the first screen, `lead` for
+    the strongest and `top` for the two after it; the plays it left out are the implicit majority, so
+    the unit is the call. The warning rides `extra`."""
+    d = _extract(text)
+    if not isinstance(d, dict):
+        return None
+    top = d.get("top")
+    if not isinstance(top, list) or not top:
+        return {"items": {}, "abstain": {"*": "missing_key" if top is None else "wrong_type"}, "extra": {}}
+    items, abstain = {}, {}
+    for i, k in enumerate(top):
+        if not isinstance(k, str) or not k.strip():
+            abstain[f"row{i}"] = "wrong_type"
+            continue
+        items.setdefault(k.strip(), "lead" if not items else "top")
+    w = d.get("warning")
+    return {"items": items, "abstain": abstain, "extra": {"warning": w if isinstance(w, str) and w.strip() else None}}
 
 
 def parse_authored(text):
@@ -339,6 +367,9 @@ ROLE_SPECS = {
     "lead_election": {"family": CLASSIFICATION, "unit": "call", "label_set": ("decisive", "clear", "marginal", "none"),
                       "costly": "wrong promotion", "parse": parse_election, "schema": _election_schema,
                       "primary_model": lambda: config.LEAD_ELECTION_MODEL, "output_reserve": 256},
+    "play_rank": {"family": CLASSIFICATION, "unit": "call", "label_set": ("lead", "top"),
+                  "costly": "wrong lead", "parse": parse_play_rank, "schema": _play_rank_schema,
+                  "primary_model": lambda: config.PLAY_RANK_MODEL, "output_reserve": 512},
     "challenger": {"family": CLASSIFICATION, "unit": "item", "label_set": ("keep", "cut"),
                    "costly": "slop", "parse": parse_challenger, "schema": _challenger_schema,
                    "primary_model": lambda: config.CHALLENGER_MODEL, "output_reserve": 768},

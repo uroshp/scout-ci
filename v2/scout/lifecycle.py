@@ -48,7 +48,7 @@ _ROLE_PHASE = {"triage": "triage", "materiality": "materiality", "my_facts": "ow
                "screen": "screen", "route": "propagation", "author": "propagation", "judge": "propagation",
                "rewrite": "propagation", "reformat": "propagation", "gate_judge": "propagation",
                "lead_election": "propagation", "audience_author": "audience", "audience_judge": "audience",
-               "persona": "propagation"}
+               "persona": "propagation", "play_rank": "play_rank"}
 
 
 # --- small helpers --------------------------------------------------------------------------------
