@@ -242,6 +242,22 @@ def _focus_note(meta: dict, focus_searches: int) -> str:
     return ("\n\n" + note) if note else f"\n\nFOCUS AREA: {focus}. Developments in this area and the companies' corporate developments are both material."
 
 
+def _grace_note(since) -> str:
+    """The grace window for a development the card does not carry (private block monitor._GRACE_NOTE,
+    Uroš 2026-12-09: 21 days). Rides the USER message of the judge and the own-company step, like
+    the focus note. "" without the block or at MATERIALITY_GRACE_DAYS=0: nothing changes until the
+    pack carries the rule."""
+    days = config.MATERIALITY_GRACE_DAYS
+    if not days or not since:
+        return ""
+    try:
+        start = (datetime.fromisoformat(str(since)[:10]) - timedelta(days=days)).date().isoformat()
+    except Exception:
+        return ""
+    note = judgment.optional("monitor._GRACE_NOTE", {"grace_since": start, "since": str(since)[:10], "grace_days": str(days)})
+    return ("\n\n" + note) if note else ""
+
+
 def _focus_phrase(meta: dict) -> str:
     """The focus area's own words in their original order, minus stop words and the companies' names,
     graded by the lifecycle audit's matcher (`lifecycle.focus_terms`): 'enterprise and sovereign AI for
@@ -257,22 +273,71 @@ def _focus_phrase(meta: dict) -> str:
     return " ".join(w for w in words if w.lower() in terms)
 
 
-def _focus_queries(meta: dict, now: datetime | None = None) -> list[str]:
+def _window_days(since, now: datetime | None = None, cap: int = 3) -> list:
+    """The calendar days the detection window covers, oldest first, at most `cap` (the latest ones).
+    A window with no usable start reads as yesterday and today."""
+    from datetime import date as _date
+    today = (now or datetime.now()).date()
+    try:
+        start = _date.fromisoformat(str(since)[:10])
+    except Exception:
+        start = today - timedelta(days=1)
+    start = min(start, today)
+    n = max(1, min(cap, (today - start).days + 1))
+    return [today - timedelta(days=i) for i in range(n - 1, -1, -1)]
+
+
+def _day_phrase(since, now: datetime | None = None) -> str:
+    """The window's days the way a news search names them: 'December 8 9 2026', 'November 30
+    December 1 2026', 'December 31 2026 January 1 2027'."""
+    days = _window_days(since, now)
+    parts, prev = [], None
+    for d in days:
+        if prev is None or (d.month, d.year) != (prev.month, prev.year):
+            if prev is not None and d.year != prev.year:
+                parts.append(str(prev.year))
+            parts.append(d.strftime("%B"))
+        parts.append(str(d.day))
+        prev = d
+    parts.append(str(days[-1].year))
+    return " ".join(parts)
+
+
+def _focus_queries(meta: dict, now: datetime | None = None, since=None) -> list[str]:
     """THE FOCUS GUARANTEE, part 1 (2026-10-19, Uroš: "it's not an even game if the model sometimes is
     not looking at the right thing, because sensors are looking for the right thing always"). The
     reserved focus searches, written by code from the focus area's words: the competitor in the focus
-    area, its product in the focus area this month, and our own company in the focus area. Each one
-    grades `focus` under the audit's matcher by construction. [] for a general card."""
+    area, its product in the focus area, and our own company in the focus area. Each one grades
+    `focus` under the audit's matcher by construction. [] for a general card.
+
+    Every one names the window's DAYS (2026-12-09). Until then the first and third carried no date
+    and the second only the month: the same three searches every morning returned standing pages
+    and last year's stories, and half of what the judge rejected from 10/5 to 12/8 was old news
+    with a wrong date (10% before)."""
     phrase = _focus_phrase(meta)
     if not phrase:
         return []
     comp, me = meta.get("competitor"), meta.get("my_company")
     prods = [p for key, ps in PRODUCT_QUERIES.items() if key in str(comp or "").lower() for p in ps]
-    month = (now or datetime.now()).strftime("%B %Y")
-    out = [f"{comp} {phrase}",
-           f"{prods[0]} {phrase} {month}" if prods else f"{comp} {phrase} announcement {month}",
-           f"{me} {phrase}" if me else f"{comp} {phrase} launch OR partnership OR pricing"]
+    days = _day_phrase(since, now)
+    out = [f"{comp} {phrase} {days}",
+           f"{prods[0]} {phrase} {days}" if prods else f"{comp} {phrase} announcement {days}",
+           f"{me} {phrase} {days}" if me else f"{comp} {phrase} launch OR partnership OR pricing {days}"]
     return out[:config.TRIAGE_FOCUS_SEARCHES]
+
+
+def _day_queries(meta: dict, since, my_since=None, now: datetime | None = None) -> list[str]:
+    """One search per company that asks what happened on the window's days ("OpenAI news December 8 9
+    2026"), written by code for every card, focused or general (2026-12-09). The model wrote these
+    itself until October; once it stopped, most mornings asked only about the month. They take two
+    of the model's own searches, not extra ones. [] with SCOUT_TRIAGE_DAY_SEARCHES=0."""
+    if not config.TRIAGE_DAY_SEARCHES:
+        return []
+    comp, me = meta.get("competitor"), meta.get("my_company")
+    out = [f"{comp} news {_day_phrase(since, now)}"] if comp else []
+    if me:
+        out.append(f"{me} news {_day_phrase(my_since or since, now)}")
+    return out
 
 
 def _focus_search_block(queries: list[str]) -> str:
@@ -283,6 +348,22 @@ def _focus_search_block(queries: list[str]) -> str:
     return ("\n\nFOCUS SEARCHES (the reserved ones, written for this card): run each of these verbatim as "
             "its own WebSearch call before your own searches:\n"
             + "\n".join(f"{i}. {q}" for i, q in enumerate(queries, 1)))
+
+
+def _day_search_block(queries: list[str]) -> str:
+    """The user-message listing of the day searches (an input, like the reserved focus searches)."""
+    if not queries:
+        return ""
+    return ("\n\nDAY SEARCHES (written for this window): run each of these verbatim as its own WebSearch "
+            "call before your own searches:\n"
+            + "\n".join(f"{i}. {q}" for i, q in enumerate(queries, 1)))
+
+
+def _day_searches_ran(call: dict, queries: list[str]) -> int:
+    """How many of the day searches one triage call ran, by the query text."""
+    ran = {" ".join(str((tu.get("input") or {}).get("query") or "").lower().split())
+           for tu in (call.get("tool_uses") or []) if tu.get("name") == "WebSearch"}
+    return sum(1 for q in queries if " ".join(q.lower().split()) in ran)
 
 
 def _focus_retry_block(ran: int, need: int, total: int, queries: list[str]) -> str:
@@ -311,7 +392,7 @@ def _focus_reserve(meta: dict, since, claims, my_since, triage: dict, candidates
     triage. A focused card therefore gets its focus searches every morning, or the step row says so
     and the FYI carries the line. Never aborts the check: the first pass's candidates stand either way.
     Off with SCOUT_TRIAGE_FOCUS_FORCE=0 (the audit keeps grading)."""
-    queries = _focus_queries(meta)
+    queries = _focus_queries(meta, since=since)
     if not config.TRIAGE_FOCUS_FORCE or not queries:
         return triage, candidates
     need = min(config.TRIAGE_FOCUS_SEARCHES, len(queries))
@@ -327,7 +408,7 @@ def _focus_reserve(meta: dict, since, claims, my_since, triage: dict, candidates
                                          extra=_focus_retry_block(n_focus, need, n_all, missing),
                                          max_turns=config.TRIAGE_FOCUS_RETRY_TURNS, budget=config.TRIAGE_FOCUS_RETRY_BUDGET_USD,
                                          focus_searches=t_kw.get("focus_searches") or config.TRIAGE_FOCUS_SEARCHES,
-                                         focus_queries=[]))
+                                         focus_queries=[], day_queries=[]))
     except Exception as e:
         _step(steps, "focus_reserve", "failed",
               f"{n_focus} of {need} reserved focus searches ran in the first pass; the forced pass died: {type(e).__name__}: {e}",
@@ -379,11 +460,13 @@ def _triage_budget(since: str | None, checked_at: str, focused: bool = False) ->
 
 async def _run_triage(meta, since, claims, my_since=None, extra: str = "", searches: int | None = None,
                       max_turns: int | None = None, budget: float | None = None, focus_searches: int = 0,
-                      focus_queries: list | None = None):
+                      focus_queries: list | None = None, day_queries: list | None = None):
     comp, me = meta.get("competitor"), meta.get("my_company")
     # the reserved focus searches, written by code (None = derive from the card; [] = none, the forced
     # second pass lists its own in `extra`)
-    fq = (_focus_queries(meta) if focus_queries is None else focus_queries) if config.TRIAGE_FOCUS_FORCE else []
+    fq = (_focus_queries(meta, since=since) if focus_queries is None else focus_queries) if config.TRIAGE_FOCUS_FORCE else []
+    # the day searches, written by code for every card (None = derive; [] = none, the forced second pass)
+    dq = _day_queries(meta, since, my_since) if day_queries is None else day_queries
     # the system block is the module constant on a normal day (its fingerprint is the triage eval
     # period); a catch-up window renders it with the larger search count, a separate period
     system_block = _TRIAGE_SYSTEM if not searches or searches == config.TRIAGE_MAX_SEARCHES else \
@@ -405,12 +488,16 @@ async def _run_triage(meta, since, claims, my_since=None, extra: str = "", searc
                   "do. These hunt targets are EXEMPT from the date cutoffs above (the replacement "
                   "value may have been published before the cutoff; it is still missing from the "
                   "card):\n" + json.dumps(hunts, ensure_ascii=False, indent=1)) if hunts else ""
+    # today's date is an input the model does not have: a story it dates after today has not happened
+    # (the December 2025 launches surfaced as "December 11-12, 2026" on 2026-12-08)
+    today_line = f"\nTODAY: {datetime.now().date().isoformat()}." if dq else ""
     user = (f"Competitor: {comp}" + (f" (we are {me})" if me else "") +
-            f"\n{scope}"
+            f"\n{scope}" + today_line +
             f"\nCUTOFF (competitor): {since}. Surface ONLY competitor developments dated on/after "
             f"{since} that are NOT already reflected in the tracked subjects below (apply both "
             f"strict filters)."
-            + my_cut + _focus_note(meta, focus_searches or config.TRIAGE_FOCUS_SEARCHES) + _focus_search_block(fq) + "\n\n"
+            + my_cut + _focus_note(meta, focus_searches or config.TRIAGE_FOCUS_SEARCHES) + _focus_search_block(fq)
+            + _day_search_block(dq) + "\n\n"
             f"TRACKED SUBJECTS (subject_key — current value already known):\n"
             + _tracked_digest(claims) + hunt_block + (extra or ""))
     options = ClaudeAgentOptions(
@@ -483,7 +570,7 @@ async def _run_materiality(meta, since, candidates, claims, extra: str = "", rol
     comp, me = meta.get("competitor"), meta.get("my_company")
     ev_note, max_turns = _evidence_in_hand(candidates)
     user = (f"Competitor: {comp}" + (f" (we are {me})" if me else "") +
-            f"\nChanges SINCE {since}." + _focus_note(meta, 0) + "\n\nTRACKED SUBJECTS (subject_key — current value):\n"
+            f"\nChanges SINCE {since}." + _grace_note(since) + _focus_note(meta, 0) + "\n\nTRACKED SUBJECTS (subject_key — current value):\n"
             + _tracked_digest(claims) +
             "\n\nCANDIDATE SIGNALS FROM TRIAGE:\n" + json.dumps(candidates, ensure_ascii=False) + ev_note + (extra or ""))
     options = ClaudeAgentOptions(
@@ -621,7 +708,7 @@ _MY_FACTS_SYSTEM = judgment.get("monitor._MY_FACTS_SYSTEM", {'ANCHOR_SECTION': A
 async def _run_my_facts(meta, since, candidates, claims):
     comp, me = meta.get("competitor"), meta.get("my_company")
     ev_note, max_turns = _evidence_in_hand(candidates)
-    user = (f"We are {me} (competing against {comp}).\nOUR developments SINCE {since}." + _focus_note(meta, 0) + "\n\n"
+    user = (f"We are {me} (competing against {comp}).\nOUR developments SINCE {since}." + _grace_note(since) + _focus_note(meta, 0) + "\n\n"
             "TRACKED SUBJECTS (subject_key — current value):\n" + _tracked_digest(claims) +
             "\n\nCANDIDATE OWN-SIDE SIGNALS FROM TRIAGE:\n" + json.dumps(candidates, ensure_ascii=False) + ev_note)
     options = ClaudeAgentOptions(
@@ -1134,6 +1221,39 @@ def _arm_status(grounded: int, candidates: int, what: str, emitted: int, rejecte
     return "ran", detail
 
 
+SELLING_SECTIONS = ("executive_summary", "battlecard", "objection_handling", "positioning")
+
+
+def selling_layer_age(claims: list, today: str) -> tuple[str | None, int | None]:
+    """(the day the selling layer last changed, how many days ago): the newest `updated_on` among the
+    active angle, plays, objections and positioning claims. (None, None) for a card no edit has
+    touched yet. Facts landing in the fact sections do not count: this is the half a rep reads."""
+    from datetime import date as _date
+    last = max((str(c.get("updated_on"))[:10] for c in claims or []
+                if c.get("section") in SELLING_SECTIONS and str(c.get("status", "active")) == "active"
+                and c.get("updated_on")), default=None)
+    if not last:
+        return None, None
+    try:
+        return last, (_date.fromisoformat(str(today)[:10]) - _date.fromisoformat(last)).days
+    except Exception:
+        return last, None
+
+
+def selling_stale_note(claims: list, today: str) -> str | None:
+    """The FYI line for a card whose selling layer has stood still (2026-12-09): on the day it reaches
+    SELLING_STALE_DAYS, and every Monday while it stays past it, so a long quiet stretch is said once
+    a week for all such cards together, not daily. The home card went 66 days and no check said so."""
+    from datetime import date as _date
+    limit = config.SELLING_STALE_DAYS
+    last, days = selling_layer_age(claims, today)
+    if not limit or days is None or days < limit:
+        return None
+    if days > limit and _date.fromisoformat(str(today)[:10]).weekday() != 0:
+        return None
+    return f"no change to the angle, plays or objections in {days} days (last on {last})"
+
+
 def _step(steps: list, name: str, status: str, detail=None, cost=None) -> None:
     """One row of the run's step table (2026-10-03): `ran | skipped | failed`, the reason, the spend.
     The rows ride the check result, the cost ledger, the FYI footer and the needs-you email, so a
@@ -1159,6 +1279,77 @@ def _merge_candidates(base: list, extra: list) -> list:
         if key and key not in seen:
             seen.add(key)
             out.append(c)
+    return out
+
+
+def _feed_rows(slug: str) -> list[dict]:
+    """The card's change feed, oldest first ([] when the card has none)."""
+    path = os.path.join(store.battlecard_dir(slug), "alerts.jsonl")
+    if not os.path.exists(path):
+        return []
+    rows = []
+    with open(path) as f:
+        for line in f:
+            try:
+                rows.append(json.loads(line))
+            except Exception:
+                continue
+    return rows
+
+
+def _catchup_pairs(slug: str, meta: dict, claims: list) -> list[dict]:
+    """THE CATCH-UP (Uroš 2026-12-09: "all needs to be caught up"): the confirmed facts this card
+    recorded as watch since SCOUT_MONITOR_CATCHUP_SINCE, as fact/alert pairs for card writing. From
+    10/5 to 12/8 about three in four watch-graded facts carried a rep move in their own so-what and
+    none of them reached the angle, plays or objections. Each fact goes once (its feed fingerprint
+    is kept on meta['catchup_done']); the newest feed row on a subject speaks for it; a fact no
+    longer on the card, or without a source, is left alone. [] on an ordinary run."""
+    since = config.CATCHUP_SINCE
+    if not since:
+        return []
+    done = set(meta.get("catchup_done") or [])
+    facts = {_norm_key(c.get("subject_key")): c for c in claims or []
+             if str(c.get("status", "active")) == "active" and c.get("claim_type") == "fact"
+             and c.get("source_url") and c.get("id")}
+    latest: dict = {}
+    for a in _feed_rows(slug):
+        if str(a.get("date") or "") < since or str(a.get("severity") or "").lower() != "watch":
+            continue
+        if not a.get("so_what") or not a.get("fingerprint"):
+            continue
+        fact = facts.get(_norm_key(a.get("subject_key")))
+        if not fact:
+            continue
+        if a["fingerprint"] in done:
+            latest.pop(fact["id"], None)                  # sent before: this fact is settled up to this row
+            continue
+        latest[fact["id"]] = {"fact": fact, "alert": {**a, "severity": "act"}, "fingerprint": a["fingerprint"]}
+    return list(latest.values())[:config.CATCHUP_MAX_FACTS]
+
+
+def _catchup_feed_alerts(pairs: list[dict], confirmed: list, applied: list, when: datetime | None = None) -> list:
+    """One feed row per caught-up fact that changed the card, filed under the FACT's own key (a
+    verified, grounded claim, as the lifecycle audit requires of every alert). It also carries the
+    write: a card is written only when a run produced an alert."""
+    landed = {(a.get("subject_key"), a.get("operation")) for a in applied or []}
+    used = {o.get("derived_from") for o in confirmed or []
+            if (o.get("subject_key") or o.get("target_subject_key"), o.get("operation")) in landed}
+    hit = [p for p in pairs if p["fact"].get("id") in used] or (list(pairs) if landed else [])
+    now = when or datetime.now()
+    out = []
+    for p in hit:
+        sk, a = p["fact"].get("subject_key"), p["alert"]
+        out.append({
+            "date": now.date().isoformat(),
+            "detected_at": now.isoformat(timespec="seconds"),
+            "subject_key": sk,
+            "old_value": "recorded as a fact", "new_value": "now in the angle, plays or objections",
+            "headline": a.get("headline"),
+            "so_what": a.get("so_what"),
+            "severity": "act",
+            "source_url": p["fact"].get("source_url"),
+            "fingerprint": _fingerprint(str(sk), "catchup:" + str(a.get("headline"))),
+        })
     return out
 
 
@@ -1258,9 +1449,11 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # cheap triage grade (the 2026-07-01 Fable-lift miss — triage graded a status flip "minor").
     _escalation_floor(candidates, claims)
     if triage_ran:
+        _dq = _day_queries(meta, since, my_since)
         _step(steps, "triage", "ran",
               f"{len(candidates)} candidate(s), {sum(1 for c in candidates if c.get('substantial') is True)} substantial"
-              + (" (sweep day: unioned with the screen)" if sens and sens.get("sweep") else ""),
+              + (" (sweep day: unioned with the screen)" if sens and sens.get("sweep") else "")
+              + (f"; {_day_searches_ran(triage, _dq)} of {len(_dq)} day searches ran" if _dq else ""),
               triage.get("cost_usd"))
     # Strict gate: escalate to the expensive Opus judge ONLY when triage flagged a genuinely
     # SUBSTANTIAL development. Minor/routine candidates are surfaced for the record but do NOT
@@ -1289,6 +1482,8 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # With PROPAGATE_MODE=off (the default, and production today) do_my is always False, the arm is
     # dead, and everything below is byte-identical to the competitor-only flow.
     do_my = config.PROPAGATE_MODE in ("shadow", "review", "live") and bool(my_substantial)
+    # the catch-up rides a written, escalated live run only; [] on every ordinary morning
+    catchup_pairs = _catchup_pairs(slug, meta, claims) if (write and escalate and config.PROPAGATE_MODE == "live") else []
 
     result = {
         "slug": slug, "since": since, "no_change": not substantial and not my_substantial,
@@ -1306,7 +1501,7 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     if sens and sens.get("sweep") and write:
         meta["last_sweep"] = checked_at[:10]
 
-    if not substantial and not do_my:
+    if not substantial and not do_my and not catchup_pairs:
         # Quiet / minor-only window (neither arm has act-able work): triage-only, cheap. Advance
         # last_checked and stop. A held detection window is NOT cleared by one empty re-scan
         # (retrieval variance: the Fable lift was found 1-of-4 runs on the same window) — it stays
@@ -1450,7 +1645,20 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # card). off -> skip; shadow -> log only; review -> log + email proposals; live -> also apply.
     act_pairs = ([{"fact": c, "alert": a} for c, a in material_grounded if _is_act(a)]
                  + [{"fact": f, "alert": a} for f, a in my_grounded if _is_act(a)])
+    if catchup_pairs:
+        have = {p["fact"].get("id") for p in act_pairs}
+        now_by_id = {c.get("id"): c for c in new_claims if c.get("id")}
+        catchup_pairs = [dict(p, fact=now_by_id.get(p["fact"]["id"], p["fact"])) for p in catchup_pairs
+                         if p["fact"].get("id") not in have]
+        act_pairs = act_pairs + [{"fact": p["fact"], "alert": p["alert"]} for p in catchup_pairs]
+        _step(steps, "catchup", "ran" if catchup_pairs else "skipped",
+              f"{len(catchup_pairs)} watch-graded fact(s) since {config.CATCHUP_SINCE} sent to card writing")
     if config.PROPAGATE_MODE in ("shadow", "review", "live") and act_pairs:
+        # a caught-up set is written on his word (2026-12-09), so the consequentiality gate records
+        # its verdict for this call and does not defer the set
+        _gate = config.CONSEQUENTIAL_FILTER
+        if catchup_pairs and _gate == "gate":
+            config.CONSEQUENTIAL_FILTER = "shadow"
         try:
             today = checked_at[:10]
             # PIVOT FUEL: grounded my_company STANDING strengths, so a back-foot rebuttal has admissible
@@ -1515,6 +1723,8 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
                     # SURFACE RETIREMENTS in the updates feed: an applied retire writes its feed_note as an
                     # alert so the left panel shows the removal, never a silent disappearance.
                     new_alerts.extend(_retire_feed_alerts(prop["confirmed"], ap["applied"]))
+                    if catchup_pairs:
+                        new_alerts.extend(_catchup_feed_alerts(catchup_pairs, prop["confirmed"], ap["applied"]))
             # LEAD ELECTION auto-apply (2026-08-08): a promoted angle reorders the exec-summary lead
             # in review AND live (owner: auto-apply + monitor, no approval gate; shadow never applies).
             # The reorder rides the existing write path below (regenerates current.md + writes the
@@ -1536,6 +1746,9 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
                   + (", deferred by the consequentiality gate" if _p.get("gated") == "routine" else "")
                   + (", angle promoted" if _p.get("lead_election") else ""),
                   result["cost"].get("propagation"))
+            if catchup_pairs and write:              # judged once: a fact the run has ruled on is not sent again
+                meta["catchup_done"] = sorted(set(meta.get("catchup_done") or []) | {p["fingerprint"] for p in catchup_pairs})
+                result["catchup"] = {"facts": len(catchup_pairs), "applied": len(_p.get("applied") or [])}
         except Exception as e:  # NON-DISRUPTION: propagation failure must not drop the monitor update...
             print(f"[monitor] propagation FAILED ({type(e).__name__}: {e})", file=sys.stderr)
             result["propagation_error"] = f"{type(e).__name__}: {e}"
@@ -1543,6 +1756,8 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
             # miss). run_all folds pipeline_health into the digest email.
             result["pipeline_health"] = f"propagation FAILED on {slug}: {type(e).__name__}: {e}"
             _step(steps, "propagation", "failed", f"{type(e).__name__}: {e}", getattr(e, "scout_cost_usd", None))
+        finally:
+            config.CONSEQUENTIAL_FILTER = _gate
     else:
         _step(steps, "propagation", "skipped",
               "no act-grade grounded fact" if config.PROPAGATE_MODE in ("shadow", "review", "live") else "propagation off")
@@ -1560,15 +1775,17 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
             if aud["applied"]:
                 new_claims = aud["claims"]
                 new_alerts.append(_audience_alert(aud, meta))   # rides the write path below
-            if aud["personas"] or aud.get("skipped"):
+            if aud["personas"] or aud.get("skipped") or aud.get("parked_now"):
                 result["audience"] = {"personas": aud["personas"], "applied": aud["applied"],
-                                      "rejected": aud["rejected"], "skipped": aud.get("skipped")}
+                                      "rejected": aud["rejected"], "skipped": aud.get("skipped"),
+                                      "parked_now": aud.get("parked_now") or []}
             if aud.get("skipped") and not aud["personas"]:
                 _step(steps, "audience", "skipped", aud["skipped"])
             else:
                 _step(steps, "audience", "ran",
                       f"{len(aud['applied'])} lead(s) written, {len(aud['rejected'])} rejected, {len(aud['personas'])} buyer(s) present"
-                      + (", every buyer's lead current" if not aud["applied"] and not aud["rejected"] and aud["personas"] else ""),
+                      + (", every buyer's lead current" if not aud["applied"] and not aud["rejected"] and aud["personas"] else "")
+                      + (f", {len(aud['parked'])} parked after repeated rejections" if aud.get("parked") else ""),
                       aud.get("cost_usd"))
         except Exception as e:
             print(f"[monitor] audience leads FAILED ({type(e).__name__}: {e})", file=sys.stderr)
@@ -1964,6 +2181,18 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
         step_errors = health_row["notes"]
         if res.get("pipeline_health"):
             step_errors.append(f"propagation did not finish: {res['pipeline_health']}")
+        for pk in (res.get("audience") or {}).get("parked_now") or []:
+            from scout import audience as _aud
+            step_errors.append(f"the lead for the {_aud.LABELS.get(pk.get('persona'), pk.get('persona'))} was rejected "
+                               f"{pk.get('n')} times and is parked until the brief's lead or that buyer's top play changes "
+                               f"(the judge: {str(pk.get('reason') or '')[:200]})")
+        try:                                    # the standing check reads the card as this run left it
+            stale = selling_stale_note(store.load_claims(slug), str(res.get("last_checked") or datetime.now().isoformat())[:10])
+        except Exception as e:
+            stale = None
+            print(f"[monitor] selling-layer check skipped for {slug} ({type(e).__name__}: {e})", file=sys.stderr)
+        if stale:
+            step_errors.append(stale)
         if res.get("my_company_error") and not any(r.get("step") == "own_company" and r.get("status") == "failed"
                                                    for r in (res.get("steps") or [])):
             step_errors.append(f"own company: {res['my_company_error']}")

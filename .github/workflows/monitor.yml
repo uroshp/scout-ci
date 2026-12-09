@@ -70,6 +70,14 @@ on:
         description: "force the detection cutoff (YYYY-MM-DD) for every checked card (rehearsals)"
         type: string
         default: ""
+      catchup_since:
+        description: "catch-up: send each card's watch-graded facts since this day (YYYY-MM-DD) to card writing, once"
+        type: string
+        default: ""
+      run_max_usd:
+        description: "run ceiling in dollars for this run (empty = 15)"
+        type: string
+        default: ""
       sensors:
         description: "override SCOUT_SENSORS for this run: off | shadow | gate (rehearsals; empty = the repo variable)"
         type: string
@@ -128,6 +136,8 @@ jobs:
           SCOUT_MONITOR_SLUGS: ${{ inputs.rehearsal || inputs.slugs }}
           SCOUT_MONITOR_FORCE: ${{ (inputs.force || inputs.rehearsal) && '1' || '0' }}
           SCOUT_MONITOR_SINCE: ${{ inputs.since }}
+          SCOUT_MONITOR_CATCHUP_SINCE: ${{ inputs.catchup_since }}
+          SCOUT_RUN_MAX_USD: ${{ inputs.run_max_usd || '15' }}
           SCOUT_SOURCES_TOOLS: ${{ inputs.sources_tools && '1' || '0' }}
           SCOUT_MONITOR_TRACE: ${{ inputs.dry_run && '1' || '0' }}
           SCOUT_MONITOR_REASON: ${{ inputs.reason }}

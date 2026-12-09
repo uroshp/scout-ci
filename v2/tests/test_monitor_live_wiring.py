@@ -159,6 +159,76 @@ class QuietMorning(_Live):
         self.assertEqual(_load(os.path.join(self.card, "claims.json")), self.claims0)
 
 
+class CatchUp(_Live):
+    """The catch-up (2026-12-09, Uroš: "all needs to be caught up") on the real write path: a fact the
+    card recorded as watch goes to card writing once, the card changes on disk, the feed says so
+    under the fact's own key, and the next run sends nothing."""
+
+    def _seed(self):
+        fact = self.by_sk[FACT_SK]
+        row = {"date": "2026-12-01", "detected_at": "2026-12-01T12:00:00", "subject_key": FACT_SK,
+               "old_value": "$48B valuation", "new_value": "$60B valuation", "headline": "Cognition valued at $60B",
+               "so_what": "Use the round when a buyer asks who is winning.", "severity": "watch",
+               "source_url": fact.get("source_url"), "fingerprint": "f_catchup_seed"}
+        with open(os.path.join(self.card, "alerts.jsonl"), "a") as fh:
+            fh.write(json.dumps(row) + "\n")
+        return fact
+
+    def test_a_watch_fact_reaches_the_card_once_and_only_on_a_catch_up_run(self):
+        fact = self._seed()
+        n0 = len(self.alerts_on_disk())
+        seen, leads = [], []
+        inner = self.confirmed_revise(fact)
+
+        def prop(meta, pairs, strengths, claims, **k):
+            seen.append({"grades": [p["alert"]["severity"] for p in pairs], "ids": [p["fact"]["id"] for p in pairs],
+                         "gate": config.CONSEQUENTIAL_FILTER})
+            return inner(meta, pairs, strengths, claims, **k)
+        common = [mock.patch.object(monitor, "_run_triage", _triage([])),
+                  mock.patch.object(monitor, "_competitor_arm", side_effect=AssertionError("must not run")),
+                  mock.patch.object(monitor, "_my_company_facts", side_effect=AssertionError("must not run")),
+                  mock.patch("scout.audience.refresh", self.audience_fake(leads)),
+                  mock.patch.object(config, "CONSEQUENTIAL_FILTER", "gate")]
+        for c in common:
+            c.start()
+        try:
+            # an ordinary morning: the stored watch fact stays where it is
+            with mock.patch.object(monitor, "propagate", side_effect=AssertionError("must not run")):
+                quiet = monitor.check(SLUG, write=True)
+            self.assertTrue(quiet["no_change"])
+            self.assertNotIn("catchup", self.rows(quiet))
+            # the dispatched catch-up
+            with mock.patch.object(config, "CATCHUP_SINCE", "2026-12-01"), mock.patch.object(monitor, "propagate", prop):
+                res = monitor.check(SLUG, write=True)
+                self.assertEqual(config.CONSEQUENTIAL_FILTER, "gate", "the gate is back after the call")
+                with mock.patch.object(monitor, "propagate", side_effect=AssertionError("must not run")):
+                    again = monitor.check(SLUG, write=True)
+        finally:
+            for c in reversed(common):
+                c.stop()
+        self.assert_no_failed(res)
+        rows = self.rows(res)
+        self.assertEqual(rows["catchup"]["status"], "ran")
+        self.assertIn("1 watch-graded fact(s) since 2026-12-01", rows["catchup"]["detail"])
+        self.assertEqual(rows["materiality"]["status"], "skipped")
+        self.assertEqual(rows["propagation"]["status"], "ran")
+        self.assertIn("1 applied", rows["propagation"]["detail"])
+        self.assertEqual(seen, [{"grades": ["act"], "ids": [fact["id"]], "gate": "shadow"}])
+        # the card changed on disk and the feed says so under the FACT's key
+        on_disk = {c["subject_key"]: c for c in _load(os.path.join(self.card, "claims.json"))}
+        self.assertTrue(on_disk[TARGET_SK]["claim"].endswith("The $60B round widens that gap."))
+        new_rows = self.alerts_on_disk()[n0:]
+        self.assertEqual([(r["subject_key"], r["severity"], r["new_value"]) for r in new_rows],
+                         [(FACT_SK, "act", "now in the angle, plays or objections")])
+        self.assertEqual(set(new_rows[0]), TEN_KEYS)
+        meta = _load(os.path.join(self.card, "meta.json"))
+        self.assertEqual(meta["catchup_done"], ["f_catchup_seed"])
+        self.assertEqual(res["catchup"], {"facts": 1, "applied": 1})
+        # judged once: the same fact is not sent a second time
+        self.assertNotIn("catchup", self.rows(again))
+        self.assertEqual(len(self.alerts_on_disk()), n0 + 1)
+
+
 class FocusedQuiet(_Live):
     """The focus guarantee (2026-10-19) on the real write path: a focused card whose first triage pass
     skipped the reserved searches gets them run by code in a second pass before the morning goes on."""
@@ -196,7 +266,7 @@ class FocusedQuiet(_Live):
         self.assertIn("the forced pass ran 3 of 3", rows["focus_reserve"]["detail"])
         self.assertEqual(len(calls), 2)
         self.assertEqual(calls[1]["focus_queries"], [])
-        for q in forced:
+        for q in monitor._focus_queries(meta, since=res["since"]):      # the reserved searches name the window's days
             self.assertIn(q, calls[1]["extra"])
         self.assertAlmostEqual(res["cost"]["triage"], 0.10)       # both passes on the ledger's triage line
 

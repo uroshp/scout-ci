@@ -102,6 +102,26 @@ TRIAGE_FOCUS_SEARCHES = int(os.environ.get("SCOUT_TRIAGE_FOCUS_SEARCHES", "3"))
 TRIAGE_FOCUS_FORCE = os.environ.get("SCOUT_TRIAGE_FOCUS_FORCE", "1").strip().lower() not in ("0", "", "false", "off", "no")
 TRIAGE_FOCUS_RETRY_TURNS = int(os.environ.get("SCOUT_TRIAGE_FOCUS_RETRY_TURNS", "5"))
 TRIAGE_FOCUS_RETRY_BUDGET_USD = float(os.environ.get("SCOUT_TRIAGE_FOCUS_RETRY_BUDGET_USD", "0.20"))
+# Day searches (2026-12-09): one code-written search per company that names the window's days, and
+# the reserved focus searches name them too. From 10/5 the searches asked about a topic or a month,
+# returned last year's stories with this year's date, and the facts that passed the fact check fell
+# from 1.6 a day to 0.7. They take two of the model's own searches, not extra ones. 0 turns the two
+# company searches off (the focus searches stay dated).
+TRIAGE_DAY_SEARCHES = os.environ.get("SCOUT_TRIAGE_DAY_SEARCHES", "1").strip().lower() not in ("0", "", "false", "off", "no")
+# The grace window (Uroš 2026-12-09: 21 days): a development the card does not carry still counts
+# when it is up to this many days older than the last check. A miss on its own day was final until
+# then (19 recent developments rejected only for their date between 10/5 and 12/8). The rule itself
+# is the private block monitor._GRACE_NOTE; without the block, or at 0, nothing changes.
+MATERIALITY_GRACE_DAYS = int(os.environ.get("SCOUT_MATERIALITY_GRACE_DAYS", "21"))
+# The standing check on the selling layer (2026-12-09): a card whose angle, plays and objections
+# have not changed in this many days gets one plain line in the FYI, then one every Monday.
+# The home card went 66 days without a change and no check said so. 0 turns it off.
+SELLING_STALE_DAYS = int(os.environ.get("SCOUT_SELLING_STALE_DAYS", "14"))
+# The catch-up (Uroš 2026-12-09: "all needs to be caught up"): on a dispatched run that sets
+# SCOUT_MONITOR_CATCHUP_SINCE (YYYY-MM-DD), each card's confirmed facts graded watch since that day
+# go to card writing once, at most CATCHUP_MAX_FACTS per card per run. Empty on every ordinary run.
+CATCHUP_SINCE = os.environ.get("SCOUT_MONITOR_CATCHUP_SINCE", "").strip()
+CATCHUP_MAX_FACTS = int(os.environ.get("SCOUT_CATCHUP_MAX_FACTS", "12"))
 # Surface router (propagation step 3a, scout/route.py): tools-off Opus deciding which brief surfaces
 # an act-grade change reshapes, across all sections. One judgment call per change-set; it reasons over
 # the facts + the card, never searches. Absorbs the old separate strategic-lead pass, so it is
@@ -555,6 +575,11 @@ def require_api_key() -> str:
 AUDIENCE_LEADS = os.environ.get("SCOUT_AUDIENCE_LEADS", "1") == "1"
 AUDIENCE_MIN_PLAYS = int(os.environ.get("SCOUT_AUDIENCE_MIN_PLAYS", "2"))
 AUDIENCE_MAX_PER_CARD_RUN = int(os.environ.get("SCOUT_AUDIENCE_MAX_PER_CARD_RUN", "2"))
+# A buyer's lead the judge has rejected this many times, for the same brief lead and the same
+# anchor fact, is parked: no more drafts until the lead or the buyer's strongest play changes
+# (2026-12-09: three cards redrafted the same lead every eligible morning from 11/1 to 12/8, 40
+# rejections, $9.28). 0 = never park.
+AUDIENCE_MAX_ATTEMPTS = int(os.environ.get("SCOUT_AUDIENCE_MAX_ATTEMPTS", "2"))
 
 # Agent Scout in Slack (V1, 2026-10-02): the site shows the "Agent Scout in Slack" item and page
 # only for the live paths that are configured. Nothing on the page stands in for the product.

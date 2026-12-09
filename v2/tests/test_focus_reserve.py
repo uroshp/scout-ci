@@ -14,6 +14,7 @@ from scout import config, lifecycle, monitor
 MISTRAL = {"competitor": "OpenAI", "my_company": "Mistral", "focus": "enterprise and sovereign AI for developers and agents"}
 NAMES = ["OpenAI", "Mistral"]
 NOW = datetime(2026, 10, 19, 4, 0)
+SINCE = "2026-10-18"          # the window the reserved searches name: "October 18 19 2026"
 
 
 def _call(queries, text=None, cost=0.10):
@@ -23,20 +24,21 @@ def _call(queries, text=None, cost=0.10):
 
 class FocusQueries(unittest.TestCase):
     def test_three_queries_each_grade_focus_under_the_audit(self):
-        qs = monitor._focus_queries(MISTRAL, NOW)
-        self.assertEqual(qs, ["OpenAI enterprise sovereign AI developers agents",
-                              "ChatGPT enterprise sovereign AI developers agents October 2026",
-                              "Mistral enterprise sovereign AI developers agents"])
+        qs = monitor._focus_queries(MISTRAL, NOW, SINCE)
+        self.assertEqual(qs, ["OpenAI enterprise sovereign AI developers agents October 18 19 2026",
+                              "ChatGPT enterprise sovereign AI developers agents October 18 19 2026",
+                              "Mistral enterprise sovereign AI developers agents October 18 19 2026"])
         terms = lifecycle.focus_terms(MISTRAL["focus"], NAMES)
         for q in qs:
             self.assertEqual(lifecycle.search_scope(q, terms, NAMES), "focus", q)
 
     def test_a_focus_with_slashes_and_stop_words_keeps_its_own_words_in_order(self):
         meta = {"competitor": "Anthropic", "my_company": "OpenAI", "focus": "Enterprise collaboration agents (inside Slack and Teams)"}
-        self.assertEqual(monitor._focus_queries(meta, NOW)[0], "Anthropic Enterprise collaboration agents Slack Teams")
+        self.assertEqual(monitor._focus_queries(meta, NOW, SINCE)[0], "Anthropic Enterprise collaboration agents Slack Teams October 18 19 2026")
         meta = {"competitor": "AWS", "my_company": "Google Cloud", "focus": "AI/ML infrastructure"}
-        self.assertEqual(monitor._focus_queries(meta, NOW), ["AWS AI ML infrastructure", "Bedrock AI ML infrastructure October 2026",
-                                                              "Google Cloud AI ML infrastructure"])
+        self.assertEqual(monitor._focus_queries(meta, NOW, SINCE), ["AWS AI ML infrastructure October 18 19 2026",
+                                                                     "Bedrock AI ML infrastructure October 18 19 2026",
+                                                                     "Google Cloud AI ML infrastructure October 18 19 2026"])
 
     def test_general_card_and_wordless_focus_get_no_queries(self):
         self.assertEqual(monitor._focus_queries({"competitor": "A", "my_company": "B", "focus": "General"}, NOW), [])
@@ -46,8 +48,9 @@ class FocusQueries(unittest.TestCase):
 
     def test_no_product_falls_back_to_an_announcement_query(self):
         meta = {"competitor": "Acme", "my_company": None, "focus": "widgets"}
-        self.assertEqual(monitor._focus_queries(meta, NOW), ["Acme widgets", "Acme widgets announcement October 2026",
-                                                              "Acme widgets launch OR partnership OR pricing"])
+        self.assertEqual(monitor._focus_queries(meta, NOW, SINCE), ["Acme widgets October 18 19 2026",
+                                                                     "Acme widgets announcement October 18 19 2026",
+                                                                     "Acme widgets launch OR partnership OR pricing October 18 19 2026"])
 
 
 class TriageRequest(unittest.TestCase):
@@ -64,7 +67,7 @@ class TriageRequest(unittest.TestCase):
     def test_listing_rides_the_user_message_and_leaves_the_instructions_alone(self):
         seen = self._capture(MISTRAL)
         self.assertIn("FOCUS SEARCHES", seen["prompt"])
-        qs = monitor._focus_queries(MISTRAL)
+        qs = monitor._focus_queries(MISTRAL, since=SINCE)
         self.assertIn("1. " + qs[0], seen["prompt"])
         self.assertIn("3. " + qs[2], seen["prompt"])
         append = (seen["options"].system_prompt or {}).get("append") or ""
@@ -94,7 +97,7 @@ class FocusReserve(unittest.TestCase):
         return triage, cands, steps, calls
 
     def test_a_covered_first_pass_needs_no_second_call(self):
-        first = _call(monitor._focus_queries(MISTRAL) + ["OpenAI funding round", "Mistral CEO interview"])
+        first = _call(monitor._focus_queries(MISTRAL, since=SINCE) + ["OpenAI funding round", "Mistral CEO interview"])
         triage, cands, steps, calls = self._run(first)
         self.assertEqual(calls, [])
         self.assertIs(triage, first)
@@ -109,7 +112,7 @@ class FocusReserve(unittest.TestCase):
         self.assertEqual(steps[0]["status"], "ran")
 
     def test_missing_searches_are_forced_with_the_exact_queries_and_merged(self):
-        qs = monitor._focus_queries(MISTRAL)
+        qs = monitor._focus_queries(MISTRAL, since=SINCE)
         first = _call(["OpenAI funding round", "Mistral CEO interview"])
         second = _call(qs, text=json.dumps({"has_candidates": True, "candidates": [
             {"signal": "Mistral launches a sovereign agents platform", "subject_key": "NEW", "about": "my_company", "substantial": True},
@@ -133,7 +136,7 @@ class FocusReserve(unittest.TestCase):
         self.assertEqual(first["cost_usd"], 0.10)       # the first pass's record is not mutated
 
     def test_a_partial_first_pass_forces_only_what_is_missing(self):
-        qs = monitor._focus_queries(MISTRAL)
+        qs = monitor._focus_queries(MISTRAL, since=SINCE)
         first = _call([qs[0], "OpenAI funding round"])
         second = _call(qs[1:])
         triage, cands, steps, calls = self._run(first, second)
