@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-09T19:11:18",
+  "last_checked": "2026-12-09T21:49:16",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -28,7 +28,10 @@
     "f_83bc692a699f",
     "f_68b1b7c1d955",
     "f_d1248f6679bf",
-    "f_9ead3b2116a7"
+    "f_9ead3b2116a7",
+    "f_bb71b86a0724",
+    "f_c142d26c1534",
+    "f_d9ebb3f8a4f8"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -45,26 +48,45 @@
   "play_rank": {
     "order": [
       "openai | differentiator | multi-surface",
-      "openai | differentiator | microsoft-distribution"
+      "openai | differentiator | microsoft-distribution",
+      "openai | differentiator | federal-defense-procurement"
     ],
     "warning": null,
     "lead": "openai | differentiator | multi-surface",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "491ca30901758e1e",
+    "basis": "f2d40560121fac0c",
     "seen": {
       "openai | differentiator | microsoft-distribution": "ae9babccb5",
       "coding-benchmarks | comparison | current": "fe038f28bc",
       "anthropic | differentiator | slack-default": "a0d60a9aee",
       "anthropic | market-share | coding": "79ed32654a",
-      "openai | differentiator | multi-surface": "ca740f36b3"
+      "openai | differentiator | multi-surface": "ca740f36b3",
+      "openai | differentiator | federal-defense-procurement": "e758630e7b"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag came out of beta on December 8, 2026 for Slack only, while OpenAI's Workspace Agents, GPT in Teams through Copilot, and Dots (in Slack and Teams since September 29) already work on both, so any buyer on both platforms has a dated, public reason not to wait on Anthropic's roadmap.",
-      "openai | differentiator | microsoft-distribution": "Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot (as of July 9, 2026), so a Microsoft 365 shop reaches every employee with no new purchase, which is a strong top-down argument about lock-in and cost."
+      "openai | differentiator | multi-surface": "Claude Tag came out of beta on December 8 for Slack only, while OpenAI's agents already work in Slack and Teams, so any buyer with both can use this proof today.",
+      "openai | differentiator | microsoft-distribution": "Microsoft made GPT-5.6 the preferred model across Office and Copilot as of July 2026, which lets OpenAI reach a whole Microsoft 365 company with no new purchase, though the proof is five months old.",
+      "openai | differentiator | federal-defense-procurement": "The Pentagon told the BBC on October 5 that it has stopped using Anthropic and has signed OpenAI, which is strong proof on risk but only for federal, defense and defense-contractor deals."
     },
-    "rationale": "This is the card's first ranking, and only two plays are winning plays, so both go on the first screen. The multi-surface play leads because its proof, Claude Tag leaving beta on December 8, is a public event from yesterday, while the Microsoft distribution play rests on a July fact. No warning today: Anthropic's Slack default (August) and coding share (December 2025) are old, known strengths that the winning plays already answer.",
+    "rationale": "The first screen stays as it is. The federal play was rewritten today, but its proof is from October 5 and it only works in federal and defense deals, so it stays third. The multi-surface play rests on the December 8 Claude Tag release and works for any buyer, so it keeps the lead. Neither competitor-strength play (Slack default in August, coding share in December 2025) is new enough to put a rep at risk this week, so there is no warning.",
     "judged_by": "claude-opus-5-5"
+  },
+  "backfill_done": {
+    "2026-12-09": [
+      9,
+      29,
+      92,
+      117,
+      119,
+      125,
+      137,
+      146,
+      153,
+      155,
+      164,
+      167
+    ]
   }
 }

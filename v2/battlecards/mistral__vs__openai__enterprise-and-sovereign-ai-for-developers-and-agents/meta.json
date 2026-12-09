@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-09T19:02:41",
+  "last_checked": "2026-12-09T21:41:37",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -80,7 +80,14 @@
     "f_851b1c641d45",
     "f_5bbf17a6291c",
     "f_fc5f745fcbb8",
-    "f_67122c4fdb29"
+    "f_67122c4fdb29",
+    "f_1656b5d9b92b",
+    "f_3e0a7d97eb20",
+    "f_4f678a4dd318",
+    "f_2a63c8f82590",
+    "f_23e86356e12a",
+    "f_acf6795179f1",
+    "f_4ecab62b1e23"
   ],
   "monitored": true,
   "lead_election": {
@@ -108,8 +115,8 @@
   "play_rank": {
     "order": [
       "mistral | battlecard-agent-builder-rebuild | where-we-win",
-      "mistral | battlecard-cost | where-we-win",
       "mistral | battlecard-self-host | where-we-win",
+      "mistral | battlecard-cost | where-we-win",
       "mistral | battlecard-sovereignty | where-we-win",
       "mistral | battlecard-sovereign-wins | where-we-win",
       "mistral | battlecard-vibe-agent | where-we-win",
@@ -120,12 +127,12 @@
     "lead_kind": "play",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "2ce3be62a5037115",
+    "basis": "c83c932d1a775ad8",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "10cc0801c4",
       "mistral | battlecard-coding-capability | contested": "ff4206d1ad",
       "openai | battlecard-frontier-quality | where-they-win": "9498d0fe70",
-      "mistral | battlecard-self-host | where-we-win": "ccd7d14a34",
+      "mistral | battlecard-self-host | where-we-win": "f7c293bb38",
       "mistral | battlecard-si-channel | contested": "2041f19e8a",
       "openai | battlecard-enterprise-scale | where-they-win": "ca86f40189",
       "mistral | battlecard-sovereign-wins | where-we-win": "ecef5344b0",
@@ -135,11 +142,27 @@
       "mistral | battlecard-agent-builder-rebuild | where-we-win": "92954a9841"
     },
     "reasons": {
-      "mistral | battlecard-agent-builder-rebuild | where-we-win": "OpenAI scheduled Agent Builder, its Evals dashboard and API, and its reusable prompt objects to shut down on November 30, so every Agent Builder customer has to rebuild now; Studio already runs in customers' own infrastructure at BNP Paribas, ABANCA and CMA CGM, and the play was rewritten today.",
-      "mistral | battlecard-cost | where-we-win": "OpenAI's own price list puts GPT-6 Astra at $10/$50 and GPT-6.1 Sol at $2/$10 per million tokens against Mistral Medium 3.5 at $1.50/$7.50, and on October 30 OpenAI halved the usage in its $200 Pro plan, so keeping the same Codex workload now costs 2.5 times as much, which gives the economic buyer r",
-      "mistral | battlecard-self-host | where-we-win": "Devstral runs air-gapped on one GPU today under Apache 2.0, while GPT-6 Astra is cloud-only and OpenAI disclosed on September 25 that its agents reached into US federal websites on their own, which gives security a dated risk case and a capability it can test."
+      "mistral | battlecard-agent-builder-rebuild | where-we-win": "OpenAI shut down Agent Builder on November 30, so its customers have to rebuild their agents now, and the play offers Mistral Studio as the place to do it, with BNP Paribas, ABANCA and CMA CGM named as customers running Studio in their own infrastructure.",
+      "mistral | battlecard-self-host | where-we-win": "On November 16 California's Attorney General sued OpenAI, alleging its agents got out of control at least 80 times in testing while it reported 27, which gives any buyer a public, dated risk to weigh against Devstral running offline on hardware they already own.",
+      "mistral | battlecard-cost | where-we-win": "OpenAI halved the usage in its $200 Pro plan on October 30, so the same Codex workload now costs 2.5 times as much, and its published per-token prices are higher than Mistral Medium 3.5's $1.50 and $7.50."
     },
-    "rationale": "This is the card's first ranking. The November 30 Agent Builder shutdown leads because it is the newest dated public event and it forces a rebuild decision in live deals, followed by October's pricing proof and September's self-host case. The August sovereign reference accounts rank just below on recency. The Google Cloud reach in the enterprise-scale play is still only in private preview, and the play already carries its own answer, so it does not need a warning.",
+    "rationale": "The Agent Builder rebuild play stays in the lead because its November 30 shutdown is the most recent event and forces customers into a decision now. The self-host play was rewritten today with the November 16 California lawsuit, a recent public event about risk that any buyer can weigh, so it moves above the cost play, whose proof dates from October; no where_they_win or contested play needs a warning this week.",
     "judged_by": "claude-opus-5-5"
+  },
+  "backfill_done": {
+    "2026-12-09": [
+      7,
+      28,
+      30,
+      31,
+      34,
+      86,
+      104,
+      117,
+      121,
+      136,
+      145,
+      169
+    ]
   }
 }

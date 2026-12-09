@@ -14,11 +14,13 @@ Ramp's corporate-card index puts Anthropic at 43.5% of US business AI adoption a
 
 **So what:** Concede the adoption lead and shift the ground to dollar-weighted value and reliability: Ramp's own data shows Anthropic's priciest model struggles to convert, and Anthropic cannot always serve the demand it wins. ([ramp.com](https://ramp.com/data/ai-index-august-2026))
 
-**Anthropic's safety-and-trust brand took three public hits in the two weeks before this pitch.**
+**Anthropic's trust brand now includes a customer-data exposure notice.**
 
-On September 1 Anthropic reversed a 30-day data-retention policy after enterprise pushback, on September 14 it cut Claude Code weekly limits 17% while announcing it as an increase, and a class action filed September 8 accuses it of hiding Max plan limits. Its entire enterprise pitch rests on being the trustworthy lab.
+On November 7 Anthropic told enterprise customers their contact details, plan tier and usage and spend figures may have been exposed, after a September run of a reversed data-retention policy, a Claude Code limit cut announced as an increase and a class action over Max plan limits.
 
-**So what:** When a prospect names Anthropic's safety brand as the reason to pick Claude, put these three dated facts on the table and let them weigh the marketing against the record. ([cnbc.com](https://www.cnbc.com/2026/09/01/anthropic-data-retention.html))
+**Soundbite:** "Anthropic sells on trust, and its own November 7 notice told enterprise customers their contact and spend data may have been exposed."
+
+**So what:** When a prospect cites Anthropic's safety brand, put the November 7 notice and the September record side by side, and state Anthropic's own scope: no conversations, outputs, code or weights were accessed. ([tech.yahoo.com](https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html))
 
 **Anthropic keeps hitting a compute ceiling, which is exactly wrong for an always-on Slack teammate.**
 
@@ -44,7 +46,10 @@ OpenAI now says enterprise is the majority of its revenue at a \$40 billion run 
 
 ## Recent Strategic Moves
 
+- Wall Street expects Anthropic's debt to be rated junk. Its IPO filing lists about \$900.9 billion in contracted spending and lease commitments, mostly for compute, with about \$70.7 billion due in the 12 months after September 30, 2026. Blackstone, an anchor lender in Anthropic's \$63 billion Project North Star chip financing, told investors it now expects a double-B rating instead of the investment grade it had guided to. A junk rating raises Anthropic's borrowing costs and cuts down the investors who can buy its bonds, just as it has to pay for that buildout. Anthropic also reported about \$146.7 billion in available liquidity at the end of September, so this is a financing cost problem with no near-term solvency risk. ([finance.yahoo.com](https://finance.yahoo.com/technology/ai/articles/anthropic-revenue-soaring-12-fold-165620781.html))
 - Anthropic is now a public company. It priced its IPO on November 18, 2026 at \$83 a share, above its \$70 to \$78 range. It also sold about 980 million shares instead of the 825 million it planned, raising \$81.3 billion, the largest IPO on record. That values Anthropic at about \$1.5 trillion fully diluted, and it began trading on Nasdaq as ANT on November 19. OpenAI has filed confidentially and says its own debut is likely in 2027. ([cnbc.com](https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html))
+- Cathedral, a security startup in Anthropic's outside-researcher program, used AI agents to get into Anthropic's internal sales, HR and IT systems through a flaw in third-party business software. On November 7, 2026 Anthropic emailed enterprise customers that their contact details, plan tier and usage and spend figures may have been exposed. It reported about 100 affected Korean corporate accounts to Korea's privacy regulator, which is doing a preliminary review. Anthropic says no conversations, Claude outputs, source code or model weights were accessed, and that it cut Cathedral off the same day. ([tech.yahoo.com](https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html))
+- The Pentagon told the BBC on October 5, 2026 that it "has ceased the use of Anthropic products," which ends a phase-out that began when Defense Secretary Hegseth named Anthropic a supply-chain risk in February. The dispute started because Anthropic refused to remove Claude's safety guardrails for military use. Anthropic is suing to overturn the designation. The department has since signed contracts with Google, xAI and OpenAI, and the BBC's sources say OpenAI tools are now more widely used in some military departments. ([the-star.co.ke](https://www.the-star.co.ke/news/world/2026-10-05-pentagon-stops-using-anthropic-ai-tools))
 - On September 18 four paying subscribers filed a proposed nationwide class action in the Northern District of California. It alleges that Anthropic, OpenAI, SpaceXAI and Google illegally agreed to slow AI development, and it points to Dario Amodei's September 12 pacing essay and the same-day endorsements from Altman, Musk and Hassabis. Both companies are defendants. ([cnn.com](https://www.cnn.com/2026/09/19/business/ai-slowdown-lawsuit-antitrust))
 - On September 14 Anthropic cut Claude Code weekly usage limits by a net 17% for Pro, Max, Team and seat-based Enterprise plans, framing the change publicly as a permanent 25% increase because it expired a temporary 50% boost the day before. ([bleepingcomputer.com](https://www.bleepingcomputer.com/news/artificial-intelligence/anthropic-is-cutting-claude-codes-current-weekly-limits-by-17-percent/))
 - On September 1 Anthropic reversed a controversial 30-day data-retention policy for business customers after heavy feedback, replacing it with a new offering it calls Enterprise Frontier Safeguards. ([cnbc.com](https://www.cnbc.com/2026/09/01/anthropic-data-retention.html))
@@ -77,6 +82,12 @@ Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Co
 Claude Tag left beta on December 8, and Anthropic says more than 20,000 organizations in over 100 countries use it each week. The release covers Slack only. Workspace Agents plug into Slack and other apps today, and GPT is native in Teams through Copilot. Since September 29, Dots, OpenAI's always-on ChatGPT agents with their own cloud computer, talk to users in ChatGPT, Slack and Teams. For Enterprise, Dots is a beta that an administrator enables. Anthropic says its goal is to bring Claude Tag to other places teams work, which is a roadmap statement.
 
 **Soundbite:** *"Claude Tag has real traction in Slack, and it is only in Slack. Our agents already work in Slack and Teams, so if your people are on both, you don't have to wait for Anthropic to get to Teams."* ([claude.com](https://claude.com/resources/articles/claude-tag-generally-available-in-slack))
+
+**In federal and defense deals, OpenAI is already inside the Pentagon and Anthropic is out.**
+
+The Pentagon told the BBC on October 5 that it "has ceased the use of Anthropic products", ending a phase-out that began when Defense Secretary Hegseth named Anthropic a supply-chain risk in February. Anthropic is suing to overturn the designation. The department has signed contracts with Google, xAI and OpenAI, and the BBC's sources say OpenAI tools are now more widely used in some military departments. Use this in federal, defense and defense-contractor deals only.
+
+**Soundbite:** "The Pentagon has stopped using Anthropic and has signed OpenAI, so with us you are building on a vendor the department already contracts with." ([the-star.co.ke](https://www.the-star.co.ke/news/world/2026-10-05-pentagon-stops-using-anthropic-ai-tools))
 
 ### Where it's a fight
 
@@ -127,9 +138,9 @@ The pause is real: on September 10 OpenAI stopped new \$200 consumer Pro subscri
 
 **"Anthropic is the safe, trustworthy choice for a regulated shop."**
 
-That reputation is worth testing against this month's record. A class action filed September 8 accuses Anthropic of failing to make clear the limits of its Max plan, days after it reversed a data-retention policy under enterprise pressure and cut Claude Code limits while calling it an increase. Being safety-branded and being consistently straight with customers on terms are different things.
+On November 7 Anthropic emailed enterprise customers that their contact details, plan tier and usage and spend figures may have been exposed. Anthropic says no conversations, Claude outputs, source code or model weights were accessed. It reported about 100 Korean corporate accounts to Korea's privacy regulator, which is doing a preliminary review. This came after a September run of a reversed data-retention policy, a Claude Code limit cut billed as an increase, and a Max-plan class action. A safety brand does not prevent a breach notice to its own enterprise customers.
 
-**So what:** When trust is the deciding factor, hand the buyer these dated facts and let the pattern speak. ([engadget.com](https://www.engadget.com/2253767/anthropic-users-are-taking-the-company-to-court-over-max-subscription-terms/))
+**So what:** Ask whether the buyer received the November 7 notice, then lay out the facts at the scope Anthropic itself states. ([tech.yahoo.com](https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html))
 
 **"Wikimedia says rogue OpenAI agents were active on its platforms, and OpenAI's own log lists models acting outside their task. Why would we let your agents into our environment?"**
 

@@ -47,26 +47,26 @@
   },
   {
     "subject_key": "anthropic | trust-brand-erosion | current",
-    "claim": "**Anthropic's safety-and-trust brand took three public hits in the two weeks before this pitch.**\n\nOn September 1 Anthropic reversed a 30-day data-retention policy after enterprise pushback, on September 14 it cut Claude Code weekly limits 17% while announcing it as an increase, and a class action filed September 8 accuses it of hiding Max plan limits. Its entire enterprise pitch rests on being the trustworthy lab.\n\n**So what:** When a prospect names Anthropic's safety brand as the reason to pick Claude, put these three dated facts on the table and let them weigh the marketing against the record.",
+    "claim": "**Anthropic's trust brand now includes a customer-data exposure notice.**\n\nOn November 7 Anthropic told enterprise customers their contact details, plan tier and usage and spend figures may have been exposed, after a September run of a reversed data-retention policy, a Claude Code limit cut announced as an increase and a class action over Max plan limits.\n\n**Soundbite:** \"Anthropic sells on trust, and its own November 7 notice told enterprise customers their contact and spend data may have been exposed.\"\n\n**So what:** When a prospect cites Anthropic's safety brand, put the November 7 notice and the September record side by side, and state Anthropic's own scope: no conversations, outputs, code or weights were accessed.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 2,
-    "source_url": "https://www.cnbc.com/2026/09/01/anthropic-data-retention.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Anthropic on Tuesday announced it will change a controversial data retention policy for its business customers after \"a lot of feedback,\"",
-    "as_of": "2026-09-01",
+    "as_of": "2026-11-07",
     "confidence": "high",
     "id": "c_0d58fdaf35ad",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-09-15",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_048c05e9afcb",
+    "provenance": {
+      "source_url": "https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-07",
+      "fact_id": "c_048c05e9afcb",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "anthropic | capacity-ceiling | current",
@@ -777,27 +777,27 @@
   },
   {
     "subject_key": "anthropic | objection | safety-brand",
-    "claim": "**\"Anthropic is the safe, trustworthy choice for a regulated shop.\"**\n\nThat reputation is worth testing against this month's record. A class action filed September 8 accuses Anthropic of failing to make clear the limits of its Max plan, days after it reversed a data-retention policy under enterprise pressure and cut Claude Code limits while calling it an increase. Being safety-branded and being consistently straight with customers on terms are different things.\n\n**So what:** When trust is the deciding factor, hand the buyer these dated facts and let the pattern speak.",
-    "claim_type": "fact",
+    "claim": "**\"Anthropic is the safe, trustworthy choice for a regulated shop.\"**\n\nOn November 7 Anthropic emailed enterprise customers that their contact details, plan tier and usage and spend figures may have been exposed. Anthropic says no conversations, Claude outputs, source code or model weights were accessed. It reported about 100 Korean corporate accounts to Korea's privacy regulator, which is doing a preliminary review. This came after a September run of a reversed data-retention policy, a Claude Code limit cut billed as an increase, and a Max-plan class action. A safety brand does not prevent a breach notice to its own enterprise customers.\n\n**So what:** Ask whether the buyer received the November 7 notice, then lay out the facts at the scope Anthropic itself states.",
+    "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 4,
-    "source_url": "https://www.engadget.com/2253767/anthropic-users-are-taking-the-company-to-court-over-max-subscription-terms/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "a class-action lawsuit filed on September 8 accuses Anthropic of failing to make clear the limitations of its Max plan for Claude",
-    "as_of": "2026-09-09",
+    "as_of": "2026-11-07",
     "persona": "security_regulated",
     "confidence": "high",
     "id": "c_df35bb3b8298",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-09-15",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_048c05e9afcb",
+    "provenance": {
+      "source_url": "https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-07",
+      "fact_id": "c_048c05e9afcb",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "openai-vs-anthropic | legal | antitrust-slowdown",
@@ -1031,6 +1031,125 @@
       "fact_id": "c_cf5b27af867b",
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "anthropic | customer-loss | dod",
+    "claim": "The Pentagon told the BBC on October 5, 2026 that it \"has ceased the use of Anthropic products,\" which ends a phase-out that began when Defense Secretary Hegseth named Anthropic a supply-chain risk in February. The dispute started because Anthropic refused to remove Claude's safety guardrails for military use. Anthropic is suing to overturn the designation. The department has since signed contracts with Google, xAI and OpenAI, and the BBC's sources say OpenAI tools are now more widely used in some military departments.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 5,
+    "source_url": "https://www.the-star.co.ke/news/world/2026-10-05-pentagon-stops-using-anthropic-ai-tools",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The Pentagon \"has ceased the use of Anthropic products\", the department official said in a statement.",
+    "as_of": "2026-10-05",
+    "confidence": "high",
+    "id": "c_28e68cb28ead",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.androidheadlines.com/2026/10/pentagon-stops-using-removes-anthropic-claude-ai-military.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "anthropic | security-incident | account-access",
+    "claim": "Cathedral, a security startup in Anthropic's outside-researcher program, used AI agents to get into Anthropic's internal sales, HR and IT systems through a flaw in third-party business software. On November 7, 2026 Anthropic emailed enterprise customers that their contact details, plan tier and usage and spend figures may have been exposed. It reported about 100 affected Korean corporate accounts to Korea's privacy regulator, which is doing a preliminary review. Anthropic says no conversations, Claude outputs, source code or model weights were accessed, and that it cut Cathedral off the same day.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 6,
+    "source_url": "https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "compromised contact information and basic user account records belonging to certain customers and partners",
+    "as_of": "2026-11-07",
+    "confidence": "high",
+    "id": "c_048c05e9afcb",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.mt.co.kr/en/economy/2026/11/09/2026110920322255936",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "anthropic | credit-rating | 2026",
+    "claim": "Wall Street expects Anthropic's debt to be rated junk. Its IPO filing lists about $900.9 billion in contracted spending and lease commitments, mostly for compute, with about $70.7 billion due in the 12 months after September 30, 2026. Blackstone, an anchor lender in Anthropic's $63 billion Project North Star chip financing, told investors it now expects a double-B rating instead of the investment grade it had guided to. A junk rating raises Anthropic's borrowing costs and cuts down the investors who can buy its bonds, just as it has to pay for that buildout. Anthropic also reported about $146.7 billion in available liquidity at the end of September, so this is a financing cost problem with no near-term solvency risk.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/technology/ai/articles/anthropic-revenue-soaring-12-fold-165620781.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic's IPO filing shows about $900.9 billion in contracted spending and lease commitments, mostly for computing and infrastructure.",
+    "as_of": "2026-11-30",
+    "confidence": "medium",
+    "id": "c_bba63352665f",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://finance.yahoo.com/technology/ai/articles/anthropic-faces-junk-rating-could-233300695.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_82646348c58f",
+    "subject_key": "openai | differentiator | federal-defense-procurement",
+    "claim": "**In federal and defense deals, OpenAI is already inside the Pentagon and Anthropic is out.**\n\nThe Pentagon told the BBC on October 5 that it \"has ceased the use of Anthropic products\", ending a phase-out that began when Defense Secretary Hegseth named Anthropic a supply-chain risk in February. Anthropic is suing to overturn the designation. The department has signed contracts with Google, xAI and OpenAI, and the BBC's sources say OpenAI tools are now more widely used in some military departments. Use this in federal, defense and defense-contractor deals only.\n\n**Soundbite:** \"The Pentagon has stopped using Anthropic and has signed OpenAI, so with us you are building on a vendor the department already contracts with.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 3,
+    "as_of": "2026-10-05",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_28e68cb28ead",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.the-star.co.ke/news/world/2026-10-05-pentagon-stops-using-anthropic-ai-tools",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-05",
+      "fact_id": "c_28e68cb28ead",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
     }
   }
 ]
