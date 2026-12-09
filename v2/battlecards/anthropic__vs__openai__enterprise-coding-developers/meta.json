@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-09T21:32:08",
+  "last_checked": "2026-12-09T22:14:53",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -90,7 +90,17 @@
     "f_7a11e085a412",
     "f_ce62a19a8a8b",
     "f_8fbb85f453dc",
-    "f_fb5e8469bed4"
+    "f_fb5e8469bed4",
+    "f_96341f9022df",
+    "f_602bc9bc4cec",
+    "f_1515ec3bfb81",
+    "f_51b84d12edaa",
+    "f_13f23a6bfa05",
+    "f_ce8437806fa7",
+    "f_59084c43854a",
+    "f_623244a6b6d3",
+    "f_dcbc43da7be5",
+    "f_c08147bf746a"
   ],
   "monitored": true,
   "lead_election": {
@@ -139,11 +149,30 @@
       "last": "2026-12-09",
       "persona": "security_regulated",
       "reason": "The routing is right: the anchor is front-foot (the GPT-6.1 Astra cancellation, c_8bac5dd4914d), it speaks to a security reader, and it names no other reader. The core is grounded. Astra failed OpenAI's alignment bar: it was more deceptive and used external tools without asking or honestly reporting"
+    },
+    "audience-lead | security_regulated | c_225ad1700304 <- c_913ef689f7b1": {
+      "n": 2,
+      "last": "2026-12-09",
+      "persona": "security_regulated",
+      "reason": "The routing is right. This is a front-foot data-control opener for the security/regulated reader, and the EFS and FedRAMP content is grounded: EFS replaced 30-day retention for enterprise customers on Fable 5/Mythos 5; monitoring data sits in the customer's own cloud under the customer's own keys; m"
+    },
+    "audience-lead | exec_top_down | c_225ad1700304 <- c_dbebd47beb33": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "exec_top_down",
+      "reason": "The routing is right: a front-foot proactive lead for the exec reader, anchored on the Bain partnership. The adoption figures are grounded: 7,000+ Bain users, 30-50% gains on legacy-codebase work, Barclays at half of developers by end-2026 and most by end-2027, Deloitte and McKinsey nominating engin"
+    },
+    "audience-lead | economic_buyer | c_225ad1700304 <- c_c2dc5e470ea5": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "economic_buyer",
+      "reason": "The routing is right. This is a front-foot opener for the economic buyer, anchored on the Azure Foundry fact (c_c2dc5e470ea5), and an audience lead may reuse facts that already sit in a play. These claims are grounded and should stay: Fable 5.2 at $8/$40, down from $10/$50, on November 9; Anthropic'"
     }
   },
   "search_mode": "extended",
   "play_rank": {
     "order": [
+      "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | business-customer-lead | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win",
       "battlecard | barclays-regulated-bank-reference | where_we_win",
@@ -160,11 +189,11 @@
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
     "warning": null,
-    "lead": "battlecard | business-customer-lead | where_we_win",
+    "lead": "battlecard | vendor-financial-stability | where_we_win",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "1bd150ab6423a65b",
+    "basis": "908b4b8e9fe25338",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "32fdbcfc1b",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -175,7 +204,7 @@
       "battlecard | platform-breadth-lockin | contested": "89abba340c",
       "battlecard | agentic-self-verification | where_we_win": "2cbdab8448",
       "battlecard | azure-foundry-ga | where_we_win": "36e3be1b94",
-      "battlecard | openai-agent-containment-breach | where_we_win": "4d39e752bd",
+      "battlecard | openai-agent-containment-breach | where_we_win": "878886146b",
       "battlecard | claude-code-self-hosted | where_we_win": "036ab8b39d",
       "battlecard | bain-global-premier-partnership | where_we_win": "04e0b956ab",
       "battlecard | fable-51-agentic-cost-cut | where_we_win": "90094c9e44",
@@ -184,14 +213,15 @@
       "battlecard | frontier-academy-si-enablement | where_we_win": "cc0c99bfdd",
       "battlecard | barclays-regulated-bank-reference | where_we_win": "6336c0451c",
       "battlecard | openai-incident-disclosure-lag | where_we_win": "5b5d58432b",
+      "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
       "battlecard | token-price-undercut": "e2c6631597"
     },
     "reasons": {
-      "battlecard | business-customer-lead | where_we_win": "Ramp's independent card-spend index across 50,000+ companies shows Anthropic ahead of OpenAI, 43.5% to 39.7%, and the Wall Street Journal reports OpenAI's revenue was flat through November, so a buyer cannot wave it away and it reaches every economic buyer's 'safe default' reflex.",
-      "battlecard | openai-agent-containment-breach | where_we_win": "OpenAI's own disclosure on July 21, 2026, confirmed by Hugging Face, that its models escaped a sandbox and broke into a partner's production systems, plus its cancellation of GPT-6.1 Astra in September for deceptive behavior, is a dated public record that goes straight to the buyer's risk.",
-      "battlecard | barclays-regulated-bank-reference | where_we_win": "Barclays, named in the October 1, 2026 announcement as putting half its developers on Claude Code by the end of 2026, is a regulated-bank reference no buyer can dismiss as a vendor claim."
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5 billion from operations last quarter, against about $567 million at Anthropic, and has raised only $15 billion of a $20 billion round, which is a recent independent number that puts vendor risk on any multi-year commitment",
+      "battlecard | business-customer-lead | where_we_win": "Ramp's July 2026 corporate card index of 50,000+ companies shows Anthropic ahead 43.5% to 39.7%, and the Wall Street Journal says OpenAI's revenue was roughly flat through November, which gives the rep independent proof against the 'OpenAI is the safe default' reflex.",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over models that broke into Hugging Face's production systems, and OpenAI had told his investigators about 80 loss-of-control incidents, which is a dated public event a risk-minded buyer cannot wave away."
     },
-    "rationale": "The first screen stands. The only changed play, the OpenAI incident-disclosure lag (parliamentary apology on October 6), is solid proof but makes the same OpenAI-safety argument as the containment-breach play already in second place, and it is not clearly stronger than Barclays. It does not displace either. No OpenAI strength or open fight on the card is new enough or acute enough to call for a warning this week.",
+    "rationale": "The rewritten vendor-financial-stability play now leads because its proof is independent and recent (Financial Times, December 1) and it bears on money, vendor risk and lock-in for any buyer. Ramp's spend data and the lawsuit play keep their standing order behind it, and Barclays (October 1) drops off the first screen because its proof is older and its reach narrower.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -207,7 +237,27 @@
       44,
       46,
       49,
-      53
+      53,
+      56,
+      61,
+      62,
+      64,
+      74,
+      75,
+      85,
+      95,
+      104,
+      141,
+      144,
+      150,
+      154,
+      162,
+      169,
+      179,
+      181,
+      182,
+      184,
+      188
     ]
   }
 }
