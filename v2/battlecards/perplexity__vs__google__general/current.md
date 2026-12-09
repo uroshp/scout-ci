@@ -71,7 +71,6 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 - Google AI Mode in Search surpassed 1 billion monthly active users as of Google I/O (May 19, 2026), one year after launch, with queries more than doubling every quarter (company-stated). ([blog.google](https://blog.google/products-and-platforms/products/search/search-io-2026/))
 - Google said in its Q3 2026 results on October 28, 2026 that the Gemini app has reached one billion users, calling it the fastest-growing product in Google's history. At I/O in May the figure was 900 million monthly active users. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
 - Google's AI Overviews now reach more than 2.5 billion monthly users as of May 2026 (company-stated, reported by TechCrunch). ([techcrunch.com](https://techcrunch.com/2026/05/19/google-search-as-you-know-it-is-over/))
-- Perplexity's annualized revenue topped \$750 million as of August 2026, up from under \$250 million at the start of the year, per a report by The Information; that's roughly 50% above the approximately \$500 million ARR the CEO reported to CNBC in June 2026. ([techstartups.com](https://techstartups.com/2026/08/24/nvidia-in-talks-to-invest-in-perplexity-at-30-billion-valuation-as-revenue-tops-750-million/))
 - Perplexity was last reported valued at \$20 billion (June 2026), trailing far behind Anthropic (~\$1T) and OpenAI (~\$850B), per CNBC. ([cnbc.com](https://www.cnbc.com/2026/06/03/perplexity-ceo-ai-valuations-computer-agentic.html))
 - Perplexity reported more than 100 million monthly active users across its search and agent tools as of April 2026 (company executives, via the Financial Times). ([pymnts.com](https://www.pymnts.com/artificial-intelligence-2/2026/perplexitys-shift-to-ai-agents-boosts-revenue-50/))
 
@@ -116,6 +115,7 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 - Google no longer sells Gemini as a standalone Workspace add-on: it is bundled into Business Standard (\$14/user/month) and above, meaning Google's enterprise AI distribution is effectively zero incremental cost to existing Workspace customers. ([workspace.google.com](https://workspace.google.com/pricing))
 - Perplexity leans on partner bundles to reach users outside its paywall: Deutsche Telekom's T Phone 3, for example, includes 18 months of Perplexity Pro (\$360 value) free. It's a distribution workaround against Google's native free reach, but one that creates churn risk when promos expire. ([techradar.com](https://www.techradar.com/pro/one-of-the-worlds-biggest-mobile-firms-has-launched-a-usd170-ai-smartphone-that-includes-a-free-18-month-subs-to-perplexity-pro-worth-usd360-i-wonder-what-happens-on-month-19))
 - Perplexity's on-device agent work is free across two products now. Portable Computer's tasks on Nvidia DGX Spark or RTX-equipped Linux machines (24GB+ VRAM) consume no billing credits and escalate to a paid cloud model only after approval, while Hybrid Compute extends the same zero-credit model to any Apple silicon Mac with 24GB unified memory, where local steps run at no cost. Portable Computer launched August 25, 2026 for Pro, Max, Enterprise Pro and Enterprise Max subscribers on Linux (Windows coming in September); Hybrid Compute launched September 1, 2026 for Pro, Max and Enterprise subscribers on Mac. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
+- Perplexity Pro is \$20/month, and since November 25, 2026 every paid Pro plan includes a weekly allowance of Computer agent usage, where Pro previously included none. The allowance runs Light effort tasks only, has no published task count, resets seven days after the first Computer task and does not roll over. Higher effort needs account credits. ([superpowerdaily.com](https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits))
 
 ## Competitive Battlecard
 
@@ -159,11 +159,11 @@ Google launched 24/7 background Search Agents at I/O. On October 8, 2026 it anno
 
 **Soundbite:** *"Everyone's demoing agents. Ours plug into your actual stack and cite their sources on every answer."* ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
 
-**At the Pro tier, price is a wash, so don't let the deal become a price contest.**
+**At the Pro tier the sticker price is the same, and Perplexity Pro now includes weekly agent usage.**
 
-Perplexity Pro (\$20) and Google AI Pro (\$19.99) are effectively identical on price, but Google folds in YouTube Premium and Workspace. On sticker price alone Perplexity loses the bundle math, which is exactly why these deals must be steered to neutrality, citations and connectors.
+Perplexity Pro (\$20) and Google AI Pro (\$19.99) cost effectively the same, and Google folds in YouTube Premium and Workspace. Since November 25, 2026 Perplexity Pro also includes a weekly Computer agent allowance, limited to Light effort with no published task count. Sticker price alone still favors Google's bundle, so steer these deals toward neutrality, citations and connectors.
 
-**Soundbite:** *"Same twenty dollars. The difference is what you're buying it for: a trusted, multi-model research tool, not a bundle add-on."* ([engadget.com](https://www.engadget.com/2176060/the-google-ai-ultra-plan-now-starts-at-100-a-month/))
+**Soundbite:** *"Same twenty dollars. Ours buys trusted, cited, multi-model research, and now a weekly agent allowance too, not a bundle add-on."* ([superpowerdaily.com](https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits))
 
 ### Where Google wins
 

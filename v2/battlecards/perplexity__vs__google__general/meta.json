@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-09T12:13:16",
+  "last_checked": "2026-12-09T19:32:35",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -43,7 +43,9 @@
     "f_8bc4b22448cc",
     "f_802e23ceb210",
     "f_a1e1860b5c4a",
-    "f_b0b7510e1c8a"
+    "f_b0b7510e1c8a",
+    "f_e21b480b6a63",
+    "f_d5a0e7f33e63"
   ],
   "monitored": true,
   "lead_election": {
@@ -77,5 +79,40 @@
       "persona": "technical_evaluator",
       "reason": "Wrong anchor, so the routing is wrong. An audience lead is a proactive opening, and its anchor cannot be a back-foot fact (audience rule 3). This op's derived_from is c_8caf0c4e9078, Google's Gemini agent launch, which is a competitor strength and therefore back-foot. The prose follows that anchor: "
     }
+  },
+  "search_mode": "extended",
+  "play_rank": {
+    "order": [
+      "perplexity | battlecard | multi-model-orchestration",
+      "perplexity | battlecard | hybrid-compute-privacy-mac",
+      "perplexity | battlecard | fedramp-gov-neutrality",
+      "perplexity | battlecard | ad-free-cited",
+      "perplexity | battlecard | portable-computer-on-device"
+    ],
+    "warning": null,
+    "lead": "perplexity | battlecard | multi-model-orchestration",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "ranked_on": "2026-12-09",
+    "basis": "f555bbe0b1888c95",
+    "seen": {
+      "perplexity | battlecard | multi-model-orchestration": "98492c3d45",
+      "perplexity-vs-google | battlecard | agentic-race": "fc11539516",
+      "google | battlecard | distribution-moat": "4aadd52d42",
+      "perplexity | battlecard | ad-free-cited": "b0bc5789f3",
+      "perplexity-vs-google | battlecard | price-parity": "72f16b5dc0",
+      "google | battlecard | gemini-benchmark-strength": "f773574045",
+      "perplexity | battlecard | fedramp-gov-neutrality": "93a695bb1a",
+      "google | battlecard | workspace-lockin": "090ebb4ccb",
+      "perplexity | battlecard | portable-computer-on-device": "06973dfb13",
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "ed3b54147a"
+    },
+    "reasons": {
+      "perplexity | battlecard | multi-model-orchestration": "Since October 8, 2026, Computer has routed tasks across 19 models, including GPT and Grok, while Google's Gemini agent chooses only between Gemini and Claude and was still in private preview, which answers any buyer worried about betting the AI stack on one vendor.",
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "Hybrid Compute shipped on September 1, 2026 and runs on any Apple silicon Mac, keeping credentials and IDs on the device with org-wide admin rules and audit logs, which speaks to the data-risk question regulated buyers must answer.",
+      "perplexity | battlecard | fedramp-gov-neutrality": "FedRAMP prioritization and the GSA OneGov deal (November 2025) are public government decisions a buyer cannot wave away, and they back the model-neutral, no-lock-in pitch for public-sector and regulated deals."
+    },
+    "rationale": "This is the card's first ranking. The October multi-model play leads because it is the newest play backed by a shipped product and it addresses vendor lock-in. The newer Mac privacy play and the independently accredited FedRAMP play follow. The ad-free play from February relies on our own claim, and the on-device Nvidia play needs specialist hardware, so both rank below the top three. No warning is set: Google's distribution and the matching price are lasting conditions with answers already on t",
+    "judged_by": "claude-opus-5-5"
   }
 }

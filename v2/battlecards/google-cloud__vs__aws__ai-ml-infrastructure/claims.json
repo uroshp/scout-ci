@@ -1,45 +1,45 @@
 [
   {
     "subject_key": "google-cloud vs aws | ai-infra-growth | q1-2026",
-    "claim": "**AWS now undercuts Flash on per-token price, so sell the workload on owned silicon.**\n\nAWS cut Bedrock's on-demand price for OpenAI's GPT-5.6 Luna 80% on August 3, 2026 to $0.20 input and $1.20 output per million tokens, while Gemini Flash goes from $0.75 and $3.75 to $1.50 and $7.50 on January 1, 2027, and AWS is still renting that model from OpenAI on largely sold-out Trainium capacity.\n\n**Soundbite:** \"Bedrock's per-token price is lower, and I'll say so up front. Let's run your real monthly volume at the 2027 Flash rates next to Bedrock's and compare the total bill on infrastructure Google owns, including the TPUs that train Gemini.\"\n\n**So what:** Price the deal at the 2027 Flash rates of $1.50 and $7.50, not the introductory ones, then make the case on total workload cost, TPU scale and Gemini model velocity.",
+    "claim": "**AWS now undercuts Flash on per-token price with two models, so sell the workload on owned silicon.**\n\nBedrock's OpenAI GPT-5.6 Luna is $0.20 input and $1.20 output per million tokens after an 80% cut on August 3, 2026. Since December 1, 2026 Bedrock also carries Amazon's own Ergo at $1 and $3, a price Amazon says is permanent, while Gemini Flash goes from $0.75 and $3.75 to $1.50 and $7.50 on January 1, 2027. Amazon says Ergo trails the newest OpenAI and Anthropic models.\n\n**Soundbite:** \"Bedrock's per-token price is lower, and I'll say so up front. Let's run your real monthly volume at the 2027 Flash rates next to Luna and Ergo and compare the total bill on infrastructure Google owns, including the TPUs that train Gemini.\"\n\n**So what:** Price the deal at the 2027 Flash rates of $1.50 and $7.50, then make the case on total workload cost, TPU scale and Gemini model velocity.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 0,
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_df2638986581",
     "verified": true,
-    "updated_on": "2026-12-02",
-    "derived_from": "c_7e6887a81c34",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_64ea8cf7eff0",
     "provenance": {
-      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
       "source_tier": "primary",
-      "as_of": "2026-12-02",
-      "fact_id": "c_7e6887a81c34",
-      "stamped_on": "2026-12-02",
+      "as_of": "2026-12-01",
+      "fact_id": "c_64ea8cf7eff0",
+      "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
   },
   {
     "subject_key": "google-cloud vs aws | vertical-integration-edge | current",
-    "claim": "AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.\n\nAWS's model story now rests on partners it doesn't control: it expanded its Anthropic position to up to $25B, and Anthropic committed to spend more than $100B on AWS over ten years. Since September 8 Bedrock carries OpenAI's GPT-6 Astra, and its whole GPT-6 family since September 22. Google, by contrast, owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.\n\n**So what:** When procurement asks \"who controls the model roadmap?\", the AWS answer is Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion.",
+    "claim": "AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.\n\nAWS's frontier story still rests on partners it doesn't control: it expanded its Anthropic position to up to $25B, and Anthropic committed to spend more than $100B on AWS over ten years. Since September 8 Bedrock carries OpenAI's GPT-6 Astra, and its whole GPT-6 family since September 22. On December 1, 2026 Amazon launched Ergo, its own open-weights coding and agent model, but Amazon says it trails the newest OpenAI and Anthropic models. Google owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.\n\n**So what:** When procurement asks \"who controls the frontier model roadmap?\", the AWS answer is still Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "as_of": "2026-09-08",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_d70b80f9e66f",
     "verified": true,
     "source_class": "news",
     "updated_on": "2026-12-09",
-    "derived_from": "c_7d633daef6cc",
+    "derived_from": "c_64ea8cf7eff0",
     "provenance": {
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
       "source_tier": "primary",
-      "as_of": "2026-09-08",
-      "fact_id": "c_7d633daef6cc",
+      "as_of": "2026-12-01",
+      "fact_id": "c_64ea8cf7eff0",
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
@@ -331,23 +331,23 @@
   },
   {
     "subject_key": "aws | positioning | bedrock-model-marketplace",
-    "claim": "AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI's whole GPT-6 family (Astra generally available since September 8, 2026, Sol and Luna from September 22, plus Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning; the strategic tell is that AWS aggregates other labs' models rather than fielding a first-party frontier model of its own.",
+    "claim": "AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI's whole GPT-6 family (Astra generally available since September 8, 2026, Sol and Luna from September 22, plus Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning. AWS's own Ergo coding and agent model launched December 1, 2026, but Amazon says it trails the newest OpenAI and Anthropic models, so AWS's frontier tier still comes from other labs.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 0,
-    "as_of": "2026-09-08",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_ead53381d112",
     "verified": true,
     "source_class": "company_statement",
     "updated_on": "2026-12-09",
-    "derived_from": "c_7d633daef6cc",
+    "derived_from": "c_64ea8cf7eff0",
     "provenance": {
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
       "source_tier": "primary",
-      "as_of": "2026-09-08",
-      "fact_id": "c_7d633daef6cc",
+      "as_of": "2026-12-01",
+      "fact_id": "c_64ea8cf7eff0",
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
@@ -377,15 +377,15 @@
   },
   {
     "subject_key": "aws | positioning | nvidia-gpu-breadth",
-    "claim": "AWS claims the broadest Nvidia GPU lineup of any cloud, pledging to add more than 1 million Blackwell and Rubin GPUs across regions starting in 2026 (its own claim). It's a real strength, but it also underlines how dependent AWS's high-end AI compute is on Nvidia supply.",
-    "claim_type": "interpretation",
+    "claim": "AWS claims the widest range of GPU instances of any cloud, and it now rents out Nvidia's newest generation. On December 1, 2026, EC2 P7-VeraRubin UltraServers (Vera Rubin NVL72 systems with 2.3x the GPU compute of the GB300 generation) and P7-Rubin instances became generally available. AWS and Nvidia also plan to deploy 2 million more Nvidia GPUs across AWS in 2027 and 2028.",
+    "claim_type": "fact",
     "section": "positioning",
     "zone": null,
     "order": 2,
-    "source_url": "https://aws.amazon.com/blogs/machine-learning/aws-and-nvidia-deepen-strategic-collaboration-to-accelerate-ai-from-pilot-to-production/",
+    "source_url": "https://blogs.nvidia.com/blog/aws-vera-rubin-general-availability-amazon-ec2-agentic-physical-ai/",
     "source_tier": "primary",
-    "evidence_excerpt": "AWS offers the broadest collection of NVIDIA GPU-based instances of any cloud provider",
-    "as_of": "2026-03-16",
+    "evidence_excerpt": "Now generally available, Amazon EC2 P7-VeraRubin UltraServers deliver 2.3x the GPU compute of previous-generation P6e-GB300 UltraServers",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_2450289edff4",
     "verified": true,
@@ -393,10 +393,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-05",
+      "fetched_at": "2026-12-09",
       "detail": null
     },
-    "source_class": "company_statement"
+    "corroboration": [
+      {
+        "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "unknown"
   },
   {
     "subject_key": "google-cloud | differentiator | tpu-single-cluster-scale",
@@ -541,26 +550,26 @@
   },
   {
     "subject_key": "battlecard | contested | model-breadth",
-    "claim": "**Model breadth is now a real fight, not a Google win.**\n\nBoth platforms offer 200+ models. Since September 2026 Bedrock carries OpenAI's whole GPT-6 family (Astra GA Sept 8, Sol and Luna Sept 22) alongside Claude, Llama and Nova, a genuine strength, and its token spend is growing fast. An OpenAI-standardized buyer can run ChatGPT Work and Codex inference inside their own AWS account. Google counters with first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.\n\n**Soundbite:** *\"Both clouds give you a model menu. Only Google owns the model and the chip running it.\"*",
+    "claim": "**Model breadth is now a real fight, not a Google win.**\n\nBoth platforms offer 200+ models. Since September 2026 Bedrock carries OpenAI's whole GPT-6 family (Astra GA Sept 8, Sol and Luna Sept 22) alongside Claude, Llama and Nova, a genuine strength, and its token spend is growing fast. An OpenAI-standardized buyer can run ChatGPT Work and Codex inference inside their own AWS account. Google now has them too: since October 21, 2026, GPT-6 Astra, Sol, Luna and Codex are in private preview in Model Garden for select enterprise customers, by interest form, bought through Google Cloud Marketplace on the same invoice and counting toward existing commitments. Google also offers first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.\n\n**Soundbite:** *\"Both clouds give you a model menu. Only Google owns the model and the chip running it.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "as_of": "2026-09-08",
+    "as_of": "2026-10-21",
     "confidence": "high",
     "id": "c_369574c372a5",
     "verified": true,
     "persona": "technical_evaluator",
     "source_class": "company_statement",
     "updated_on": "2026-12-09",
-    "derived_from": "c_7d633daef6cc",
+    "derived_from": "c_1ec4f4984f17",
     "provenance": {
-      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/",
-      "source_tier": "primary",
-      "as_of": "2026-09-08",
-      "fact_id": "c_7d633daef6cc",
+      "source_url": "https://www.testingcatalog.com/google-cloud-adds-openai-models-in-private-preview/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-21",
+      "fact_id": "c_1ec4f4984f17",
       "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -612,27 +621,27 @@
   },
   {
     "subject_key": "battlecard | lose | aws-anthropic-claude-depth",
-    "claim": "**If a buyer has standardized on Claude, AWS has the deepest native path.**\n\nOver 100,000 customers run Claude on Bedrock, Trainium handles the majority of Bedrock inference traffic, and the AWS and Anthropic co-engineering (Project Rainier, $100B commitment) is hard to match at arm's length. Claude is on Vertex too, but the integration depth on Bedrock is real.\n\n**Soundbite:** *\"Claude runs great on Bedrock, and it runs on Vertex too, without Bedrock's quota waits. Same model, your choice of infrastructure.\"*",
+    "claim": "**If a buyer has standardized on Claude, AWS has the deepest native path.**\n\nOver 100,000 customers run Claude on Bedrock, Trainium handles the majority of Bedrock inference traffic, and the AWS and Anthropic co-engineering (Project Rainier, $100B commitment) is hard to match at arm's length. Since December 2, 2026 AWS AI Factories also runs Claude inside a customer's own data center, with AWS installing and managing the hardware. Claude is on Vertex too, but the integration depth on Bedrock is real.\n\n**Soundbite:** *\"If you need Claude inside your own data center, AWS offers that today. If you want Claude in the cloud, it runs on Vertex too, without Bedrock's quota waits.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 1,
-    "source_url": "https://techcrunch.com/2026/03/22/an-exclusive-tour-of-amazons-trainium-lab-the-chip-thats-won-over-anthropic-openai-even-apple/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Trainium2 handles the majority of the inference traffic on Amazon's Bedrock service",
-    "as_of": "2026-03-22",
+    "as_of": "2026-12-02",
     "confidence": "medium",
     "id": "c_b7ab91d73cf2",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "eng_led",
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_caa3853742e6",
+    "provenance": {
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_caa3853742e6",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "battlecard | lose | aws-service-breadth-ecosystem",
@@ -660,26 +669,26 @@
   },
   {
     "subject_key": "aws | sentiment | bedrock-billing-surprises",
-    "claim": "Sentiment: enterprise reviewers report unpredictable Bedrock billing: one PeerSpot reviewer cited ~$130 in unexpected charges within two weeks without even deploying a model. Recurring theme: cost opacity as teams move past proof-of-concept.",
-    "claim_type": "sentiment",
+    "claim": "Sentiment: enterprise reviewers report unpredictable Bedrock billing: one PeerSpot reviewer cited ~$130 in unexpected charges within two weeks without even deploying a model. Recurring theme: cost opacity as teams move past proof-of-concept. On December 1, 2026 AWS put Bedrock Gateway (dollar spending caps per user, group or IAM role) and smart routing into gated preview, so buyers can't use them broadly yet.",
+    "claim_type": "interpretation",
     "section": "sentiment",
     "zone": null,
     "order": 0,
-    "source_url": "https://www.peerspot.com/products/amazon-bedrock-reviews",
-    "source_tier": "sentiment_only",
-    "evidence_excerpt": "I incurred unexpected charges amounting to $130 USD within two weeks without actually deploying the model",
-    "as_of": "2026-06-05",
+    "as_of": "2026-12-01",
     "confidence": "medium",
     "id": "c_f9b8ba551d8a",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "review_site"
+    "source_class": "review_site",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_8e5f21d49351",
+    "provenance": {
+      "source_url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs",
+      "source_tier": "primary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_8e5f21d49351",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "aws | sentiment | sagemaker-complexity-lockin",
@@ -847,27 +856,27 @@
   },
   {
     "subject_key": "objection | claude-only-on-bedrock | current",
-    "claim": "**\"We want Claude, and that means AWS Bedrock.\"**\n\nNot exclusive: Anthropic itself states Claude is available on all three major clouds, including Google Cloud. Running Claude on Vertex pairs the model with Google's TPU infrastructure and avoids the Bedrock quota waits some customers have hit: same frontier model, your choice of infrastructure and economics.\n\n**So what:** Neutralize the \"Claude = AWS\" reflex early; make the conversation about which infrastructure runs Claude best, not which cloud has it.",
-    "claim_type": "fact",
+    "claim": "**\"We want Claude, and that means AWS Bedrock.\"**\n\nFor Claude inside a customer's own data center, that is now true. Since December 2, 2026, AWS runs Claude on premises through AWS AI Factories and Bedrock. For cloud workloads, Anthropic itself states Claude is available on all three major clouds, including Google Cloud. On Vertex, Claude runs on Google's TPU infrastructure and avoids the Bedrock quota waits some customers have hit.\n\n**So what:** Ask early whether the workload has to run on premises. If it runs in the cloud, offer Claude on Vertex and move the conversation to which infrastructure runs Claude best.",
+    "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 4,
-    "source_url": "https://www.anthropic.com/news/anthropic-amazon-compute",
-    "source_tier": "primary",
-    "evidence_excerpt": "Claude remains the only frontier AI model available to customers on all three of the world's largest cloud platforms",
-    "as_of": "2026-04-20",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_1d7d54840077",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "eng_led",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_2e4e0fe7ebf1",
+    "provenance": {
+      "source_url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_2e4e0fe7ebf1",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "objection | aws-market-share-lead | current",
@@ -960,42 +969,26 @@
   },
   {
     "subject_key": "battlecard | contested | agent-platform-maturity",
-    "claim": "Agent-platform maturity is a contested fight. On August 6, 2026, AWS made Bedrock AgentCore runtime instances generally available: AWS-managed EC2 for production agents that can run up to 14 days, with GPU support and several agents collaborating on one host and shared file system. Combined with the production-agent stack AWS shipped at AWS Summit New York (June 17, 2026), AWS now covers long-running, multi-agent and GPU-backed workloads that Vertex AI reps used to pitch as a Google-only strength.",
+    "claim": "Agent-platform maturity is a contested fight. On August 6, 2026, AWS made Bedrock AgentCore runtime instances generally available: AWS-managed EC2 for production agents that can run up to 14 days, with GPU support and several agents collaborating on one host and shared file system. Combined with the production-agent stack AWS shipped at AWS Summit New York (June 17, 2026), AWS now covers long-running, multi-agent and GPU-backed workloads that Vertex AI reps used to pitch as a Google-only strength. On December 2, 2026 AWS and Anthropic added Claude Managed Agents for Bedrock in public preview: AWS runs the service that lets Claude agents work for hours, saves their progress, controls access through IAM and logs it in CloudTrail.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 3,
-    "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/08/aws-bedrock-agentcore-runtime-instances-generally-available/",
-    "source_tier": "primary",
-    "evidence_excerpt": "Runtime instances support long-running agent sessions of up to 14 days",
-    "as_of": "2026-08-06",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_466184847ff5",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-08-15",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://aws.amazon.com/blogs/aws/runtime-instances-persistent-compute-for-production-ai-agents-on-amazon-bedrock-agentcore/",
-        "source_tier": "primary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "company_statement"
-      },
-      {
-        "source_url": "https://securitybrief.co.uk/story/amazon-launches-runtime-instances-for-bedrock-agents",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_2e4e0fe7ebf1",
+    "provenance": {
+      "source_url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_2e4e0fe7ebf1",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "amazon | capex-india-expansion | 2026",
@@ -1861,6 +1854,251 @@
       "fact_id": "c_497f693d1b7f",
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
+    }
+  },
+  {
+    "subject_key": "aws | model-launch | ergo-2026-12",
+    "claim": "On December 1, 2026, Amazon launched Ergo, its own open-weights model for coding and agent work. On Bedrock it costs $1 per million input tokens and $3 per million output tokens, and Amazon says that price is permanent. Ergo runs at over 400 output tokens per second on Trainium3 and up to 2,200 on the new Trainium3SR system, which is only in limited preview. Anyone can download the weights from Hugging Face and run them on their own hardware. Amazon says Ergo beat the previous generation of OpenAI and Anthropic closed models on its internal tests but trails their newest ones.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+    "source_tier": "primary",
+    "evidence_excerpt": "Ergo is designed to be the fastest and lowest cost model for enterprise agents and software development.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_64ea8cf7eff0",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.cnbc.com/2026/12/01/aws-ergo-open-weight-ai-model.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.geekwire.com/2026/amazon-shifts-ai-strategy-with-new-open-weights-ergo-model-and-faster-trainium3sr-system/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "aws | launch | bedrock-gateway-2026-12",
+    "claim": "On December 1, 2026, AWS put Bedrock Gateway and smart routing into gated preview. Gateway lets an admin set a dollar spending cap per user, group or IAM role, stops requests once the cap is hit and also covers models outside Bedrock. Smart routing sends simpler requests to cheaper models in the same family, and AWS reports 40% to 50% lower inference cost in early results. AWS says Bedrock had over 300,000 active customers as of October 2026, about 2.5x a year earlier.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.aboutamazon.com/news/aws/amazon-bedrock-gateway-smart-routing-reduced-ai-costs",
+    "source_tier": "primary",
+    "evidence_excerpt": "With Bedrock Gateway, companies can set a dollar spending limit for each user, group, or AWS Identity and Access Management (IAM) role.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_8e5f21d49351",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "aws | launch | claude-on-prem-ai-factories-2026-12",
+    "claim": "On December 2, 2026, AWS and Anthropic made Claude available inside a customer's own data center for the first time, through AWS AI Factories and Bedrock. The customer provides power and floor space, and AWS installs and manages the hardware, either Trainium chips or Nvidia GPUs. AWS says Nitro v7 isolation keeps prompts and outputs out of reach of both AWS and Anthropic. The two companies also launched Claude Managed Agents for Amazon Bedrock.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 4,
+    "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+    "source_tier": "primary",
+    "evidence_excerpt": "AWS AI Factories now delivers Claude models on-premises through Amazon Bedrock, with inference running inside customers' own data centers for the first time.",
+    "as_of": "2026-12-02",
+    "confidence": "high",
+    "id": "c_caa3853742e6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://techcrunch.com/2026/12/02/aws-is-making-anthropic-claude-available-on-premises-for-the-first-time/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "aws | launch | greenlight-preview-2026-12",
+    "claim": "On December 1, 2026, AWS released AWS Greenlight in preview. A company writes the rules for an AI agent in plain language, and Greenlight uses automated reasoning (mathematical proof) to turn them into fixed rules and block any action that would break one. It works with Claude Code, Codex and Kiro. AWS names Delta Air Lines, Salesforce, ServiceNow and Accenture among the companies looking to use it. AWS admits the proof covers only the rules a company writes down.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 5,
+    "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+    "source_tier": "primary",
+    "evidence_excerpt": "Next, Delta plans to use AWS Greenlight to bring the benefits of autonomous agents to the travel experience.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_34a23a26abe4",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.geekwire.com/2026/with-greenlight-aws-is-using-math-to-keep-ai-agents-from-going-rogue/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "aws | launch | claude-managed-agents-bedrock-2026-12",
+    "claim": "At re:Invent on December 2, 2026, AWS and Anthropic launched Claude Managed Agents for Amazon Bedrock in public preview. AWS runs the service that lets Claude agents work for hours at a time, and it saves their progress. Agent access is controlled through IAM and logged in CloudTrail. In the same announcement, AWS and Anthropic said Claude via AWS AI Factories puts Claude models in a customer's own data center for the first time. AWS deploys and operates that infrastructure. This makes AWS's Claude offering deeper than it already was. AWS can now host Claude as a managed, long-running agent inside the customer's AWS governance setup, and it can run Claude on premises for regulated buyers.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+    "source_tier": "primary",
+    "evidence_excerpt": "With Claude Managed Agents for Amazon Bedrock, now in public preview, AWS operates the service that handles both.",
+    "as_of": "2026-12-02",
+    "confidence": "high",
+    "id": "c_2e4e0fe7ebf1",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | openai-model-availability",
+    "claim": "On October 21, 2026, OpenAI and Google Cloud announced that GPT-6 Astra, GPT-6.1 Sol and GPT-6 Luna, plus Codex, are coming to Google Cloud's Model Garden. They are in private preview for select enterprise customers, who access them through APIs and can connect local Codex CLI and Desktop workflows. Access is by interest form, with more customers expected later. Usage is bought through Google Cloud Marketplace, appears on the same Google Cloud invoice and counts toward existing cloud commitments.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.testingcatalog.com/google-cloud-adds-openai-models-in-private-preview/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "are rolling out now in private preview for select enterprise customers.",
+    "as_of": "2026-10-21",
+    "confidence": "high",
+    "id": "c_1ec4f4984f17",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | gemini-multimodel-agents",
+    "claim": "On December 9, 2026, Google began rolling out its Gemini agent to businesses worldwide. The agent picks a model for each task: smaller Gemini models, or Anthropic's Claude if an administrator enables it. Google plans to offer OpenAI models on a trial basis starting December 14. Customers can pay for what they use or choose a subscription with a usage allowance and a cap.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Google began rolling out its Gemini agent to businesses worldwide on Wednesday. The agent supports Anthropic models, with OpenAI models to follow.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_67f714dee980",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.unite.ai/google-expands-gemini-agent-globally-ahead-of-openai-model-preview/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_35b1810337ec",
+    "subject_key": "aws | list-price | ergo-bedrock-2026-12",
+    "claim": "Amazon's Ergo, launched December 1, 2026, costs $1 per million input tokens and $3 per million output tokens on Bedrock, and Amazon says that price is permanent. Gemini Flash is $0.75 input and $3.75 output through December 31, 2026, then $1.50 and $7.50 from January 1, 2027. So Ergo output is cheaper than Flash today, and Ergo is cheaper on both lines from January.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 6,
+    "as_of": "2026-12-01",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_64ea8cf7eff0",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+      "source_tier": "primary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_64ea8cf7eff0",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
     }
   }
 ]
