@@ -38,69 +38,69 @@
   },
   {
     "subject_key": "atlassian | restructuring-verdict | 2026",
-    "claim": "**Atlassian is selling AI transformation from the middle of a restructuring, a legitimate stability question in long deals.**\n\nOn March 11, 2026 Atlassian cut ~1,600 people (about 10% of staff), with more than 900 roles in software R&D, and its CTO departed at the end of that month. The cuts are framed as self-funding AI investment.\n\n**So what:** Don't overplay it (Atlassian isn't going anywhere), but where a prospect worries about deployment support or roadmap continuity, asking \"who on the Atlassian side owns your rollout through this transition?\" is fair and lands.",
+    "claim": "**Atlassian is selling AI transformation from the middle of a restructuring, a legitimate stability question in long deals.**\n\nOn March 11, 2026 Atlassian cut ~1,600 people (about 10% of staff), with more than 900 roles in software R&D, and its CTO departed at the end of that month. The cuts are framed as self-funding AI investment.\n\n**So what:** Don't overplay it (Atlassian isn't going anywhere). Atlassian now answers rollout concerns with its Forward Deployed Engineering program, which puts senior engineers inside enterprise customers for about 12 weeks and has no published price. Where a prospect worries about deployment support, ask what that program costs rather than who owns the rollout.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "source_url": "https://thenextweb.com/news/atlassian-is-cutting-1600-jobs-and-replacing-its-cto",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "More than 900 of the affected roles are in software research and development.",
-    "as_of": "2026-03-13",
+    "as_of": "2026-10-07",
     "confidence": "high",
     "id": "c_0d33d6188f41",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-05",
-      "detail": "partial_ratio 0.987"
-    },
-    "source_class": "news"
-  },
-  {
-    "subject_key": "notion-vs-atlassian | ai-pricing-verdict | current",
-    "claim": "**Atlassian stacks a base-price hike onto per-step AI metering, while Notion's flat rate stays predictable.**\n\nAtlassian raises Cloud list prices 3% to 10% on October 13, 2026, then from December 3, 2026 meters Rovo chat, every Jira and Confluence automation step and each Code Reviewer review, with reviews drawing on the same organization-wide credit pool as Rovo Chat and agents. Notion bundles Agent, Meeting Notes and Enterprise Search into Business at a flat $20 per seat, with no metering and no base price rise.\n\n**Soundbite:** \"Atlassian raises its base price up to 10% on October 13, then meters your chats, automations and code reviews from one shared credit pool in December. Notion's core AI stays flat at $20 a seat however much your team uses it.\"\n\n**So what:** Show finance buyers the stacked curve: Atlassian's October 13 price rise plus the December 3 metering, with code reviews sharing credits with every other Rovo feature, against Notion's flat $20 seat. Notion's Custom Agents stay metered at $10 per 1,000 credits, keeping the cost roadmap predictable.",
-    "claim_type": "interpretation",
-    "section": "executive_summary",
-    "zone": null,
-    "order": 0,
-    "as_of": "2026-11-18",
-    "confidence": "high",
-    "id": "c_d1e661fe3778",
-    "verified": true,
-    "derived_from": "c_b2c6dd37a6bf",
-    "updated_on": "2026-11-18",
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_5ec59e29b660",
     "provenance": {
-      "source_url": "https://www.atlassian.com/licensing/rovo-dev",
+      "source_url": "https://www.atlassian.com/enterprise/success/fde",
       "source_tier": "primary",
-      "as_of": "2026-11-18",
-      "fact_id": "c_b2c6dd37a6bf",
-      "stamped_on": "2026-11-18",
+      "as_of": "2026-10-07",
+      "fact_id": "c_5ec59e29b660",
+      "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
   },
   {
+    "subject_key": "notion-vs-atlassian | ai-pricing-verdict | current",
+    "claim": "**Atlassian stacks a base-price hike onto per-step AI metering, while Notion Business stays at $20 a seat with a fixed monthly AI allowance.**\n\nAtlassian raised Cloud list prices 3% to 10% on October 13, 2026, then from December 3, 2026 meters Rovo chat, every Jira and Confluence automation step and each Code Reviewer review from one shared credit pool. Notion Business kept its $20 annual seat price and gives each member 1,500 Standard and 500 Select AI credits a month, resetting monthly with no rollover.\n\n**Soundbite:** \"Atlassian raised its base price up to 10% in October and now meters chats, automations and code reviews from one shared pool. Notion Business is still $20 a seat with a set monthly AI allowance per member.\"\n\n**So what:** Show finance buyers the stacked curve: Atlassian's October 13 price rise plus the December 3 metering, against Notion's $20 seat and a known monthly allowance. Say plainly that when a member runs out, the affected AI features pause until the reset unless an admin turns on extra credits at $10 per 1,000.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 0,
+    "as_of": "2026-11-02",
+    "confidence": "high",
+    "id": "c_d1e661fe3778",
+    "verified": true,
+    "derived_from": "c_4b7476546119",
+    "updated_on": "2026-12-09",
+    "provenance": {
+      "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-02",
+      "fact_id": "c_4b7476546119",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
+  },
+  {
     "subject_key": "notion | adverse-readiness-verdict | current",
-    "claim": "**Four fresh Notion items will come up in deals. Be ready: two pricing changes, a patched vulnerability and a product shutdown all made news.**\n\nCustom Agents moved from free to paid credits on May 4, 2026, Workers will move from its free beta to credit pricing, a Notion AI data-exfiltration vulnerability was patched by January 8, 2026, and Notion Mail shut down on September 22, 2026.\n\n**Soundbite:** \"Workers is free in beta and will move to about $0.0023 per run, and the vulnerability was patched in January. I'll walk you through each one.\"\n\n**So what:** Rehearse the honest answers now (see Objection Handling). Tell buyers Workers billing is coming after the beta, since Notion has published no date, and do not quote one. The Custom Agents change is old news by close, and Mail was a bolt-on feature, not the core workspace Rovo competes with.",
+    "claim": "**Six fresh Notion items will come up in deals. Be ready: three pricing changes, a patched vulnerability, a vendor breach and a product shutdown all made news.**\n\nCustom Agents moved from free to paid credits on May 4, 2026. Business and Enterprise AI moved to monthly per-member credit allowances on November 2. Workers will move from its free beta to credits, with no date. A Notion AI data-exfiltration vulnerability was patched by January 8, 2026. In November Notion disclosed a Fireworks AI vendor breach that exposed Insights chat transcripts for under 1% of users. Notion Mail shut down on September 22, 2026.\n\n**Soundbite:** \"Business AI now has a monthly credit allowance per member on an unchanged $20 seat. On the vendor breach, Notion cut vendor traffic and deleted the data.\"\n\n**So what:** Rehearse the honest answers now. For the breach, lead with the response: Notion cut vendor traffic, deleted the data and told affected users to rotate credentials shared in those chats. Tell buyers Workers billing is coming after the beta, and quote no date.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 4,
-    "as_of": "2026-10-05",
+    "as_of": "2026-11-12",
     "confidence": "high",
     "id": "c_0ff490df88c4",
     "verified": true,
-    "derived_from": "c_f08e2a514a31",
+    "derived_from": "c_a305c6601c81",
     "updated_on": "2026-12-09",
     "provenance": {
-      "source_url": "https://www.notion.com/help/understand-pricing-for-workers",
-      "source_tier": "primary",
-      "as_of": "2026-10-05",
-      "fact_id": "c_f08e2a514a31",
+      "source_url": "https://www.scworld.com/brief/notion-discloses-data-exposure-following-security-breach-at-ai-vendor",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-12",
+      "fact_id": "c_a305c6601c81",
       "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -544,24 +544,24 @@
   },
   {
     "subject_key": "notion | ai-pricing | current",
-    "claim": "Notion bundles core AI (Agent, Meeting Notes, Enterprise Search) into its Business plan at $20/seat with no per-interaction meter. Custom Agents have consumed metered credits at $10 per 1,000 credits since May 4, 2026. Workers, the automation feature that syncs data and powers Custom Agent tool calls, is free during its beta on Business and Enterprise and will move to the same credits at about $0.0023 per run. Notion has not published a start date.",
+    "claim": "Notion Business stays at $20 per seat with annual billing. Since November 2, 2026, Business and Enterprise AI runs on monthly allowances of 1,500 Standard and 500 Select credits per member, which reset monthly and do not roll over. When a member runs out, the affected AI features pause until the reset unless an admin turns on extra credits at $10 per 1,000. Custom Agents have consumed credits at $10 per 1,000 since May 4, 2026. Workers, the automation feature that syncs data and powers Custom Agent tool calls, is free during its beta on Business and Enterprise and will move to the same credits at about $0.0023 per run. Notion has not published a start date.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 2,
-    "as_of": "2026-10-05",
+    "as_of": "2026-11-02",
     "confidence": "high",
     "id": "c_d705b7279cf7",
     "verified": true,
-    "derived_from": "c_f08e2a514a31",
+    "derived_from": "c_4b7476546119",
     "updated_on": "2026-12-09",
     "provenance": {
-      "source_url": "https://www.notion.com/help/understand-pricing-for-workers",
-      "source_tier": "primary",
-      "as_of": "2026-10-05",
-      "fact_id": "c_f08e2a514a31",
+      "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-02",
+      "fact_id": "c_4b7476546119",
       "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -652,25 +652,25 @@
   },
   {
     "subject_key": "battlecard | ai-pricing-credits | contested",
-    "claim": "**AI pricing is a wash on the surface (both meter agents), so win it on transparency, not on \"free.\"**\n\nNotion's Custom Agents use credits ($10 per 1,000), and Rovo credits list at the same price, so the per-credit rate favors neither side. Atlassian also meters Jira and Confluence automation steps, and raised Cloud list prices 3% to 10% on October 13, 2026. Its overage billing began December 3, 2026 with pay-as-you-go on by default, so it keeps billing until an admin sets a cap or turns it off. A basic Rovo request costs 10 credits and a typical prompt 10 to 25, so the thin allowance runs out in a few requests, and Jira's Code Reviewer draws on the same org-wide pool. Don't claim Notion AI is free. Claim it's predictable: core Notion AI is unmetered and its seat price isn't moving.\n\n**Soundbite:** \"With Atlassian, overage billing is on unless your admin turns it off, chat runs out in a few requests and code reviews draw from the same pool. Notion's everyday AI is unmetered at a flat seat price.\"",
+    "claim": "**AI pricing is a wash on the surface (both sides meter AI), so win it on transparency, not on \"free.\"**\n\nNotion Business and Enterprise AI runs on monthly per-member allowances of 1,500 Standard and 500 Select credits. Features pause at the limit unless an admin turns on extra credits at $10 per 1,000. Rovo credits list at the same price. Atlassian raised Cloud list prices 3% to 10% on October 13, 2026, and its overage billing began December 3, 2026 with pay-as-you-go on by default, so it keeps billing until an admin sets a cap or turns it off. It also meters Jira and Confluence automation steps. Don't claim Notion AI is free or unmetered. Claim it's predictable: the seat stayed at $20 and usage stops at the allowance unless an admin opts in.\n\n**Soundbite:** \"With Atlassian, overage billing is on unless your admin turns it off. With Notion, usage stops at your monthly allowance unless your admin opts in to more, on a $20 seat.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 1,
-    "as_of": "2026-11-20",
+    "as_of": "2026-11-02",
     "confidence": "high",
     "id": "c_0dc0262a9d23",
     "verified": true,
     "persona": "economic_buyer",
-    "derived_from": "c_b15d0c6304c7",
+    "derived_from": "c_4b7476546119",
     "updated_on": "2026-12-09",
     "provenance": {
-      "source_url": "https://www.atlassian.com/licensing/rovo",
-      "source_tier": "primary",
-      "as_of": "2026-11-20",
-      "fact_id": "c_b15d0c6304c7",
+      "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-02",
+      "fact_id": "c_4b7476546119",
       "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -762,25 +762,25 @@
   },
   {
     "subject_key": "objection | notion-agent-credits | current",
-    "claim": "**\"Notion's Custom Agents used to be free and now you charge credits. What stops costs from spiking?\"**\n\nThe change is real and worth owning: since May 4, 2026, Custom Agents bill at $10 per 1,000 credits, pooled per workspace with a usage dashboard and admin caps, and agents pause rather than overrun your budget. Workers is free during its beta and will move to credits at about $0.0023 per run, with no date from Notion yet. Everyday Notion AI (Agent, Meeting Notes, Enterprise Search) stays unmetered on Business. Atlassian's metering runs deeper. Rovo overage billing began December 3, 2026 with pay-as-you-go on by default, so it keeps billing until an admin sets a cap or turns it off. It also meters every Jira and Confluence automation step.\n\n**So what:** Show the buyer Notion's dashboard and caps, and say Workers pricing is coming after the beta. Then point out that the per-credit rate is $10 per 1,000 on both sides, but Atlassian bills overage unless an admin opts out.",
+    "claim": "**\"Notion's Custom Agents used to be free and now you charge credits. What stops costs from spiking?\"**\n\nSpend stops at a limit. Business and Enterprise AI runs on monthly per-member allowances of 1,500 Standard and 500 Select credits. When a member runs out, those features pause until the reset unless an admin opts in to extra credits at $10 per 1,000. The Business seat stays at $20. Custom Agents have billed at $10 per 1,000 credits since May 4, 2026, with a usage dashboard and admin caps. Workers is free in beta and will move to about $0.0023 per run, with no date from Notion yet. Atlassian's Rovo overage billing began December 3, 2026 with pay-as-you-go on by default, and it meters every Jira and Confluence automation step.\n\n**So what:** Show the buyer Notion's dashboard and caps, and explain that spend stops at the member allowance unless an admin opts in. Then point out that the per-credit rate is $10 per 1,000 on both sides, but Atlassian bills overage unless an admin opts out.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 2,
-    "as_of": "2026-10-05",
+    "as_of": "2026-11-02",
     "confidence": "high",
     "id": "c_6912502c51dd",
     "verified": true,
     "persona": "economic_buyer",
-    "derived_from": "c_f08e2a514a31",
+    "derived_from": "c_4b7476546119",
     "updated_on": "2026-12-09",
     "provenance": {
-      "source_url": "https://www.notion.com/help/understand-pricing-for-workers",
-      "source_tier": "primary",
-      "as_of": "2026-10-05",
-      "fact_id": "c_f08e2a514a31",
+      "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-02",
+      "fact_id": "c_4b7476546119",
       "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -1445,6 +1445,185 @@
       "fact_id": "c_fa033bce86a9",
       "stamped_on": "2026-12-09",
       "source_class": "filing"
+    }
+  },
+  {
+    "subject_key": "atlassian | ai-service-delivery-program",
+    "claim": "On October 7, 2026 Atlassian launched a Forward Deployed Engineering program. It puts senior Atlassian AI engineers inside enterprise customers for engagements of about 12 weeks, where they build custom Rovo agents, connectors and automations on the Teamwork Graph. Atlassian says the team has shipped more than 80 production agents across more than 100 enterprise customers. Its published results include a technology company that cut mean time to resolution from 18 days to 10 minutes and a travel company, Expedia, that archived about 600,000 Confluence pages. Reddit is also a named participant. Atlassian has not published a price for the program. In an enterprise deal, expect Atlassian to offer hands-on engineering help with the rollout.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.atlassian.com/enterprise/success/fde",
+    "source_tier": "primary",
+    "evidence_excerpt": "Senior Atlassian engineers embedded with your teams to build, deploy, and scale AI to deliver business value.",
+    "as_of": "2026-10-07",
+    "confidence": "high",
+    "id": "c_5ec59e29b660",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.atlassian.com/blog/guides-research/forward-deployed-engineering-playbook",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "notion | ai-pricing",
+    "claim": "On October 19, 2026 Notion moved Business and Enterprise AI to monthly credit allowances of 1,500 Standard and 500 Select credits per member. The credits reset monthly and do not roll over. Existing workspaces moved on November 2, and the Business seat price stayed at $20 with annual billing. When a member runs out, the affected AI features pause until the reset unless an admin turns on extra Notion credits at $10 per 1,000.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Business and Enterprise generally include 1,500 Standard credits and 500 Select credits per member each month.",
+    "as_of": "2026-11-02",
+    "confidence": "high",
+    "id": "c_4b7476546119",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "notion | notetaker-credit-billing",
+    "claim": "Starting December 1, 2026, Notion's AI Meeting Notes (the Notetaker) draws on each member's Standard credits. Notion estimates a one-hour meeting uses around 10 Standard credits. There is no separate Meeting Notes fee, but frequent transcription now uses part of the monthly 1,500 Standard allowance.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "AI Meeting Notes starts using Standard credits on December 1, 2026.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_4f7e8e865300",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "notion | fireworks-ai-breach",
+    "claim": "Notion disclosed that a breach at its AI infrastructure provider Fireworks AI exposed Notion AI chat transcripts used for the Insights feature. Fireworks AI was accessed on October 23, and a November 8 investigation confirmed real customer data was involved. Notion reports that less than 1% of its users were affected and that most exposed transcripts were unattributable. Notion cut traffic to the vendor, deleted all data from the provider's systems, halted active training runs and disabled the affected Insights dataset. It advised affected users to rotate credentials shared in the exposed chats.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.scworld.com/brief/notion-discloses-data-exposure-following-security-breach-at-ai-vendor",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The company reported that less than 1% of its users were impacted by the breach.",
+    "as_of": "2026-11-12",
+    "confidence": "high",
+    "id": "c_a305c6601c81",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "notion | pricing-discount-removal",
+    "claim": "Notion is ending discounted pricing for some long-time customers, including former Plus + AI customers who were moved to Business at a reduced rate. Emails began in September 2026. One support email says an affected discount ends December 1, 2026, with the higher price applying at the next eligible renewal. One user reported an annual bill rising from $96 to $240. Published seat prices did not change: Plus is $10 and Business is $20 per seat with annual billing.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 4,
+    "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Notion is ending discounted pricing for some long-time users, including former Plus + AI customers who were moved to Business at a reduced rate.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_3a4078c1eb59",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "notion | interoperable-context-group",
+    "claim": "On December 7, 2026 Notion, Nvidia, OpenAI and Microsoft formed a working group on interoperable context, so that skills, knowledge bases, plugins, instructions and documents built in one AI agent can be used in another. The group builds on MCP, AGENTS.md, Agent Skills and Agent Plugins and invites other companies to join. Conversation histories, memories and personalization need not be made interoperable. Notion CEO Ivan Zhao said customers' context belongs to customers and should work across every model and every agent.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 5,
+    "source_url": "https://finance.yahoo.com/news/nvidia-microsoft-openai-notion-form-113715020.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Nvidia, Microsoft, OpenAI and Notion are forming an industry group to support data exchange and context sharing between AI agents.",
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "id": "c_f4081b4f74a3",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.implicator.ai/nvidia-openai-microsoft-notion-form-new-consortium-expand/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_88d46aa00972",
+    "subject_key": "objection | atlassian-forward-deployed-engineers | current",
+    "claim": "**\"Atlassian will put senior AI engineers inside our company for about 12 weeks. Does Notion offer anything like that?\"**\n\nThe program is real. Atlassian's Forward Deployed Engineering program, launched October 7, 2026, embeds senior engineers to build custom Rovo agents, connectors and automations on the Teamwork Graph. Atlassian says the team has shipped more than 80 production agents across more than 100 enterprise customers, and it has published no price. Those agents run on Rovo, and Atlassian chooses Rovo's models (OpenAI alongside Gemini). In Notion, the customer picks and switches the model or provider without losing workspace context. The 3.7 picker covers Opus 5, GPT-5.6 Sol and Kimi K3.\n\n**So what:** Concede that the engineering help is substantial, then ask the buyer: do you want agents built for you that run on models Atlassian chooses, or on models you choose?",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 8,
+    "as_of": "2026-10-07",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_5ec59e29b660",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://www.atlassian.com/enterprise/success/fde",
+      "source_tier": "primary",
+      "as_of": "2026-10-07",
+      "fact_id": "c_5ec59e29b660",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
     }
   }
 ]
