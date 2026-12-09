@@ -87,22 +87,22 @@
   },
   {
     "subject_key": "microsoft-teams | product-quality-exposure | current",
-    "claim": "**Teams' meeting-UI complaint has a dated fix, though other quality dings still stand.**\n\nMicrosoft's redesigned meeting controls, with a separated Leave button and a two-step share confirmation, roll out worldwide from mid-October to late October 2026, while GCC and GCC High follow from late October to mid-December and DoD from mid-December 2026 to early January 2027. The heavy memory use and the late 2025 outages remain unaddressed.\n\n**Soundbite:** \"The screen-share mix-up Slack keeps citing has a published fix rolling out worldwide by late October, so let's talk about what's still open.\"\n\n**So what:** Concede the meeting-UI complaint and give the real dates. For a government-cloud buyer, say their tenant gets it later (GCC by mid-December, DoD by early January 2027), then steer to the memory footprint and the outage history.",
+    "claim": "**Teams' meeting-UI complaint has a dated fix, though other quality dings still stand.**\n\nMicrosoft's redesigned meeting controls, with a separated Leave button and a two-step share confirmation, roll out worldwide from mid-October to late October 2026, while GCC and GCC High follow from late October to mid-December and DoD from mid-December 2026 to early January 2027. The heavy memory use is still open, and the outage history now includes the global Microsoft 365 outage of November 12 to 14, 2026 that hit Outlook, Teams and Copilot.\n\n**Soundbite:** \"The screen-share mix-up Slack keeps citing has a published fix rolling out worldwide by late October, so let's talk about what's still open.\"\n\n**So what:** Concede the meeting-UI complaint and give the real dates. For a government-cloud buyer, say their tenant gets it later (GCC by mid-December, DoD by early January 2027), then steer to the memory footprint and the outage history. On the November outage, say plainly that Teams chat, channel messages and joining meetings kept working while Exchange-linked scheduling and invitations failed.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 4,
-    "as_of": "2026-09-23",
+    "as_of": "2026-11-13",
     "confidence": "high",
     "id": "c_164d0bedafa8",
     "verified": true,
-    "derived_from": "c_3c85afbc882a",
+    "derived_from": "c_d0adb99597bd",
     "updated_on": "2026-12-09",
     "provenance": {
-      "source_url": "https://mc.merill.net/message/MC1317197",
+      "source_url": "https://www.it-connect.tech/microsoft-365-outage-hits-outlook-teams-and-copilot-for-11-hours/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-09-23",
-      "fact_id": "c_3c85afbc882a",
+      "as_of": "2026-11-13",
+      "fact_id": "c_d0adb99597bd",
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
     }
@@ -392,26 +392,26 @@
   },
   {
     "subject_key": "slack | list-price | current",
-    "claim": "Slack list pricing: Pro $8.75/user/month billed monthly (or $7.25 annual), Business+ $18 monthly (or $15 annual), Enterprise+ custom; the free tier caps message history at 90 days. The page also currently shows a temporary 50%-off promo on monthly plans.",
-    "claim_type": "fact",
+    "claim": "Slack list pricing: Pro $8.75/user/month billed monthly (or $7.25 annual), Business+ $18 monthly (or $15 annual), Enterprise+ custom; the free tier caps message history at 90 days. The page also currently shows a temporary 50%-off promo on monthly plans. Slack Frontline, launched October 19, 2026, is sold only as an add-on to Enterprise+ and has no published price.",
+    "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 1,
-    "source_url": "https://slack.com/pricing",
-    "source_tier": "primary",
-    "evidence_excerpt": "$7.25 USD per user / month, when paying annually",
-    "as_of": "2026-06-05",
+    "as_of": "2026-10-19",
     "confidence": "high",
     "id": "c_be34f4356dda",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_e68a2a018964",
+    "provenance": {
+      "source_url": "https://slack.com/intl/en-gb/blog/news/slack-frontline",
+      "source_tier": "primary",
+      "as_of": "2026-10-19",
+      "fact_id": "c_e68a2a018964",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "microsoft-365 | teams-premium-delta | current",
@@ -782,27 +782,27 @@
   },
   {
     "subject_key": "microsoft-teams | objection | reliability-outage",
-    "claim": "**\"Teams went down globally in December. How can we rely on it?\"**\n\nAcknowledge it: Teams had worldwide disruptions in late 2025 with message delays, tracked openly in the admin center. Microsoft backs M365 with a financially-backed 99.9% uptime SLA and publishes incident reviews.\n\n**So what:** Put the SLA and continuity options (including Teams Phone fallback) on the table, and ask whether the buyer is holding Slack (which has its own outage history) to the same standard.",
+    "claim": "**\"Microsoft 365 went down globally in November. How can we rely on Teams?\"**\n\nThe November 12 to 14, 2026 outage hit Outlook, Teams and Copilot. In Teams, call and meeting joins, group chats and channel messages kept working. The failures were Exchange-linked (scheduling and editing meetings, invitations, live events), and Microsoft reported no malicious activity. Teams also had worldwide disruptions in late 2025. Microsoft backs M365 with a financially-backed 99.9% uptime SLA and publishes incident reviews.\n\n**So what:** Put the SLA and continuity options (including Teams Phone fallback) on the table, and ask whether the buyer holds Slack, which has its own outage history, to the same standard.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 5,
-    "source_url": "https://cyberpress.org/worldwide-microsoft-teams-outage-leads-to-message-delivery-delays/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Microsoft Teams experienced a significant service disruption on December 20, 2025, affecting users worldwide with messaging delays and various functionality issues.",
-    "as_of": "2025-12-20",
+    "as_of": "2026-11-13",
     "confidence": "medium",
     "id": "c_9a912c35edb6",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "security_regulated",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_d0adb99597bd",
+    "provenance": {
+      "source_url": "https://www.it-connect.tech/microsoft-365-outage-hits-outlook-teams-and-copilot-for-11-hours/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-13",
+      "fact_id": "c_d0adb99597bd",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "slack | distribution | salesforce-bundled-default",
@@ -1493,6 +1493,130 @@
       "as_of": "2026-12-04",
       "fact_id": "c_2f0e45c69287",
       "stamped_on": "2026-12-04",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "slack | product-launch | frontline-2026",
+    "claim": "On October 19, 2026 Slack launched Slack Frontline, a mobile-first workspace for deskless staff in retail, healthcare, manufacturing, hospitality and field service. Each frontline team gets up to 10 role-based channels, Huddles with headquarters, Agentforce agents with Salesforce data, and automated workflows. Workers can sign in with an employee ID or QR code, so they do not need a corporate email address. Slack sells it only as an add-on to its top Enterprise+ plan and has not published a price. Its one named proof point is Village Hotels, which says it cut customer issue resolution time from 48 hours to under 20 minutes. Futurum's analyst points out that the Enterprise+ requirement keeps most mid-market frontline operators out of reach.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://slack.com/intl/en-gb/blog/news/slack-frontline",
+    "source_tier": "primary",
+    "evidence_excerpt": "Slack Frontline is now available as an add-on for businesses on the Slack Enterprise+ subscription.",
+    "as_of": "2026-10-19",
+    "confidence": "high",
+    "id": "c_e68a2a018964",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://futurumgroup.com/insights/slack-targets-deskless-staff-with-frontline-workspace/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "microsoft | service-outage | 2026-11-12-14",
+    "claim": "Microsoft 365 suffered a global outage that began on November 12, 2026 and ran into November 13 and 14. It hit Outlook, Teams, Copilot and much of the Microsoft 365 ecosystem. More than 11 hours in, Microsoft had still not fully resolved it for Exchange Online. Downdetector logged reports in 74 countries and territories. Microsoft said servers were failing health checks and dropping out of the pool, and that it was not aware of any malicious activity. On Teams specifically, joining calls and meetings, group chats and channel messages kept working, while Exchange-linked features such as scheduling and editing meetings, invitations and creating live events failed.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.it-connect.tech/microsoft-365-outage-hits-outlook-teams-and-copilot-for-11-hours/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Since Thursday evening, a global outage has been disrupting Outlook, Teams, Copilot and much of the Microsoft 365 ecosystem, including security tools.",
+    "as_of": "2026-11-13",
+    "confidence": "high",
+    "id": "c_d0adb99597bd",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "microsoft-teams | reliability-incident | meeting-join-failure-2026-12-09",
+    "claim": "Microsoft confirmed a bug that prevents some users from joining Teams meetings through the desktop and web clients. The disruption began December 3, 2026 at 8:00 AM UTC and is tracked as TM1578723. Microsoft traced it to a code issue in a recent Teams client update that causes intermittent connection failures through specific connection methods. It has not said how many users or organizations are affected. The workaround is to create a new meeting and share the new link. A client update is scheduled for December 9 at 3:00 AM UTC, and Microsoft has not confirmed that it will fully fix the problem.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://windowsreport.com/microsoft-confirms-teams-meeting-connection-bug-update-coming-december-9/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Microsoft has confirmed a bug that prevents some users from joining Microsoft Teams meetings through desktop and web clients.",
+    "as_of": "2026-12-05",
+    "confidence": "high",
+    "id": "c_5c973691f841",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "microsoft-teams | feature-discontinuation | google-workspace-sync",
+    "claim": "Microsoft is ending calendar syncing between Google Workspace and Teams beginning October 2026. Calendars previously set up for syncing stop syncing, and admins lose the calendar-sync and custom-domain controls in the Teams Admin app. Custom domains stay manageable in the Microsoft Admin Center. Microsoft points users who schedule Teams meetings from Google Calendar to the Microsoft Teams Meeting add-on for Google Workspace.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://learn.microsoft.com/en-us/microsoftteams/setup-calendar-syncing-with-google-workspace",
+    "source_tier": "primary",
+    "evidence_excerpt": "Beginning October 2026, calendar syncing between Google Workspace and Microsoft Teams will no longer be supported.",
+    "as_of": "2026-10",
+    "confidence": "high",
+    "id": "c_9803750ce2f0",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_02be0289db46",
+    "subject_key": "slack | objection | frontline-workers",
+    "claim": "**\"Slack just launched Frontline for our store and field staff, and Village Hotels cut issue resolution from 48 hours to under 20 minutes. Why wouldn't we go with that?\"**\n\nSlack Frontline launched October 19, 2026 as a mobile-first workspace for deskless staff, and workers can sign in with an employee ID or QR code. Slack sells it only as an add-on to its top Enterprise+ plan and has not published a price, so the buyer cannot total the cost today. Futurum's analyst notes the Enterprise+ requirement keeps most mid-market frontline operators out of reach. Teams carries meetings, calling, chat, files and compliance in the same Microsoft 365 license.\n\n**So what:** Acknowledge the Village Hotels result, then ask the buyer to price Frontline as Enterprise+ plus an add-on with no published price. Set that against the meetings, calling, files and compliance they already own in Microsoft 365.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 10,
+    "as_of": "2026-10-19",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_e68a2a018964",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://slack.com/intl/en-gb/blog/news/slack-frontline",
+      "source_tier": "primary",
+      "as_of": "2026-10-19",
+      "fact_id": "c_e68a2a018964",
+      "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
   }

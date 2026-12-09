@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T12:11:01",
+  "last_checked": "2026-12-09T19:46:09",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -35,7 +35,13 @@
     "f_00f6f677e1d0",
     "f_ae959e621234",
     "f_7eaecce0f0c1",
-    "f_ba93ffd982a4"
+    "f_ba93ffd982a4",
+    "f_38712ac944dc",
+    "f_84719bcf7deb",
+    "f_4585278feb5b",
+    "f_fbf53de759c7",
+    "f_6d5fe1c04e09",
+    "f_5fff897c3cd0"
   ],
   "monitored": true,
   "lead_election": {
@@ -67,10 +73,40 @@
   ],
   "audience_attempts": {
     "audience-lead | economic_buyer | c_d1e661fe3778 <- c_0740ba2933f8": {
-      "n": 1,
+      "n": 2,
       "last": "2026-12-09",
       "persona": "economic_buyer",
-      "reason": "Most of the prose is supported by facts, but the op names the wrong fact as its trigger. derived_from is c_0740ba2933f8, the Atlassian–OpenAI partnership, which says nothing about overage billing, credit pools, Code Reviewer or Workers. Every substantive sentence rests on other facts: c_b15d0c6304c7"
+      "reason": "Rejected for three reasons. (1) Wrong anchor and valence. derived_from is c_0740ba2933f8, the expanded Atlassian–OpenAI partnership. That fact is back-foot for Notion: Rovo now runs on two frontier model vendors, so the 'Atlassian is locked to one model' argument no longer holds. Rule (3) for audien"
     }
+  },
+  "search_mode": "extended",
+  "play_rank": {
+    "order": [
+      "battlecard | data-governance | where-we-win",
+      "battlecard | model-choice | where-we-win",
+      "battlecard | cross-functional-buyers | where-we-win"
+    ],
+    "warning": null,
+    "lead": "battlecard | data-governance | where-we-win",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "ranked_on": "2026-12-09",
+    "basis": "0cc7a36fa3f9647e",
+    "seen": {
+      "battlecard | cross-functional-buyers | where-we-win": "383ec5c371",
+      "battlecard | agent-orchestration | contested": "2676d00f8e",
+      "battlecard | engineering-sdlc | where-they-win": "4e1bc878ae",
+      "battlecard | data-governance | where-we-win": "748e22a11e",
+      "battlecard | ai-pricing-credits | contested": "0c53d6b50e",
+      "battlecard | vendor-scale | where-they-win": "4861ab23e2",
+      "battlecard | model-choice | where-we-win": "74775cdb64"
+    },
+    "reasons": {
+      "battlecard | data-governance | where-we-win": "Since August 17, 2026, Atlassian's own policy trains its AI on Jira and Confluence content by default, and only Enterprise customers can opt out; a buyer can check that public, dated fact, and it puts data risk in front of security, legal and regulated buyers.",
+      "battlecard | model-choice | where-we-win": "Notion 3.7, shipped September 15 and confirmed on the card today, lets customers choose and switch models from a picker; that answers lock-in, which reaches the buyer who signs the contract, though the proof is newer but less forceful than the training-policy date.",
+      "battlecard | cross-functional-buyers | where-we-win": "This play rests on our reading of Atlassian's engineering-focused AI roadmap as of May 2026, a general argument with no named customer or number, so it ranks third."
+    },
+    "rationale": "This is the card's first ranking. Data governance leads because it rests on a dated public policy change that a buyer cannot dispute and that touches data risk. No contested or where_they_win play calls for a warning: Atlassian's overage billing, on by default since December 3, helps us, and its scale and profit argument already has an answer in the card's soundbite.",
+    "judged_by": "claude-opus-5-5"
   }
 }

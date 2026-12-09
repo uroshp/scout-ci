@@ -288,43 +288,42 @@
   },
   {
     "subject_key": "perplexity | revenue-run-rate | current",
-    "claim": "Perplexity's annualized revenue topped $750 million as of August 2026, up from under $250 million at the start of the year, per a report by The Information; that's roughly 50% above the approximately $500 million ARR the CEO reported to CNBC in June 2026.",
+    "claim": "Perplexity's CEO Aravind Srinivas said on November 16, 2026 that the company's annualized revenue run rate passed $1 billion, up from over $750 million in August and under $250 million at the start of the year. The figure is company-stated and was announced at Semafor's Silicon Valley & The World event.",
     "claim_type": "fact",
-    "section": "snapshot",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 7,
-    "as_of": "2026-08-24",
-    "confidence": "medium",
+    "order": 1,
+    "source_url": "https://ceoeconomy.com/article/perplexity-1-billion-run-rate-srinivas",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity, the AI search and agent company, has passed a $1 billion annual revenue run rate",
+    "as_of": "2026-11-16",
+    "confidence": "high",
     "id": "c_26aaa3eb63dc",
     "verified": true,
-    "updated_on": "2026-08-25",
-    "source_url": "https://techstartups.com/2026/08/24/nvidia-in-talks-to-invest-in-perplexity-at-30-billion-valuation-as-revenue-tops-750-million/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Perplexity’s annualized revenue has climbed above $750 million, up from less than $250 million at the start of 2026.",
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-08-25",
+      "fetched_at": "2026-12-09",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/nvidia-considers-backing-perplexity-30-billion-dollar-valuation/",
+        "source_url": "https://www.tokenpost.com/news/business/59286",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       },
       {
-        "source_url": "https://finance.yahoo.com/technology/ai/articles/nvidia-reportedly-weighs-perplexity-investment-111111172.html",
+        "source_url": "https://www.latent.space/p/ainews-perplexity-hits-a-1b-revenue-run-rate-up-4x-in-2026/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       }
     ],
-    "source_class": "news"
+    "source_class": "unknown"
   },
   {
     "subject_key": "perplexity | valuation | current",
@@ -825,27 +824,27 @@
   },
   {
     "subject_key": "perplexity-vs-google | battlecard | price-parity",
-    "claim": "**At the Pro tier, price is a wash, so don't let the deal become a price contest.**\n\nPerplexity Pro ($20) and Google AI Pro ($19.99) are effectively identical on price, but Google folds in YouTube Premium and Workspace. On sticker price alone Perplexity loses the bundle math, which is exactly why these deals must be steered to neutrality, citations and connectors.\n\n**Soundbite:** *\"Same twenty dollars. The difference is what you're buying it for: a trusted, multi-model research tool, not a bundle add-on.\"*",
+    "claim": "**At the Pro tier the sticker price is the same, and Perplexity Pro now includes weekly agent usage.**\n\nPerplexity Pro ($20) and Google AI Pro ($19.99) cost effectively the same, and Google folds in YouTube Premium and Workspace. Since November 25, 2026 Perplexity Pro also includes a weekly Computer agent allowance, limited to Light effort with no published task count. Sticker price alone still favors Google's bundle, so steer these deals toward neutrality, citations and connectors.\n\n**Soundbite:** *\"Same twenty dollars. Ours buys trusted, cited, multi-model research, and now a weekly agent allowance too, not a bundle add-on.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 1,
-    "source_url": "https://www.engadget.com/2176060/the-google-ai-ultra-plan-now-starts-at-100-a-month/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "The $20-a-month AI Pro plan adds more access to those core services, as well as a YouTube Premium Lite subscription",
-    "as_of": "2026-05-19",
+    "as_of": "2026-11-25",
     "confidence": "high",
     "persona": "economic_buyer",
     "id": "c_653e05dc51de",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-06",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_f9b3587c400a",
+    "provenance": {
+      "source_url": "https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-25",
+      "fact_id": "c_f9b3587c400a",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "google | battlecard | distribution-moat",
@@ -2131,5 +2130,51 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "subject_key": "perplexity | list-price | pro-tier-computer-access",
+    "claim": "Since November 25, 2026, every paid Perplexity Pro plan ($20/month) includes a weekly allowance of Computer agent usage. Before this, Pro subscribers received no included Computer usage or credits. The allowance runs tasks at Light effort only, has no published task count, resets seven days after the first Computer task and does not roll over. Higher effort settings need account credits and use the allowance faster. Promotional Pro accounts, Max and Enterprise keep their existing credit benefits.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity now includes weekly Computer usage in every paid Pro plan.",
+    "as_of": "2026-11-25",
+    "confidence": "high",
+    "id": "c_f9b3587c400a",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_f9b3587c400a",
+    "subject_key": "perplexity | list-price | pro-tier-computer-access",
+    "claim": "Perplexity Pro is $20/month, and since November 25, 2026 every paid Pro plan includes a weekly allowance of Computer agent usage, where Pro previously included none. The allowance runs Light effort tasks only, has no published task count, resets seven days after the first Computer task and does not roll over. Higher effort needs account credits.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 6,
+    "as_of": "2026-11-25",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_f9b3587c400a",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-25",
+      "fact_id": "c_f9b3587c400a",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   }
 ]

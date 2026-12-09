@@ -29,25 +29,25 @@
   },
   {
     "subject_key": "openai | demand-momentum | current",
-    "claim": "**But OpenAI's footing is slipping, and that opens the 'safe default' wedge.**\n\nChatGPT's assistant market share fell to 46.4% by the end of May, below 50% for the first time, and OpenAI has now retired two agent-building products in about three months: the Assistants API on August 26 and Agent Builder on November 30.\n\n**Soundbite:** \"OpenAI is the popular choice, but it has retired two agent-building products in three months, and what you build on Mistral runs on infrastructure you control.\"\n\n**So what:** Challenge the 'nobody gets fired for buying OpenAI' reflex with the share trend plus the two retired agent products, then offer to rebuild their agents on Mistral.",
+    "claim": "**But OpenAI's footing is slipping, and that opens the 'safe default' wedge.**\n\nChatGPT's assistant market share fell to 46.4% by the end of May, OpenAI has retired two agent-building products in about three months (the Assistants API on August 26 and Agent Builder on November 30), and the Wall Street Journal reports its annualized revenue sat near $50 billion at the end of November, flat for two months and close to 20% under its own target.\n\n**Soundbite:** \"OpenAI is the popular choice, but its revenue has stopped growing, it has retired two agent-building products in three months, and what you build on Mistral runs on infrastructure you control.\"\n\n**So what:** Challenge the 'nobody gets fired for buying OpenAI' reflex with the share trend, the flat revenue and the two retired agent products, then offer to rebuild their agents on Mistral.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "as_of": "2026-06-03",
+    "as_of": "2026-12-03",
     "confidence": "high",
     "id": "c_188edda0475c",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-11-03",
-    "derived_from": "c_61b72310f2c6",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_ecdff914ebfa",
     "provenance": {
-      "source_url": "https://developers.openai.com/api/docs/deprecations.md",
-      "source_tier": "primary",
-      "as_of": "2026-06-03",
-      "fact_id": "c_61b72310f2c6",
-      "stamped_on": "2026-11-03",
-      "source_class": "company_statement"
+      "source_url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-03",
+      "fact_id": "c_ecdff914ebfa",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
     }
   },
   {
@@ -189,26 +189,26 @@
   },
   {
     "subject_key": "mistral | flagship-product | developer-agents",
-    "claim": "Mistral's developer and agent stack centers on Devstral 2 (123B) and Devstral Small 2 (24B) open-weight coding models, Codestral for completion, the Mistral Code IDE assistant, and the Vibe agent platform. Devstral 2 reports 72.2% on SWE-bench Verified.",
-    "claim_type": "fact",
+    "claim": "Mistral's developer and agent stack centers on Devstral 2 (123B) and Devstral Small 2 (24B) open-weight coding models, Codestral for completion, the Mistral Code IDE assistant and the Vibe agent platform. Devstral 2 reports 72.2% on SWE-bench Verified. Studio, Mistral's enterprise agent platform, runs in customers' own infrastructure at ABANCA, BNP Paribas and CMA CGM; on November 5 it added Managed Agents and Apps (public preview) and Workflows (GA), launched on Mistral Cloud with private-cloud and on-prem versions promised for end of November.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 5,
-    "source_url": "https://mistral.ai/news/devstral-2-vibe-cli/",
-    "source_tier": "primary",
-    "evidence_excerpt": "Devstral 2: SOTA open model for code agents with a fraction of the parameters of its competitors and achieving 72.2% on SWE-bench Verified.",
-    "as_of": "2025-12-09",
+    "as_of": "2026-11-05",
     "confidence": "high",
     "id": "c_4409000c448e",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-17",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_9e3f8c5e7088",
+    "provenance": {
+      "source_url": "https://alphasignal.ai/news/mistral-rebuilds-studio-into-a-full-enterprise-ai-agent-platform",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-05",
+      "fact_id": "c_9e3f8c5e7088",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "openai | valuation | current",
@@ -769,27 +769,27 @@
   },
   {
     "subject_key": "openai | battlecard-enterprise-scale | where-they-win",
-    "claim": "**They have scale and enterprise trust we are still building.**\n\nEnterprise is already more than 40% of OpenAI's business, with a vast installed base and the deepest tooling ecosystem in the market. A risk-averse executive buying on brand and breadth feels safe with OpenAI.\n\n**Soundbite:** *\"They're the safe brand. We're the one you actually own and control. For your most sensitive workloads, which matters more?\"*",
-    "claim_type": "fact",
+    "claim": "**They have scale and enterprise trust we are still building.**\n\nEnterprise is already more than 40% of OpenAI's business, with a vast installed base and the deepest tooling ecosystem in the market. Its reach is also widening: GPT-6 Astra, GPT-6.1 Sol and GPT-6 Luna are coming to Google Cloud's Model Garden, paid from existing Google Cloud commitments (launched in private preview October 21, general availability planned), while Microsoft remains its primary cloud partner. A risk-averse executive buying on brand and breadth feels safe with OpenAI.\n\n**Soundbite:** *\"They're the safe brand. We're the one you actually own and control. For your most sensitive workloads, which matters more?\"*",
+    "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 1,
-    "source_url": "https://www.cnbc.com/2026/02/05/open-ai-frontier-enterprise-customers.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "enterprise customers account for roughly 40% of OpenAI's business",
-    "as_of": "2026-02-05",
+    "as_of": "2026-10-21",
     "confidence": "high",
     "persona": "exec_top_down",
     "id": "c_6f04e082a2f7",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-17",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_1d6d7ad4a24a",
+    "provenance": {
+      "source_url": "https://openai.com/index/openai-models-google-cloud/",
+      "source_tier": "primary",
+      "as_of": "2026-10-21",
+      "fact_id": "c_1d6d7ad4a24a",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "mistral | sentiment-sovereignty-praise | current",
@@ -992,15 +992,15 @@
   },
   {
     "subject_key": "mistral | flagship-product | vibe-agent",
-    "claim": "On May 28, 2026 Mistral rebranded Le Chat as Vibe, a single agent and one licence spanning work and code, with every conversation, setting, and plan carried over. Work Mode runs long-running multi-step tasks across connectors (Google Workspace, Outlook, SharePoint, Slack, GitHub) after a plan sign-off. Code Mode launches remote coding agents in isolated sandboxes that build features, fix bugs, refactor code, and ship reviewable pull requests, with sessions that run in parallel and persist while the machine is off. Mistral also shipped a new VS Code extension whose coding agent works across the whole project, plus CLI updates including a /teleport command. Slack triggering for Code Mode is stated as coming in June. Plans carry over: Free, Pro at $14.99/month, Team at $24.99/user/month, and Enterprise.",
+    "claim": "On December 5, 2026 Mistral rebuilt Vibe as a coding agent aimed at large codebases, which it calls 'chonky' codebases. It is available as a standalone desktop app for Windows and Mac, with Linux listed as coming soon, plus a terminal harness. Previous Le Chat conversations, settings and plans carry over. Artificial Analysis scores Vibe on Mistral Large 4 (High) at 41 on its Coding Agent Index, exactly the median of agents it evaluated, at about 49 minutes and $1.34 in API cost per task.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 1,
-    "source_url": "https://mistral.ai/news/vibe-agent/",
-    "source_tier": "primary",
-    "evidence_excerpt": "Vibe is now one agent for long-running, multi-step work.",
-    "as_of": "2026-05-28",
+    "order": 2,
+    "source_url": "https://technewsreel.com/software-and-development/mistral-ai-rebrands-le-chat-as-vibe-to-target-complex-coding-workflows",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "pivoting the tool from a general-purpose chatbot into a specialized AI agent for work and coding.",
+    "as_of": "2026-12-05",
     "confidence": "high",
     "id": "c_e6d04a91ca10",
     "verified": true,
@@ -1008,20 +1008,10 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-19",
+      "fetched_at": "2026-12-09",
       "detail": null
     },
-    "corroboration": [
-      {
-        "source_url": "https://the-decoder.com/mistral-rebrands-lechat-as-vibe-betting-its-chatbots-future-is-as-a-full-blown-work-agent/",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "updated_on": "2026-06-19",
-    "source_class": "company_statement"
+    "source_class": "unknown"
   },
   {
     "id": "c_cc3a85867bab",
@@ -1585,15 +1575,15 @@
   },
   {
     "subject_key": "openai | revenue-run-rate",
-    "claim": "**OpenAI's revenue run rate jumped to about $68 billion, well above the $40 billion we were tracking.** OpenAI's annualized revenue run rate reached roughly $68 billion by late September 2026, up more than 70% since July, with enterprise sales more than doubling over the same stretch. CFO Sarah Friar confirmed the 70% quarterly growth and the enterprise doubling on the record at DevDay on September 29, 2026 (reported by CNBC, sourced to Axios).",
+    "claim": "OpenAI's revenue stopped growing this fall. The Wall Street Journal reported on December 3, 2026 that OpenAI ended November at about $50 billion in annualized revenue. That is roughly where it stood two months earlier and close to 20% below its own fourth-quarter target. The Journal's sources blamed the weak debut of GPT-6.2, released November 17. This replaces the roughly $68 billion figure the card tracked earlier. OpenAI says its enterprise run rate doubled in the third quarter.",
     "claim_type": "fact",
     "section": "snapshot",
     "zone": null,
-    "order": 15,
-    "source_url": "https://www.cnbc.com/2026/09/29/openai-devday-2026-live-updates.html",
+    "order": 1,
+    "source_url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "That increase would put OpenAI's annual revenue run rate at around $68 billion.",
-    "as_of": "2026-09-29",
+    "evidence_excerpt": "OpenAI had reached about $50 billion in annualized revenue by the end of November, sources tell the Wall Street Journal.",
+    "as_of": "2026-12-03",
     "confidence": "high",
     "id": "c_ecdff914ebfa",
     "verified": true,
@@ -1601,12 +1591,12 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-10-02",
+      "fetched_at": "2026-12-09",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://techstrong.ai/articles/openais-revenue-run-rate-nears-70-billion-on-enterprise-growth-report/",
+        "source_url": "https://qz.com/openai-annualized-revenue-50-billion-below-target-120426",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -2134,15 +2124,15 @@
   },
   {
     "subject_key": "openai | product-launch | dots-agents-2026",
-    "claim": "OpenAI launched Dots at DevDay on September 29, 2026, always-on agents powered by GPT-6 Astra that each get their own cloud computer and browser, connect to more than 4,000 apps through plugins and pursue user goals around the clock. They roll out in ChatGPT to Pro and Business Premium users in eligible markets, but Pro users in the European Economic Area, Switzerland and the UK cannot get them for now. The first dot is included at no extra cost, and OpenAI is previewing specialist Dots for enterprise roles, working with Microsoft to bring them to Agent 365.",
+    "claim": "OpenAI made Dots, its always-on agents, generally available to eligible ChatGPT Enterprise, Edu and Healthcare workspaces on November 4, 2026, and they switched on by default on November 18 unless an admin opted out. New dots support EU and US inference residency and Enterprise Key Management, and are HIPAA-eligible in covered workspaces. They still run in OpenAI's cloud.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 2,
-    "source_url": "https://thenextweb.com/news/openai-dots-always-on-ai-agents-cloud-computers-devday",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "OpenAI has launched dots, AI agents that run all the time on their own cloud computers and work on a user’s behalf.",
-    "as_of": "2026-09-29",
+    "source_url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes",
+    "source_tier": "primary",
+    "evidence_excerpt": "New dots support data residency and Enterprise Key Management, with inference residency in the EU and US.",
+    "as_of": "2026-11-04",
     "confidence": "high",
     "id": "c_963cae2aa0b9",
     "verified": true,
@@ -2150,19 +2140,10 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-09-30",
+      "fetched_at": "2026-12-09",
       "detail": null
     },
-    "corroboration": [
-      {
-        "source_url": "https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "source_class": "news"
+    "source_class": "company_statement"
   },
   {
     "id": "c_87f1a0361b7f",
@@ -2394,24 +2375,24 @@
   {
     "id": "c_f20aa0fcf758",
     "subject_key": "mistral | battlecard-agent-builder-rebuild | where-we-win",
-    "claim": "**Anything built in OpenAI's Agent Builder has to be rebuilt this month.**\n\nOpenAI shuts down Agent Builder on November 30, along with its Evals dashboard and API and its reusable prompt objects. Existing evals went read-only on October 31. OpenAI points customers to its Agents SDK or ChatGPT Workspace Agents, so every Agent Builder customer is rebuilding either way. That rebuild can land on Mistral instead, where our Apache 2.0 models run on infrastructure you control.\n\n**Soundbite:** \"You have to rebuild those agents by November 30 whichever vendor you pick, so rebuild them on models you can run on your own hardware.\"",
+    "claim": "**OpenAI's November 30 Agent Builder shutdown means every customer is rebuilding.**\n\nOpenAI scheduled Agent Builder to shut down November 30, along with its Evals dashboard and API and its reusable prompt objects, and points customers to its Agents SDK or ChatGPT Workspace Agents. Mistral Studio gives that rebuild a destination: agents with approval hooks, tracing and evaluations against your own data, with Workflows generally available. The Studio platform runs in customers' own infrastructure (BNP Paribas, ABANCA, CMA CGM). The November 5 agent releases launched on Mistral Cloud, with private-cloud and on-prem versions promised for the end of November.\n\n**Soundbite:** \"Whichever vendor you pick you are rebuilding those agents, so rebuild them on a platform you can run in your own cloud or on your own hardware.\"\n\n**So what:** Offer to scope the rebuild on Studio.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 6,
-    "as_of": "2026-06-03",
-    "updated_on": "2026-11-03",
+    "as_of": "2026-11-05",
+    "updated_on": "2026-12-09",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_61b72310f2c6",
+    "derived_from": "c_9e3f8c5e7088",
     "persona": "eng_led",
     "provenance": {
-      "source_url": "https://developers.openai.com/api/docs/deprecations.md",
-      "source_tier": "primary",
-      "as_of": "2026-06-03",
-      "fact_id": "c_61b72310f2c6",
-      "stamped_on": "2026-11-03",
-      "source_class": "company_statement"
+      "source_url": "https://alphasignal.ai/news/mistral-rebuilds-studio-into-a-full-enterprise-ai-agent-platform",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-05",
+      "fact_id": "c_9e3f8c5e7088",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
     }
   },
   {
@@ -2596,6 +2577,139 @@
       "source_tier": "primary",
       "as_of": "2026-11-26",
       "fact_id": "c_e0f6e76dbb20",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "openai | partnership | google-cloud-2026",
+    "claim": "On October 21, 2026 OpenAI and Google Cloud announced that GPT-6 Astra, GPT-6.1 Sol and GPT-6 Luna are coming to Google Cloud's Model Garden, bought through Google Cloud Marketplace and paid for out of existing Google Cloud spend commitments. Developers can also point Codex at Google Cloud for inference. The models launched in private preview for select enterprise customers, and OpenAI says general availability is planned in the coming weeks. Microsoft remains OpenAI's primary cloud partner.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://openai.com/index/openai-models-google-cloud/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Enterprises with Google Cloud spend commitments will be able to draw down their GCP commitments for these purchases.",
+    "as_of": "2026-10-21",
+    "confidence": "high",
+    "id": "c_1d6d7ad4a24a",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://cloud.google.com/blog/products/ai-machine-learning/google-cloud-brings-openai-models-to-customers",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "mistral | product-launch | studio-managed-agents-2026",
+    "claim": "On November 5, 2026 Mistral expanded Studio with Managed Agents and Apps in public preview, and Workflows generally available. Agents get skills, code sandboxes, subagents and approval hooks. Runs emit OpenTelemetry traces, and evaluations compare prompt, model and tool changes against customer datasets. Customers can run the models and the Studio platform in their own cloud account, VPC or on-premises. Mistral cites ABANCA, BNP Paribas and CMA CGM as production customers running Studio in their own infrastructure. Launch-day availability was Mistral Cloud only, with private-cloud and on-premises versions of these releases promised for the end of November.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://alphasignal.ai/news/mistral-rebuilds-studio-into-a-full-enterprise-ai-agent-platform",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Available on Mistral Cloud today, private cloud and on-prem at end of November.",
+    "as_of": "2026-11-05",
+    "confidence": "high",
+    "id": "c_9e3f8c5e7088",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.ai-primer.com/engineer/stories/mistral-studio-managed-agents",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "mistral | acquisition | skiplabs-2026",
+    "claim": "Mistral acquired SkipLabs, a Paris and London startup building technology to make AI-generated code faster, more reliable and more secure, announced November 5, 2026. It is Mistral's fifth acquisition of the year, after Koyeb, Emmi AI, Pimento and New Material. Founder Julien Verlaguet, a former Meta engineer, and his team join Chief Scientist Guillaume Lample's team.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.maddyness.com/uk/2026/11/05/mistral-completes-its-fifth-acquisition-since-the-start-of-the-year/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "the acquisition of SkipLabs, a French startup specialising in AI-powered code generation tools.",
+    "as_of": "2026-11-05",
+    "confidence": "high",
+    "id": "c_da99bf9fa3db",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_b2015993954b",
+    "subject_key": "openai | objection-google-cloud-commit | current",
+    "claim": "**\"We already buy through Google Cloud. Can't we just add OpenAI there?\"**\n\nYou can, or soon will: OpenAI models are coming to Google Cloud's Model Garden, payable from existing Google Cloud spend commitments. They launched in private preview on October 21, with general availability planned. Google is a US provider, so the US Cloud Act lets American authorities compel data regardless of where it is stored. The European Commission's June proposal would bar US firms from the highest sovereignty tier on that basis, though it is not yet enacted. Mistral is under French jurisdiction with on-prem deployment, and ABN AMRO signed with us explicitly to cut its dependence on non-European providers.\n\n**So what:** Ask which workloads must stay out of US jurisdiction, and offer to run those on Mistral in their own environment while the rest can sit wherever they like.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 6,
+    "as_of": "2026-10-21",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_1d6d7ad4a24a",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://openai.com/index/openai-models-google-cloud/",
+      "source_tier": "primary",
+      "as_of": "2026-10-21",
+      "fact_id": "c_1d6d7ad4a24a",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_215482d6fbed",
+    "subject_key": "openai | objection-dots-eu-residency | current",
+    "claim": "**\"OpenAI's Dots now support EU residency and our own encryption keys. Doesn't that cover our compliance needs?\"**\n\nThat is a real upgrade: new dots support EU and US inference residency and Enterprise Key Management, and are HIPAA-eligible in covered workspaces. They still run in OpenAI's cloud, and OpenAI is a US provider, so the US Cloud Act lets American authorities compel data regardless of where it is stored. Dots also switched on by default on November 18 unless an admin opted out. Mistral runs its models and the Studio platform in your own cloud account, VPC or on-premises, under French jurisdiction, and Mistral cites BNP Paribas and ABANCA running Studio in their own infrastructure.\n\n**So what:** Concede the residency and key controls, then ask where the agent runs and who can be compelled to hand over its data. Offer to scope Mistral in their own environment.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 7,
+    "as_of": "2026-11-04",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_963cae2aa0b9",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes",
+      "source_tier": "primary",
+      "as_of": "2026-11-04",
+      "fact_id": "c_963cae2aa0b9",
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }

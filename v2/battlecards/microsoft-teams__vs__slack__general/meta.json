@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T12:08:35",
+  "last_checked": "2026-12-09T19:40:46",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -34,7 +34,11 @@
     "f_789445f29833",
     "f_33462f54ec2c",
     "f_7f380ab336ef",
-    "f_dc6f32d87248"
+    "f_dc6f32d87248",
+    "f_6f27d50ccaea",
+    "f_e61cbf9db7c7",
+    "f_e455039bcb0b",
+    "f_67541c6cf52e"
   ],
   "monitored": true,
   "watch": {
@@ -56,5 +60,31 @@
     "f_9fc5521d0bc4",
     "f_bb9c22a10602",
     "f_db91c33dbae4"
-  ]
+  ],
+  "search_mode": "extended",
+  "play_rank": {
+    "order": [
+      "microsoft-teams | copilot-adoption | current",
+      "microsoft-teams | differentiator | all-in-one-video"
+    ],
+    "warning": null,
+    "lead": "microsoft-teams | copilot-adoption | current",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "ranked_on": "2026-12-09",
+    "basis": "7c496adc65a4c1c1",
+    "seen": {
+      "microsoft-teams | copilot-adoption | current": "522a3d91a8",
+      "microsoft-teams vs slack | ai-agents | contested": "1d211c9c1b",
+      "slack | differentiator | slack-connect": "97aa660439",
+      "microsoft-teams | differentiator | all-in-one-video": "c143b69fee",
+      "slack | differentiator | app-ecosystem": "42a3d219e3"
+    },
+    "reasons": {
+      "microsoft-teams | copilot-adoption | current": "Microsoft 365 Copilot had 20 million paid enterprise seats by April 2026, a hard adoption number that speaks to the biggest choice on the table: which AI platform the company commits to.",
+      "microsoft-teams | differentiator | all-in-one-video": "As of April 27, 2026, Teams includes 300-person meetings, webinars up to 1,000, calling and compliance in the Microsoft 365 license, while Slack huddles top out at 50, so the economic buyer avoids paying for a second tool."
+    },
+    "rationale": "This is the card's first ranking. Only two plays are winning plays, so the first screen has two of them, not three. The Copilot play leads because its 20-million-seat figure is the strongest number on the card and it bears on the AI platform choice, which is bigger than saving on licences. The contested AI-agents play is not named as the warning: the Claude deal it rests on dates from August 26, three months ago rather than this week, and the play already gives the rep an answer.",
+    "judged_by": "claude-opus-5-5"
+  }
 }
