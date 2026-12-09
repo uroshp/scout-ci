@@ -23,7 +23,7 @@ from datetime import datetime, timedelta, timezone
 
 import contextvars
 
-from scout import config, display, store
+from scout import config, display, plays, store
 from scout.sources import classify as _classify
 from scout.schema import PERSONAS as _PERSONAS
 
@@ -31,6 +31,34 @@ from scout.schema import PERSONAS as _PERSONAS
 # objections render first and the rest dim; None = the default order. A context variable so the
 # choice is scoped to one request and never leaks between concurrent renders.
 _PERSONA = contextvars.ContextVar("scout_persona", default=None)
+# the card's play ranking (2026-12-09, scout/plays.py): set per render from meta["play_rank"]. With
+# one, the top plays are the judge's three strongest and the strongest leads the briefing; None (a
+# self-serve card, a card not ranked yet) keeps the stored order and the executive-summary lead.
+_RANK = contextvars.ContextVar("scout_rank", default=None)
+
+
+def _rank_of(meta: dict | None) -> dict | None:
+    """The stored ranking for a render, never raising (the page must render without one)."""
+    try:
+        return plays.current(meta)
+    except Exception:
+        return None
+
+
+def _rank_for(slug: str) -> dict | None:
+    """The card's ranking by slug; a card that cannot be read has none (the render decides the rest)."""
+    try:
+        return _rank_of(store.load_meta(slug))
+    except Exception:
+        return None
+
+
+def _plays_label(n: int, after_lead: bool) -> str:
+    """The subhead over the plays list. When the strongest play already leads the briefing, the list
+    holds the plays after it and says so."""
+    if after_lead:
+        return "Play 2" if n == 1 else "Plays 2 and 3" if n == 2 else f"Plays 2 to {n + 1}"
+    return "Top play" if n == 1 else f"Top {n} plays"
 
 
 def persona_or_none(value) -> str | None:
@@ -79,8 +107,13 @@ def _split_for_audience(cs: list) -> tuple[list, list]:
 def _top_wins(claims: list, n: int = 3) -> list:
     """The plays the briefing leads with: with an audience, that buyer's own first, then untagged
     ones, then other buyers' only to fill."""
-    wins_all = sorted([c for c in claims if c.get("section") == "battlecard"
-                       and c.get("zone") == "where_we_win"], key=_pkey)
+    rank = _RANK.get()
+    if rank:
+        # ranked: the judge's order, strongest first (the audience filter below still applies)
+        wins_all = plays.ranked_wins(claims, rank)
+    else:
+        wins_all = sorted([c for c in claims if c.get("section") == "battlecard"
+                           and c.get("zone") == "where_we_win"], key=_pkey)
     p = _PERSONA.get()
     if not p:
         return wins_all[:n]
@@ -575,8 +608,8 @@ _OBAR = contextvars.ContextVar("scout_obar", default="")
 
 
 def _rail(status: dict, present: list, plays_n: int = 3, nav_ids: set | None = None,
-          sources: tuple | None = None) -> str:
-    plays_lbl = "Top play" if plays_n == 1 else f"Top {plays_n} plays"
+          sources: tuple | None = None, plays_lbl: str | None = None) -> str:
+    plays_lbl = plays_lbl or ("Top play" if plays_n == 1 else f"Top {plays_n} plays")
     toc = ['<div class="grp brief first">Contents</div>',
            '<a href="#brief">Today\'s angle</a>',
            f'<a href="#brief2">{plays_lbl}</a>',
@@ -778,21 +811,51 @@ def _briefing(claims: list, label: str = "Your Daily Briefing",
             + (_callout("sw", "Move", p["so_what"]) if p["so_what"] else "")
             + _vsrc(angle, _fmt_asof(angle.get("as_of"))) + "</div>")
 
+    # THE RANKED FIRST SCREEN (2026-12-09): with a ranking, the strongest play leads the briefing (or
+    # the warning the judge named), in place of the executive-summary lead. A buyer's own written
+    # lead still wins in audience mode. Any trouble here falls back to the lead above.
+    rank, lead_kind, since = _RANK.get(), None, None
+    if rank and not own:
+        try:
+            lead_c, lead_kind = plays.lead(claims, rank)
+            if lead_c is not None:
+                p = _parse_claim(lead_c)
+                why = "".join(f"<p>{_inline(b)}</p>" for b in p["body"])
+                tagtxt = "HEADS UP" if lead_kind == "warning" else "PLAY 01 · STRONGEST TODAY"
+                angle_html = (
+                    '<div class="bsub">Today\'s angle</div><div class="angle">'
+                    + f'<div class="num">{tagtxt}</div>'
+                    + (f'<p class="ah"><strong>{_inline(p["title"])}</strong></p>' if p["title"] else "")
+                    + why
+                    + (_callout("sb", "Say", p["soundbite"]) if p["soundbite"] else "")
+                    + (_callout("sw", "Move", p["so_what"]) if p["so_what"] else "")
+                    + _vsrc(lead_c, _fmt_asof(lead_c.get("as_of"))) + "</div>")
+                angle, since = lead_c, rank.get("lead_since")
+            else:
+                lead_kind = None
+        except Exception:
+            lead_kind = None
+
     wins = _top_wins(claims)
-    plays = []
-    for i, c in enumerate(wins, 1):
+    first = 1
+    if lead_kind == "play" and angle is not None:
+        # the strongest play already leads: the list holds the plays after it, numbered on
+        wins = [c for c in _top_wins(claims, n=4) if c.get("id") != angle.get("id")][:2]
+        first = 2
+    plays_out = []
+    for i, c in enumerate(wins, first):
         p = _parse_claim(c)
         badge = _badge(c, "Best for")
         top = (f'<div class="ptop"><span class="num">PLAY {i:02d}</span>{badge}</div>'
                if badge else f'<div class="num">PLAY {i:02d}</div>')
         why = "".join(f"<p>{_inline(b)}</p>" for b in p["body"])
         sb = _callout("sb", "Soundbite", p["soundbite"]) if p["soundbite"] else ""
-        plays.append(f'<div class="play">{top}<h4>{_inline(p["title"])}</h4>{why}{sb}'
-                     f'{_vsrc(c)}</div>')
-    plays_lbl = "Top play" if len(plays) == 1 else f"Top {len(plays)} plays"
+        plays_out.append(f'<div class="play">{top}<h4>{_inline(p["title"])}</h4>{why}{sb}'
+                         f'{_vsrc(c)}</div>')
+    plays_lbl = _plays_label(len(plays_out), first == 2)
     plays_html = (f'<div class="bsub two" id="brief2">{plays_lbl}</div>'
-                  f'<div class="playbox">{"".join(plays)}</div>') if plays else ""
-    if aud and not plays:
+                  f'<div class="playbox">{"".join(plays_out)}</div>') if plays_out else ""
+    if aud and not plays_out:
         plays_html = ('<div class="bsub two" id="brief2">Top plays</div>'
                       f'<p class="aud-none">No plays written for the {_html.escape(_PERSONA_LABELS.get(aud, aud).lower())} yet. '
                       'The full brief below is unchanged.</p>')
@@ -815,6 +878,9 @@ def _briefing(claims: list, label: str = "Your Daily Briefing",
     # the deal-impact bar (see propagate._lead_election), so it can legitimately be days old.
     asof = _fmt_asof(angle.get("as_of")) if angle else ""     # _fmt_asof already yields "as of <date>"
     full_tag = f"{tag} · lead {asof}" if asof else tag
+    if since and lead_kind:                                    # a ranked lead says when it took the lead
+        took = _fmt_asof(since).replace("as of ", "")
+        full_tag = f"{tag} · leads since {took}" if took else full_tag
     # Audience mode (2026-10-02 night): the box says what it is filtered for, carries the buyer's
     # colour, and offers one way out.
     cls = f" p-{aud}" if aud else ""
@@ -2016,9 +2082,11 @@ def content_html(slug: str, persona: str | None = None) -> str:
     freshness, plus the left rail. CSS + masthead + title are injected separately.
     `persona` (2026-09-28): the reader's chosen buyer persona; its plays and objections lead."""
     token = _PERSONA.set(persona_or_none(persona))
+    rtoken = _RANK.set(_rank_for(slug))
     try:
         return _content_html(slug)
     finally:
+        _RANK.reset(rtoken)
         _PERSONA.reset(token)
 
 
@@ -2042,7 +2110,8 @@ def _content_html(slug: str) -> str:
                    and c.get("zone") == "where_we_win"][:3])
     nav_ids = set(re.findall(r'id="(u-[a-z0-9-]+)"', secs))   # anchors that actually render
     _OBAR.set("")
-    rail = _rail(status, present, plays_n, nav_ids, sources=(slug, _classify.class_counts(claims)))
+    rail = _rail(status, present, plays_n, nav_ids, sources=(slug, _classify.class_counts(claims)),
+                 plays_lbl="Top plays" if _RANK.get() else None)
     obar = (f'<div class="sc-obar">{_OBAR.get()}</div>'
             "<script>(function(){var b=document.querySelector('.sc-obar');if(!b)return;"
             "b.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
@@ -2100,10 +2169,19 @@ def call_sheet_html(slug: str, persona: str | None = None) -> str:
     opens this in a fresh window and prints it — so it never touches Streamlit's layout and can't
     be clipped by the scroll container. `persona` puts that buyer's plays and objections first."""
     token = _PERSONA.set(persona_or_none(persona))
+    rtoken = _RANK.set(_rank_for(slug))
     try:
         return call_sheet_from_claims(store.load_claims(slug), store.load_meta(slug))
     finally:
+        _RANK.reset(rtoken)
         _PERSONA.reset(token)
+
+
+def _lead_for_sheet(claims: list) -> tuple:
+    """(lead claim, kind) from the render's ranking, or (None, None) when the card has none."""
+    from scout import plays as _plays      # the function below keeps a local list named `plays`
+    rank = _RANK.get()
+    return _plays.lead(claims, rank) if rank else (None, None)
 
 
 def call_sheet_from_claims(claims: list, meta: dict | None) -> str:
@@ -2128,15 +2206,27 @@ def call_sheet_from_claims(claims: list, meta: dict | None) -> str:
         angle_html = (f'<div class="lbl">Today\'s angle</div>'
                       f'<div class="angle"><p>{_inline(text)}</p>{sw}</div>')
 
-    wins = _top_wins(claims)
+    wins, first = _top_wins(claims), 1
+    try:                                    # ranked: the same lead as the page, the plays after it
+        lead_c, lead_kind = _lead_for_sheet(claims)
+        if lead_c is not None:
+            p = _parse_claim(lead_c)
+            text = " ".join(([p["title"]] if p["title"] else []) + p["body"])
+            say = f'<p><span class="k">Say:</span> {_inline(p["soundbite"])}</p>' if p["soundbite"] else ""
+            angle_html = (f'<div class="lbl">Today\'s angle</div>'
+                          f'<div class="angle"><p>{_inline(text)}</p>{say}</div>')
+            if lead_kind == "play":
+                wins, first = [c for c in _top_wins(claims, n=4) if c.get("id") != lead_c.get("id")][:2], 2
+    except Exception:
+        wins, first = _top_wins(claims), 1
     plays = []
-    for i, c in enumerate(wins, 1):
+    for i, c in enumerate(wins, first):
         p = _parse_claim(c)
         why = f'<div class="why">{_inline(" ".join(p["body"]))}</div>' if p["body"] else ""
         sb = f'<div class="sb">{_inline(p["soundbite"])}</div>' if p["soundbite"] else ""
         plays.append(f'<div class="play"><div class="num">PLAY {i:02d}</div>'
                      f'<div class="h">{_inline(p["title"])}</div>{why}{sb}</div>')
-    plays_lbl = "Top play" if len(plays) == 1 else f"Top {len(plays)} plays"
+    plays_lbl = _plays_label(len(plays), first == 2)
     plays_html = (f'<div class="lbl">{plays_lbl}</div>' + "".join(plays)) if plays else ""
 
     objs = sorted([c for c in claims if c.get("section") == "objection_handling"], key=_pkey)

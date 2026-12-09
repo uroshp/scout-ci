@@ -29,7 +29,7 @@ from datetime import datetime, timedelta
 
 from claude_agent_sdk import ClaudeAgentOptions
 
-from scout import config, selfserve, shadow, store, strengths
+from scout import config, plays, selfserve, shadow, store, strengths
 from scout.fetch_tool import FETCH_SERVER, FETCH_TOOL_NAME, reset_log
 from scout import sources_tool
 from scout.generate import _drive, _extract_json, _build_retry_payload, _run_retry
@@ -1466,6 +1466,89 @@ def _catchup_feed_alerts(pairs: list[dict], confirmed: list, applied: list, when
     return out
 
 
+# --- The play ranking (2026-12-09) -------------------------------------------
+def _play_digest(c: dict, changed: set) -> dict:
+    return {"subject_key": c.get("subject_key"), "zone": c.get("zone"), "persona": c.get("persona"),
+            "as_of": c.get("as_of"), "updated_on": c.get("updated_on"),
+            "changed_since_last_ranking": str(c.get("subject_key") or "") in changed, "play": c.get("claim")}
+
+
+async def _run_play_rank(meta: dict, claims: list, prior: dict | None, today: str, system: str) -> dict:
+    """One tools-off judge call: the card's plays in, the three strongest and an optional warning out.
+    The criteria are the private pack's; this request carries only the card's own plays and the first
+    screen as it stands."""
+    comp, me = meta.get("competitor"), meta.get("my_company")
+    changed = set(plays.changed_keys(claims, prior))
+    lead_c, lead_kind = plays.lead(claims, prior)
+    now = ({"lead": lead_c.get("subject_key") if lead_c else None, "lead_kind": lead_kind,
+            "lead_since": (prior or {}).get("lead_since"),
+            "top": [c.get("subject_key") for c in plays.ranked_wins(claims, prior)[:plays.TOP_N]]}
+           if prior else "none yet: this is the card's first ranking")
+    user = (f"Competitor: {comp}" + (f"   We are: {me}" if me else "") + f"\nTODAY: {today}\n\n"
+            "THE FIRST SCREEN NOW:\n" + json.dumps(now, ensure_ascii=False, indent=1)
+            + "\n\nTHE CARD'S PLAYS (zone where_we_win = a candidate for the top three; where_they_win and "
+              "contested = a candidate for the warning):\n"
+            + json.dumps([_play_digest(c, changed) for c in plays.pool(claims)], ensure_ascii=False, indent=1))
+    options = ClaudeAgentOptions(
+        model=config.PLAY_RANK_MODEL,
+        system_prompt=system,
+        mcp_servers={},
+        allowed_tools=[],                                 # TOOLS-OFF: rank only what is on the card
+        disallowed_tools=["WebSearch", *config.MODEL_DISALLOWED_TOOLS],
+        permission_mode="bypassPermissions",
+        max_turns=config.JUDGE_MAX_TURNS,
+        max_budget_usd=config.JUDGE_MAX_BUDGET_USD,
+    )
+    return await _drive(user, options, "play_rank")
+
+
+def _rank_step(slug: str, steps: list, result: dict) -> None:
+    """THE PLAY RANKING step: after a written check, when the card's plays changed (or it has no
+    ranking, or the ranking is old), the judge orders them and the first screen follows: the three
+    strongest are the top plays and the strongest leads. Reads the card as this run left it and
+    writes meta.json alone. Never raises: on any failure the first screen keeps its current order
+    and the step row says why."""
+    if not config.PLAY_RANK:
+        return
+    cost = None
+    try:
+        meta = store.load_meta(slug) or {}
+        claims = store.load_claims(slug)
+        today = str(result.get("last_checked") or datetime.now().isoformat())[:10]
+        why = plays.due(meta, claims, today, config.PLAY_RANK_MAX_AGE_DAYS)
+        if not why:
+            _step(steps, "play_rank", "skipped", "no play changed since the last ranking" if plays.current(meta)
+                  else "no winning play on the card")
+            return
+        system = judgment.optional("monitor._PLAY_RANK_SYSTEM")
+        if not system:
+            _step(steps, "play_rank", "skipped", "the pack has no ranking block")
+            return
+        prior = plays.current(meta)
+        call = asyncio.run(_run_play_rank(meta, claims, prior, today, system))
+        cost = call.get("cost_usd") or 0.0
+        result.setdefault("cost", {})["play_rank"] = cost
+        rank, change = plays.build(_extract_json(call.get("text") or ""), claims, prior, today, config.PLAY_RANK_MODEL)
+        meta["play_rank"] = rank
+        store.save_meta(slug, meta)
+        result["play_rank"] = dict(change, lead_title=plays.title_of(claims, change["new_lead"]),
+                                   old_lead_title=plays.title_of(claims, change["old_lead"]) if change.get("old_lead") else None)
+        if change["first"]:
+            moved = "first ranking"
+        elif change["lead_changed"]:
+            moved = f"the lead changed from '{plays.title_of(claims, change['old_lead'])}'"
+        elif change["entered"]:
+            moved = f"{len(change['entered'])} play(s) entered the top three, the lead stands"
+        else:
+            moved = "the first screen stands"
+        _step(steps, "play_rank", "ran",
+              f"{why}; {moved}; the lead is {'the warning' if change['lead_kind'] == 'warning' else 'the play'} "
+              f"'{plays.title_of(claims, change['new_lead'])}'", cost)
+    except Exception as e:
+        _step(steps, "play_rank", "failed", f"{type(e).__name__}: {e}; the first screen keeps its current order",
+              getattr(e, "scout_cost_usd", None) or cost)
+
+
 def check(slug: str, write: bool = False, since_override: str | None = None, escalate: bool = True) -> dict:
     """One monitoring check. write=False measures without mutating the store (for cost runs).
     since_override forces the detection window (e.g. an old date to simulate a stale baseline).
@@ -1474,7 +1557,10 @@ def check(slug: str, write: bool = False, since_override: str | None = None, esc
     so far on the exception (`scout_steps`) so run_all can report them."""
     steps: list = []
     try:
-        return _check(slug, write, since_override, escalate, steps)
+        res = _check(slug, write, since_override, escalate, steps)
+        if write:
+            _rank_step(slug, steps, res)          # the first screen follows the card as this run left it
+        return res
     except BaseException as e:
         try:
             e.scout_steps = steps
@@ -2312,6 +2398,11 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             step_errors.append(f"the lead for the {_aud.LABELS.get(pk.get('persona'), pk.get('persona'))} was rejected "
                                f"{pk.get('n')} times and is parked until the brief's lead or that buyer's top play changes "
                                f"(the judge: {str(pk.get('reason') or '')[:200]})")
+        pr = res.get("play_rank") or {}
+        if pr and not pr.get("first") and (pr.get("lead_changed") or pr.get("entered")):
+            step_errors.append((f"the briefing now leads with '{pr.get('lead_title')}' (was '{pr.get('old_lead_title')}')"
+                                if pr.get("lead_changed") else "the lead stands")
+                               + (f"; {len(pr['entered'])} play(s) entered the top three" if pr.get("entered") else ""))
         missed = sum(int((r or {}).get("other") or 0) for r in (res.get("search") or {}).values())
         if missed:
             step_errors.append(f"{missed} search(es) did not go out in {_MODE_WORDS.get(config.SEARCH_MODE, config.SEARCH_MODE)} "

@@ -120,6 +120,13 @@ if SEARCH_MODE not in ("standard", "extended"):
 # a thorough search costs more than a quick one, so the search step's own cap gets headroom (a cap,
 # not a spend: the run ceiling still bounds the morning)
 SEARCH_EXTENDED_BUDGET_FACTOR = float(os.environ.get("SCOUT_SEARCH_EXTENDED_BUDGET_FACTOR", "2.0"))
+# THE PLAY RANKING (2026-12-09): the judge orders a card's plays by how much each moves a deal today,
+# on the morning a play is added, rewritten or retired; the three strongest are the top plays and the
+# strongest leads the briefing (scout/plays.py). Off in code, so tests and dry tools never reach a
+# model; the morning run turns it on in monitor.yml. Without the private pack's ranking block the
+# step skips itself and the first screen keeps its stored order.
+PLAY_RANK = os.environ.get("SCOUT_PLAY_RANK", "0").strip().lower() not in ("0", "", "false", "off", "no")
+PLAY_RANK_MAX_AGE_DAYS = int(os.environ.get("SCOUT_PLAY_RANK_MAX_AGE_DAYS", "14"))
 # the first thorough check of a card looks back to this date once: the days the quick searches missed
 # just before the switch (kept short so the daily caps still apply; "" = no look-back)
 SEARCH_LOOKBACK_FLOOR = os.environ.get("SCOUT_SEARCH_LOOKBACK_FLOOR", "2026-12-08").strip()
@@ -213,6 +220,8 @@ LEAD_RECENCY_DAYS = int(os.environ.get("SCOUT_LEAD_RECENCY_DAYS", "14"))
 # strict margin bar + hysteresis + a human pin/override backstop — well within Sonnet 5's range.
 # Override to ORCHESTRATOR_MODEL if the deal-impact calls start looking wrong.
 LEAD_ELECTION_MODEL = os.environ.get("SCOUT_LEAD_ELECTION_MODEL", SUBAGENT_MODEL)
+# the play ranking decides the first screen, so it runs on the judge's model (about 4 cents a card)
+PLAY_RANK_MODEL = os.environ.get("SCOUT_PLAY_RANK_MODEL", ORCHESTRATOR_MODEL)
 # my_company fact-sourcing budget (2026-07-02 cost pass): the own-side arm runs on SUBAGENT_MODEL
 # (sourcing work — search/fetch/excerpts; judgment stays with the Opus router/judge downstream and
 # grounding verification is deterministic), with its own cap instead of riding the $3 materiality one.

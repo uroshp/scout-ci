@@ -126,6 +126,14 @@ everything else.
   After any SDK bump, read one triage capture's tool inputs for a new argument before trusting the
   run: a tool can change under a pinned prompt. Ask Scout and card generation still search in the
   model's chosen mode.
+- **The first screen follows the play ranking** (v2, 2026-12-09, `scout/plays.py`). The judge ranks a
+  card's plays by how much each moves a deal today, on the morning a play is added, rewritten or
+  retired (and at least every 14 days). The ranking lives in `meta["play_rank"]`; the page reads it:
+  the three strongest are the top plays, the strongest leads the briefing, and a warning the judge
+  names can lead instead. A card with no ranking renders the stored order and the executive-summary
+  lead, as before. The step (`monitor._rank_step`) runs after a written check, writes `meta.json`
+  alone and never fails the run. Lever: repo variable `SCOUT_PLAY_RANK` (off until set to 1). The
+  older lead election still runs on the executive summary; retiring it is a separate change.
 - **Model is pinned** to `MODEL = "claude-sonnet-4-6"` in `v1/research.py` — a pinned ID, not an evergreen alias, for reproducibility. Don't swap it for an alias. (Note: `v1/test.py` independently hardcodes an older model for its smoke test.)
 - Every saved brief begins with the exact line `# Competitive Intelligence Brief` — multiple functions key off this string to trim preamble. Don't change that title phrasing without updating `_from_title`, `clean_output`, and `format_report`.
 - The Cut Log is a **user-facing feature**, not an internal note. Its `## Cut Log` header and the `**CUT — …:**` / `**REVISED — …:**` entry format are load-bearing (CUT = removed from body, REVISED = corrected but still present). Preserve that distinction in prompt edits.

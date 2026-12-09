@@ -192,15 +192,15 @@ class RunHealthAndRehearsal(unittest.TestCase):
             {"id": "A1", "rule": "focus coverage", "status": "fail", "evidence": "0 focus searches"}]}]}
         r = notify.send_run_fyi([], 0.0, dry_run=True, health=clean, lifecycle=red)
         self.assertNotEqual(r.get("reason"), "nothing to report")
-        self.assertEqual(r["subject"], "Scout this morning: lifecycle audit RED")
+        self.assertEqual(r["subject"], "Scout this morning: nothing new on any card; lifecycle audit RED")   # the fact first (2026-12-09)
         amber = dict(red, verdict="AMBER")
-        self.assertEqual(notify.render_run_fyi([], 0.0, health=clean, lifecycle=amber)[0], "Scout this morning: lifecycle audit AMBER")
+        self.assertEqual(notify.render_run_fyi([], 0.0, health=clean, lifecycle=amber)[0], "Scout this morning: nothing new on any card; lifecycle audit AMBER")
         # something that did not finish: the subject is the footer's first line, never ERROR or FAILED
         unwell = [{"slug": "a", "meta": {"my_company": "A", "competitor": "B"}, "steps": [{"step": "triage", "status": "ran"},
                    {"step": "propagation", "status": "failed", "detail": "TimeoutError"}], "notes": []}]
         r2 = notify.send_run_fyi([], 0.0, dry_run=True, health=unwell, lifecycle=green)
         self.assertNotEqual(r2.get("reason"), "nothing to report")
-        self.assertTrue(r2["subject"].startswith("Scout this morning: A vs B: propagation did not finish"), r2["subject"])
+        self.assertTrue(r2["subject"].startswith("Scout this morning: nothing new on any card; A vs B: propagation did not finish"), r2["subject"])
         for word in ("ERROR", "FAILED", "URGENT", "quiet run"):
             self.assertNotIn(word, r2["subject"])
         # both reasons at once, in one subject; a morning with material changes keeps its headline

@@ -970,7 +970,8 @@ def render_run_fyi(cards: list[dict], cost_total: float | None = None, health: l
         v0 = str((lifecycle or {}).get("verdict") or "")
         if v0 in ("RED", "AMBER"):
             why.append(f"lifecycle audit {v0}")
-        head = "; ".join(why) if why else "quiet run"
+        # the fact first, then why the email exists (2026-12-09: a parked-lead note had become the subject)
+        head = "nothing new on any card" + ("; " + "; ".join(why) if why else "")
     else:
         head = ", ".join(bits)
     subject = "Scout this morning: " + head + (f" ({n_cards} card{'s' if n_cards != 1 else ''})" if n_cards else "")
