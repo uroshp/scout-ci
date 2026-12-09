@@ -1151,5 +1151,67 @@
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
     }
+  },
+  {
+    "subject_key": "anthropic | distribution | google-gemini-agent",
+    "claim": "On December 9, 2026 Google opened its Gemini agent to businesses worldwide inside Gmail, Docs, Sheets and Chat. The agent also connects to Slack, Microsoft 365 and Salesforce. Workspace admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 inside the agent from launch day. OpenAI models only arrive in preview the following week (Google gave December 14 as the start date). For about a week, Claude is the only outside lab model a Google Workspace buyer can route work to inside Google's agent, and OpenAI reaches the same agent as a preview.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+    "source_tier": "primary",
+    "evidence_excerpt": "your administrator can opt to also include Anthropic Claude Opus 5.5 and Claude Sonnet 5.5 today, with OpenAI models rolling out inside the Gemini agent in preview next week.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_759ecbd9e5bc",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://the-decoder.com/google-brings-rival-ai-models-into-its-gemini-business-agent-while-launching-minis-as-ai-teammates/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_098d3f570d4f",
+    "subject_key": "openai | objection | google-gemini-agent-claude",
+    "claim": "**\"Google's own agent already runs Claude, so why would we put OpenAI in the mix?\"**\n\nThat is true on launch day: since December 9, Workspace admins can switch on Claude Opus 5.5 and Sonnet 5.5 inside the Gemini agent. OpenAI models reach the same agent as a preview starting December 14, so a Google agent rollout does not shut GPT out. Where the buyer also runs Microsoft 365, Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so GPT already reaches every employee there with no new procurement. OpenAI's agents also work in Slack and Teams today.\n\n**So what:** Say that GPT is coming into the same Gemini agent as a preview on December 14, and do not call it generally available there. Then move the conversation to the Microsoft and Slack/Teams surfaces where OpenAI is already live today.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 8,
+    "as_of": "2026-12-09",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_759ecbd9e5bc",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source_tier": "primary",
+      "as_of": "2026-12-09",
+      "fact_id": "c_759ecbd9e5bc",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   }
 ]

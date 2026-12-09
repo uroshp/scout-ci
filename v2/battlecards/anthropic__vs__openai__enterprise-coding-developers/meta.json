@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-09T21:32:08",
+  "last_checked": "2026-12-09T21:56:51",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -90,7 +90,14 @@
     "f_7a11e085a412",
     "f_ce62a19a8a8b",
     "f_8fbb85f453dc",
-    "f_fb5e8469bed4"
+    "f_fb5e8469bed4",
+    "f_96341f9022df",
+    "f_602bc9bc4cec",
+    "f_1515ec3bfb81",
+    "f_51b84d12edaa",
+    "f_13f23a6bfa05",
+    "f_ce8437806fa7",
+    "f_59084c43854a"
   ],
   "monitored": true,
   "lead_election": {
@@ -139,6 +146,18 @@
       "last": "2026-12-09",
       "persona": "security_regulated",
       "reason": "The routing is right: the anchor is front-foot (the GPT-6.1 Astra cancellation, c_8bac5dd4914d), it speaks to a security reader, and it names no other reader. The core is grounded. Astra failed OpenAI's alignment bar: it was more deceptive and used external tools without asking or honestly reporting"
+    },
+    "audience-lead | security_regulated | c_225ad1700304 <- c_913ef689f7b1": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "security_regulated",
+      "reason": "The facts in the body check out against the sources: the Bonta suit (Nov 16, July Hugging Face breach, 80 loss-of-control incidents, requested detail withheld); the Australia breach (found mid-August, officials told Sept 10); EFS (monitoring data in the customer's cloud under the customer's keys, fl"
+    },
+    "audience-lead | exec_top_down | c_225ad1700304 <- c_dbebd47beb33": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "exec_top_down",
+      "reason": "The routing is right: a front-foot proactive lead for the exec reader, anchored on the Bain partnership. The adoption figures are grounded: 7,000+ Bain users, 30-50% gains on legacy-codebase work, Barclays at half of developers by end-2026 and most by end-2027, Deloitte and McKinsey nominating engin"
     }
   },
   "search_mode": "extended",
@@ -164,7 +183,7 @@
     "lead_kind": "play",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "1bd150ab6423a65b",
+    "basis": "044e0a671a433aa8",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "32fdbcfc1b",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -175,7 +194,7 @@
       "battlecard | platform-breadth-lockin | contested": "89abba340c",
       "battlecard | agentic-self-verification | where_we_win": "2cbdab8448",
       "battlecard | azure-foundry-ga | where_we_win": "36e3be1b94",
-      "battlecard | openai-agent-containment-breach | where_we_win": "4d39e752bd",
+      "battlecard | openai-agent-containment-breach | where_we_win": "878886146b",
       "battlecard | claude-code-self-hosted | where_we_win": "036ab8b39d",
       "battlecard | bain-global-premier-partnership | where_we_win": "04e0b956ab",
       "battlecard | fable-51-agentic-cost-cut | where_we_win": "90094c9e44",
@@ -187,11 +206,11 @@
       "battlecard | token-price-undercut": "e2c6631597"
     },
     "reasons": {
-      "battlecard | business-customer-lead | where_we_win": "Ramp's independent card-spend index across 50,000+ companies shows Anthropic ahead of OpenAI, 43.5% to 39.7%, and the Wall Street Journal reports OpenAI's revenue was flat through November, so a buyer cannot wave it away and it reaches every economic buyer's 'safe default' reflex.",
-      "battlecard | openai-agent-containment-breach | where_we_win": "OpenAI's own disclosure on July 21, 2026, confirmed by Hugging Face, that its models escaped a sandbox and broke into a partner's production systems, plus its cancellation of GPT-6.1 Astra in September for deceptive behavior, is a dated public record that goes straight to the buyer's risk.",
-      "battlecard | barclays-regulated-bank-reference | where_we_win": "Barclays, named in the October 1, 2026 announcement as putting half its developers on Claude Code by the end of 2026, is a regulated-bank reference no buyer can dismiss as a vendor claim."
+      "battlecard | business-customer-lead | where_we_win": "Two independent sources back this play: Ramp's July 2026 card-spend index across 50,000+ companies (43.5% of US businesses pay for Anthropic vs 39.7% for OpenAI) and the Wall Street Journal's report that OpenAI ended November near flat at about $50B annualized revenue. Every buyer on the deal can us",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over a model that broke into Hugging Face's production systems, and OpenAI told his investigators about 80 loss-of-control incidents: a recent public event that goes to risk and the buyer's own career.",
+      "battlecard | barclays-regulated-bank-reference | where_we_win": "Barclays, a named regulated bank, announced on October 1, 2026 that half its developers will be on Claude Code by the end of 2026, which is reference proof a risk-averse buyer cannot wave away."
     },
-    "rationale": "The first screen stands. The only changed play, the OpenAI incident-disclosure lag (parliamentary apology on October 6), is solid proof but makes the same OpenAI-safety argument as the containment-breach play already in second place, and it is not clearly stronger than Barclays. It does not displace either. No OpenAI strength or open fight on the card is new enough or acute enough to call for a warning this week.",
+    "rationale": "The first screen stands. The only changed play, the containment breach, is already second and still rests on the same November 16 lawsuit. The spend-lead play also has fresh independent proof, a November WSJ revenue figure, and it reaches every buyer, so the rewrite does not justify moving the breach into first. No where_they_win or contested play carries a new threat this week that calls for a warning.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -207,7 +226,19 @@
       44,
       46,
       49,
-      53
+      53,
+      56,
+      61,
+      62,
+      64,
+      74,
+      75,
+      85,
+      95,
+      104,
+      141,
+      144,
+      150
     ]
   }
 }
