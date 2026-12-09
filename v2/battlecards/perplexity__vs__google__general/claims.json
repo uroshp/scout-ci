@@ -125,7 +125,11 @@
       "fetched_at": "2026-06-06",
       "detail": "partial_ratio 0.995"
     },
-    "source_class": "news"
+    "source_class": "news",
+    "status": "retired",
+    "retired_on": "2026-12-09",
+    "retired_reason": "invalidated: Removed Alphabet's Q1 2026 revenue line. The Q3 2026 results ($127.6B, up 25%, the first miss in nearly four years) are now the current snapshot.",
+    "derived_from": "c_ba2712e19501"
   },
   {
     "subject_key": "google | search-revenue | q1-2026",
@@ -148,7 +152,11 @@
       "fetched_at": "2026-06-06",
       "detail": null
     },
-    "source_class": "news"
+    "source_class": "news",
+    "status": "retired",
+    "retired_on": "2026-12-09",
+    "retired_reason": "invalidated: Removed Google's Q1 2026 search revenue line. In Q3 2026, search revenue grew 12% to $63.35B and missed estimates.",
+    "derived_from": "c_a4aa3f065810"
   },
   {
     "subject_key": "google-cloud | q-revenue | q1-2026",
@@ -171,7 +179,11 @@
       "fetched_at": "2026-06-06",
       "detail": null
     },
-    "source_class": "news"
+    "source_class": "news",
+    "status": "retired",
+    "retired_on": "2026-12-09",
+    "retired_reason": "invalidated: Removed Google Cloud's Q1 2026 revenue line. Q3 2026 shows Cloud at $30.7B, up 103% year over year.",
+    "derived_from": "c_daf414274d71"
   },
   {
     "subject_key": "alphabet | valuation | current",
@@ -837,27 +849,27 @@
   },
   {
     "subject_key": "google | battlecard | distribution-moat",
-    "claim": "**Google's distribution is overwhelming: its AI is the default for over a billion people at zero acquisition cost.**\n\nAI Mode hit 1B monthly users free inside Search, Chrome and Android in a single year; any Perplexity buyer has to choose to leave a tool already in everyone's hands. Be honest that this is real, then move the conversation to where defaults don't decide: accredited, neutral, cited enterprise workflows.\n\n**Soundbite:** *\"Google wins the default. We win the deliberate choice: the teams who care enough about accuracy and neutrality to pick the right tool, not just the pre-installed one.\"*",
+    "claim": "**Google's distribution is overwhelming: its AI is the default for over a billion people at zero acquisition cost.**\n\nAI Mode hit 1B monthly users free inside Search, Chrome and Android in a single year. On October 28, 2026 Google also said the Gemini app has reached one billion users, up from 900 million monthly users at I/O in May. Any Perplexity buyer has to choose to leave a tool already in everyone's hands. Be honest that this is real, then move the conversation to where defaults don't decide: accredited, neutral, cited enterprise workflows.\n\n**Soundbite:** *\"Google wins the default. We win the deliberate choice: the teams who care enough about accuracy and neutrality to pick the right tool, not just the pre-installed one.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 0,
-    "source_url": "https://blog.google/products-and-platforms/products/search/search-io-2026/",
-    "source_tier": "primary",
-    "evidence_excerpt": "Just one year after its debut, AI Mode has surpassed one billion monthly users, with queries more than doubling every quarter since launch.",
-    "as_of": "2026-05-19",
+    "as_of": "2026-10-28",
     "confidence": "high",
     "persona": "exec_top_down",
     "id": "c_49dfdc043019",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-06",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_b7230a2879a7",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
+      "source_tier": "primary",
+      "as_of": "2026-10-28",
+      "fact_id": "c_b7230a2879a7",
+      "stamped_on": "2026-12-09",
+      "source_class": "filing"
+    }
   },
   {
     "subject_key": "google | battlecard | gemini-benchmark-strength",
@@ -1072,27 +1084,27 @@
   },
   {
     "subject_key": "objection | perplexity-copyright-lawsuits",
-    "claim": "**\"Nine publishers are suing Perplexity for copyright. What's our exposure if we standardize on it?\"**\n\nThis is real and unresolved: CNN, the NYT, News Corp and six others have active suits as of May 2026. The honest answer is that Perplexity is simultaneously signing licensing deals (Gannett, TIME, Le Monde, Der Spiegel), its fair-use 'you can't copyright facts' defense has genuine legal footing, and this is a category-wide AI risk Google itself has faced and settled via licensing, not a Perplexity-specific defect.\n\n**So what:** Acknowledge the risk plainly, then show the licensing trajectory and category context so legal/compliance can get comfortable.",
+    "claim": "**\"Nine publishers are suing Perplexity for copyright. What's our exposure if we standardize on it?\"**\n\nThe case to know is Dow Jones and the New York Post (S.D.N.Y.). It is past fact discovery and heading to a jury trial that both sides estimate at 10 to 14 days. No trial date is reported. Dow Jones alleges Perplexity answers invent quotes and attribute them to the Wall Street Journal. CNN, the NYT, News Corp and six others had active suits as of May 2026.\n\nPerplexity is signing licensing deals (Gannett, TIME, Le Monde, Der Spiegel), and its fair-use 'you can't copyright facts' defense has genuine legal footing. Google has faced the same category-wide risk and settled via licensing. Every Perplexity answer shows inline sources, so any quote can be checked against its source.\n\n**So what:** State the trial status plainly, then walk legal and compliance through the licensing deals and the fair-use defense.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 2,
-    "source_url": "https://www.cnn.com/2026/05/28/media/cnn-sues-perplexity-ai-copyright",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "publishers including Gannett, TIME, Le Monde and Der Spiegel have announced deals with Perplexity during that same period.",
-    "as_of": "2026-05-28",
+    "as_of": "2026-10-22",
     "confidence": "high",
     "persona": "security_regulated",
     "id": "c_87f9b58f26a5",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-06",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_f56a6d7611c8",
+    "provenance": {
+      "source_url": "https://startupfortune.com/dow-jones-and-new-york-post-press-copyright-case-as-perplexity-nears-trial/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-22",
+      "fact_id": "c_f56a6d7611c8",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "objection | comet-security-vulnerabilities",

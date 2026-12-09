@@ -12,9 +12,9 @@ AWS cut Bedrock's on-demand price for OpenAI's GPT-5.6 Luna 80% on August 3, 202
 
 AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.
 
-AWS's model story now rests on partners it doesn't control: it expanded its Anthropic position to up to \$25B, and Anthropic committed to spend more than \$100B on AWS over ten years. Bedrock added OpenAI's GPT-5.5 in June. Google, by contrast, owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.
+AWS's model story now rests on partners it doesn't control: it expanded its Anthropic position to up to \$25B, and Anthropic committed to spend more than \$100B on AWS over ten years. Since September 8 Bedrock carries OpenAI's GPT-6 Astra, and its whole GPT-6 family since September 22. Google, by contrast, owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.
 
-**So what:** When procurement asks "who controls the model roadmap?", the AWS answer is Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion. ([cnbc.com](https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html))
+**So what:** When procurement asks "who controls the model roadmap?", the AWS answer is Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion. ([aws.amazon.com](https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/))
 
 **On inference economics, where the real AI spend now lives, Google's custom silicon is the cost wedge.**
 
@@ -49,7 +49,7 @@ On August 24, 2026, Google Cloud announced a strategic partnership with Verizon.
 ## Snapshot
 
 - AWS posted Q1 2026 net sales of \$37.6B (up 28% YoY) with operating income of \$14.16B, an audited beat that materially topped the ~\$12.84B consensus. AWS remains Amazon's primary profit engine. ([cnbc.com](https://www.cnbc.com/2026/04/29/aws-earnings-q1-2026.html))
-- Google Cloud posted Q3 2026 revenue of \$30.7B, up 103% year over year from \$15.2B, per Alphabet's October 28, 2026 earnings release. Cloud operating income rose to \$11.1B from \$3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions, and says TPU system sales were a meaningful contributor. Cloud growth has now climbed from 63% in Q1 to 103% in Q3. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
+- Google Cloud posted Q3 2026 revenue of \$30.7B, ahead of the \$28.7B analysts expected and up 103% year over year from \$15.2B, per Alphabet's October 28, 2026 earnings release. Cloud operating income rose to \$11.1B from \$3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions, and says TPU system sales were a meaningful contributor. Cloud growth has now climbed from 63% in Q1 to 103% in Q3. ([cnbc.com](https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html))
 - Worldwide cloud-infrastructure market share in Q1 2026 (Synergy Research ESTIMATE): AWS 28%, Microsoft Azure 21%, Google Cloud 14%. AWS still leads, but Azure and Google are growing materially faster, narrowing the gap. ([srgresearch.com](https://www.srgresearch.com/articles/cloud-market-annual-revenue-run-rate-topped-half-a-trillion-dollars-in-q1-as-growth-surge-continues))
 - Matt Garman is the current CEO of AWS, in the role through the AWS re:Invent 2025 cycle and Q1 2026 reporting. ([cnbc.com](https://www.cnbc.com/2026/04/29/aws-earnings-q1-2026.html))
 
@@ -76,7 +76,7 @@ On August 24, 2026, Google Cloud announced a strategic partnership with Verizon.
 
 ## Positioning and Differentiation
 
-- AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI (GPT-5.5/5.4, Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning; the strategic tell is that AWS aggregates other labs' models rather than fielding a first-party frontier model of its own. ([aboutamazon.com](https://www.aboutamazon.com/news/aws/bedrock-openai-models))
+- AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI's whole GPT-6 family (Astra generally available since September 8, 2026, Sol and Luna from September 22, plus Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning; the strategic tell is that AWS aggregates other labs' models rather than fielding a first-party frontier model of its own. ([aws.amazon.com](https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/))
 - AWS positions Trainium3 (launched re:Invent 2025) as a cost play, claiming up to 50% savings vs GPU training. This is AWS's own pre-GA benchmark, not independently audited, and the chip's ecosystem still depends on the AWS Neuron SDK, which is narrower than CUDA. ([datacenterknowledge.com](https://www.datacenterknowledge.com/data-center-chips/aws-launches-tranium3-chip-to-challenge-nvidia-ai-dominance))
 - AWS claims the broadest Nvidia GPU lineup of any cloud, pledging to add more than 1 million Blackwell and Rubin GPUs across regions starting in 2026 (its own claim). It's a real strength, but it also underlines how dependent AWS's high-end AI compute is on Nvidia supply. ([aws.amazon.com](https://aws.amazon.com/blogs/machine-learning/aws-and-nvidia-deepen-strategic-collaboration-to-accelerate-ai-from-pilot-to-production/))
 - Google Cloud's differentiator is fabric-scale custom silicon: with TPU 8t and its Jupiter/Virgo networking, Google says it can knit 1M+ TPU chips into a single training cluster: the same infrastructure that trains Gemini, offered to customers. AWS Trainium scales across multiple clusters, not one fabric of comparable reach. ([cloud.google.com](https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26))
@@ -128,13 +128,25 @@ On September 2, 2026, Google released Gemini 3.8 Flash, its third Flash-tier mod
 
 **Soundbite:** Google has shipped three Flash upgrades in six weeks, each better at coding than the last. Flash costs \$0.75 input and \$3.75 output per million tokens through December 31, then \$1.50 and \$7.50 from January 1, so let's price your deal at the 2027 rates. ([cloud.google.com](https://cloud.google.com/vertex-ai/generative-ai/pricing))
 
+**BNP Paribas signed a five-year deal for Google's AI infrastructure, Gemini and Gemini Enterprise.**
+
+On September 24, 2026, BNP Paribas and Google Cloud announced a five-year partnership covering AI-optimized infrastructure, Gemini models and Gemini Enterprise. Gemini goes first into LLM@CIB, the bank's internal assistant available to more than 65,000 employees, and agents deploy in Corporate & Institutional Banking. The bank describes this as part of its multi-cloud and multi-model approach, so cite it as a long-term Google commitment, not as a move off other clouds.
+
+**Soundbite:** "BNP Paribas just committed five years to Google Cloud and Gemini, starting with an assistant that more than 65,000 of its employees can use." ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-09-24-BNP-Paribas-and-Google-Cloud-Announce-New-Partnership-on-Agentic-AI-and-Cloud-Innovation))
+
+**If your teams live in Salesforce, Gemini already sits inside it.**
+
+On September 15, 2026 at Dreamforce, Salesforce and Google Cloud expanded their partnership to connect Salesforce workflows and Tableau analytics with Gemini Enterprise. Gemini also powers Agentforce's Reasoning Engine and Prompt Builder. Hyperforce already handles production traffic on Google Cloud, with select US customer migrations starting in Q4 2026 and North American general availability planned for November. Salesforce is extending its AWS integrations at the same time, so do not present this as exclusive to Google.
+
+**Soundbite:** "Gemini already powers Agentforce's reasoning engine, and Salesforce now connects its workflows and Tableau analytics to Gemini Enterprise." ([futurumgroup.com](https://futurumgroup.com/insights/salesforce-and-google-cloud-expand-access-to-crm-workflows/))
+
 ### Where it's a fight
 
 **Model breadth is now a real fight, not a Google win.**
 
-Both platforms offer 200+ models. Bedrock's June addition of OpenAI GPT-5.5 alongside Claude, Llama and Nova is a genuine strength, and its token spend is growing fast. Google counters with first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.
+Both platforms offer 200+ models. Since September 2026 Bedrock carries OpenAI's whole GPT-6 family (Astra GA Sept 8, Sol and Luna Sept 22) alongside Claude, Llama and Nova, a genuine strength, and its token spend is growing fast. An OpenAI-standardized buyer can run ChatGPT Work and Codex inference inside their own AWS account. Google counters with first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.
 
-**Soundbite:** *"Both clouds give you a model menu. Only Google owns the model and the chip running it."* ([aboutamazon.com](https://www.aboutamazon.com/news/aws/bedrock-openai-models))
+**Soundbite:** *"Both clouds give you a model menu. Only Google owns the model and the chip running it."* ([aws.amazon.com](https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/))
 
 **Both clouds are short on top-end Nvidia GPUs, and AWS keeps raising what it charges to reserve them.**
 
@@ -174,11 +186,11 @@ Thousands of services, the largest ISV and SI ecosystem and the broadest complia
 
 ## Objection Handling
 
-**"Google Cloud had that massive 2025 outage. Why trust critical AI to them?"**
+**"Google Cloud had that massive 2025 outage, and another one this September. Why trust critical AI to them?"**
 
-Own it directly: the June 12, 2025 outage took down 70+ services for hours after an untested global config change, and Google publicly apologized and committed to feature-flagged rollouts and isolation so one fault can't cascade. Every hyperscaler has had a major outage (AWS's us-east-1 included). The question is the fix trajectory, and the market clearly hasn't defected: Google Cloud's Q3 2026 revenue grew 103% to \$30.7B.
+Own both directly. The June 12, 2025 outage took down 70+ services for hours after an untested global config change, and Google publicly apologized and committed to feature-flagged rollouts and isolation so one fault can't cascade. On September 1, 2026, a partial outage hit a portion of the us-central1-b zone from 07:41 to 11:52 PT. Google's preliminary root cause is a routine maintenance procedural error, and traffic normalized once technicians reseated the fibers. Every hyperscaler has had a major outage (AWS's us-east-1 included). The question is the fix trajectory, and the market clearly hasn't defected: Google Cloud's Q3 2026 revenue grew 103% to \$30.7B.
 
-**So what:** Don't minimize it: acknowledge, point to the concrete process changes and pivot the reliability conversation to forward architecture, not past incidents. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
+**So what:** Don't minimize either one: acknowledge them, name the scope (one portion of one zone in September, about four hours) and pivot the reliability conversation to forward architecture, not past incidents. ([theregister.com](https://www.theregister.com/off-prem/2026/09/04/google-engineer-unplugged-every-fiber-they-could-see-and-surprise-took-down-a-chunk-of-the-g-cloud/5294418))
 
 **"Google kills products. You just retired Vertex AI. Why bet our ML platform on that?"**
 
@@ -200,9 +212,9 @@ Not exclusive: Anthropic itself states Claude is available on all three major cl
 
 **"AWS is the market leader. That's the safe pick."**
 
-AWS holds ~28% share to Google's 14% (Synergy), and that is true today. But Google Cloud's Q3 2026 revenue rose 103% year over year to \$30.7B, and its growth has climbed from 63% in Q1 to 103% in Q3. Cloud operating income rose to \$11.1B from \$3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions. The safe pick three to five years out is the platform winning on AI economics and owning its own model, and it is also profitable at scale.
+AWS holds ~28% share to Google's 14% (Synergy), and that is true today. But Google Cloud's Q3 2026 revenue rose 103% year over year to \$30.7B, beating the \$28.7B analysts expected, and growth has climbed from 63% in Q1 to 103% in Q3. Cloud operating income rose to \$11.1B from \$3.6B a year earlier. If the buyer cites Alphabet's 7% share drop on earnings day, the cause was free cash flow falling to \$9.07B and total revenue and operating income missing estimates. Cloud itself beat. The safe pick three to five years out is the platform winning on AI economics and owning its own model, and it is also profitable at scale.
 
-**So what:** Concede the current-share point, then lead with Q3: 103% growth and \$11.1B in quarterly operating income, and ask the buyer which platform they want to be on in three to five years. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
+**So what:** Concede the current-share point, then lead with Q3: Cloud beat expectations, grew 103% and earned \$11.1B in quarterly operating income. Then ask the buyer which platform they want to be on in three to five years. ([cnbc.com](https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html))
 
 **"Flash doubles in January, and Bedrock's Luna is already at \$0.20. Why would I stay on Gemini Flash?"**
 

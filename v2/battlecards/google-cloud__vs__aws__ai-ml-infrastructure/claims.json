@@ -23,26 +23,26 @@
   },
   {
     "subject_key": "google-cloud vs aws | vertical-integration-edge | current",
-    "claim": "AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.\n\nAWS's model story now rests on partners it doesn't control: it expanded its Anthropic position to up to $25B, and Anthropic committed to spend more than $100B on AWS over ten years. Bedrock added OpenAI's GPT-5.5 in June. Google, by contrast, owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.\n\n**So what:** When procurement asks \"who controls the model roadmap?\", the AWS answer is Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion.",
+    "claim": "AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.\n\nAWS's model story now rests on partners it doesn't control: it expanded its Anthropic position to up to $25B, and Anthropic committed to spend more than $100B on AWS over ten years. Since September 8 Bedrock carries OpenAI's GPT-6 Astra, and its whole GPT-6 family since September 22. Google, by contrast, owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.\n\n**So what:** When procurement asks \"who controls the model roadmap?\", the AWS answer is Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "source_url": "https://www.cnbc.com/2026/04/20/amazon-invest-up-to-25-billion-in-anthropic-part-of-ai-infrastructure.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Anthropic said it's committed to spending more than $100 billion on Amazon Web Services technologies over the next 10 years",
-    "as_of": "2026-04-20",
+    "as_of": "2026-09-08",
     "confidence": "high",
     "id": "c_d70b80f9e66f",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_7d633daef6cc",
+    "provenance": {
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/",
+      "source_tier": "primary",
+      "as_of": "2026-09-08",
+      "fact_id": "c_7d633daef6cc",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "google-cloud | tpu-inference-economics | 2026",
@@ -115,26 +115,26 @@
   },
   {
     "subject_key": "google-cloud | q-revenue | q1-2026",
-    "claim": "Google Cloud posted Q3 2026 revenue of $30.7B, up 103% year over year from $15.2B, per Alphabet's October 28, 2026 earnings release. Cloud operating income rose to $11.1B from $3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions, and says TPU system sales were a meaningful contributor. Cloud growth has now climbed from 63% in Q1 to 103% in Q3.",
-    "claim_type": "fact",
+    "claim": "Google Cloud posted Q3 2026 revenue of $30.7B, ahead of the $28.7B analysts expected and up 103% year over year from $15.2B, per Alphabet's October 28, 2026 earnings release. Cloud operating income rose to $11.1B from $3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions, and says TPU system sales were a meaningful contributor. Cloud growth has now climbed from 63% in Q1 to 103% in Q3.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 1,
-    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
-    "source_tier": "primary",
-    "evidence_excerpt": "Google Cloud delivered record growth as revenues increased 103% to $30.7 billion",
     "as_of": "2026-10-28",
     "confidence": "high",
     "id": "c_7fe950f2d032",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-10-28",
-      "detail": null
-    },
-    "source_class": "filing"
+    "source_class": "filing",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_77149d87a6c5",
+    "provenance": {
+      "source_url": "https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-28",
+      "fact_id": "c_77149d87a6c5",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "cloud-market | market-share | q1-2026",
@@ -331,26 +331,26 @@
   },
   {
     "subject_key": "aws | positioning | bedrock-model-marketplace",
-    "claim": "AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI (GPT-5.5/5.4, Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning; the strategic tell is that AWS aggregates other labs' models rather than fielding a first-party frontier model of its own.",
+    "claim": "AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI's whole GPT-6 family (Astra generally available since September 8, 2026, Sol and Luna from September 22, plus Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning; the strategic tell is that AWS aggregates other labs' models rather than fielding a first-party frontier model of its own.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 0,
-    "source_url": "https://www.aboutamazon.com/news/aws/bedrock-openai-models",
-    "source_tier": "primary",
-    "evidence_excerpt": "customers can now access GPT-5.5—the most advanced frontier model from OpenAI—along with GPT-5.4 and Codex on Amazon Bedrock",
-    "as_of": "2026-06-01",
+    "as_of": "2026-09-08",
     "confidence": "high",
     "id": "c_ead53381d112",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_7d633daef6cc",
+    "provenance": {
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/",
+      "source_tier": "primary",
+      "as_of": "2026-09-08",
+      "fact_id": "c_7d633daef6cc",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "aws | positioning | trainium3-vs-gpu-cost",
@@ -445,36 +445,27 @@
     "source_class": "company_statement"
   },
   {
-    "subject_key": "google-cloud | list-price | gemini-flash-token-economics",
-    "claim": "Google Cloud's introductory Flash pricing of $0.75 input and $3.75 output per 1M tokens for Gemini 3.8 Flash, 3.7 Flash and 3.6 Flash ends December 31, 2026. Starting January 1, 2027, standard pricing of $1.50 input and $7.50 output per 1M tokens applies, so input and output rates double. Cached input also doubles, from $0.075 to $0.15 per 1M tokens, per Google's Agent Platform pricing page.",
-    "claim_type": "fact",
-    "section": "tracked_facts",
-    "zone": null,
-    "order": 1,
-    "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-    "source_tier": "primary",
-    "evidence_excerpt": "Starting January 1, 2027, standard pricing of $1.5 / $7.5 per 1M tokens input / output will apply.",
-    "as_of": "2026-12-02",
-    "confidence": "high",
     "id": "c_7e6887a81c34",
+    "subject_key": "google-cloud | list-price | gemini-flash-token-economics",
+    "claim": "Gemini 3.8, 3.7 and 3.6 Flash cost $0.75 input and $3.75 output per 1M tokens through December 31, 2026. From January 1, 2027, standard pricing of $1.50 input and $7.50 output applies, and cached input rises from $0.075 to $0.15 per 1M tokens.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 5,
+    "as_of": "2026-12-02",
+    "updated_on": "2026-12-02",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-02",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://emergent.sh/learn/gemini-3-7-flash-pricing",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "unknown"
-      }
-    ],
-    "source_class": "company_statement"
+    "confidence": "medium",
+    "derived_from": "c_7e6887a81c34",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_7e6887a81c34",
+      "stamped_on": "2026-12-02",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "battlecard | win | tpu-silicon-scale",
@@ -550,27 +541,27 @@
   },
   {
     "subject_key": "battlecard | contested | model-breadth",
-    "claim": "**Model breadth is now a real fight, not a Google win.**\n\nBoth platforms offer 200+ models. Bedrock's June addition of OpenAI GPT-5.5 alongside Claude, Llama and Nova is a genuine strength, and its token spend is growing fast. Google counters with first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.\n\n**Soundbite:** *\"Both clouds give you a model menu. Only Google owns the model and the chip running it.\"*",
+    "claim": "**Model breadth is now a real fight, not a Google win.**\n\nBoth platforms offer 200+ models. Since September 2026 Bedrock carries OpenAI's whole GPT-6 family (Astra GA Sept 8, Sol and Luna Sept 22) alongside Claude, Llama and Nova, a genuine strength, and its token spend is growing fast. An OpenAI-standardized buyer can run ChatGPT Work and Codex inference inside their own AWS account. Google counters with first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.\n\n**Soundbite:** *\"Both clouds give you a model menu. Only Google owns the model and the chip running it.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "source_url": "https://www.aboutamazon.com/news/aws/bedrock-openai-models",
-    "source_tier": "primary",
-    "evidence_excerpt": "Both GPT-5.5 and GPT-5.4 run on Bedrock's next-generation inference engine, built for high performance, reliability, and security",
-    "as_of": "2026-06-01",
+    "as_of": "2026-09-08",
     "confidence": "high",
     "id": "c_369574c372a5",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "technical_evaluator",
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_7d633daef6cc",
+    "provenance": {
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/09/openai-gpt-6-astra-on-amazon-bedrock/",
+      "source_tier": "primary",
+      "as_of": "2026-09-08",
+      "fact_id": "c_7d633daef6cc",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "battlecard | contested | nvidia-gpu-availability",
@@ -784,26 +775,26 @@
   },
   {
     "subject_key": "objection | gcp-june-2025-outage | current",
-    "claim": "**\"Google Cloud had that massive 2025 outage. Why trust critical AI to them?\"**\n\nOwn it directly: the June 12, 2025 outage took down 70+ services for hours after an untested global config change, and Google publicly apologized and committed to feature-flagged rollouts and isolation so one fault can't cascade. Every hyperscaler has had a major outage (AWS's us-east-1 included). The question is the fix trajectory, and the market clearly hasn't defected: Google Cloud's Q3 2026 revenue grew 103% to $30.7B.\n\n**So what:** Don't minimize it: acknowledge, point to the concrete process changes and pivot the reliability conversation to forward architecture, not past incidents.",
+    "claim": "**\"Google Cloud had that massive 2025 outage, and another one this September. Why trust critical AI to them?\"**\n\nOwn both directly. The June 12, 2025 outage took down 70+ services for hours after an untested global config change, and Google publicly apologized and committed to feature-flagged rollouts and isolation so one fault can't cascade. On September 1, 2026, a partial outage hit a portion of the us-central1-b zone from 07:41 to 11:52 PT. Google's preliminary root cause is a routine maintenance procedural error, and traffic normalized once technicians reseated the fibers. Every hyperscaler has had a major outage (AWS's us-east-1 included). The question is the fix trajectory, and the market clearly hasn't defected: Google Cloud's Q3 2026 revenue grew 103% to $30.7B.\n\n**So what:** Don't minimize either one: acknowledge them, name the scope (one portion of one zone in September, about four hours) and pivot the reliability conversation to forward architecture, not past incidents.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 0,
-    "as_of": "2026-10-28",
+    "as_of": "2026-09-04",
     "confidence": "high",
     "id": "c_6a66acdb7659",
     "verified": true,
     "persona": "security_regulated",
     "source_class": "news",
-    "updated_on": "2026-10-28",
-    "derived_from": "c_7fe950f2d032",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_0f5f08185dff",
     "provenance": {
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
-      "source_tier": "primary",
-      "as_of": "2026-10-28",
-      "fact_id": "c_7fe950f2d032",
-      "stamped_on": "2026-10-28",
-      "source_class": "filing"
+      "source_url": "https://www.theregister.com/off-prem/2026/09/04/google-engineer-unplugged-every-fiber-they-could-see-and-surprise-took-down-a-chunk-of-the-g-cloud/5294418",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-04",
+      "fact_id": "c_0f5f08185dff",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
     }
   },
   {
@@ -880,7 +871,7 @@
   },
   {
     "subject_key": "objection | aws-market-share-lead | current",
-    "claim": "**\"AWS is the market leader. That's the safe pick.\"**\n\nAWS holds ~28% share to Google's 14% (Synergy), and that is true today. But Google Cloud's Q3 2026 revenue rose 103% year over year to $30.7B, and its growth has climbed from 63% in Q1 to 103% in Q3. Cloud operating income rose to $11.1B from $3.6B a year earlier. Alphabet credits growth in enterprise AI infrastructure and AI solutions. The safe pick three to five years out is the platform winning on AI economics and owning its own model, and it is also profitable at scale.\n\n**So what:** Concede the current-share point, then lead with Q3: 103% growth and $11.1B in quarterly operating income, and ask the buyer which platform they want to be on in three to five years.",
+    "claim": "**\"AWS is the market leader. That's the safe pick.\"**\n\nAWS holds ~28% share to Google's 14% (Synergy), and that is true today. But Google Cloud's Q3 2026 revenue rose 103% year over year to $30.7B, beating the $28.7B analysts expected, and growth has climbed from 63% in Q1 to 103% in Q3. Cloud operating income rose to $11.1B from $3.6B a year earlier. If the buyer cites Alphabet's 7% share drop on earnings day, the cause was free cash flow falling to $9.07B and total revenue and operating income missing estimates. Cloud itself beat. The safe pick three to five years out is the platform winning on AI economics and owning its own model, and it is also profitable at scale.\n\n**So what:** Concede the current-share point, then lead with Q3: Cloud beat expectations, grew 103% and earned $11.1B in quarterly operating income. Then ask the buyer which platform they want to be on in three to five years.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
@@ -891,15 +882,15 @@
     "verified": true,
     "persona": "exec_top_down",
     "source_class": "unknown",
-    "updated_on": "2026-10-28",
-    "derived_from": "c_7fe950f2d032",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_77149d87a6c5",
     "provenance": {
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm",
-      "source_tier": "primary",
+      "source_url": "https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html",
+      "source_tier": "reputable_secondary",
       "as_of": "2026-10-28",
-      "fact_id": "c_7fe950f2d032",
-      "stamped_on": "2026-10-28",
-      "source_class": "filing"
+      "fact_id": "c_77149d87a6c5",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
     }
   },
   {
@@ -1804,29 +1795,6 @@
     "source_class": "news"
   },
   {
-    "id": "c_7e6887a81c34",
-    "subject_key": "google-cloud | list-price | gemini-flash-token-economics",
-    "claim": "Gemini 3.8, 3.7 and 3.6 Flash cost $0.75 input and $3.75 output per 1M tokens through December 31, 2026. From January 1, 2027, standard pricing of $1.50 input and $7.50 output applies, and cached input rises from $0.075 to $0.15 per 1M tokens.",
-    "claim_type": "interpretation",
-    "section": "pricing",
-    "zone": null,
-    "order": 5,
-    "as_of": "2026-12-02",
-    "updated_on": "2026-12-02",
-    "verified": true,
-    "confidence": "medium",
-    "derived_from": "c_7e6887a81c34",
-    "persona": "economic_buyer",
-    "provenance": {
-      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
-      "source_tier": "primary",
-      "as_of": "2026-12-02",
-      "fact_id": "c_7e6887a81c34",
-      "stamped_on": "2026-12-02",
-      "source_class": "company_statement"
-    }
-  },
-  {
     "id": "c_12a1e9444ae4",
     "subject_key": "objection | gemini-flash-price-doubles-2027 | current",
     "claim": "**\"Flash doubles in January, and Bedrock's Luna is already at $0.20. Why would I stay on Gemini Flash?\"**\n\nThe buyer is right about the numbers. Flash is $0.75 input and $3.75 output per 1M tokens through December 31, 2026, then $1.50 and $7.50 from January 1, 2027, and cached input goes from $0.075 to $0.15. Bedrock's Luna is $0.20 and $1.20. A per-token price covers only one line of the bill. Google released three Flash models in six weeks, 3.8 Flash scores 73.7% on DeepSWE v1.1 coding against 65.3% for 3.7, and the workload runs on the same TPU hardware that trains Gemini, at single-fabric scale to 1M+ chips.\n\n**So what:** Put the 2027 Flash rates on the table yourself, build the buyer's cost model at $1.50 and $7.50, then walk through the coding gains and TPU scale that the model delivers on those rates.",
@@ -1847,6 +1815,52 @@
       "fact_id": "c_7e6887a81c34",
       "stamped_on": "2026-12-02",
       "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_c2adf9902314",
+    "subject_key": "battlecard | win | bnp-paribas-financial-services-reference",
+    "claim": "**BNP Paribas signed a five-year deal for Google's AI infrastructure, Gemini and Gemini Enterprise.**\n\nOn September 24, 2026, BNP Paribas and Google Cloud announced a five-year partnership covering AI-optimized infrastructure, Gemini models and Gemini Enterprise. Gemini goes first into LLM@CIB, the bank's internal assistant available to more than 65,000 employees, and agents deploy in Corporate & Institutional Banking. The bank describes this as part of its multi-cloud and multi-model approach, so cite it as a long-term Google commitment, not as a move off other clouds.\n\n**Soundbite:** \"BNP Paribas just committed five years to Google Cloud and Gemini, starting with an assistant that more than 65,000 of its employees can use.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 6,
+    "as_of": "2026-09-24",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_40279fdee2b3",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.googlecloudpresscorner.com/2026-09-24-BNP-Paribas-and-Google-Cloud-Announce-New-Partnership-on-Agentic-AI-and-Cloud-Innovation",
+      "source_tier": "primary",
+      "as_of": "2026-09-24",
+      "fact_id": "c_40279fdee2b3",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_806a1d163937",
+    "subject_key": "battlecard | win | salesforce-gemini-enterprise-crm",
+    "claim": "**If your teams live in Salesforce, Gemini already sits inside it.**\n\nOn September 15, 2026 at Dreamforce, Salesforce and Google Cloud expanded their partnership to connect Salesforce workflows and Tableau analytics with Gemini Enterprise. Gemini also powers Agentforce's Reasoning Engine and Prompt Builder. Hyperforce already handles production traffic on Google Cloud, with select US customer migrations starting in Q4 2026 and North American general availability planned for November. Salesforce is extending its AWS integrations at the same time, so do not present this as exclusive to Google.\n\n**Soundbite:** \"Gemini already powers Agentforce's reasoning engine, and Salesforce now connects its workflows and Tableau analytics to Gemini Enterprise.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 7,
+    "as_of": "2026-09-18",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_497f693d1b7f",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://futurumgroup.com/insights/salesforce-and-google-cloud-expand-access-to-crm-workflows/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-18",
+      "fact_id": "c_497f693d1b7f",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
     }
   }
 ]

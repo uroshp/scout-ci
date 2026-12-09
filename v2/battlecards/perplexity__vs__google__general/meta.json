@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-08T12:14:19",
+  "last_checked": "2026-12-09T10:03:42",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -35,7 +35,15 @@
     "f_f3fe34519e9e",
     "f_e651106e224a",
     "f_6407d0a0bce5",
-    "f_9017da46031d"
+    "f_9017da46031d",
+    "f_2c4c1b93b8a0",
+    "f_70d4fa6b556b",
+    "f_7cf3e3f8ae4a",
+    "f_98f6d3a04f46",
+    "f_8bc4b22448cc",
+    "f_802e23ceb210",
+    "f_a1e1860b5c4a",
+    "f_b0b7510e1c8a"
   ],
   "monitored": true,
   "lead_election": {
@@ -53,5 +61,21 @@
       }
     ]
   },
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "catchup_done": [
+    "f_60c0539a6a8e",
+    "f_6407d0a0bce5",
+    "f_7f9ac212f74c",
+    "f_9017da46031d",
+    "f_e651106e224a",
+    "f_f3fe34519e9e"
+  ],
+  "audience_attempts": {
+    "audience-lead | technical_evaluator | c_b5664c37e73b <- c_8caf0c4e9078": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "technical_evaluator",
+      "reason": "Wrong anchor and a filler paragraph. (1) Wrong valence for the anchor: the op's derived_from is c_8caf0c4e9078, Google Cloud's October 8 Gemini agent announcement. That is a competitor-strength (back-foot) fact, and an audience lead must open on a front-foot fact. The lead's real content (local exec"
+    }
+  }
 }

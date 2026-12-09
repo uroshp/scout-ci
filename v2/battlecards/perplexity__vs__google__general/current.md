@@ -64,10 +64,7 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 
 ## Snapshot
 
-- Alphabet reported Q1 2026 revenue of \$109.9 billion, up 22% year-over-year (audited public filing), beating estimates as Cloud growth accelerated and net income more than doubled. ([finance.yahoo.com](https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-2026-earnings-google-202101883.html))
-- Google Search & Other revenue rose 19% year-over-year to \$60.4 billion in Q1 2026, with the company stating queries are at an all-time high, driven by AI Mode and AI Overviews (audited). ([cnbc.com](https://www.cnbc.com/2026/04/29/alphabet-googl-q1-2026-earnings.html))
 - Alphabet reported Q3 2026 revenue of \$127.6 billion, up 25% year over year, but missed Wall Street on both revenue and earnings for the first time in nearly four years. Free cash flow was negative \$9.07 billion for the quarter because capital spending reached \$51.4 billion, and long-term debt rose to \$125.1 billion. Google is still huge, and it is now borrowing to pay for its AI buildout. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
-- Google Cloud revenue grew 63% year-over-year to \$20.03 billion in Q1 2026, crossing \$20 billion in a quarter for the first time (audited). ([finance.yahoo.com](https://finance.yahoo.com/markets/stocks/articles/alphabet-q1-2026-earnings-google-202101883.html))
 - Google Cloud revenue rose 103% year over year to \$30.7 billion in Q3 2026, up from 63% growth in Q1. Google credits demand for enterprise AI infrastructure, enterprise AI solutions and TPU system sales. Cloud is the unit that sells Gemini Enterprise and the new Gemini agent, so enterprise buyers are signing with Google at an accelerating rate. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
 - Alphabet's market capitalization was approximately \$4.5 trillion as of June 5, 2026, roughly 225x Perplexity's reported \$20B valuation, underscoring the scale asymmetry. ([stockanalysis.com](https://stockanalysis.com/stocks/googl/market-cap/))
 - Google Search & other revenue grew 12% year over year to \$63.35 billion in Q3 2026, below the \$64.96 billion analysts expected and slower than the 19% growth Google posted in Q1. Google says AI features pushed search query growth to its fastest pace in five years. Search usage is growing faster than search revenue, which means Google earns less ad money on each AI query. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
@@ -172,9 +169,9 @@ Perplexity Pro (\$20) and Google AI Pro (\$19.99) are effectively identical on p
 
 **Google's distribution is overwhelming: its AI is the default for over a billion people at zero acquisition cost.**
 
-AI Mode hit 1B monthly users free inside Search, Chrome and Android in a single year; any Perplexity buyer has to choose to leave a tool already in everyone's hands. Be honest that this is real, then move the conversation to where defaults don't decide: accredited, neutral, cited enterprise workflows.
+AI Mode hit 1B monthly users free inside Search, Chrome and Android in a single year. On October 28, 2026 Google also said the Gemini app has reached one billion users, up from 900 million monthly users at I/O in May. Any Perplexity buyer has to choose to leave a tool already in everyone's hands. Be honest that this is real, then move the conversation to where defaults don't decide: accredited, neutral, cited enterprise workflows.
 
-**Soundbite:** *"Google wins the default. We win the deliberate choice: the teams who care enough about accuracy and neutrality to pick the right tool, not just the pre-installed one."* ([blog.google](https://blog.google/products-and-platforms/products/search/search-io-2026/))
+**Soundbite:** *"Google wins the default. We win the deliberate choice: the teams who care enough about accuracy and neutrality to pick the right tool, not just the pre-installed one."* ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
 
 **Gemini is a genuinely top-tier model family: concede the benchmark fight and win the trust fight.**
 
@@ -212,9 +209,11 @@ That critique was fair early on, and TechCrunch has named it. The honest counter
 
 **"Nine publishers are suing Perplexity for copyright. What's our exposure if we standardize on it?"**
 
-This is real and unresolved: CNN, the NYT, News Corp and six others have active suits as of May 2026. The honest answer is that Perplexity is simultaneously signing licensing deals (Gannett, TIME, Le Monde, Der Spiegel), its fair-use 'you can't copyright facts' defense has genuine legal footing, and this is a category-wide AI risk Google itself has faced and settled via licensing, not a Perplexity-specific defect.
+The case to know is Dow Jones and the New York Post (S.D.N.Y.). It is past fact discovery and heading to a jury trial that both sides estimate at 10 to 14 days. No trial date is reported. Dow Jones alleges Perplexity answers invent quotes and attribute them to the Wall Street Journal. CNN, the NYT, News Corp and six others had active suits as of May 2026.
 
-**So what:** Acknowledge the risk plainly, then show the licensing trajectory and category context so legal/compliance can get comfortable. ([cnn.com](https://www.cnn.com/2026/05/28/media/cnn-sues-perplexity-ai-copyright))
+Perplexity is signing licensing deals (Gannett, TIME, Le Monde, Der Spiegel), and its fair-use 'you can't copyright facts' defense has genuine legal footing. Google has faced the same category-wide risk and settled via licensing. Every Perplexity answer shows inline sources, so any quote can be checked against its source.
+
+**So what:** State the trial status plainly, then walk legal and compliance through the licensing deals and the fair-use defense. ([startupfortune.com](https://startupfortune.com/dow-jones-and-new-york-post-press-copyright-case-as-perplexity-nears-trial/))
 
 **"I read Perplexity's Comet browser had serious security holes. Can we trust it with our data?"**
 

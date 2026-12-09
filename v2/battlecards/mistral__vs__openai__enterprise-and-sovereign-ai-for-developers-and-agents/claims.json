@@ -212,47 +212,47 @@
   },
   {
     "subject_key": "openai | valuation | current",
-    "claim": "OpenAI closed a record $122 billion round at an $852 billion post-money valuation on March 31, 2026, with Amazon, Nvidia and SoftBank as anchor investors.",
-    "claim_type": "fact",
+    "claim": "OpenAI closed $11 billion on November 6, 2026, the first part of a pre-IPO round that values it at $1.25 trillion, below the $1.5 trillion it first sought, with SoftBank and MGX participating. That is about a third of the up to $30 billion it set out to raise, and it follows the record $122 billion round at $852 billion in March.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 6,
-    "source_url": "https://www.cnbc.com/2026/03/31/openai-funding-round-ipo.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "post-money valuation of $852 billion. The round totaled $122 billion of committed capital",
-    "as_of": "2026-03-31",
+    "as_of": "2026-11-07",
     "confidence": "high",
     "id": "c_5636049db6c5",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-17",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_8792d2fc70a1",
+    "provenance": {
+      "source_url": "https://www.dealstreetasia.com/?p=500415",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-07",
+      "fact_id": "c_8792d2fc70a1",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "openai | funding-total | current",
-    "claim": "OpenAI has raised more than $180 billion in cumulative funding and is still burning cash, roughly 24 times the capital Mistral has raised to date (about $7.5 billion, including its September 2026 Series D).",
+    "claim": "OpenAI has raised more than $180 billion in cumulative funding and is still burning cash, roughly 24 times the capital Mistral has raised to date (about $7.5 billion, including its September 2026 Series D). It closed a further $11 billion in November 2026, the first part of a pre-IPO round at $1.25 trillion.",
     "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 7,
-    "as_of": "2026-09-08",
+    "as_of": "2026-11-07",
     "confidence": "high",
     "id": "c_3752c82f1231",
     "verified": true,
-    "derived_from": "c_3286dcad6727",
-    "updated_on": "2026-09-14",
+    "derived_from": "c_8792d2fc70a1",
+    "updated_on": "2026-12-09",
     "provenance": {
-      "source_url": "https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/",
-      "source_tier": "primary",
-      "as_of": "2026-09-08",
-      "fact_id": "c_3286dcad6727",
-      "stamped_on": "2026-09-28",
-      "source_class": "company_statement"
+      "source_url": "https://www.dealstreetasia.com/?p=500415",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-07",
+      "fact_id": "c_8792d2fc70a1",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
     }
   },
   {
@@ -2553,5 +2553,51 @@
       }
     ],
     "source_class": "company_statement"
+  },
+  {
+    "id": "c_324a375af1a5",
+    "subject_key": "openai | objection-regulated-agent-references | current",
+    "claim": "**\"CVS Health and Cigna already run OpenAI's agents on patient data. Why would we go a different way?\"**\n\nThose references are real. CVS Health, Cigna, Abridge and Ambience run OpenAI's healthcare computer-use agents in production, and Cigna went from concept to live in under eight weeks. Every one of those deployments runs on OpenAI's US cloud under a US Business Associate Agreement. Mistral runs on hardware you own. France's Ministry of Armed Forces runs it entirely on national infrastructure, and BNP Paribas, Airbus and ABN AMRO have signed on.\n\n**So what:** Grant the references, then ask where the buyer's agent has to run. Offer to scope a Mistral deployment on the buyer's own infrastructure, where patient data stays inside their walls.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 4,
+    "as_of": "2026-11-16",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_a079ba761438",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://hitconsultant.net/2026/11/16/openai-launches-healthcare-computer-use-agents-clinical-search-20-plugins/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-16",
+      "fact_id": "c_a079ba761438",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
+  },
+  {
+    "id": "c_650464db9061",
+    "subject_key": "openai | objection-private-inference | current",
+    "claim": "**\"OpenAI just announced Private Inference, so they won't see my data anyway.\"**\n\nSam Altman announced the alpha on November 25. It is a confidential-computing service meant to protect prompts and responses while OpenAI's models process them. Today it is with a small group of business customers, and OpenAI has not said which models it supports, what it costs or when it will be generally available. The data still runs on OpenAI's own cloud hardware under US jurisdiction. A Mistral deployment runs on hardware you own.\n\n**So what:** Acknowledge that OpenAI is responding to this concern, then offer to stand up Mistral on the buyer's own hardware today. For private code, Devstral runs air-gapped on a single RTX 4090 or a 32GB Mac under Apache 2.0, with no call home.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 5,
+    "as_of": "2026-11-26",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_e0f6e76dbb20",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://openai.com/form/private-intelligence-interest/",
+      "source_tier": "primary",
+      "as_of": "2026-11-26",
+      "fact_id": "c_e0f6e76dbb20",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   }
 ]
