@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-07T12:06:12",
+  "last_checked": "2026-12-09T09:28:41",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -29,12 +29,17 @@
     "f_a14ca6d3bb17",
     "f_df38eb2ab7fb",
     "f_3e36c6204922",
-    "f_fd7ad50e0eb4"
+    "f_fd7ad50e0eb4",
+    "f_23f7fcf0e3c9"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
   "lead_election": {
     "last_promoted_on": "2026-10-05",
     "lead_subject_key": "competitive-verdict | sequel-gap-exposure | current"
-  }
+  },
+  "catchup_done": [
+    "f_500a8b037a38",
+    "f_df38eb2ab7fb"
+  ]
 }

@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-08T12:09:14",
+  "last_checked": "2026-12-09T09:30:40",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -31,7 +31,10 @@
     "f_94350e0b3f68",
     "f_0fbb0f190b52",
     "f_5a348f499777",
-    "f_789445f29833"
+    "f_789445f29833",
+    "f_33462f54ec2c",
+    "f_7f380ab336ef",
+    "f_dc6f32d87248"
   ],
   "monitored": true,
   "watch": {
@@ -41,5 +44,17 @@
     ],
     "job_boards": []
   },
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "catchup_done": [
+    "f_0fbb0f190b52",
+    "f_15201b90cd8b",
+    "f_3f0bb2d67c7e",
+    "f_789445f29833",
+    "f_848b51ea8170",
+    "f_909dd18024f6",
+    "f_94350e0b3f68",
+    "f_9fc5521d0bc4",
+    "f_bb9c22a10602",
+    "f_db91c33dbae4"
+  ]
 }

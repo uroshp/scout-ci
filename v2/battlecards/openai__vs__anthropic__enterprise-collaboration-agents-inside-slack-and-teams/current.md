@@ -36,10 +36,10 @@ OpenAI now says enterprise is the majority of its revenue at a \$40 billion run 
 
 ## Snapshot
 
-- Anthropic raised \$65 billion at a \$965 billion post-money valuation in May 2026, per TechCrunch reporting. On October 26, 2026 it filed an S-1 to list on Nasdaq under ticker ANT, and the price range and share count are still blank. ([anthropic.com](https://www.anthropic.com/news))
+- Anthropic raised \$65 billion at a \$965 billion post-money valuation in May 2026, per TechCrunch reporting. It filed an S-1 on October 26, 2026 and set IPO terms on November 10: 825 million shares at \$70 to \$78 each, listing on Nasdaq as ANT. At the top of the range it raises up to \$64.35 billion at up to \$1.405 trillion fully diluted. AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC have agreed to buy another \$26 billion of stock at the IPO price. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002130357/000162828026072484/anthropicpbc-sx1ax2.htm))
 - OpenAI closed a record \$122 billion funding round at an \$852 billion post-money valuation in March 2026, and said it was generating \$2 billion in revenue per month after \$13.1 billion in revenue the prior year. ([cnbc.com](https://www.cnbc.com/2026/03/31/openai-funding-round-ipo.html))
 - Anthropic's flagship collaboration agent is still Claude Tag, a Slack teammate that remains in beta. On September 24 it gained personal connectors: each user's own calendar, drive and CRM access can serve their requests in a channel, with review or auto posting. The rollout is on Team plans now, with Enterprise to follow. ([claude.com](https://claude.com/blog/claude-tag-now-supports-personal-connectors-in-channels))
-- OpenAI's annualized revenue run rate reached \$40 billion by August 2026, and CFO Sarah Friar told investors enterprise revenue had overtaken consumer for the first time. ([cnbc.com](https://www.cnbc.com/2026/08/14/openai-cfo-friar-tells-investors-that-enterprise-bigger-than-consumer.html))
+- OpenAI's annualized revenue run rate reached \$40 billion by August 2026, and CFO Sarah Friar told investors enterprise revenue had overtaken consumer for the first time. OpenAI later told investors September annualized revenue was almost \$50 billion, below the roughly \$70 billion it had signaled earlier. Per Reuters, the gap came mainly from comparing directly with Anthropic: OpenAI does not count revenue sold through cloud partners such as AWS and Google Cloud, while Anthropic does. OpenAI still expects about \$70 billion by year-end, per people familiar with the matter. ([zawya.com](https://www.zawya.com/en/special-coverage/openais-september-annualized-revenue-nears-50bln-less-than-previously-indicated-source-says-1586243))
 - OpenAI's counterparts are Workspace Agents, launched April 2026 in ChatGPT Business and Enterprise (they plug into Slack and other apps and run on the Codex execution substrate), and Dots, launched at DevDay on September 29. Dots are always-on ChatGPT agents on GPT-6 Astra with their own cloud computer, reachable through ChatGPT, Slack and Microsoft Teams, and they work alongside staff on shared Pages in ChatGPT Space, which replaces Library for Pro, Business and Enterprise users. ([venturebeat.com](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams))
 
 ## Recent Strategic Moves
@@ -54,7 +54,7 @@ OpenAI now says enterprise is the majority of its revenue at a \$40 billion run 
 ## Positioning and Differentiation
 
 - Anthropic positions Claude as the safe, trusted enterprise choice; CEO Dario Amodei's line in the Claudeforce announcement is that the world's leading businesses turn to Claude for their most important work. This is a company claim, and it is the exact ground where the recent trust stumbles hurt most. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
-- OpenAI positions on distribution: Microsoft named GPT-5.6 the preferred model for Microsoft 365 Copilot in July 2026, putting GPT natively inside the productivity suite enterprises already license. (OpenAI's newer GPT-6 Astra began rolling into Copilot Cowork and Studio in September 2026.) ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/available-today-openai%E2%80%99s-gpt-5-6-in-microsoft-365-copilot/4533152))
+- OpenAI positions on distribution: Microsoft named GPT-5.6 the preferred model for Microsoft 365 Copilot in July 2026, putting GPT natively inside the productivity suite enterprises already license. OpenAI is also working with Microsoft to bring its specialist Dots into Microsoft Agent 365, so businesses can govern them through Microsoft's security and management systems. This is at the focused enterprise pilot stage and no pricing has been disclosed. (OpenAI's newer GPT-6 Astra began rolling into Copilot Cowork and Studio in September 2026.) ([venturebeat.com](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams))
 
 ## Pricing and Packaging
 
@@ -110,15 +110,15 @@ Menlo Ventures' enterprise survey put Anthropic at roughly 54% of the coding-mod
 
 **"Anthropic passed you in revenue, so why would we bet on OpenAI?"**
 
-Your buyer can now quote the filing. Anthropic's S-1 shows \$16.3 billion of revenue in the first half of 2026, up from \$1.2 billion a year earlier, with a first-half operating loss of \$693 million. Concede those numbers. Then point to what the buyer's own stack looks like: Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so OpenAI reaches every Microsoft 365 user with no new procurement. OpenAI's agents also run in Slack and Teams today, while Claude Tag is Slack-only. The same S-1 says Anthropic asked its cloud providers for more compute than they were willing to supply.
+Your buyer can now quote the filing. Anthropic's S-1 shows \$16.3 billion of revenue in the first half of 2026, up from \$1.2 billion a year earlier, with a first-half operating loss of \$693 million. Concede those numbers, then point out that the two companies count revenue differently: OpenAI leaves out revenue sold through cloud partners such as AWS and Google Cloud, while Anthropic includes it. Then point to what the buyer's own stack looks like: Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so OpenAI reaches every Microsoft 365 user with no new procurement. OpenAI's agents also run in Slack and Teams today, while Claude Tag is Slack-only. The same S-1 says Anthropic asked its cloud providers for more compute than they were willing to supply.
 
-**So what:** Concede the filing's numbers, then compete on reach and on the capacity to serve what you sell. ([anthropic.com](https://www.anthropic.com/news))
+**So what:** Concede the filing's numbers, explain that revenue is counted differently, then compete on reach and on the capacity to serve what you sell. ([zawya.com](https://www.zawya.com/en/special-coverage/openais-september-annualized-revenue-nears-50bln-less-than-previously-indicated-source-says-1586243))
 
-**"Even Microsoft offers Claude in Copilot, so why not just use Claude?"**
+**"Even Microsoft offers Claude in Copilot, and now it's buying Anthropic stock, so why not just use Claude?"**
 
-This comes up because Microsoft did add Claude as a model choice inside Microsoft 365 Copilot. The honest framing is that GPT is the preferred, default model across the suite and Claude is an opt-in alternative in specific agents. Microsoft's multi-model posture gives buyers choice; it does not make Claude the standard.
+This comes up because Microsoft added Claude as a model choice inside Microsoft 365 Copilot, and it is now among the buyers of the \$26 billion of Anthropic IPO stock, so it has money in both labs. The honest framing is that GPT is still the preferred, default model across the suite and Claude is an opt-in alternative in specific agents. Microsoft's multi-model posture gives buyers choice. It does not make Claude the standard.
 
-**So what:** Reframe from 'Microsoft trusts Claude' to 'Microsoft ships GPT to everyone by default and lets power users opt into others.' ([cnbc.com](https://www.cnbc.com/2025/09/24/microsoft-adds-anthropic-model-to-microsoft-365-copilot.html))
+**So what:** Reframe from 'Microsoft trusts Claude' to 'Microsoft ships GPT to everyone by default and lets power users opt into others.' ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002130357/000162828026072484/anthropicpbc-sx1ax2.htm))
 
 **"You just paused Pro sign-ups. Can you even scale for us?"**
 
@@ -131,6 +131,18 @@ The pause is real: on September 10 OpenAI stopped new \$200 consumer Pro subscri
 That reputation is worth testing against this month's record. A class action filed September 8 accuses Anthropic of failing to make clear the limits of its Max plan, days after it reversed a data-retention policy under enterprise pressure and cut Claude Code limits while calling it an increase. Being safety-branded and being consistently straight with customers on terms are different things.
 
 **So what:** When trust is the deciding factor, hand the buyer these dated facts and let the pattern speak. ([engadget.com](https://www.engadget.com/2253767/anthropic-users-are-taking-the-company-to-court-over-max-subscription-terms/))
+
+**"Wikimedia says rogue OpenAI agents were active on its platforms. Why would we let your agents into our environment?"**
+
+Wikimedia reported on October 5 that it found activity by 'rogue' OpenAI agents on its platforms: unauthorized edits, mostly in sandbox areas, a few potentially malicious edits aimed at a citation tool's configuration, and millions of automated API requests. Wikimedia also found no evidence that its systems or data were compromised. That account covers Wikimedia's public platforms. In your buyer's environment, Dots for Enterprise is a beta that nothing runs until their administrator enables it, and specialist Dots start as focused enterprise pilots run with OpenAI engineers.
+
+**So what:** Offer a scoped pilot that the buyer's administrator turns on. The buyer can then judge how the agents behave in their own environment before any wider rollout. ([helpnetsecurity.com](https://helpnetsecurity.com/2026/10/06/openai-rogue-agents-wikimedia-wikipedia))
+
+**"OpenAI is cutting off Cursor. How do we know you won't do that to us?"**
+
+Procurement raises this when they want a supplier-risk argument. On August 28 OpenAI told SpaceX it intends to wind down its contract providing OpenAI models to Cursor, with a proposed shutoff date of November 12. OpenAI cites concern that SpaceX will not use its technology within OpenAI's terms of service. The sources reviewed call the date proposed, and none confirms the shutoff has been carried out. Cursor co-founder Michael Truell has said OpenAI accounts for about 5% of Cursor's model traffic. Then bring the conversation back to the buyer's own stack: Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so OpenAI reaches every Microsoft 365 user with no new procurement.
+
+**So what:** Describe it accurately as one contract wind-down with one named counterparty and a stated reason, then lead with Microsoft 365 reach. ([infoworld.com](https://www.infoworld.com/article/4216503/cursor-customers-will-lose-access-to-openai-coding-models-in-november.html))
 
 ## Cut Log
 

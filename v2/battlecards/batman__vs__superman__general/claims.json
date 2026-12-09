@@ -138,25 +138,25 @@
   },
   {
     "subject_key": "dc film universes | continuity structure | current",
-    "claim": "The two properties live in separate continuities: Superman anchors the rebooted DCU ('Gods and Monsters' phase), which since December 1, 2026 is run by Jeremy Latcham as president and chief creative officer after Skydance removed James Gunn and Peter Safran. The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe.",
+    "claim": "The two properties live in separate continuities: Superman anchors the rebooted DCU ('Gods and Monsters' phase), which since December 1, 2026 is run by Jeremy Latcham as president and chief creative officer after Skydance removed James Gunn and Peter Safran. The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe. Warner Bros. releases both, and since Paramount closed its Warner Bros. Discovery purchase on October 6, 2026, Skydance makes the slate and budget calls for both franchises.",
     "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 2,
-    "as_of": "2026-12-01",
+    "as_of": "2026-10-06",
     "confidence": "high",
     "id": "c_5732d1aa32af",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-07",
-    "derived_from": "c_bd28c8e8a807",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_d56e29441dcb",
     "provenance": {
-      "source_url": "https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_bd28c8e8a807",
-      "stamped_on": "2026-12-07",
-      "source_class": "news"
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0002041610/000110465926113913/tm2626659d7_ex99-1.htm",
+      "source_tier": "primary",
+      "as_of": "2026-10-06",
+      "fact_id": "c_d56e29441dcb",
+      "stamped_on": "2026-12-09",
+      "source_class": "filing"
     }
   },
   {
@@ -1008,6 +1008,29 @@
       "fact_id": "c_bd28c8e8a807",
       "stamped_on": "2026-12-07",
       "source_class": "news"
+    }
+  },
+  {
+    "id": "c_a2a6fcef4b77",
+    "subject_key": "the batman | shared-owner-synergy-review-objection | current",
+    "claim": "**\"Skydance owns both franchises now, so why would Batman be any safer than Superman?\"**\n\nThe buyer is right that one owner makes the slate and budget calls for both films, and Skydance has set a target of at least $6 billion in synergies within three years. The leadership move Skydance has made is at DC Studios: it removed Gunn and Safran as studio heads and put the DCU plan Superman anchors up for revision. Gunn and Safran remain producers on The Batman Part II, so our sequel keeps its creative team. Batman also works without a shared universe, so there is no DCU plan of ours being rewritten.\n\n**So what:** Agree the owner is shared, then point to the two things that differ: The Batman Part II keeps its creative team and Batman does not depend on a shared universe, while Superman's plan is being revised under a new studio boss.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 4,
+    "as_of": "2026-10-06",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_d56e29441dcb",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0002041610/000110465926113913/tm2626659d7_ex99-1.htm",
+      "source_tier": "primary",
+      "as_of": "2026-10-06",
+      "fact_id": "c_d56e29441dcb",
+      "stamped_on": "2026-12-09",
+      "source_class": "filing"
     }
   }
 ]

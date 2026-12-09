@@ -42,26 +42,26 @@
   },
   {
     "subject_key": "microsoft-teams vs slack | ai-agent-battleground | current",
-    "claim": "The real fight is the AI agent layer.\n\nSalesforce is openly repositioning Slack from a messaging app into an 'agentic' work surface (Slackbot as an agent that routes work across Agentforce and thousands of apps) while Microsoft answers with Copilot embedded across Teams and the whole M365 suite, now at 20M paid seats. Both want their workspace to be where your people first reach for AI.\n\n**So what:** Sell Teams as the AI customers already have running, and turn every deal into Copilot vs Agentforce: who covers more ground, and where the data already lives.",
+    "claim": "**The real fight is the AI agent layer, and Slack now has users in it.**\n\nSalesforce is repositioning Slack as an agentic work surface, and in its fiscal Q3 (ended October 31, 2026) Slack new logos grew 41% year over year while Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Microsoft answers with Copilot across Teams and the whole M365 suite, which had 20 million paid seats by April 2026.\n\n**Soundbite:** \"Slack is growing and Slackbot has 2 million monthly users, but Copilot had 20 million paid seats by April 2026, roughly ten times that, inside the tools your people use every day.\"\n\n**So what:** Stop describing Slack as stalled. Concede its growth, then turn every deal into Copilot vs Agentforce on scale: who covers more ground, and where the data already lives.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 2,
-    "source_url": "https://techcrunch.com/2026/03/31/salesforce-announces-an-ai-heavy-makeover-for-slack-with-30-new-features/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Salesforce is clearly trying to take Slack beyond its roots as an enterprise communication tool and position it as a more versatile platform that can handle a wider variety of business tasks.",
-    "as_of": "2026-03-31",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_feb296613598",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_1c0acc651d0b",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_1c0acc651d0b",
+      "stamped_on": "2026-12-09",
+      "source_class": "filing"
+    }
   },
   {
     "subject_key": "microsoft-365 | regulatory-pricing-exposure | current",
@@ -87,17 +87,25 @@
   },
   {
     "subject_key": "microsoft-teams | product-quality-exposure | current",
-    "claim": "**Teams' meeting-UI complaint now has a shipping fix, though other quality dings still stand.**\n\nMicrosoft's redesigned meeting controls, with a separated Leave button and a two-step share confirmation, reach Targeted Release users in early July 2026 and worldwide availability by early September 2026, while the heavy memory use and the late 2025 outages remain unaddressed.\n\n**Soundbite:** \"The screen-share mix-up Slack keeps citing has a dated fix shipping to everyone by September, so let's talk about what's actually still open.\"\n\n**So what:** Concede the meeting-UI complaint is fixed and dated, then steer the objection to what's still real: the memory footprint and the outage history, so the prospect argues the right point.",
+    "claim": "**Teams' meeting-UI complaint has a dated fix, though other quality dings still stand.**\n\nMicrosoft's redesigned meeting controls, with a separated Leave button and a two-step share confirmation, roll out worldwide from mid-October to late October 2026, while GCC and GCC High follow from late October to mid-December and DoD from mid-December 2026 to early January 2027. The heavy memory use and the late 2025 outages remain unaddressed.\n\n**Soundbite:** \"The screen-share mix-up Slack keeps citing has a published fix rolling out worldwide by late October, so let's talk about what's still open.\"\n\n**So what:** Concede the meeting-UI complaint and give the real dates. For a government-cloud buyer, say their tenant gets it later (GCC by mid-December, DoD by early January 2027), then steer to the memory footprint and the outage history.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 4,
-    "as_of": "2026-07-01",
+    "as_of": "2026-09-23",
     "confidence": "high",
     "id": "c_164d0bedafa8",
     "verified": true,
     "derived_from": "c_3c85afbc882a",
-    "updated_on": "2026-07-04"
+    "updated_on": "2026-12-09",
+    "provenance": {
+      "source_url": "https://mc.merill.net/message/MC1317197",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-23",
+      "fact_id": "c_3c85afbc882a",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "slack | ownership | current",
@@ -564,17 +572,25 @@
   },
   {
     "subject_key": "microsoft-teams | sentiment | meeting-ui",
-    "claim": "Sentiment: users complained Teams' meeting controls were cluttered enough to cause accidental screen-shares, a gripe serious enough that Microsoft publicly acknowledged it in May 2026. Microsoft has since shipped the fix: a redesigned toolbar with center-aligned controls, a separated Leave button and a two-step share confirmation, rolling out to Targeted Release users in early July 2026 and reaching worldwide general availability in early September 2026.",
+    "claim": "Sentiment: users complained Teams' meeting controls were cluttered enough to cause accidental screen-shares, a gripe serious enough that Microsoft publicly acknowledged it in May 2026. Microsoft's fix is a redesigned toolbar with center-aligned controls, a separated Leave button and a two-step share confirmation. Worldwide general availability was re-timed to begin in mid-October and finish by late October 2026, with GCC and GCC High from late October to mid-December 2026 and DoD from mid-December 2026 to early January 2027.",
     "claim_type": "interpretation",
     "section": "sentiment",
     "zone": null,
     "order": 1,
-    "as_of": "2026-07-01",
+    "as_of": "2026-09-23",
     "confidence": "high",
     "id": "c_3369e010d707",
     "verified": true,
     "derived_from": "c_3c85afbc882a",
-    "updated_on": "2026-07-04"
+    "updated_on": "2026-12-09",
+    "provenance": {
+      "source_url": "https://mc.merill.net/message/MC1317197",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-23",
+      "fact_id": "c_3c85afbc882a",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "microsoft-teams | sentiment | channels-usability",
@@ -950,17 +966,25 @@
   {
     "id": "c_e9386f83db03",
     "subject_key": "microsoft-teams | objection | meeting-ui-clutter",
-    "claim": "**\"Isn't Teams' meeting UI cluttered enough to cause accidental screen-shares?\"**\n\nThat was a real complaint, serious enough that Microsoft publicly acknowledged it. The fix is now dated and shipping: center-aligned controls with a separated Leave button and a two-step share confirmation, reaching Targeted Release users in early July 2026 and worldwide general availability in early September 2026.\n\n**So what:** Raise this objection yourself before the prospect does, name the fix and its September general availability date, and turn a Slack talking point into proof that Teams ships fixes on a public timeline.",
+    "claim": "**\"Isn't Teams' meeting UI cluttered enough to cause accidental screen-shares?\"**\n\nThat was a real complaint, serious enough that Microsoft publicly acknowledged it. The fix has published dates: center-aligned controls, a separated Leave button and a two-step share confirmation, rolling out worldwide from mid-October to late October 2026. GCC and GCC High get it from late October to mid-December 2026 and DoD from mid-December 2026 to early January 2027. The new experience is on by default, and users can temporarily opt out during rollout.\n\n**So what:** Raise this yourself and give the real dates for their cloud, including when a government tenant gets the fix. Then move to what they own today: Teams runs 300-participant meetings and webinars up to 1,000, with calling, files and compliance in the same M365 license, while Slack huddles top out at 50.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 6,
-    "as_of": "2026-07-01",
-    "updated_on": "2026-07-04",
+    "as_of": "2026-09-23",
+    "updated_on": "2026-12-09",
     "verified": true,
     "confidence": "medium",
     "derived_from": "c_3c85afbc882a",
-    "persona": "eng_led"
+    "persona": "eng_led",
+    "provenance": {
+      "source_url": "https://mc.merill.net/message/MC1317197",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-23",
+      "fact_id": "c_3c85afbc882a",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "slack | product-launch | crm-2026",
@@ -1186,47 +1210,47 @@
   {
     "id": "c_1a86032363d2",
     "subject_key": "microsoft-copilot | copilot-credits-pricing | current",
-    "claim": "Microsoft is splitting Copilot pricing into two tracks. Everyday AI (chat and the Microsoft 365 app assistants) stays on the flat per-user Copilot license with no price change. Advanced agentic work (Cowork, Code, Autopilot, new SharePoint AI features and frontier models) moves to usage-based billing through Copilot Credits, which for enterprise tenants stays off until an admin sets a spending policy in the Microsoft 365 admin center. Usage-based billing turns on by default for new Microsoft 365 Copilot Business purchases starting October 19, 2026 for direct purchases and December 1, 2026 for CSP purchases.",
+    "claim": "Microsoft is splitting Copilot pricing into two tracks. Everyday AI (chat and the Microsoft 365 app assistants) stays on the flat per-user Copilot license with no price change. Advanced agentic work (Cowork, Code, Autopilot, new SharePoint AI features and frontier models) moves to usage-based billing through Copilot Credits at $0.01 each. Eligible new Copilot Business purchases made directly from Microsoft get a default spending policy from October 19, 2026, with a default cap of 4,000 credits per user per month (about $40). The CSP default starts December 1, 2026. Existing subscriptions and existing spending policies stay as they are, and enterprise tenants stay off until an admin sets a policy in the Microsoft 365 admin center.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 3,
-    "as_of": "2026-09-25",
-    "updated_on": "2026-10-03",
+    "as_of": "2026-10-06",
+    "updated_on": "2026-12-09",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_cf2ac95ad323",
+    "derived_from": "c_69b0e52b707c",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416",
-      "source_tier": "primary",
-      "as_of": "2026-09-25",
-      "fact_id": "c_cf2ac95ad323",
-      "stamped_on": "2026-10-03",
-      "source_class": "company_statement"
+      "source_url": "https://pupuweb.com/mc1476200-simplifying-ai-access-introducing-usage-based-billing/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-06",
+      "fact_id": "c_69b0e52b707c",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
     }
   },
   {
     "id": "c_34d6a7797703",
     "subject_key": "microsoft-copilot | objection | usage-based-billing",
-    "claim": "**\"If Copilot's agent work is metered now, how do we know what we'll actually pay?\"**\n\nConcede the split: advanced agentic work (Cowork, Code, Autopilot, new SharePoint AI features and frontier models) moves off the flat license onto usage-based Copilot Credits billing. The everyday AI most seats actually run today, chat and the M365 app assistants already live in Teams, keeps the same per-user subscription price with no change. Enterprise tenants also control the on-switch: Copilot Credits billing stays off until an admin sets a spending policy in the Microsoft 365 admin center, so nothing meters until the organization chooses to turn on advanced agent features.\n\n**So what:** Offer to scope the deal on the flat per-seat Copilot work already live in Teams today, and let the customer opt into metered Credits only when they are ready to turn on advanced agent features, keeping spend under their own admin's control.",
+    "claim": "**\"If Copilot's agent work is metered now, how do we know what we'll actually pay?\"**\n\nConcede the split: advanced agentic work (Cowork, Code, Autopilot, new SharePoint AI features and frontier models) moves off the flat license onto usage-based Copilot Credits, at $0.01 each. The everyday AI most seats run today, chat and the M365 app assistants in Teams, keeps the same per-user subscription price. The ceiling depends on the buyer. Enterprise tenants meter nothing until their admin sets a spending policy in the Microsoft 365 admin center. New Copilot Business purchases made directly from Microsoft from October 19, 2026 get a default policy capped at 4,000 credits per user per month, about $40. Existing subscriptions and spending policies stay as they are.\n\n**So what:** Scope the deal on the flat per-seat Copilot already live in Teams, and let the customer opt into Credits when they are ready. For a new Copilot Business buyer, quote the $40 per user monthly default ceiling.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 8,
-    "as_of": "2026-09-25",
-    "updated_on": "2026-10-03",
+    "as_of": "2026-10-06",
+    "updated_on": "2026-12-09",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_cf2ac95ad323",
+    "derived_from": "c_69b0e52b707c",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/evolution-of-the-copilot-pricing-model/4559416",
-      "source_tier": "primary",
-      "as_of": "2026-09-25",
-      "fact_id": "c_cf2ac95ad323",
-      "stamped_on": "2026-10-03",
-      "source_class": "company_statement"
+      "source_url": "https://pupuweb.com/mc1476200-simplifying-ai-access-introducing-usage-based-billing/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-06",
+      "fact_id": "c_69b0e52b707c",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
     }
   },
   {

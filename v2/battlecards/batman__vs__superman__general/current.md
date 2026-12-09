@@ -42,7 +42,7 @@ Skydance removed James Gunn and Peter Safran as heads of DC Studios effective De
 
 - The Batman (2022), directed by Matt Reeves and starring Robert Pattinson, grossed \$772.8M worldwide: \$369.8M domestic and \$403.0M international (52% of the total from overseas). ([boxofficemojo.com](https://www.boxofficemojo.com/title/tt1877830/))
 - James Gunn's Superman (2025), starring David Corenswet, grossed \$618.7M worldwide: \$354.2M domestic and \$264.5M international, with only 42.7% of the total coming from overseas. ([boxofficemojo.com](https://www.boxofficemojo.com/title/tt5950044/))
-- The two properties live in separate continuities: Superman anchors the rebooted DCU ('Gods and Monsters' phase), which since December 1, 2026 is run by Jeremy Latcham as president and chief creative officer after Skydance removed James Gunn and Peter Safran. The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe. ([hollywoodreporter.com](https://www.hollywoodreporter.com/movies/movie-news/dc-studios-shocker-james-gunn-peter-safran-stepping-1236750902/))
+- The two properties live in separate continuities: Superman anchors the rebooted DCU ('Gods and Monsters' phase), which since December 1, 2026 is run by Jeremy Latcham as president and chief creative officer after Skydance removed James Gunn and Peter Safran. The Batman sits in a standalone 'Batman Epic Crime Saga' outside that shared universe. Warner Bros. releases both, and since Paramount closed its Warner Bros. Discovery purchase on October 6, 2026, Skydance makes the slate and budget calls for both franchises. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002041610/000110465926113913/tm2626659d7_ex99-1.htm))
 - Production on The Batman Part II has resumed after the October 5, 2026 pause. Steven Soderbergh is helping complete the final weeks of principal photography while director Matt Reeves attends to a family matter, and Reeves is reported to retake the reins when the film enters post-production. The release date is still February 18, 2028, after three delays. ([entertainmentnow.com](https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/))
 
 ## Recent Strategic Moves
@@ -147,6 +147,12 @@ The gap is real. Our sequel is dated February 18, 2028, about seven months behin
 That quote is real, but it's about the *previous* regime's DCEU Batman, not Reeves' film. Affleck's frustration was with a project that Robert Pattinson's grounded, acclaimed Batman has nothing to do with. Pattinson is signed and the sequel's script is finished. Production resumed after a pause while Reeves attends to a family matter, and Pattinson said on October 26 that he would return in a couple of days.
 
 **So what:** Separate the eras cleanly: the unhappy exit belongs to the universe Superman is rebooting away from, while our current Batman has a signed star, a finished script and a production that is back under way. ([entertainmentnow.com](https://entertainmentnow.com/news/robert-pattinson-batman-part-two-production-pause/))
+
+**"Skydance owns both franchises now, so why would Batman be any safer than Superman?"**
+
+The buyer is right that one owner makes the slate and budget calls for both films, and Skydance has set a target of at least \$6 billion in synergies within three years. The leadership move Skydance has made is at DC Studios: it removed Gunn and Safran as studio heads and put the DCU plan Superman anchors up for revision. Gunn and Safran remain producers on The Batman Part II, so our sequel keeps its creative team. Batman also works without a shared universe, so there is no DCU plan of ours being rewritten.
+
+**So what:** Agree the owner is shared, then point to the two things that differ: The Batman Part II keeps its creative team and Batman does not depend on a shared universe, while Superman's plan is being revised under a new studio boss. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002041610/000110465926113913/tm2626659d7_ex99-1.htm))
 
 ## Cut Log
 

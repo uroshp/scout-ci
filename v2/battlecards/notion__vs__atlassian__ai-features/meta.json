@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-08T12:11:45",
+  "last_checked": "2026-12-09T09:35:49",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -28,7 +28,14 @@
     "f_d90c9cc15879",
     "f_20dd814b4d66",
     "f_0af75a7152dc",
-    "f_a765284b67a7"
+    "f_a765284b67a7",
+    "f_0ccd4eca33a8",
+    "f_f9d90eda5fac",
+    "f_5d8039236493",
+    "f_00f6f677e1d0",
+    "f_ae959e621234",
+    "f_7eaecce0f0c1",
+    "f_ba93ffd982a4"
   ],
   "monitored": true,
   "lead_election": {
@@ -46,5 +53,24 @@
       }
     ]
   },
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "catchup_done": [
+    "f_20dd814b4d66",
+    "f_3071c4fe6abe",
+    "f_313f66a2eb02",
+    "f_678aabcc2b1f",
+    "f_a765284b67a7",
+    "f_c37db7dedc8c",
+    "f_cbc1f5c87614",
+    "f_d5a9f270e038",
+    "f_d90c9cc15879"
+  ],
+  "audience_attempts": {
+    "audience-lead | economic_buyer | c_d1e661fe3778 <- c_0740ba2933f8": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "economic_buyer",
+      "reason": "Most of the prose is supported by facts, but the op names the wrong fact as its trigger. derived_from is c_0740ba2933f8, the Atlassian–OpenAI partnership, which says nothing about overage billing, credit pools, Code Reviewer or Workers. Every substantive sentence rests on other facts: c_b15d0c6304c7"
+    }
+  }
 }

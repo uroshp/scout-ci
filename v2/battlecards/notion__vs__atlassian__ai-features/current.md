@@ -16,11 +16,13 @@ Atlassian's April 18 policy takes effect August 17, 2026: Jira, Confluence and J
 
 **So what:** In any Confluence-displacement deal, open with data governance and use the August 17 date. For regulated or IP-sensitive buyers, a live date with no opt-out below Enterprise turns "their internal docs training a vendor's model" into a deal-breaker with a deadline attached. ([atlassian.com](https://www.atlassian.com/trust/ai/data-contribution))
 
-**Atlassian's AI story is built for engineers; Notion's is built for everyone else, and that split decides most deals.**
+**Atlassian's AI still centers on engineers, but its service desk now grows on HR, legal and finance teams, so the non-engineering buyer is contested.**
 
-Atlassian is doubling down on the software-development lifecycle: Rovo Dev plus the May 20, 2026 launch of Cursor in Jira make engineering its AI center of gravity. Marketing, HR, ops, finance and design are second-class citizens in that vision.
+Rovo Dev and Cursor in Jira (May 20, 2026) keep engineering at the center, while Service Collection passed \$1 billion in ARR and 70,000 customers, growing over 30% a year on HR, legal, finance, customer service and marketing teams.
 
-**So what:** Qualify on who the primary buyer is. If it's anyone outside engineering, lead with "Atlassian's AI knows your dev team's work; Notion's AI knows how your whole company works"; that's home field. ([atlassian.com](https://www.atlassian.com/blog/company-news/cursor-in-jira))
+**Soundbite:** "Atlassian's AI knows your dev team's work; Notion's AI knows how your whole company works."
+
+**So what:** Ask who the primary buyer is and whether that team already runs on Atlassian's service desk. If it does not, lead with the whole-company line above. If it does, lead with governance: Atlassian trains its AI on Jira, Confluence and Jira Service Management content by default and only Enterprise can opt out of metadata contribution, while Notion contractually trains no models on customer data. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm))
 
 **Atlassian is selling AI transformation from the middle of a restructuring, a legitimate stability question in long deals.**
 
@@ -30,9 +32,11 @@ On March 11, 2026 Atlassian cut ~1,600 people (about 10% of staff), with more th
 
 **Four fresh Notion items will come up in deals. Be ready: two pricing changes, a patched vulnerability and a product shutdown all made news.**
 
-Notion's Custom Agents moved from free to paid credits on May 4, 2026, and Workers, the automation feature behind Custom Agent tool calls, moves from its free beta to the same credit pricing on October 15, 2026. A data-exfiltration vulnerability in Notion AI was disclosed in late December 2025 and patched by January 8, 2026, and Notion is shutting down Notion Mail entirely on September 22, 2026. A prepared rep neutralizes all four; an unprepared one looks evasive.
+Custom Agents moved from free to paid credits on May 4, 2026, Workers will move from its free beta to credit pricing, a Notion AI data-exfiltration vulnerability was patched by January 8, 2026, and Notion Mail shut down on September 22, 2026.
 
-**So what:** Rehearse the honest answers now (see Objection Handling). The vulnerability is patched, the Custom Agents change is old news by close, Workers stays free until October 15 so flag the date rather than dodge it, and Mail's shutdown retires a bolt-on feature, not the core workspace Rovo competes with. ([notion.com](https://www.notion.com/help/understand-pricing-for-workers))
+**Soundbite:** "Workers is free in beta and will move to about \$0.0023 per run, and the vulnerability was patched in January. I'll walk you through each one."
+
+**So what:** Rehearse the honest answers now (see Objection Handling). Tell buyers Workers billing is coming after the beta, since Notion has published no date, and do not quote one. The Custom Agents change is old news by close, and Mail was a bolt-on feature, not the core workspace Rovo competes with. ([notion.com](https://www.notion.com/help/understand-pricing-for-workers))
 
 ## Snapshot
 
@@ -41,7 +45,7 @@ Notion's Custom Agents moved from free to paid credits on May 4, 2026, and Worke
 - Notion is private and well-capitalized: a January 2026 secondary tender by GIC, Sequoia and Index bought ~\$270M of employee shares at an \$11B valuation, with no new primary capital needed since its 2021 raise. ([notion.com](https://www.notion.com/blog/gic-sequoia-index-purchase-notion-shares))
 - Notion's AI strategy is working financially: the company states more than 50% of its ARR now comes from AI-enabled customers, a share that more than doubled over 2025. ([notion.com](https://www.notion.com/blog/gic-sequoia-index-purchase-notion-shares))
 - Atlassian's AI flagship is Rovo, grounded in its proprietary "Teamwork Graph," which Atlassian says holds over 150 billion connections across its tools, but that graph is built from Jira, Confluence, and Atlassian-ecosystem data. ([atlassian.com](https://www.atlassian.com/blog/company-news/founder-update-team-26))
-- Notion's AI flagship is its agent platform. The July 1, 2026 release (3.6) made this concrete: External Agents are now generally available, with Claude and Cursor assignable from a shared team board and mentionable like teammates alongside Notion's own Custom Agents, delivering the orchestration hub the May 13 developer platform announcement had promised. ([notion.com](https://www.notion.com/releases/2026-07-01))
+- Notion's AI flagship is its agent platform. Release 3.6 (July 1, 2026) made External Agents generally available, with Claude and Cursor mentionable like teammates beside Notion's own Custom Agents. Release 3.7 (September 15, 2026) added Agent Skills, a shared library of reusable instructions that can be downloaded as SKILL.md files for Claude Code, Codex, Cursor, Gemini and Grok, plus Custom Agents that call other Custom Agents as sub-agents and a model picker covering Opus 5, GPT-5.6 Sol and Kimi K3. ([notion.com](https://www.notion.com/releases/2026-09-15))
 
 ## Recent Strategic Moves
 
@@ -75,7 +79,7 @@ Notion's Custom Agents moved from free to paid credits on May 4, 2026, and Worke
 
 - Atlassian starts billing Rovo credit overages on December 3, 2026. Each paid plan adds a monthly credit allowance to one pool shared across the organization, and unused credits do not carry over. Usage past the allowance costs \$0.01 per credit (\$10 per 1,000). Pay-as-you-go is on by default, so overage keeps billing until an admin sets a spending cap or turns it off. Basic Rovo Chat and agent requests cost 10 credits each. Premium modes and calls to Atlassian's AI data layer (the Teamwork Graph) from outside tools through its MCP server or CLI (a command-line tool) are priced per call and add up quickly. A typical prompt uses 10 to 25 credits. Notion's Custom Agent credits have the same \$10 per 1,000 list price, so the per-credit rate gives neither side an edge. The difference a rep can point to is that Atlassian bills overage unless an admin opts out. ([atlassian.com](https://www.atlassian.com/licensing/rovo))
 - Atlassian is retiring Rovo Dev as a standalone product and moving its AI code reviewer into Jira. Code Reviewer now comes with any paid Jira or Teamwork Collection plan, so buyers need no separate Rovo Dev license. From December 3, 2026, each review is billed in Rovo credits. Those credits come from the same organization-wide pool that Rovo Chat and Rovo agents use. Atlassian's own estimate is that a 10-user Jira Standard team gets about 3 to 13 reviews a month, and only if no other Rovo feature uses credits. Atlassian's Rovo Dev rollout page still says Rovo Dev does not support data residency. ([atlassian.com](https://www.atlassian.com/licensing/rovo-dev))
-- Notion bundles core AI (Agent, Meeting Notes, Enterprise Search) into its Business plan at \$20/seat with no per-interaction meter. Custom Agents have consumed metered credits at \$10 per 1,000 credits since May 4, 2026, and Workers, the automation feature that syncs data and powers Custom Agent tool calls, is free during its beta but moves to the same credit metering (about \$0.0023 per run) on October 15, 2026. ([notion.com](https://www.notion.com/help/understand-pricing-for-workers))
+- Notion bundles core AI (Agent, Meeting Notes, Enterprise Search) into its Business plan at \$20/seat with no per-interaction meter. Custom Agents have consumed metered credits at \$10 per 1,000 credits since May 4, 2026. Workers, the automation feature that syncs data and powers Custom Agent tool calls, is free during its beta on Business and Enterprise and will move to the same credits at about \$0.0023 per run. Notion has not published a start date. ([notion.com](https://www.notion.com/help/understand-pricing-for-workers))
 - On October 13, 2026 Atlassian raises Cloud list prices across its portfolio, from 3% to 10% depending on product, plan and seat count. Jira, Confluence and Teamwork Collection rise 7% under 5,000 seats and 10% at or above that line (Enterprise is a flat 8%); Bitbucket Premium rises 10% with the five-user minimum removed; Service Collection Enterprise rises 10%; Atlassian Guard rises 3% to 5%. Atlassian ties the increase to its AI and Teamwork Graph investment, so customers running Jira and Confluence as plain work-tracking absorb a rise that funds capabilities they have not switched on. ([us.seibert.group](https://us.seibert.group/blog/atlassian-cloud-price-increase-2026))
 - Atlassian's usage-based pricing moves from announced to billed. Per Atlassian's September 1, 2026 blog, allowance limits and billing for its AI and platform meters (Rovo credits, automation steps and AI agent resolutions) go into effect December 3, 2026. Deep Rovo interactions like Rovo Chat and the Jira Coding Agent draw Rovo credits, and each automation execution step (trigger, condition, action, branch) is metered. Eligible plans include a built-in allowance; usage above it is charged, so core seat pricing holds while agent and automation activity carries a separate bill that climbs with use. ([atlassian.com](https://www.atlassian.com/blog/company-news/expanded-usage-based-pricing))
 
@@ -95,23 +99,23 @@ From August 17, 2026, Atlassian trains its AI on Jira, Confluence and Jira Servi
 
 **Soundbite:** "Ask Atlassian if your Jira and Confluence content trains their models after August 17. Unless you're on Enterprise, it does, with no way to turn it off. Notion never trains on your content." ([atlassian.com](https://www.atlassian.com/trust/ai/data-contribution))
 
-**Model choice and no AI lock-in favor Notion with procurement.**
+**Model choice stays with the buyer in Notion, and that is the lock-in argument that holds.**
 
-Notion lets enterprises pick and switch the underlying model or provider (Claude or GPT) without losing workspace context. Atlassian routes Rovo through its own hosted model stack and doesn't market model-switching as a buyer control.
+Notion lets enterprises pick and switch the underlying model or provider without losing workspace context, and the 3.7 model picker covers Opus 5, GPT-5.6 Sol and Kimi K3. Atlassian now runs Rovo on OpenAI models alongside Gemini, so do not say Rovo is tied to one model. Say that Atlassian chooses the models and Notion's customers choose their own.
 
-**Soundbite:** *"Your AI vendor shouldn't also lock in your AI model. With Notion, if the best model changes next quarter, you switch, and your context comes with you."* ([notion.com](https://www.notion.com/product/ai))
+**Soundbite:** *"Atlassian now uses two model vendors, and Atlassian picks which one runs your work. In Notion you pick the model and switch it, and your context comes with you."* ([atlassian.com](https://www.atlassian.com/blog/company-news/atlassian-openai-strategic-partnership))
 
 ### Where it's a fight
 
-**The "agent orchestration hub" race is genuinely contested, and Notion has now shipped its half.**
+**The "agent orchestration hub" race is genuinely contested, and both sides shipped another round.**
 
-Notion's May 13 developer platform and Atlassian's May 6 Teamwork Graph opening (CLI, MCP server) were the same bet from opposite ends: Notion broad and cross-functional, Atlassian deep and developer-first. Notion release 3.6, shipped July 1, 2026, made External Agents generally available, with Claude and Cursor assignable from a shared team board and mentionable like teammates alongside Notion's own Custom Agents. Atlassian stays developer-first through Cursor in Jira. Neither has won this: it turns on which agents your teams actually build, and one side now has a live product to point to. ([notion.com](https://www.notion.com/releases/2026-07-01))
+Notion's 3.6 release (July 1, 2026) made External Agents generally available, with Claude and Cursor mentionable like teammates beside Custom Agents. Notion 3.7 (September 15) added a shared Agent Skills library, SKILL.md downloads for Claude Code, Codex, Cursor, Gemini and Grok, and Custom Agents that call other Custom Agents as sub-agents. Atlassian added @mentionable agents, shared chats and custom skills to Rovo Chat (September 17), then launched AMP, which puts agents in Jira, Confluence and Loom as named teammates with their own identity, scoped permissions and an audit trail, so it leads with governance. Neither side has won. It turns on which agents your teams actually build. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm))
 
 **AI pricing is a wash on the surface (both meter agents), so win it on transparency, not on "free."**
 
-Notion's Custom Agents use credits (\$10 per 1,000). Atlassian meters Rovo credits and Jira and Confluence automation steps (overage billing from December 3, 2026), and raises Cloud list prices 3% to 10% on October 13, 2026. From December 3, Jira's Code Reviewer also bills each review against the same org-wide Rovo credit pool as Chat and agents. Atlassian's own estimate is 3 to 13 reviews a month for a 10-user Standard team, and only if nothing else uses credits. Rovo's thin Standard allowance already runs out in two or three chats. Don't claim Notion AI is free, claim it's predictable: core Notion AI is unmetered and its seat price isn't moving.
+Notion's Custom Agents use credits (\$10 per 1,000), and Rovo credits list at the same price, so the per-credit rate favors neither side. Atlassian also meters Jira and Confluence automation steps, and raised Cloud list prices 3% to 10% on October 13, 2026. Its overage billing began December 3, 2026 with pay-as-you-go on by default, so it keeps billing until an admin sets a cap or turns it off. A basic Rovo request costs 10 credits and a typical prompt 10 to 25, so the thin allowance runs out in a few requests, and Jira's Code Reviewer draws on the same org-wide pool. Don't claim Notion AI is free. Claim it's predictable: core Notion AI is unmetered and its seat price isn't moving.
 
-"Atlassian gives you one thin credit pool: chat runs out in a few requests and code reviews draw from the same pool, with a rising base price on top. Notion's everyday AI is unmetered at a flat seat price." ([atlassian.com](https://www.atlassian.com/licensing/rovo-dev))
+**Soundbite:** "With Atlassian, overage billing is on unless your admin turns it off, chat runs out in a few requests and code reviews draw from the same pool. Notion's everyday AI is unmetered at a flat seat price." ([atlassian.com](https://www.atlassian.com/licensing/rovo))
 
 ### Where Atlassian wins
 
@@ -121,11 +125,11 @@ For teams already running Jira and Bitbucket, Rovo Dev plus Cursor in Jira deliv
 
 **Soundbite:** *"If your evaluation is purely about an AI coding agent inside Jira, Atlassian has the better tool today. Where we win is everything around the code: the docs, decisions and cross-team work Jira was never meant to hold."* ([atlassian.com](https://www.atlassian.com/blog/company-news/cursor-in-jira))
 
-**Atlassian wins on raw scale and the "safe public-company" instinct.**
+**Atlassian wins on raw scale, and now on profit, with the "safe public-company" instinct.**
 
-At \$1.8B in quarterly revenue and 32% growth, Atlassian is a large, deeply entrenched public vendor. Risk-averse buyers read that as safety, and incumbency in Jira/Confluence raises switching costs.
+Atlassian reported \$1.77B in quarterly revenue (up 24%) and an 11% GAAP operating margin, against a 7% loss a year earlier. Risk-averse buyers read that as safety, and incumbency in Jira and Confluence raises switching costs. Growth is slowing, though: Atlassian guides full-year FY2027 revenue growth to about 13.75%.
 
-**Soundbite:** *"Atlassian's bigger, no argument. But that bigger company just cut 900 R&D roles and now trains its models on your data by default. Bet on the focused team over the merely large one."* ([atlassian.com](https://www.atlassian.com/blog/company-news/shareholder-letter-q3fy26))
+**Soundbite:** *"Atlassian's bigger and now profitable, no argument. But its growth is slowing to about 14% a year, it just cut 900 R&D roles and it trains its models on your data by default. Bet on the focused team over the merely large one."* ([sec.gov](https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm))
 
 ## Sentiment
 
@@ -148,9 +152,9 @@ True, and worth answering plainly: a researcher disclosed an indirect-prompt-inj
 
 **"Notion's Custom Agents used to be free and now you charge credits. What stops costs from spiking?"**
 
-Fair, and be upfront: since May 4, 2026, Custom Agents bill at \$10 per 1,000 credits, pooled per workspace with a usage dashboard and admin caps, and agents pause rather than overrun your budget. Workers joins that same pricing October 15, 2026, after its free beta. Everyday Notion AI (Agent, Meeting Notes, Enterprise Search) stays unmetered on Business. Atlassian's metering runs deeper: Rovo already caps chat and agent credits with overage billing coming, and since September 1, 2026 it meters every Jira and Confluence automation step, with Enterprise's unlimited automation ending and overage billing starting December 3, 2026.
+The change is real and worth owning: since May 4, 2026, Custom Agents bill at \$10 per 1,000 credits, pooled per workspace with a usage dashboard and admin caps, and agents pause rather than overrun your budget. Workers is free during its beta and will move to credits at about \$0.0023 per run, with no date from Notion yet. Everyday Notion AI (Agent, Meeting Notes, Enterprise Search) stays unmetered on Business. Atlassian's metering runs deeper. Rovo overage billing began December 3, 2026 with pay-as-you-go on by default, so it keeps billing until an admin sets a cap or turns it off. It also meters every Jira and Confluence automation step.
 
-**So what:** Position it as controllable and visible, then note Atlassian now meters both AI chat credits and automation steps, with two separate overage bills coming. Neither vendor gives unlimited autonomous automation for free, but only one just added a second meter. ([atlassian.com](https://www.atlassian.com/blog/company-news/expanded-usage-based-pricing))
+**So what:** Show the buyer Notion's dashboard and caps, and say Workers pricing is coming after the beta. Then point out that the per-credit rate is \$10 per 1,000 on both sides, but Atlassian bills overage unless an admin opts out. ([notion.com](https://www.notion.com/help/understand-pricing-for-workers))
 
 **"Notion isn't really built for developers."**
 
@@ -175,6 +179,12 @@ Be honest: Notion's databases degrade noticeably past roughly 5,000 records, and
 Notion is retiring Notion Mail entirely on September 22, 2026: the iOS, desktop and web inbox goes away for every plan as Notion shifts email routing into AI agents instead of a standalone app. Mail was a bolt-on product, not the workspace itself. The docs, wiki and database layer the buyer's workflows actually run on is untouched. Notion also lets a customer standardize on that core workspace while keeping model choice: switch the underlying model or provider without losing workspace context, a control Atlassian doesn't offer with Rovo.
 
 **So what:** Anchor the evaluation on the core workspace, not Mail, and offer to set the workspace up today with model choice built in, so the buyer controls the AI layer instead of depending on any single Notion feature. ([notion.com](https://www.notion.com/help/notion-mail-inbox-is-going-away-what-to-do-next))
+
+**"Atlassian's agents get their own identity, scoped permissions and an audit trail. What do Notion's agents get?"**
+
+Atlassian did launch AMP with governance as its lead feature. Two things are true on Notion's side today. In Notion 3.7, connected tools such as GitHub (via Custom MCP, in beta on Business and Enterprise) change nothing until the user approves. And Notion contractually does not use customer data to train any models, while Atlassian has trained its AI on Jira, Confluence and Jira Service Management content by default since August 17, 2026, and only Enterprise can opt out of metadata contribution.
+
+**So what:** Acknowledge AMP in one sentence, then show the approval step on connected tools and put the training-default contrast in front of the security buyer. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm))
 
 ## Cut Log
 
