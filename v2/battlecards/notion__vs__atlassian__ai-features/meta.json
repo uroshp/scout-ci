@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T19:46:09",
+  "last_checked": "2026-12-09T21:23:20",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -41,7 +41,11 @@
     "f_4585278feb5b",
     "f_fbf53de759c7",
     "f_6d5fe1c04e09",
-    "f_5fff897c3cd0"
+    "f_5fff897c3cd0",
+    "f_40a82a3765d9",
+    "f_18f842f7c2b7",
+    "f_74c91775c725",
+    "f_960c0a97f866"
   ],
   "monitored": true,
   "lead_election": {
@@ -108,5 +112,21 @@
     },
     "rationale": "This is the card's first ranking. Data governance leads because it rests on a dated public policy change that a buyer cannot dispute and that touches data risk. No contested or where_they_win play calls for a warning: Atlassian's overage billing, on by default since December 3, helps us, and its scale and profit argument already has an answer in the card's soundbite.",
     "judged_by": "claude-opus-5-5"
+  },
+  "backfill_done": {
+    "2026-12-09": [
+      4,
+      30,
+      32,
+      37,
+      42,
+      57,
+      61,
+      65,
+      68,
+      69,
+      71,
+      73
+    ]
   }
 }

@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T19:22:05",
+  "last_checked": "2026-12-09T21:13:42",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -49,7 +49,14 @@
     "f_4a7b6fb85ced",
     "f_a1d5663579ce",
     "f_75ce464881b9",
-    "f_27eadecd2ddf"
+    "f_27eadecd2ddf",
+    "f_9ad393eafad2",
+    "f_1d4b516b2612",
+    "f_74a5d876ff59",
+    "f_a041c3e2762e",
+    "f_b67c9e1be7d1",
+    "f_bead006e3361",
+    "f_74e12b959d83"
   ],
   "monitored": true,
   "watch": {
@@ -71,10 +78,10 @@
   "search_mode": "extended",
   "audience_attempts": {
     "audience-lead | economic_buyer | c_df2638986581 <- c_497f693d1b7f": {
-      "n": 1,
+      "n": 2,
       "last": "2026-12-09",
       "persona": "economic_buyer",
-      "reason": "What passes: the op is routed correctly. It is a front-foot audience-lead anchored on c_497f693d1b7f, a real change rather than a standing strength. Having a Salesforce play already on the card does not make this a duplicate, and it does not repeat the general lead, which is about Flash pricing. The"
+      "reason": "What passed: the op is routed correctly. It is an audience-lead anchored on a front-foot fact (c_497f693d1b7f: the Salesforce/Google Cloud Dreamforce expansion). Sharing that fact with the existing Salesforce where-we-win play is not a duplicate under the audience-lead rule, and the Salesforce, Tabl"
     }
   },
   "play_rank": {
@@ -93,7 +100,7 @@
     "lead_kind": "play",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "4f9420911f4fc068",
+    "basis": "509e08032e217318",
     "seen": {
       "battlecard | win | tpu-silicon-scale": "d5f86ef7e1",
       "battlecard | contested | model-breadth": "dbaf49aef1",
@@ -103,7 +110,7 @@
       "battlecard | win | ibm-delivery-partnership": "82edaef0b5",
       "battlecard | contested | nvidia-gpu-availability": "724e5be91d",
       "battlecard | lose | aws-service-breadth-ecosystem": "4fb3943474",
-      "battlecard | contested | agent-platform-maturity": "9d4402b0a3",
+      "battlecard | contested | agent-platform-maturity": "b488342a0d",
       "battlecard | win | verizon-gemini-enterprise-reference": "7d4fb65703",
       "battlecard | win | clearlake-pe-portfolio-reference": "58863fdf6a",
       "battlecard | win | gemini-flash-first-party-velocity": "d2301058dc",
@@ -112,11 +119,22 @@
       "battlecard | contested | delivery-deployment-muscle": "aa0d8c7ba8"
     },
     "reasons": {
-      "battlecard | win | bnp-paribas-financial-services-reference": "BNP Paribas, a named global bank, publicly signed a five-year deal for Google's AI infrastructure, Gemini and Gemini Enterprise on September 24, 2026, starting with an assistant open to more than 65,000 employees; it is the newest named-customer proof on the card and speaks to the risk and lock-in q",
-      "battlecard | win | verizon-gemini-enterprise-reference": "On August 24, 2026 Verizon announced it runs the majority of its inbound consumer calls and chats on Gemini Enterprise, a Fortune 500 production reference at carrier scale that any executive on the deal can check for themselves.",
-      "battlecard | win | salesforce-gemini-enterprise-crm": "Since the September 15, 2026 Dreamforce expansion, Gemini powers Agentforce's Reasoning Engine and connects to Salesforce workflows and Tableau, a shipped integration that reaches the many buyers whose teams already work in Salesforce."
+      "battlecard | win | bnp-paribas-financial-services-reference": "A named global bank announced a five-year deal for Google's AI infrastructure, Gemini and Gemini Enterprise on September 24, 2026, starting with an assistant for more than 65,000 employees, which is the most recent large commitment on the card and speaks to regulated buyers' risk concerns.",
+      "battlecard | win | verizon-gemini-enterprise-reference": "On August 24, 2026, Verizon announced it runs production AI across customer experience, network operations and data on Google Cloud, with Gemini Enterprise already handling most of its inbound consumer calls and chats, proof at carrier scale that any executive can check.",
+      "battlecard | win | salesforce-gemini-enterprise-crm": "At Dreamforce on September 15, 2026, Salesforce connected its workflows and Tableau to Gemini Enterprise, and Gemini already powers Agentforce's Reasoning Engine, which gives Salesforce-heavy buyers a shipped integration their budget owners will recognize."
     },
-    "rationale": "This is the card's first ranking, so the first screen leads with the most recent named-customer proof: BNP Paribas's five-year commitment, then Verizon's production scale, then the shipped Salesforce integration, which reaches the most buyers. Older proof sits below these three: the Blackstone money (May), the IBM practice (June, now contested by AWS's FDE) and the TPU claim (April, our own claim). No AWS strength justifies a warning: the December 2 Claude and agent-platform moves matter only fo",
+    "rationale": "The first screen stays as it is. The only play that changed since the last ranking is the contested agent-platform-maturity play. It describes a fight with answers on both sides, including the Zenity Labs finding and the question to put to the buyer's security team, so it doesn't call for a warning. No winning play gained newer or stronger proof that would justify moving the top three.",
     "judged_by": "claude-opus-5-5"
+  },
+  "backfill_done": {
+    "2026-12-09": [
+      16,
+      35,
+      67,
+      98,
+      109,
+      145,
+      148
+    ]
   }
 }

@@ -1625,5 +1625,115 @@
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "atlassian | data-center-security-exploits",
+    "claim": "Atlassian's self-hosted Data Center products had two critical security flaws in six weeks, and attackers are already using the second one. On October 6, 2026 Atlassian disclosed CVE-2026-21589 (CVSS 9.3). It lets an attacker who has not signed in read files from Jira, Confluence, Bitbucket and five other Data Center products. On November 13, 2026 Rapid7 caught attackers using a remote code execution flaw (CVE-2026-90436, CVSS 9.8) against Confluence Data Center. They took the database credentials and searched page attachments for passwords and keys. CISA added it to its list of actively exploited flaws on November 18. The RCE only works on instances where an admin turned on the Remote API, which is off by default. Atlassian Cloud was not affected by either flaw.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.bleepingcomputer.com/news/security/atlassian-warns-of-critical-file-access-flaw-in-jira-confluence/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Atlassian urges system administrators who manage self-hosted instances to apply the security updates immediately.",
+    "as_of": "2026-11-19",
+    "confidence": "high",
+    "id": "c_4100090d4393",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.rapid7.com/blog/post/etr-rapid7-detected-exploitation-of-cve-2026-90436-against-atlassian-confluence-data-center-n-able-n-central-also-exploited/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "atlassian | subscription-arr-growth-concern",
+    "claim": "Atlassian shares fell about 17% in after-hours trading on November 5, 2026, even though its Q1 FY2027 results beat estimates. Investors were reacting to guidance: Atlassian expects subscription ARR growth to slow from 22.5% at the end of September to about 18.5% by the end of fiscal 2027. CFO James Chuong called the outlook prudent and pointed to economic uncertainty and tougher comparisons. The business is still growing and profitable, so this is a slowdown in growth. It does not make Atlassian a less stable vendor.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://siliconangle.com/2026/11/05/atlassian-shares-fall-17-as-slower-subscription-growth-forecast-overshadows-earnings-beat/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The company expects subscription annual recurring revenue growth to slow to about 18.5% by fiscal year-end, down from the 22.5% it just reported.",
+    "as_of": "2026-11-05",
+    "confidence": "high",
+    "id": "c_691e43c09f68",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://247wallst.com/investing/2026/11/06/atlassian-says-cloud-growth-is-about-to-slow-more-than-expected/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "notion | flagship-ai-product",
+    "claim": "On October 19, 2026 Notion announced a rebuilt Notion Agent and Custom Agents on new infrastructure, and says agents can now work on a single task for more than 24 hours, up from five minutes. Notion also upgraded its Auto model router, which it says delivers similar results to frontier models at about 90% lower average cost across 20+ common use cases. Bring Your Own Key is in private alpha for Enterprise customers, and personal Notion Agent can now use a ChatGPT Plus, Pro or Go subscription.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.notion.com/blog/notion-ai-more-for-less",
+    "source_tier": "primary",
+    "evidence_excerpt": "Notion Agents can now work on a single task for more than 24 hours, up from five minutes.",
+    "as_of": "2026-10-19",
+    "confidence": "high",
+    "id": "c_bb3be061b5ac",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "notion | mercari-fireworks-exposure",
+    "claim": "On November 20, 2026 Mercari said its Notion AI records may have leaked after unauthorized access to Fireworks AI, the processor Notion used for the Insights feature. Records covered content employees of Mercari, Merpay and Mercoin entered into Notion AI between October 5 and 24, 2026, including data on 1,522 customers. Mercari says no direct breach of its own systems and no customer account misuse has been confirmed. Notion told Mercari on November 10 and cut its Fireworks AI connection.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://rocket-boys.co.jp/security-measures-lab/mercari-notion-ai-fireworks-3796-data-leak-risk-202611/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "対象記録には顧客1,522名分、取引先担当者等571名分、採用応募者169名分、派遣社員・業務委託先・退職者1,534名分の個人情報が含まれていました。",
+    "as_of": "2026-11-20",
+    "confidence": "high",
+    "id": "c_45021928a06c",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

@@ -42,6 +42,7 @@ Microsoft's redesigned meeting controls, with a separated Leave button and a two
 
 ## Recent Strategic Moves
 
+- Salesforce says Slack was part of every one of its 10 largest deals in fiscal Q3. Those 10 deals came to \$1.6 billion in total contract value, up 175%, and Salesforce says Slack was the reason five of them happened. In big Salesforce accounts, Slack now arrives inside the CRM and agent contract, often decided by the executive who signs the CRM deal and before the collaboration team weighs in. ([s205.q4cdn.com](https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf))
 - Since December 2026, Slack customers in the EU can keep the prompts and responses of Slack's built-in AI inside the EU. This adds to the Japan option that launched in November. Requests run on endpoints in France, Germany, Ireland, Italy, Spain and Sweden. Slack does not fall back to another region, so a request fails if it cannot be processed in the EU. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. For EU buyers this means Slack AI can now meet an in-region processing requirement, so reps can no longer count EU AI residency as a Microsoft-only advantage. ([slack.com](https://slack.com/help/articles/56414332905363-Set-up-regional-AI-inference-for-Slack))
 - Slack is winning new customers faster and Slackbot usage is climbing. In Salesforce's fiscal Q3 (ended October 31, 2026), Slack new logos grew 41% year over year, and Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Salesforce reported both figures in its December 2, 2026 earnings release. Reps should stop describing Slack as a stalled product. Slack is adding customers, and its AI agent now has a real user base. Teams' counter is scale: Microsoft 365 Copilot had 20 million paid enterprise seats by April 2026, roughly ten times Slackbot's monthly users. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm))
 - On October 19, 2026 Slack launched Slack Frontline, a mobile-first workspace for deskless staff in retail, healthcare, manufacturing, hospitality and field service. Each frontline team gets up to 10 role-based channels, Huddles with headquarters, Agentforce agents with Salesforce data, and automated workflows. Workers can sign in with an employee ID or QR code, so they do not need a corporate email address. Slack sells it only as an add-on to its top Enterprise+ plan and has not published a price. Its one named proof point is Village Hotels, which says it cut customer issue resolution time from 48 hours to under 20 minutes. Futurum's analyst points out that the Enterprise+ requirement keeps most mid-market frontline operators out of reach. ([slack.com](https://slack.com/intl/en-gb/blog/news/slack-frontline))
@@ -111,6 +112,12 @@ Slack has long cited 77 of the Fortune 100 using Slack Connect to work across co
 Slack's marketplace and integration culture run deep (Salesforce touts AI-enabled Slack apps growing 690% year over year), and developer-heavy teams genuinely prefer its extensibility and feel. Here, Teams has to earn the seat.
 
 **Soundbite:** *"For an engineering-led team that lives in integrations, Slack's ecosystem is real, so let's scope where Teams' Copilot, Power Platform and native Office depth matter more to your whole org, not just the dev team."* ([salesforce.com](https://www.salesforce.com/slack/slackbot/agent-orchestration/))
+
+**In big Salesforce accounts, Slack arrives inside the CRM and agent contract.**
+
+Salesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, worth \$1.6 billion in total contract value (up 175%), and that Slack was the reason five of them happened. In these accounts the executive who signs the CRM deal often decides on Slack before the collaboration team weighs in. Reps need to reach that signer before the bundle is set.
+
+**Soundbite:** "Slack may already be in your Salesforce paperwork, but meetings up to 300 people, webinars to 1,000, calling and files are already in your Microsoft 365 license, so let's compare what you would be paying twice for." ([s205.q4cdn.com](https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf))
 
 ## Sentiment
 
@@ -187,6 +194,12 @@ That is true since December 2026: Slack AI now runs on EU endpoints. The conditi
 Slack Frontline launched October 19, 2026 as a mobile-first workspace for deskless staff, and workers can sign in with an employee ID or QR code. Slack sells it only as an add-on to its top Enterprise+ plan and has not published a price, so the buyer cannot total the cost today. Futurum's analyst notes the Enterprise+ requirement keeps most mid-market frontline operators out of reach. Teams carries meetings, calling, chat, files and compliance in the same Microsoft 365 license.
 
 **So what:** Acknowledge the Village Hotels result, then ask the buyer to price Frontline as Enterprise+ plus an add-on with no published price. Set that against the meetings, calling, files and compliance they already own in Microsoft 365. ([slack.com](https://slack.com/intl/en-gb/blog/news/slack-frontline))
+
+**"Slack is already coming in with our Salesforce renewal, so why add another collaboration tool?"**
+
+Salesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, and in big Salesforce accounts Slack now arrives inside the CRM and agent contract. The buyer's Microsoft 365 license already includes Teams with meetings up to 300 participants, webinars to 1,000, calling, files and compliance. Slack is still primarily messaging and tops out at 50 on a huddle. Microsoft 365 Copilot also had 20 million paid enterprise seats by April 2026, so Teams-native AI is already in daily use at scale.
+
+**So what:** Offer to put the Slack seats in the Salesforce bundle next to what Microsoft 365 already includes (meetings, calling, files) and compare what each one would cover. Then ask which of those the buyer would be paying for twice. ([s205.q4cdn.com](https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf))
 
 ## Cut Log
 

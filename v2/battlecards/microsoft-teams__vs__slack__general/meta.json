@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T19:40:46",
+  "last_checked": "2026-12-09T21:19:39",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -38,7 +38,10 @@
     "f_6f27d50ccaea",
     "f_e61cbf9db7c7",
     "f_e455039bcb0b",
-    "f_67541c6cf52e"
+    "f_67541c6cf52e",
+    "f_0fa944be43c5",
+    "f_09153dad5e37",
+    "f_4fb22108b193"
   ],
   "monitored": true,
   "watch": {
@@ -67,24 +70,38 @@
       "microsoft-teams | copilot-adoption | current",
       "microsoft-teams | differentiator | all-in-one-video"
     ],
-    "warning": null,
-    "lead": "microsoft-teams | copilot-adoption | current",
-    "lead_kind": "play",
+    "warning": "salesforce-slack | differentiator | crm-deal-attach",
+    "lead": "salesforce-slack | differentiator | crm-deal-attach",
+    "lead_kind": "warning",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "7c496adc65a4c1c1",
+    "basis": "f252984d4462c18d",
     "seen": {
       "microsoft-teams | copilot-adoption | current": "522a3d91a8",
       "microsoft-teams vs slack | ai-agents | contested": "1d211c9c1b",
       "slack | differentiator | slack-connect": "97aa660439",
       "microsoft-teams | differentiator | all-in-one-video": "c143b69fee",
-      "slack | differentiator | app-ecosystem": "42a3d219e3"
+      "slack | differentiator | app-ecosystem": "42a3d219e3",
+      "salesforce-slack | differentiator | crm-deal-attach": "f21523eb22"
     },
     "reasons": {
-      "microsoft-teams | copilot-adoption | current": "Microsoft 365 Copilot had 20 million paid enterprise seats by April 2026, a hard adoption number that speaks to the biggest choice on the table: which AI platform the company commits to.",
-      "microsoft-teams | differentiator | all-in-one-video": "As of April 27, 2026, Teams includes 300-person meetings, webinars up to 1,000, calling and compliance in the Microsoft 365 license, while Slack huddles top out at 50, so the economic buyer avoids paying for a second tool."
+      "microsoft-teams | copilot-adoption | current": "Microsoft 365 Copilot had 20 million paid enterprise seats in daily use by April 2026, so for any M365 customer the AI is already running in Teams, and that speaks to the executive's biggest AI and platform risk.",
+      "microsoft-teams | differentiator | all-in-one-video": "As of April 2026, Teams gives the economic buyer 300-person meetings, webinars to 1,000, calling and compliance inside the M365 license they already pay for, against Slack's 50-person huddle cap, which is a real money argument but rests on our own product specs.",
+      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's December 7, 2026 disclosure says Slack was in all 10 of its largest fiscal Q3 deals ($1.6B in total contract value) and was the reason for five, so a rep in a Salesforce account who doesn't reach the CRM signer this week can lose before the collaboration team weighs in."
     },
-    "rationale": "This is the card's first ranking. Only two plays are winning plays, so the first screen has two of them, not three. The Copilot play leads because its 20-million-seat figure is the strongest number on the card and it bears on the AI platform choice, which is bigger than saving on licences. The contested AI-agents play is not named as the warning: the Claude deal it rests on dates from August 26, three months ago rather than this week, and the play already gives the rep an answer.",
+    "rationale": "The two winning plays keep their order because neither has changed and Copilot's 20-million-seat proof still beats our own product specs on video and calling. The Salesforce CRM-bundling play was rewritten today on a Salesforce disclosure from two days ago about its largest deals and the executives who sign them, so it now leads as this week's warning.",
     "judged_by": "claude-opus-5-5"
+  },
+  "backfill_done": {
+    "2026-12-09": [
+      9,
+      14,
+      23,
+      41,
+      81,
+      92,
+      113,
+      115
+    ]
   }
 }

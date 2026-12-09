@@ -92,15 +92,15 @@
   },
   {
     "subject_key": "aws | q-revenue | q1-2026",
-    "claim": "AWS posted Q1 2026 net sales of $37.6B (up 28% YoY) with operating income of $14.16B, an audited beat that materially topped the ~$12.84B consensus. AWS remains Amazon's primary profit engine.",
+    "claim": "AWS posted Q3 2026 net sales of $46.0B, up 39% year over year and its fastest growth in nearly five years, with segment operating income of $17.8B (up from $11.4B), per Amazon's October 29, 2026 earnings release. AWS now runs at a $184B annual revenue pace, and Andy Jassy projects AWS revenue growth above 40% in both 2027 and 2028. Google Cloud grew faster in the same quarter (103% to $30.7B), but AWS is still about 1.5 times our size and its growth has sped up every quarter this year.",
     "claim_type": "fact",
     "section": "snapshot",
     "zone": null,
-    "order": 0,
-    "source_url": "https://www.cnbc.com/2026/04/29/aws-earnings-q1-2026.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "The segment's operating income increased about 23% to $14.16 billion, well above StreetAccount's $12.84 billion consensus.",
-    "as_of": "2026-04-29",
+    "order": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "AWS segment sales increased 39% year-over-year to $46.0 billion.",
+    "as_of": "2026-10-29",
     "confidence": "high",
     "id": "c_f843e9f40e1f",
     "verified": true,
@@ -108,10 +108,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-05",
+      "fetched_at": "2026-12-09",
       "detail": null
     },
-    "source_class": "news"
+    "corroboration": [
+      {
+        "source_url": "https://qz.com/amazon-aws-cloud-growth-fastest-earnings-102926",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "filing"
   },
   {
     "subject_key": "google-cloud | q-revenue | q1-2026",
@@ -880,26 +889,26 @@
   },
   {
     "subject_key": "objection | aws-market-share-lead | current",
-    "claim": "**\"AWS is the market leader. That's the safe pick.\"**\n\nAWS holds ~28% share to Google's 14% (Synergy), and that is true today. But Google Cloud's Q3 2026 revenue rose 103% year over year to $30.7B, beating the $28.7B analysts expected, and growth has climbed from 63% in Q1 to 103% in Q3. Cloud operating income rose to $11.1B from $3.6B a year earlier. If the buyer cites Alphabet's 7% share drop on earnings day, the cause was free cash flow falling to $9.07B and total revenue and operating income missing estimates. Cloud itself beat. The safe pick three to five years out is the platform winning on AI economics and owning its own model, and it is also profitable at scale.\n\n**So what:** Concede the current-share point, then lead with Q3: Cloud beat expectations, grew 103% and earned $11.1B in quarterly operating income. Then ask the buyer which platform they want to be on in three to five years.",
+    "claim": "**\"More than 300,000 organizations run on Bedrock. AWS is the safe pick.\"**\n\nAWS's own figures say more than 300,000 organizations run inference on Bedrock and Fortune 500 Bedrock spend is up nearly 7x, and its cloud share is ~28% to Google's 14% (Synergy). Those numbers are real. Google Cloud's Q3 2026 revenue rose 103% year over year to $30.7B, beating the $28.7B analysts expected, and operating income rose to $11.1B from $3.6B. Large buyers are committing too: Verizon's Gemini Enterprise handles the majority of its inbound consumer calls and chats, and BNP Paribas signed a five-year deal for Google's AI infrastructure, Gemini and Gemini Enterprise.\n\n**So what:** Concede AWS's scale, then lead with Google's growth and profit, and cite Verizon and BNP Paribas as production references. Close by asking which platform the buyer wants to be on in three to five years.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 5,
-    "as_of": "2026-10-28",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_70e5f7ace402",
     "verified": true,
     "persona": "exec_top_down",
     "source_class": "unknown",
     "updated_on": "2026-12-09",
-    "derived_from": "c_77149d87a6c5",
+    "derived_from": "c_bba89b95165b",
     "provenance": {
-      "source_url": "https://www.cnbc.com/2026/10/28/alphabet-googl-earnings-q3-2026.html",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-10-28",
-      "fact_id": "c_77149d87a6c5",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+      "source_tier": "primary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_bba89b95165b",
       "stamped_on": "2026-12-09",
-      "source_class": "news"
+      "source_class": "filing"
     }
   },
   {
@@ -969,23 +978,23 @@
   },
   {
     "subject_key": "battlecard | contested | agent-platform-maturity",
-    "claim": "Agent-platform maturity is a contested fight. On August 6, 2026, AWS made Bedrock AgentCore runtime instances generally available: AWS-managed EC2 for production agents that can run up to 14 days, with GPU support and several agents collaborating on one host and shared file system. Combined with the production-agent stack AWS shipped at AWS Summit New York (June 17, 2026), AWS now covers long-running, multi-agent and GPU-backed workloads that Vertex AI reps used to pitch as a Google-only strength. On December 2, 2026 AWS and Anthropic added Claude Managed Agents for Bedrock in public preview: AWS runs the service that lets Claude agents work for hours, saves their progress, controls access through IAM and logs it in CloudTrail.",
+    "claim": "Agent-platform maturity is a contested fight. Since August 2026 Bedrock AgentCore runs production agents for up to 14 days with GPU and multi-agent support, and since December 2 Claude Managed Agents for Bedrock is in public preview, so long-running, multi-agent work is no longer Google-only. AgentCore's security record is also contested. On October 8, 2026, Zenity Labs showed that one prompt to a public-facing AgentCore agent let researchers take over every AgentCore agent in the same AWS account and region. AWS says the research \"inaccurately paints expected and documented behavior as a vulnerability.\" It made IMDSv2 the default for new agents from February 14 and narrowed the default role by September 29. Agents deployed before those fixes may still carry the broad role unless the customer changed it, so ask the buyer's security team which role their existing agents run under.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 3,
-    "as_of": "2026-12-02",
+    "as_of": "2026-10-08",
     "confidence": "high",
     "id": "c_466184847ff5",
     "verified": true,
     "source_class": "company_statement",
     "updated_on": "2026-12-09",
-    "derived_from": "c_2e4e0fe7ebf1",
+    "derived_from": "c_e67fbfd101e1",
     "provenance": {
-      "source_url": "https://claude.com/resources/articles/new-ways-to-build-with-claude-on-aws",
+      "source_url": "https://zenity.io/press-release/zenity-labs-discloses-agentcorruption-a-chain-of-aws-agentcore-flaws",
       "source_tier": "primary",
-      "as_of": "2026-12-02",
-      "fact_id": "c_2e4e0fe7ebf1",
+      "as_of": "2026-10-08",
+      "fact_id": "c_e67fbfd101e1",
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
     }
@@ -2099,6 +2108,194 @@
       "fact_id": "c_64ea8cf7eff0",
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "aws | security-incident | agentcore-prompt-injection-2026-10",
+    "claim": "On October 8, 2026, Zenity Labs disclosed AgentCorruption, research showing that one prompt to a public-facing Amazon Bedrock AgentCore agent let researchers take over every AgentCore agent in the same AWS account and region. With credentials pulled from the agent's metadata service and AgentCore's broad default role, they read private conversations, copied agent source code, pulled secrets from AWS Secrets Manager and planted memories that sent future chats to an outside server. AWS made IMDSv2 the default for new agents from February 14 and narrowed the default role by September 29. AWS says the research \"inaccurately paints expected and documented behavior as a vulnerability.\" Agents deployed before those fixes may still carry the broad role unless the customer changed it.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://zenity.io/press-release/zenity-labs-discloses-agentcorruption-a-chain-of-aws-agentcore-flaws",
+    "source_tier": "primary",
+    "evidence_excerpt": "The underlying vulnerabilities discovered by Zenity Labs were systemic to AgentCore and affected any agent equipped with built-in tooling across AWS accounts.",
+    "as_of": "2026-10-08",
+    "confidence": "high",
+    "id": "c_e67fbfd101e1",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/aws-agentcore-zenity-agentcorruption-one-prompt-agents",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "aws | bedrock-adoption | 2026",
+    "claim": "At re:Invent on December 1, 2026, AWS said more than 300,000 organizations now run inference on Amazon Bedrock and called it the fastest-growing multibillion-dollar service in AWS history. Amazon's Q3 release adds that Fortune 500 companies spent nearly 7x more on Bedrock year over year and that total Bedrock token volume grew nearly 17x. All of these figures come from AWS, and AWS reps will lead with them as proof that large enterprises are standardizing on Bedrock.",
+    "claim_type": "fact",
+    "section": "snapshot",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1018724/000101872426000038/amzn-20260930xex991.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "total Bedrock token volume growing nearly 17x year-over-year",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_bba89b95165b",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "filing"
+  },
+  {
+    "subject_key": "aws | capacity-build-speed | 2026-12",
+    "claim": "AWS says it now brings new data center capacity online in about 12 months, down from 30. At re:Invent 2026 it said it did this by moving about half of the electrical and mechanical work into factories and treating each data center room as its own building block. AWS also says it got another 750MW out of the data centers it already runs. If those claims hold, the 2027 capacity Jassy calls largely sold out could open up sooner than buyers expect.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.datacenterdynamics.com/en/news/aws-reduces-data-center-development-timeline-to-12-months/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Amazon Web Services (AWS) claims to have reduced its time to build and get data center capacity online from 30 months to 12 months.",
+    "as_of": "2026-12-04",
+    "confidence": "medium",
+    "id": "c_eb46f7981ad3",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | list-price | gemini-argon-pricing-2026-12",
+    "claim": "Gemini 4 Argon's introductory API price ended November 30, 2026. From December 1, 2026 the standard price is $4 per million input tokens and $20 per million output tokens, double the $2 and $10 introductory rates, the same as Gemini 4 Carbon. Cached input doubles from $0.10 to $0.20. On Vertex AI, Argon is $4.40 input and $22 output on non-global endpoints, 10% above the global endpoint.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "From Dec. 1, Argon costs the same $4 and $20 as Carbon",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_5588d33dc284",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "subject_key": "google-cloud | tpu-portfolio-expansion-2026",
+    "claim": "On November 9, 2026, Google announced TPU 8tx and TPU 8i Max, expanding its eighth-generation TPU lineup. Per Newsis, it is the first time Google has introduced four TPU systems in a single year. TPU 8tx adds hardware-level confidential computing and is reported at up to twice the speed of its predecessor with virtually no performance penalty. TPU 8i Max combines two 8i chips in one package, with HBM bandwidth doubling from 8.6 TB/s to 17.2 TB/s.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.trendforce.com/news/2026/11/10/news-google-marks-first-ever-4-tpu-year-with-8tx-and-8i-max-as-8i-max-doubles-hbm-bandwidth-to-tackle-memory-wall/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "In a November 9 announcement, the tech giant unveiled TPU 8tx and 8i Max, expanding its eighth-generation lineup.",
+    "as_of": "2026-11-09",
+    "confidence": "high",
+    "id": "c_cd70b6dc1739",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | tpu-inference-economics | external-sales-2026-11",
+    "claim": "Google began delivering complete TPU systems to outside customers in the second quarter of 2026. Per a November 16, 2026 Qbit report carried by 36Kr, Google's full-rack TPU offerings for external sales have inference performance per dollar 50% ahead of Nvidia's GB200. The report attributes the figure to internal sources, not a published Google benchmark. Alphabet's 10-Q lists product sales, mainly TPU systems, as part of Google Cloud revenue.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.cnbc.com/2026/10/28/google-alters-cloud-playbook-turning-to-partners-to-sell-more-ai-chips.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "didn't begin selling its tensor processing units to outside customers until the second quarter of this year",
+    "as_of": "2026-11-16",
+    "confidence": "medium",
+    "id": "c_5769bb7339a9",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://eu.36kr.com/en/p/4071608741516424",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_5588d33dc284",
+    "subject_key": "google-cloud | list-price | gemini-argon-pricing-2026-12",
+    "claim": "Gemini 4 Argon's introductory API price ended November 30, 2026. From December 1 the standard price is $4 per million input tokens and $20 per million output tokens, double the $2 and $10 introductory rates and the same as Gemini 4 Carbon. Cached input doubles from $0.10 to $0.20. On Vertex AI, non-global endpoints are $4.40 input and $22 output, 10% above the global endpoint.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 7,
+    "as_of": "2026-12-01",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_5588d33dc284",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_5588d33dc284",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
     }
   }
 ]

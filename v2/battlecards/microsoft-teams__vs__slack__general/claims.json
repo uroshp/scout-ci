@@ -1619,5 +1619,129 @@
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "salesforce-slack | enterprise-deal-attach",
+    "claim": "Salesforce says Slack was part of every one of its 10 largest deals in fiscal Q3. Those 10 deals came to $1.6 billion in total contract value, up 175%, and Salesforce says Slack was the reason five of them happened. In big Salesforce accounts, Slack now arrives inside the CRM and agent contract, often decided by the executive who signs the CRM deal and before the collaboration team weighs in.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf",
+    "source_tier": "primary",
+    "evidence_excerpt": "In fact, Slack, I think it's become our best acquisition ever, was in every one of our top 10 deals.",
+    "as_of": "2026-12-07",
+    "confidence": "high",
+    "id": "c_1a7085cbb895",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://finance.yahoo.com/technology/ai/articles/salesforce-eyes-ai-agent-revenue-231212022.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "microsoft-365-copilot | vulnerability | releak-2026-12",
+    "claim": "On December 3, 2026 Cato AI Labs disclosed ReLeak, three zero-click data exfiltration chains in Microsoft 365 Copilot. A crafted email could make Copilot leak data the employee can access, with no click or approval from the victim. Microsoft patched all three, on September 17 (code interpreter, CVE-2026-78501, rated high at CVSS 8.6), November 11 (generated files, CVE-2026-124132) and November 15 (Markdown images via Bing, CVE-2026-124115). Cato said it was not aware of customers being affected.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.infosecurity-magazine.com/news/releak-vulnerabilities-microsoft/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Cato researchers said that Microsoft was notified of all three vulnerabilities and subsequently patched them.",
+    "as_of": "2026-12-04",
+    "confidence": "high",
+    "id": "c_61c49edc3d8c",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "microsoft-365 | security-incident | connectwise-cloud-backup-2026-10",
+    "claim": "In mid-October 2026 attackers used a stolen credential for the ConnectWise Cloud Backup app (formerly SkyKick), a third-party backup tool for Microsoft 365, to sign in to customer tenants. Huntress confirmed unauthorized sign-ins in 173 tenants as of October 17. Microsoft described it as an active supply chain attack on the app's OAuth credential, and ConnectWise shut off Cloud Backup application access while it investigates. The app's granted permissions reach mailboxes, OneDrive, SharePoint and Teams chats.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://thehackernews.com/2026/10/hackers-use-compromised-connectwise.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Huntress said it has observed confirmed unauthorized sign-ins within 173 partner/customer tenants using the compromised vendor credential.",
+    "as_of": "2026-10-17",
+    "confidence": "high",
+    "id": "c_061b5fc04512",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "id": "c_58107ed559d2",
+    "subject_key": "salesforce-slack | objection | crm-bundle-attach",
+    "claim": "**\"Slack is already coming in with our Salesforce renewal, so why add another collaboration tool?\"**\n\nSalesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, and in big Salesforce accounts Slack now arrives inside the CRM and agent contract. The buyer's Microsoft 365 license already includes Teams with meetings up to 300 participants, webinars to 1,000, calling, files and compliance. Slack is still primarily messaging and tops out at 50 on a huddle. Microsoft 365 Copilot also had 20 million paid enterprise seats by April 2026, so Teams-native AI is already in daily use at scale.\n\n**So what:** Offer to put the Slack seats in the Salesforce bundle next to what Microsoft 365 already includes (meetings, calling, files) and compare what each one would cover. Then ask which of those the buyer would be paying for twice.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 11,
+    "as_of": "2026-12-07",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_1a7085cbb895",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf",
+      "source_tier": "primary",
+      "as_of": "2026-12-07",
+      "fact_id": "c_1a7085cbb895",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
+  },
+  {
+    "id": "c_3198062a73cd",
+    "subject_key": "salesforce-slack | differentiator | crm-deal-attach",
+    "claim": "**In big Salesforce accounts, Slack arrives inside the CRM and agent contract.**\n\nSalesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, worth $1.6 billion in total contract value (up 175%), and that Slack was the reason five of them happened. In these accounts the executive who signs the CRM deal often decides on Slack before the collaboration team weighs in. Reps need to reach that signer before the bundle is set.\n\n**Soundbite:** \"Slack may already be in your Salesforce paperwork, but meetings up to 300 people, webinars to 1,000, calling and files are already in your Microsoft 365 license, so let's compare what you would be paying twice for.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_they_win",
+    "order": 2,
+    "as_of": "2026-12-07",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_1a7085cbb895",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf",
+      "source_tier": "primary",
+      "as_of": "2026-12-07",
+      "fact_id": "c_1a7085cbb895",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   }
 ]
