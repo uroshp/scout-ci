@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-09T12:12:07",
+  "last_checked": "2026-12-09T19:11:18",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -24,7 +24,11 @@
     "f_cc0334d4f452",
     "f_8e3863eeae4a",
     "f_64bf90a0ad4d",
-    "f_817a42e3f27b"
+    "f_817a42e3f27b",
+    "f_83bc692a699f",
+    "f_68b1b7c1d955",
+    "f_d1248f6679bf",
+    "f_9ead3b2116a7"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -36,5 +40,31 @@
     "f_a96f086c7468",
     "f_aef5eb5c1c6f",
     "f_c7efe4b34ded"
-  ]
+  ],
+  "search_mode": "extended",
+  "play_rank": {
+    "order": [
+      "openai | differentiator | multi-surface",
+      "openai | differentiator | microsoft-distribution"
+    ],
+    "warning": null,
+    "lead": "openai | differentiator | multi-surface",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "ranked_on": "2026-12-09",
+    "basis": "491ca30901758e1e",
+    "seen": {
+      "openai | differentiator | microsoft-distribution": "ae9babccb5",
+      "coding-benchmarks | comparison | current": "fe038f28bc",
+      "anthropic | differentiator | slack-default": "a0d60a9aee",
+      "anthropic | market-share | coding": "79ed32654a",
+      "openai | differentiator | multi-surface": "ca740f36b3"
+    },
+    "reasons": {
+      "openai | differentiator | multi-surface": "Claude Tag came out of beta on December 8, 2026 for Slack only, while OpenAI's Workspace Agents, GPT in Teams through Copilot, and Dots (in Slack and Teams since September 29) already work on both, so any buyer on both platforms has a dated, public reason not to wait on Anthropic's roadmap.",
+      "openai | differentiator | microsoft-distribution": "Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot (as of July 9, 2026), so a Microsoft 365 shop reaches every employee with no new purchase, which is a strong top-down argument about lock-in and cost."
+    },
+    "rationale": "This is the card's first ranking, and only two plays are winning plays, so both go on the first screen. The multi-surface play leads because its proof, Claude Tag leaving beta on December 8, is a public event from yesterday, while the Microsoft distribution play rests on a July fact. No warning today: Anthropic's Slack default (August) and coding share (December 2025) are old, known strengths that the winning plays already answer.",
+    "judged_by": "claude-opus-5-5"
+  }
 }
