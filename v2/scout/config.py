@@ -108,6 +108,21 @@ TRIAGE_FOCUS_RETRY_BUDGET_USD = float(os.environ.get("SCOUT_TRIAGE_FOCUS_RETRY_B
 # from 1.6 a day to 0.7. They take two of the model's own searches, not extra ones. 0 turns the two
 # company searches off (the focus searches stay dated).
 TRIAGE_DAY_SEARCHES = os.environ.get("SCOUT_TRIAGE_DAY_SEARCHES", "1").strip().lower() not in ("0", "", "false", "off", "no")
+# THE SEARCH MODE (2026-12-09). The bundled search tool grew two modes on 2026-10-07: a quick one
+# ("standard") and a thorough, fresh one ("extended"). Left to choose, the model picked quick 49 times
+# in 50, and quick returns year-old pages for a query that names today's date: the search step went
+# from 9 to 12 candidates a day to 0 to 5 and the cards stopped moving for two months. The mode is
+# code's to set: every WebSearch call of a morning-run role is rewritten to this mode before it runs.
+# "" (or "off") leaves the model's choice, which is the rollback lever (repo variable SCOUT_SEARCH_MODE).
+SEARCH_MODE = os.environ.get("SCOUT_SEARCH_MODE", "extended").strip().lower()
+if SEARCH_MODE not in ("standard", "extended"):
+    SEARCH_MODE = ""
+# a thorough search costs more than a quick one, so the search step's own cap gets headroom (a cap,
+# not a spend: the run ceiling still bounds the morning)
+SEARCH_EXTENDED_BUDGET_FACTOR = float(os.environ.get("SCOUT_SEARCH_EXTENDED_BUDGET_FACTOR", "2.0"))
+# the first thorough check of a card looks back to this date once: the days the quick searches missed
+# just before the switch (kept short so the daily caps still apply; "" = no look-back)
+SEARCH_LOOKBACK_FLOOR = os.environ.get("SCOUT_SEARCH_LOOKBACK_FLOOR", "2026-12-08").strip()
 # The grace window (Uroš 2026-12-09: 21 days): a development the card does not carry still counts
 # when it is up to this many days older than the last check. A miss on its own day was final until
 # then (19 recent developments rejected only for their date between 10/5 and 12/8). The rule itself

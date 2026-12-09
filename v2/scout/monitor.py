@@ -359,6 +359,96 @@ def _day_search_block(queries: list[str]) -> str:
             + "\n".join(f"{i}. {q}" for i, q in enumerate(queries, 1)))
 
 
+def _search_mode_hooks(rewrites: list) -> dict | None:
+    """THE SEARCH MODE RULE (2026-12-09): every WebSearch call of a morning-run role goes out in
+    config.SEARCH_MODE, whatever the model asked for. The hook rewrites the tool input before the
+    search runs and notes each rewrite in `rewrites` for the step table. A hook that hits anything
+    unexpected changes nothing (the search still runs). None when no mode is set."""
+    mode = config.SEARCH_MODE
+    if not mode:
+        return None
+    from claude_agent_sdk import HookMatcher
+
+    async def _force(hook_input, tool_use_id, context):
+        try:
+            if (hook_input or {}).get("tool_name") != "WebSearch":
+                return {}
+            tin = dict((hook_input or {}).get("tool_input") or {})
+            if tin.get("mode") == mode:
+                return {}
+            rewrites.append(tool_use_id)
+            return {"hookSpecificOutput": {"hookEventName": "PreToolUse", "permissionDecision": "allow",
+                                           "updatedInput": {**tin, "mode": mode}}}
+        except Exception:
+            return {}
+
+    return {"PreToolUse": [HookMatcher(matcher="WebSearch", hooks=[_force])]}
+
+
+def _search_mode_note() -> str:
+    """The user-message line that names the mode (an input the code owes the model, like the cutoffs),
+    so the stored transcript shows the mode each search asked for."""
+    if not config.SEARCH_MODE:
+        return ""
+    return f'\n\nSEARCH MODE (set for this run): pass mode "{config.SEARCH_MODE}" on every WebSearch call.'
+
+
+def _search_cap(budget: float) -> float:
+    """The search step's cap as sent: a thorough search costs more than a quick one, so the cap gets
+    headroom in that mode (a cap, not a spend)."""
+    if config.SEARCH_MODE == "extended":
+        return round(budget * max(1.0, config.SEARCH_EXTENDED_BUDGET_FACTOR), 2)
+    return budget
+
+
+def _search_report(call: dict, rewrites: list) -> dict:
+    """What mode one call's searches went out in: `asked` by the model, `rewritten` by the hook, `other`
+    for a search that ran in another mode (the rule did not hold for it)."""
+    searches = [tu for tu in (call.get("tool_uses") or []) if tu.get("name") == "WebSearch"]
+    asked = sum(1 for tu in searches if (tu.get("input") or {}).get("mode") == config.SEARCH_MODE)
+    rewritten = min(len(rewrites), len(searches) - asked)      # a stalled attempt's rewrites are not this call's
+    return {"mode": config.SEARCH_MODE, "total": len(searches), "asked": asked, "rewritten": rewritten,
+            "other": len(searches) - asked - rewritten}
+
+
+def _search_merge(*reports) -> dict | None:
+    """Two passes of one step, as one report."""
+    reports = [r for r in reports if isinstance(r, dict)]
+    if not reports:
+        return None
+    out = {"mode": reports[0].get("mode")}
+    for k in ("total", "asked", "rewritten", "other"):
+        out[k] = sum(int(r.get(k) or 0) for r in reports)
+    return out
+
+
+_MODE_WORDS = {"extended": "thorough", "standard": "quick"}
+
+
+def _search_line(report: dict | None) -> str:
+    """The step-table words for a search report ('' when the mode is not set or nothing was searched)."""
+    if not report or not report.get("mode") or not report.get("total"):
+        return ""
+    word = _MODE_WORDS.get(report["mode"], report["mode"])
+    if report.get("other"):
+        return (f"{report['total']} searches, {report['total'] - report['other']} in {word} mode and "
+                f"{report['other']} NOT (the mode rule did not hold)")
+    return f"{report['total']} searches, all in {word} mode ({report.get('rewritten') or 0} set by code)"
+
+
+def _search_lookback(meta: dict, today: str | None = None) -> str | None:
+    """The date the FIRST thorough check of a card looks back to, or None. Once a card has been checked
+    in the thorough mode (meta['search_mode']) its window is the ordinary one again."""
+    floor = config.SEARCH_LOOKBACK_FLOOR
+    if config.SEARCH_MODE != "extended" or not floor or (meta or {}).get("search_mode") == "extended":
+        return None
+    try:
+        datetime.strptime(floor, "%Y-%m-%d")
+    except ValueError:
+        return None
+    return floor if floor <= (today or datetime.now().date().isoformat()) else None
+
+
 def _day_searches_ran(call: dict, queries: list[str]) -> int:
     """How many of the day searches one triage call ran, by the query text."""
     ran = {" ".join(str((tu.get("input") or {}).get("query") or "").lower().split())
@@ -424,6 +514,8 @@ def _focus_reserve(meta: dict, since, claims, my_since, triage: dict, candidates
     out = dict(triage)
     out["cost_usd"] = round((triage.get("cost_usd") or 0.0) + (second.get("cost_usd") or 0.0), 6)
     out["tool_uses"] = list(triage.get("tool_uses") or []) + list(second.get("tool_uses") or [])
+    if triage.get("search") or second.get("search"):
+        out["search"] = _search_merge(triage.get("search"), second.get("search"))
     out["focus_retry"] = {"queries": missing, "ran": n2, "cost_usd": second.get("cost_usd"), "candidates_added": len(merged) - len(candidates)}
     total = n_focus + n2
     _step(steps, "focus_reserve", "ran" if total >= need else "failed",
@@ -499,7 +591,9 @@ async def _run_triage(meta, since, claims, my_since=None, extra: str = "", searc
             + my_cut + _focus_note(meta, focus_searches or config.TRIAGE_FOCUS_SEARCHES) + _focus_search_block(fq)
             + _day_search_block(dq) + "\n\n"
             f"TRACKED SUBJECTS (subject_key — current value already known):\n"
-            + _tracked_digest(claims) + hunt_block + (extra or ""))
+            + _tracked_digest(claims) + hunt_block + (extra or "") + _search_mode_note())
+    rewrites: list = []
+    cap = _search_cap(budget or config.TRIAGE_MAX_BUDGET_USD)
     options = ClaudeAgentOptions(
         model=config.FAST_MODEL,
         system_prompt={"type": "preset", "preset": "claude_code", "append": system_block + sources_tool.note("triage")},
@@ -511,9 +605,13 @@ async def _run_triage(meta, since, claims, my_since=None, extra: str = "", searc
         # searches, and a sub-dollar budget hard-stops the routine check at pennies. A catch-up
         # window (see _triage_budget) raises all three together.
         max_turns=max_turns or config.TRIAGE_MAX_TURNS,
-        max_budget_usd=budget or config.TRIAGE_MAX_BUDGET_USD,
+        max_budget_usd=cap,
+        hooks=_search_mode_hooks(rewrites),
     )
-    return await _drive(user, options, "triage")
+    out = await _drive(user, options, "triage")
+    if isinstance(out, dict) and config.SEARCH_MODE:
+        out["search"] = _search_report(out, rewrites)
+    return out
 
 
 # --- Stage 2: materiality judgment (Opus) ------------------------------------
@@ -572,7 +670,9 @@ async def _run_materiality(meta, since, candidates, claims, extra: str = "", rol
     user = (f"Competitor: {comp}" + (f" (we are {me})" if me else "") +
             f"\nChanges SINCE {since}." + _grace_note(since) + _focus_note(meta, 0) + "\n\nTRACKED SUBJECTS (subject_key — current value):\n"
             + _tracked_digest(claims) +
-            "\n\nCANDIDATE SIGNALS FROM TRIAGE:\n" + json.dumps(candidates, ensure_ascii=False) + ev_note + (extra or ""))
+            "\n\nCANDIDATE SIGNALS FROM TRIAGE:\n" + json.dumps(candidates, ensure_ascii=False) + ev_note + (extra or "")
+            + _search_mode_note())
+    rewrites: list = []
     options = ClaudeAgentOptions(
         model=config.ORCHESTRATOR_MODEL,
         system_prompt={"type": "preset", "preset": "claude_code",
@@ -583,9 +683,13 @@ async def _run_materiality(meta, since, candidates, claims, extra: str = "", rol
         permission_mode="bypassPermissions",
         max_turns=max_turns,
         max_budget_usd=config.MAX_BUDGET_USD,
+        hooks=_search_mode_hooks(rewrites),
     )
     try:
-        return await _drive(user, options, role)
+        out = await _drive(user, options, role)
+        if isinstance(out, dict) and config.SEARCH_MODE:
+            out["search"] = _search_report(out, rewrites)
+        return out
     finally:
         from scout import calllog as _calllog
         _calllog.set_context(evidence_attached=None)
@@ -710,7 +814,9 @@ async def _run_my_facts(meta, since, candidates, claims):
     ev_note, max_turns = _evidence_in_hand(candidates)
     user = (f"We are {me} (competing against {comp}).\nOUR developments SINCE {since}." + _grace_note(since) + _focus_note(meta, 0) + "\n\n"
             "TRACKED SUBJECTS (subject_key — current value):\n" + _tracked_digest(claims) +
-            "\n\nCANDIDATE OWN-SIDE SIGNALS FROM TRIAGE:\n" + json.dumps(candidates, ensure_ascii=False) + ev_note)
+            "\n\nCANDIDATE OWN-SIDE SIGNALS FROM TRIAGE:\n" + json.dumps(candidates, ensure_ascii=False) + ev_note
+            + _search_mode_note())
+    rewrites: list = []
     options = ClaudeAgentOptions(
         # Sourcing work (search/fetch/verbatim excerpts), not judgment: SUBAGENT tier (2026-07-02
         # cost pass). Grounding verification stays deterministic; the Opus router/judge still gate
@@ -724,9 +830,13 @@ async def _run_my_facts(meta, since, candidates, claims):
         permission_mode="bypassPermissions",
         max_turns=max_turns,
         max_budget_usd=config.MY_FACTS_MAX_BUDGET_USD,
+        hooks=_search_mode_hooks(rewrites),
     )
     try:
-        return await _drive(user, options, "my_facts")
+        out = await _drive(user, options, "my_facts")
+        if isinstance(out, dict) and config.SEARCH_MODE:
+            out["search"] = _search_report(out, rewrites)
+        return out
     finally:
         from scout import calllog as _calllog
         _calllog.set_context(evidence_attached=None)
@@ -772,6 +882,7 @@ def _my_company_facts(slug, meta, since, my_substantial, claims):
         seen.add(c["id"])
         pairs.append((c, alert_by_id[c["id"]]))
     return {"grounded": pairs, "cost": mat.get("cost_usd"), "emitted": len(mdata.get("facts") or []),
+            "search": mat.get("search"),
             "schema_rejected": rejected, "ungrounded": len(grounded.get("failed") or []),
             "grounding": grounded}                        # kept / failed / cut / results for the eval mirror (10/4)
 
@@ -872,6 +983,8 @@ def _competitor_arm(slug, meta, since, substantial, claims, result, sig_block: s
     (material_grounded, grounded)."""
     mat = asyncio.run(_run_materiality(meta, since, substantial, claims, extra=sig_block))
     result["cost"]["materiality"] = mat.get("cost_usd")
+    if mat.get("search"):
+        result.setdefault("search", {})["materiality"] = mat["search"]
     try:
         mdata = _extract_json(mat["text"])
     except Exception:
@@ -1384,6 +1497,11 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # grounding retries. Keeps the my_company arm from re-scanning (and re-grounding) old own-co
     # stories every day a window stays open (2026-07-02 cost pass; Uroš's design).
     my_since = _since_date(since_override or meta.get("last_checked") or meta.get("baseline_date"))
+    # the first thorough check of a card looks back once to the days the quick searches missed
+    lookback = None if since_override else _search_lookback(meta)
+    if lookback:
+        since = min(since or lookback, lookback)
+        my_since = min(my_since or lookback, lookback)
     checked_at = datetime.now().isoformat(timespec="seconds")  # full timestamp, not just a date
     print(f"[monitor] checking {slug} at {checked_at}", flush=True)
     # a signal-dispatched run counts as the day's check for the due gate (WS3): the reason rides meta
@@ -1425,7 +1543,7 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         t_searches, t_turns, t_budget, t_focus = _triage_budget(since, checked_at, focused=bool(_focus_of(meta)))
         if t_searches != config.TRIAGE_MAX_SEARCHES:
             _step(steps, "triage_budget", "ran", f"window since {since}" + (f", focus area '{_focus_of(meta)}' ({t_focus} searches reserved)" if t_focus else "")
-                  + f": {t_searches} searches, {t_turns} turns, ${t_budget:.2f}")
+                  + f": {t_searches} searches, {t_turns} turns, ${_search_cap(t_budget):.2f}")
         # extra kwargs only when the budget differs from the daily caps (the test fakes keep their shape)
         t_kw = {} if t_searches == config.TRIAGE_MAX_SEARCHES else {"searches": t_searches, "max_turns": t_turns, "budget": t_budget, "focus_searches": t_focus}
         try:
@@ -1453,8 +1571,13 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         _step(steps, "triage", "ran",
               f"{len(candidates)} candidate(s), {sum(1 for c in candidates if c.get('substantial') is True)} substantial"
               + (" (sweep day: unioned with the screen)" if sens and sens.get("sweep") else "")
-              + (f"; {_day_searches_ran(triage, _dq)} of {len(_dq)} day searches ran" if _dq else ""),
+              + (f"; {_day_searches_ran(triage, _dq)} of {len(_dq)} day searches ran" if _dq else "")
+              + (f"; {_search_line(triage.get('search'))}" if _search_line(triage.get("search")) else "")
+              + (f"; first thorough check, window from {lookback}" if lookback else ""),
               triage.get("cost_usd"))
+        if config.SEARCH_MODE and (triage.get("search") or {}).get("total"):
+            # the card has now been searched in this mode: its next window is the ordinary one
+            meta["search_mode"] = config.SEARCH_MODE
     # Strict gate: escalate to the expensive Opus judge ONLY when triage flagged a genuinely
     # SUBSTANTIAL development. Minor/routine candidates are surfaced for the record but do NOT
     # trigger the full pipeline — that's what keeps most checks cheap, triage-only.
@@ -1492,6 +1615,7 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         "my_company_signals": my_company_signals, "my_substantial": len(my_substantial),
         "material": [], "alerts": [],
         "cost": {"triage": triage.get("cost_usd"), "materiality": 0.0},
+        "search": {"triage": triage.get("search")} if triage.get("search") else {},
         "last_checked": checked_at,
         "last_check_reason": check_reason,
         "steps": steps,
@@ -1589,6 +1713,8 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
             myf = _my_company_facts(slug, meta, my_since, my_substantial, claims)
             my_grounding = myf.get("grounding") or my_grounding
             result["cost"]["my_company"] = myf["cost"]
+            if myf.get("search"):
+                result.setdefault("search", {})["own_company"] = myf["search"]
             my_grounded = myf["grounded"]
             result["my_company_facts"] = [
                 {"subject_key": f["subject_key"], "alert": a} for f, a in my_grounded]
@@ -2186,6 +2312,10 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             step_errors.append(f"the lead for the {_aud.LABELS.get(pk.get('persona'), pk.get('persona'))} was rejected "
                                f"{pk.get('n')} times and is parked until the brief's lead or that buyer's top play changes "
                                f"(the judge: {str(pk.get('reason') or '')[:200]})")
+        missed = sum(int((r or {}).get("other") or 0) for r in (res.get("search") or {}).values())
+        if missed:
+            step_errors.append(f"{missed} search(es) did not go out in {_MODE_WORDS.get(config.SEARCH_MODE, config.SEARCH_MODE)} "
+                               "mode, so this card's check may have missed today's news")
         try:                                    # the standing check reads the card as this run left it
             stale = selling_stale_note(store.load_claims(slug), str(res.get("last_checked") or datetime.now().isoformat())[:10])
         except Exception as e:

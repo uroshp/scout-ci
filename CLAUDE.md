@@ -116,6 +116,16 @@ everything else.
   `v2/requirements.txt` and `v2/requirements-engine.txt`, raise `MODEL_MIN_CLI`, re-pip the mini's
   venv, redeploy the engine, and rehearse. `tests/test_models_lockstep.py` and `monitor.preflight`
   enforce it; never revert a model to dodge the bump.
+- **The search mode is code's to set** (v2, 2026-12-09). The bundled `WebSearch` tool has a quick mode
+  (`standard`) and a thorough, fresh one (`extended`). Left to choose, the model sent 49 searches in 50
+  out quick, and quick returns year-old pages for a query that names today's date: from 10/7 to 12/9
+  the morning run found almost nothing fresh while every run reported success. `monitor._search_mode_hooks`
+  rewrites every `WebSearch` call of the three searching roles (search step, fact check, own-company
+  fact check) to `config.SEARCH_MODE` before it runs; the triage step row says how the searches went
+  out and the FYI carries a line when one missed the rule. Rollback: repo variable `SCOUT_SEARCH_MODE=off`.
+  After any SDK bump, read one triage capture's tool inputs for a new argument before trusting the
+  run: a tool can change under a pinned prompt. Ask Scout and card generation still search in the
+  model's chosen mode.
 - **Model is pinned** to `MODEL = "claude-sonnet-4-6"` in `v1/research.py` — a pinned ID, not an evergreen alias, for reproducibility. Don't swap it for an alias. (Note: `v1/test.py` independently hardcodes an older model for its smoke test.)
 - Every saved brief begins with the exact line `# Competitive Intelligence Brief` — multiple functions key off this string to trim preamble. Don't change that title phrasing without updating `_from_title`, `clean_output`, and `format_report`.
 - The Cut Log is a **user-facing feature**, not an internal note. Its `## Cut Log` header and the `**CUT — …:**` / `**REVISED — …:**` entry format are load-bearing (CUT = removed from body, REVISED = corrected but still present). Preserve that distinction in prompt edits.

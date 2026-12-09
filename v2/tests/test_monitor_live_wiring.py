@@ -631,6 +631,58 @@ class CatchUpTriage(unittest.TestCase):
         # the window is "since 2026-09-15 until now": the search count grows with the calendar up to the
         # catch-up cap, so the assertions follow the budget function rather than a frozen number
         exp_s, exp_t, exp_b, _ = monitor._triage_budget("2026-09-15", datetime.now().isoformat(timespec="seconds"), focused=False)
-        self.assertIn("11 SEARCHES", seen["system"]); self.assertEqual(seen["turns"], exp_t); self.assertEqual(seen["budget"], exp_b)
+        # the cap as sent carries the thorough mode's headroom (2026-12-09)
+        self.assertIn("11 SEARCHES", seen["system"]); self.assertEqual(seen["turns"], exp_t); self.assertEqual(seen["budget"], monitor._search_cap(exp_b))
         self.assertEqual(jt.call_args.args[1]["config.TRIAGE_MAX_SEARCHES"], exp_s)
         self.assertEqual({r["step"]: r for r in res["steps"]}["triage_budget"]["status"], "ran")
+
+
+class SearchMode(_Live):
+    """The search mode (2026-12-09) on the real write path: the first thorough check of a card looks
+    back to the floor, the step row says how the searches went out, the card is marked, and the next
+    check uses the ordinary window."""
+
+    def test_the_first_thorough_check_looks_back_once_and_marks_the_card(self):
+        from datetime import timedelta
+        today = datetime.now().date()
+        floor = (today - timedelta(days=2)).isoformat()
+        yesterday = (today - timedelta(days=1)).isoformat()
+        meta = dict(self.meta0)
+        meta.pop("unresolved_since", None); meta.pop("unresolved_retries", None); meta.pop("pending_candidates", None)
+        meta["last_checked"] = yesterday + "T12:00:00"
+        with open(os.path.join(self.card, "meta.json"), "w") as f:
+            json.dump(meta, f)
+        seen = []
+
+        async def _fake(meta, since, claims, my_since=None, extra="", **kw):
+            seen.append((since, my_since))
+            return {"text": json.dumps({"has_candidates": False, "candidates": []}), "cost_usd": 0.3,
+                    "tool_uses": [{"name": "WebSearch", "input": {"query": "Cognition news", "mode": "standard"}}],
+                    "search": {"mode": "extended", "total": 6, "asked": 1, "rewritten": 5, "other": 0}}
+
+        common = [mock.patch.object(monitor, "_run_triage", _fake),
+                  mock.patch.object(config, "SEARCH_LOOKBACK_FLOOR", floor),
+                  mock.patch.object(config, "TRIAGE_FOCUS_FORCE", False),
+                  mock.patch.object(monitor, "_competitor_arm", side_effect=AssertionError("must not run")),
+                  mock.patch.object(monitor, "_my_company_facts", side_effect=AssertionError("must not run")),
+                  mock.patch.object(monitor, "propagate", side_effect=AssertionError("must not run")),
+                  mock.patch("scout.audience.refresh", self.audience_fake([]))]
+        for p in common:
+            p.start()
+        try:
+            first = monitor.check(SLUG, write=True)
+            second = monitor.check(SLUG, write=True)
+        finally:
+            for p in reversed(common):
+                p.stop()
+        self.assert_no_failed(first)
+        self.assert_no_failed(second)
+        self.assertEqual(seen[0], (floor, floor), "the first thorough check starts at the floor")
+        row = self.rows(first)["triage"]["detail"]
+        self.assertIn("6 searches, all in thorough mode (5 set by code)", row)
+        self.assertIn(f"first thorough check, window from {floor}", row)
+        self.assertEqual(first["search"]["triage"]["total"], 6)
+        self.assertEqual(_load(os.path.join(self.card, "meta.json")).get("search_mode"), "extended")
+        # the next check: the ordinary window (the day of the last check), no second look-back
+        self.assertEqual(seen[1][0], today.isoformat())
+        self.assertNotIn("first thorough check", self.rows(second)["triage"]["detail"])
