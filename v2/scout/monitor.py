@@ -303,6 +303,42 @@ def _day_phrase(since, now: datetime | None = None) -> str:
     return " ".join(parts)
 
 
+def _window_months(since, now: datetime | None = None, cap: int | None = None) -> list[str]:
+    """The months a LONG detection window covers, oldest first ('October 2026'), or [] for a window of
+    up to config.TRIAGE_LONG_WINDOW_DAYS days (those name their days). At most `cap`, the latest ones.
+    A backfill (2026-12-09: the window opened to October 5) searches each month it covers; naming
+    only the last three days would leave the rest of the window to chance."""
+    from datetime import date as _date
+    today = (now or datetime.now()).date()
+    try:
+        start = _date.fromisoformat(str(since)[:10])
+    except Exception:
+        return []
+    if (today - start).days <= config.TRIAGE_LONG_WINDOW_DAYS:
+        return []
+    out, y, m = [], start.year, start.month
+    while (y, m) <= (today.year, today.month):
+        out.append(_date(y, m, 1).strftime("%B %Y"))
+        y, m = (y + 1, 1) if m == 12 else (y, m + 1)
+    return out[-(cap or config.TRIAGE_MONTH_SEARCHES_MAX):]
+
+
+def _window_phrase(since, now: datetime | None = None) -> str:
+    """How a reserved search names its window: the days of a short one, the months of a long one
+    ('October November December 2026')."""
+    months = _window_months(since, now)
+    if not months:
+        return _day_phrase(since, now)
+    parts, prev_year = [], None
+    for mth in months:
+        name, year = mth.rsplit(" ", 1)
+        if prev_year is not None and year != prev_year:
+            parts.append(prev_year)
+        parts.append(name)
+        prev_year = year
+    return " ".join(parts + [prev_year])
+
+
 def _focus_queries(meta: dict, now: datetime | None = None, since=None) -> list[str]:
     """THE FOCUS GUARANTEE, part 1 (2026-10-19, Uroš: "it's not an even game if the model sometimes is
     not looking at the right thing, because sensors are looking for the right thing always"). The
@@ -319,7 +355,7 @@ def _focus_queries(meta: dict, now: datetime | None = None, since=None) -> list[
         return []
     comp, me = meta.get("competitor"), meta.get("my_company")
     prods = [p for key, ps in PRODUCT_QUERIES.items() if key in str(comp or "").lower() for p in ps]
-    days = _day_phrase(since, now)
+    days = _window_phrase(since, now)                  # a long window names its months
     out = [f"{comp} {phrase} {days}",
            f"{prods[0]} {phrase} {days}" if prods else f"{comp} {phrase} announcement {days}",
            f"{me} {phrase} {days}" if me else f"{comp} {phrase} launch OR partnership OR pricing {days}"]
@@ -334,9 +370,13 @@ def _day_queries(meta: dict, since, my_since=None, now: datetime | None = None) 
     if not config.TRIAGE_DAY_SEARCHES:
         return []
     comp, me = meta.get("competitor"), meta.get("my_company")
-    out = [f"{comp} news {_day_phrase(since, now)}"] if comp else []
-    if me:
-        out.append(f"{me} news {_day_phrase(my_since or since, now)}")
+    out = []
+    for name, cut in ((comp, since), (me, my_since or since)):
+        if not name:
+            continue
+        months = _window_months(cut, now)
+        # a long window: one search per month it covers; a short one: its days
+        out += [f"{name} news {mth}" for mth in months] if months else [f"{name} news {_day_phrase(cut, now)}"]
     return out
 
 
@@ -843,6 +883,33 @@ async def _run_my_facts(meta, since, candidates, claims):
 
 
 def _my_company_facts(slug, meta, since, my_substantial, claims):
+    """The own-company fact check, in batches when a wide window hands it many candidates (as the
+    competitor's). One batch on an ordinary morning, unchanged."""
+    groups = _batches(my_substantial)
+    if len(groups) == 1:
+        return _my_company_facts_one(slug, meta, since, my_substantial, claims)
+    out = {"grounded": [], "cost": 0.0, "emitted": 0, "search": None, "schema_rejected": [], "ungrounded": 0, "grounding": {}}
+    seen = set()
+    for group in groups:
+        try:
+            one = _my_company_facts_one(slug, meta, since, group, claims)
+        except Exception as e:                       # the spend so far rides the exception, as one call's would
+            e.scout_cost_usd = round(out["cost"] + (getattr(e, "scout_cost_usd", None) or 0.0), 6)
+            raise
+        out["cost"] = round(out["cost"] + (one.get("cost") or 0.0), 6)
+        out["emitted"] += int(one.get("emitted") or 0)
+        out["ungrounded"] += int(one.get("ungrounded") or 0)
+        out["schema_rejected"] += list(one.get("schema_rejected") or [])
+        out["search"] = _search_merge(out["search"], one.get("search"))
+        _merge_grounding(out["grounding"], one.get("grounding") or {})
+        for fact, alert in one.get("grounded") or []:
+            if fact["id"] not in seen:
+                seen.add(fact["id"])
+                out["grounded"].append((fact, alert))
+    return out
+
+
+def _my_company_facts_one(slug, meta, since, my_substantial, claims):
     """Ground our own (my_company) substantial signals into tracked_facts anchor facts. Returns
     {'grounded': [(fact, alert), ...], 'cost': float}. SECTION is forced to the anchor section in
     code so a prompt slip can't file our news into a rendered section. Mirrors the competitor
@@ -976,7 +1043,57 @@ def _audience_alert(aud: dict, meta: dict, when: datetime | None = None) -> dict
     }
 
 
+def _merge_grounding(into: dict, more: dict) -> dict:
+    """Two batches' grounding records as one (the list-valued parts are joined; anything else keeps
+    the first batch's value)."""
+    for k, v in (more or {}).items():
+        if isinstance(v, list):
+            into[k] = list(into.get(k) or []) + v
+        else:
+            into.setdefault(k, v)
+    return into
+
+
+def _batches(items: list) -> list[list]:
+    n = config.MATERIALITY_BATCH
+    if n <= 0 or len(items) <= n:
+        return [list(items)]
+    return [list(items[i:i + n]) for i in range(0, len(items), n)]
+
+
 def _competitor_arm(slug, meta, since, substantial, claims, result, sig_block: str = ""):
+    """The competitor fact check, in batches when a wide window hands it more candidates than one
+    call can ground inside its turn and budget caps (2026-12-09, the backfill). An ordinary morning
+    has one batch and runs exactly as before. Costs and counts add up across batches; a batch that
+    dies raises as a single call would (the candidates are carried), with the spend so far kept."""
+    groups = _batches(substantial)
+    if len(groups) == 1:
+        return _competitor_arm_one(slug, meta, since, substantial, claims, result, sig_block)
+    pairs, immaterial, seen, grounded_all = [], [], set(), {}
+    cost, emitted, rejected, search = 0.0, 0, [], None
+    for group in groups:
+        result["cost"]["materiality"] = 0.0
+        try:
+            mg, grounded, imm = _competitor_arm_one(slug, meta, since, group, claims, result, sig_block)
+        finally:
+            cost += result["cost"].get("materiality") or 0.0
+            result["cost"]["materiality"] = round(cost, 6)
+        emitted += int(result.get("materiality_emitted") or 0)
+        rejected += list(result.get("materiality_schema_rejected") or [])
+        search = _search_merge(search, (result.get("search") or {}).get("materiality"))
+        for fact, alert in mg:
+            if fact["id"] not in seen:
+                seen.add(fact["id"])
+                pairs.append((fact, alert))
+        _merge_grounding(grounded_all, grounded)
+        immaterial += list(imm or [])
+    result["materiality_emitted"], result["materiality_schema_rejected"] = emitted, rejected
+    if search:
+        result.setdefault("search", {})["materiality"] = search
+    return pairs, grounded_all, immaterial
+
+
+def _competitor_arm_one(slug, meta, since, substantial, claims, result, sig_block: str = ""):
     """Competitor materiality (Opus) -> tier-ranked MULTI-SOURCE grounding -> bounded feedback
     retry -> material_grounded. Logic is UNCHANGED from the pre-my_company flow; extracted verbatim
     so check() can run it conditionally now that the my_company arm can fire on its own. Returns

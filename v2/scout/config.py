@@ -120,6 +120,13 @@ if SEARCH_MODE not in ("standard", "extended"):
 # a thorough search costs more than a quick one, so the search step's own cap gets headroom (a cap,
 # not a spend: the run ceiling still bounds the morning)
 SEARCH_EXTENDED_BUDGET_FACTOR = float(os.environ.get("SCOUT_SEARCH_EXTENDED_BUDGET_FACTOR", "2.0"))
+# A LONG WINDOW (2026-12-09, the backfill from October 5): past this many days the reserved searches
+# name the window's months, one search per company per month, at most the latest
+# TRIAGE_MONTH_SEARCHES_MAX; and a fact check handed more candidates than MATERIALITY_BATCH runs in
+# batches of that size, so a wide haul cannot die on one call's turn or budget cap (0 = one call).
+TRIAGE_LONG_WINDOW_DAYS = int(os.environ.get("SCOUT_TRIAGE_LONG_WINDOW_DAYS", "10"))
+TRIAGE_MONTH_SEARCHES_MAX = int(os.environ.get("SCOUT_TRIAGE_MONTH_SEARCHES_MAX", "3"))
+MATERIALITY_BATCH = int(os.environ.get("SCOUT_MATERIALITY_BATCH", "6"))
 # THE PLAY RANKING (2026-12-09): the judge orders a card's plays by how much each moves a deal today,
 # on the morning a play is added, rewritten or retired; the three strongest are the top plays and the
 # strongest leads the briefing (scout/plays.py). Off in code, so tests and dry tools never reach a

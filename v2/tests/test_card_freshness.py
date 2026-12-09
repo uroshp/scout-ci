@@ -56,7 +56,8 @@ class DaySearches(unittest.TestCase):
 
     def test_the_own_side_uses_its_own_cutoff(self):
         qs = monitor._day_queries(META, "2026-11-20", "2026-12-08", self.NOW)      # a held competitor window
-        self.assertEqual(qs[1], "Anthropic news December 8 9 2026")
+        # the competitor's held window is long, so it names its months; our side names its own days
+        self.assertEqual(qs, ["OpenAI news November 2026", "OpenAI news December 2026", "Anthropic news December 8 9 2026"])
 
     def test_every_reserved_focus_search_names_the_days_and_still_grades_focus(self):
         qs = monitor._focus_queries(META, self.NOW, "2026-12-08")
