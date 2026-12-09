@@ -74,6 +74,10 @@ on:
         description: "catch-up: send each card's watch-graded facts since this day (YYYY-MM-DD) to card writing, once"
         type: string
         default: ""
+      backfill:
+        description: "backfill: send each card's top-priority items from this sorted record (YYYY-MM-DD) to the fact check, a bounded number per run; quiet"
+        type: string
+        default: ""
       run_max_usd:
         description: "run ceiling in dollars for this run (empty = 15)"
         type: string
@@ -137,6 +141,7 @@ jobs:
           SCOUT_MONITOR_FORCE: ${{ (inputs.force || inputs.rehearsal) && '1' || '0' }}
           SCOUT_MONITOR_SINCE: ${{ inputs.since }}
           SCOUT_MONITOR_CATCHUP_SINCE: ${{ inputs.catchup_since }}
+          SCOUT_MONITOR_BACKFILL: ${{ inputs.backfill }}
           SCOUT_RUN_MAX_USD: ${{ inputs.run_max_usd || '15' }}
           SCOUT_SOURCES_TOOLS: ${{ inputs.sources_tools && '1' || '0' }}
           SCOUT_MONITOR_TRACE: ${{ inputs.dry_run && '1' || '0' }}

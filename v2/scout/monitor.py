@@ -1594,6 +1594,73 @@ def _catchup_feed_alerts(pairs: list[dict], confirmed: list, applied: list, when
     return out
 
 
+# --- The record backfill (2026-12-09) ----------------------------------------
+# From 10/7 to 12/9 the search step was blind and the shadow sensors kept the only record of what
+# it missed: 1,167 items, sorted on 12/9 into duplicate / superseded / on the card / not material /
+# keep (private store, sensors/_backfill/<day>/<slug>.json). Uroš: "lets run the top priority ones,
+# drop everything else, and then we have a clean slate as of today". A backfill run feeds a card's
+# top-priority kept items to the SAME fact check and card writing as any candidate, a bounded number
+# per run, with no sensors screen and no search. It never emails on its own: what it lands rides the
+# next morning's report.
+def _backfill_doc(slug: str) -> dict | None:
+    day = config.BACKFILL_RECORD
+    if not day:
+        return None
+    try:
+        raw = selfserve.read_data(f"sensors/_backfill/{day}/{slug}.json")
+        doc = json.loads(raw) if raw else None
+        return doc if isinstance(doc, dict) and isinstance(doc.get("items"), list) else None
+    except Exception as e:
+        print(f"[monitor] backfill record not readable for {slug} ({type(e).__name__}: {e})", file=sys.stderr)
+        return None
+
+
+def _backfill_items(slug: str, meta: dict, room: int | None = None) -> tuple[list[dict], int]:
+    """(the record's kept items of top priority this card has not been sent yet, at most `room`; how
+    many are left after them). ([], 0) outside a backfill run, without a record, or when all are sent.
+    Never raises."""
+    doc = _backfill_doc(slug)
+    if not doc:
+        return [], 0
+    done = set(((meta or {}).get("backfill_done") or {}).get(config.BACKFILL_RECORD) or [])
+    todo = []
+    for r in doc["items"]:
+        v = r.get("verdict") if isinstance(r, dict) else None
+        if not isinstance(v, dict) or v.get("v") != "keep" or r.get("id") in done or not str(r.get("signal") or "").strip():
+            continue
+        try:
+            if int(v.get("p") or 99) > config.BACKFILL_MAX_PRIORITY:
+                continue
+        except (TypeError, ValueError):
+            continue
+        todo.append(r)
+    cap = config.BACKFILL_MAX_PER_RUN if room is None else max(0, min(room, config.BACKFILL_MAX_PER_RUN))
+    return todo[:cap], max(0, len(todo) - cap)
+
+
+def _mentions(text: str, name: str | None) -> bool:
+    """Whether `text` names the company or one of its products (word match, case-blind)."""
+    if not name:
+        return False
+    terms = [str(name)] + [p for key, ps in PRODUCT_QUERIES.items() if key in str(name).lower() for p in ps]
+    low = text.lower()
+    return any(re.search(r"(?<![a-z0-9])" + re.escape(t.lower()) + r"(?![a-z0-9])", low) for t in terms if t)
+
+
+def _backfill_candidates(items: list[dict], meta: dict) -> list[dict]:
+    """The record's items in the candidate shape the fact checks take. An item that names only our own
+    company goes to the own-company check; everything else to the competitor's."""
+    comp, me = meta.get("competitor"), meta.get("my_company")
+    out = []
+    for r in items:
+        sig = " ".join(str(r.get("signal") or "").split())
+        mine = _mentions(sig, me) and not _mentions(sig, comp)
+        out.append({"signal": sig, "subject_key": str(r.get("sk") or "NEW") or "NEW", "about": "my_company" if mine else "competitor",
+                    "substantial": True, "why_new": str((r.get("verdict") or {}).get("why") or "the 12/9 sort kept it: missing from the card"),
+                    "source_hint": "", "first_seen": r.get("day"), "backfill_id": r.get("id")})
+    return out
+
+
 # --- The play ranking (2026-12-09) -------------------------------------------
 def _play_digest(c: dict, changed: set) -> dict:
     return {"subject_key": c.get("subject_key"), "zone": c.get("zone"), "persona": c.get("persona"),
@@ -1742,12 +1809,29 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # unchanged triage still decides; in gate the screen decides unless the model path must run
     # (sweep day, held window, dispatched run, sensors unavailable). A sweep day widens the cutoff
     # to the last sweep so the audit covers the week, and the two candidate lists are unioned.
-    sens = _sensor_screen(slug, meta, claims, since, sig_block, steps, check_reason)
+    # THE RECORD BACKFILL: on a backfill run the sorted record's items stand in for detection
+    room = config.BACKFILL_MAX_PER_RUN - len(carried_comp) - len(carried_my)
+    backfill, backfill_left = (_backfill_items(slug, meta, room) if (write and escalate and config.BACKFILL_RECORD) else ([], 0))
+    sens = None if backfill else _sensor_screen(slug, meta, claims, since, sig_block, steps, check_reason)
     triage_ran = True
     if sens and sens.get("sweep"):
         last_sweep = _since_date(meta.get("last_sweep")) or (datetime.fromisoformat(checked_at) - timedelta(days=config.SENSOR_SWEEP_DAYS)).date().isoformat()
         since = min(since or last_sweep, last_sweep)
-    if sens and not sens["use_triage"]:
+    if backfill:
+        triage_ran = False
+        triage = {"cost_usd": 0.0, "text": ""}
+        candidates = _backfill_candidates(backfill, meta)
+        # the fact checks' window reaches back to the oldest item (they add the grace window on top)
+        first = min(str(r.get("day") or since or "")[:10] for r in backfill) or since
+        since = min(since or first, first)
+        my_since = min(my_since or first, first)
+        _step(steps, "sensors", "skipped", "backfill run: the sorted record stands in for detection")
+        _step(steps, "triage", "skipped",
+              f"backfill: {len(candidates)} top-priority item(s) from the {config.BACKFILL_RECORD} record stand in, "
+              f"{sum(1 for c in candidates if c['about'] == 'my_company')} own-side; no search; {backfill_left} left after this run")
+        # sent once: any path that saves the card's meta records them, a failed fact check carries them
+        meta.setdefault("backfill_done", {}).setdefault(config.BACKFILL_RECORD, []).extend(r.get("id") for r in backfill)
+    elif sens and not sens["use_triage"]:
         triage_ran = False
         triage = {"cost_usd": 0.0, "text": ""}
         candidates = list(sens["candidates"])
@@ -1830,6 +1914,7 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         "material": [], "alerts": [],
         "cost": {"triage": triage.get("cost_usd"), "materiality": 0.0},
         "search": {"triage": triage.get("search")} if triage.get("search") else {},
+        "backfill": {"record": config.BACKFILL_RECORD, "sent": len(backfill), "left": backfill_left} if backfill else None,
         "last_checked": checked_at,
         "last_check_reason": check_reason,
         "steps": steps,
@@ -2441,7 +2526,7 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
     run_spend = 0.0                          # the running total the run ceiling is measured against
     wanted = set(slugs) if slugs else None
     today = run_started.date().isoformat()
-    if config.SENSORS_MODE != "off":
+    if config.SENSORS_MODE != "off" and not config.BACKFILL_RECORD:
         # SENSORS: one pass for every entity on a card this run will check, before the loop
         due_slugs = []
         for slug in list_battlecards():
@@ -2462,6 +2547,12 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
         if meta.get("monitored") is False:
             summary.append({"slug": slug, "skipped": "not monitored"})
             health_rows.append({"slug": slug, "meta": meta, "skipped": "not monitored"})
+            continue
+        if config.BACKFILL_RECORD and not _backfill_items(slug, meta)[0] and not meta.get("pending_candidates"):
+            # a backfill run touches only cards that still have record items to send: it must never
+            # turn into an ordinary wide-window check
+            summary.append({"slug": slug, "skipped": "backfill: nothing left for this card"})
+            health_rows.append({"slug": slug, "meta": meta, "skipped": "backfill: nothing left for this card"})
             continue
         if not force and not _is_due(meta):
             summary.append({"slug": slug, "skipped": "not due",
@@ -2899,8 +2990,13 @@ if __name__ == "__main__":
         print(f"[monitor] detection cutoff forced to {since_override} for every checked card")
     if config.REHEARSAL:
         print(f"[monitor] REHEARSAL: store root {store.STORE_ROOT}, private-store prefix {config.SELFSERVE_DATA_PREFIX!r}, emails prefixed [rehearsal]")
-    out = run_all(write=live, send=True, email_dry_run=not live, force=force, slugs=slugs, quiet=bool(reason),
-                  since_override=since_override)
+    if config.BACKFILL_RECORD:
+        from datetime import date as _date
+        _date.fromisoformat(config.BACKFILL_RECORD)       # YYYY-MM-DD or refuse before any spend
+        print(f"[monitor] BACKFILL run from the {config.BACKFILL_RECORD} record: priority <= {config.BACKFILL_MAX_PRIORITY}, "
+              f"at most {config.BACKFILL_MAX_PER_RUN} item(s) per card; quiet (what lands rides the next morning's report)")
+    out = run_all(write=live, send=True, email_dry_run=not live, force=force, slugs=slugs,
+                  quiet=bool(reason) or bool(config.BACKFILL_RECORD), since_override=since_override)
     print(_json.dumps(out, indent=2, default=str))
     # Partial failure still exits 1 (after the full summary prints) so the Actions run
     # notifies — but only after every card had its chance to check and write.

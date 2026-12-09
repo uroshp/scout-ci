@@ -120,6 +120,13 @@ if SEARCH_MODE not in ("standard", "extended"):
 # a thorough search costs more than a quick one, so the search step's own cap gets headroom (a cap,
 # not a spend: the run ceiling still bounds the morning)
 SEARCH_EXTENDED_BUDGET_FACTOR = float(os.environ.get("SCOUT_SEARCH_EXTENDED_BUDGET_FACTOR", "2.0"))
+# THE RECORD BACKFILL (2026-12-09): SCOUT_MONITOR_BACKFILL names a sorted record of missed items in
+# the private store (sensors/_backfill/<YYYY-MM-DD>/<slug>.json). On such a run a card's kept items
+# of priority <= BACKFILL_MAX_PRIORITY go to the fact check and card writing in place of detection,
+# at most BACKFILL_MAX_PER_RUN per card per run, each item once. Empty on every ordinary run.
+BACKFILL_RECORD = os.environ.get("SCOUT_MONITOR_BACKFILL", "").strip()
+BACKFILL_MAX_PRIORITY = int(os.environ.get("SCOUT_BACKFILL_MAX_PRIORITY", "1"))
+BACKFILL_MAX_PER_RUN = int(os.environ.get("SCOUT_BACKFILL_MAX_PER_RUN", "12"))
 # A LONG WINDOW (2026-12-09, the backfill from October 5): past this many days the reserved searches
 # name the window's months, one search per company per month, at most the latest
 # TRIAGE_MONTH_SEARCHES_MAX; and a fact check handed more candidates than MATERIALITY_BATCH runs in
