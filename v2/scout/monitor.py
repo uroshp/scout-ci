@@ -377,6 +377,17 @@ def _day_queries(meta: dict, since, my_since=None, now: datetime | None = None) 
         months = _window_months(cut, now)
         # a long window: one search per month it covers; a short one: its days
         out += [f"{name} news {mth}" for mth in months] if months else [f"{name} news {_day_phrase(cut, now)}"]
+    # A GENERAL card whose competitor is a giant (2026-12-09): "Google news October 2026" is too broad
+    # to surface what an AI-search card needs, and a general card has no focus searches to aim it. The
+    # backfill found nothing new on Google for Perplexity vs Google while the sensors listed Gemini
+    # items daily. So a general card also asks for the competitor's PRODUCT by name. A focused card
+    # already names the product in its reserved focus searches.
+    if comp and not _focus_phrase(meta):
+        prods = [p for key, ps in PRODUCT_QUERIES.items() if key in str(comp).lower() for p in ps]
+        if prods and prods[0].lower() not in str(comp).lower():
+            months = _window_months(since, now)
+            out += ([f"{prods[0]} news {mth}" for mth in months] if months
+                    else [f"{prods[0]} news {_day_phrase(since, now)}"])
     return out
 
 

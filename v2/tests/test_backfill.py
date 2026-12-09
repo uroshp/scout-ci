@@ -57,6 +57,36 @@ class LongWindow(unittest.TestCase):
         self.assertGreater(turns, searches)
 
 
+class ProductSearchForAGeneralCard(unittest.TestCase):
+    """12/9: the backfill landed nothing new on Google for Perplexity vs Google. Its searches were
+    "Google news October 2026" and the like, too broad for a card about AI search, and a general
+    card has no focus searches to aim them. A general card now also names the competitor's product."""
+    PPLX = {"competitor": "Google", "my_company": "Perplexity", "focus": None}
+
+    def test_a_daily_window_adds_one_search_for_the_product(self):
+        self.assertEqual(monitor._day_queries(self.PPLX, "2026-12-08", "2026-12-08", NOW),
+                         ["Google news December 8 9 2026", "Perplexity news December 8 9 2026", "Gemini news December 8 9 2026"])
+
+    def test_a_long_window_adds_one_per_month(self):
+        qs = monitor._day_queries(self.PPLX, "2026-10-05", "2026-10-05", NOW)
+        self.assertEqual(qs[-3:], ["Gemini news October 2026", "Gemini news November 2026", "Gemini news December 2026"])
+        self.assertEqual(len(qs), 9)
+        searches, _turns, _budget, _focus = monitor._triage_budget("2026-10-05", NOW.isoformat(), focused=False)
+        self.assertLessEqual(len(qs), searches)
+
+    def test_the_daily_reserved_searches_still_leave_the_model_its_own(self):
+        self.assertLess(len(monitor._day_queries(self.PPLX, "2026-12-08", "2026-12-08", NOW)), config.TRIAGE_MAX_SEARCHES)
+
+    def test_a_general_card_with_no_known_product_is_unchanged(self):
+        self.assertEqual(monitor._day_queries(GENERAL, "2026-12-08", None, NOW),
+                         ["Slack news December 8 9 2026", "Microsoft Teams news December 8 9 2026"])
+        self.assertEqual(len(monitor._day_queries({"competitor": "Superman", "my_company": "Batman"}, "2026-12-08", None, NOW)), 2)
+
+    def test_a_focused_card_is_unchanged(self):
+        self.assertEqual(monitor._day_queries(META, "2026-12-08", "2026-12-08", NOW),
+                         ["OpenAI news December 8 9 2026", "Anthropic news December 8 9 2026"])
+
+
 def _fact(i):
     return {"id": f"c_{i}", "subject_key": f"k | {i}"}, {"severity": "act"}
 
