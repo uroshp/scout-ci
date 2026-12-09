@@ -53,11 +53,22 @@ def _rank_for(slug: str) -> dict | None:
         return None
 
 
-def _plays_label(n: int, after_lead: bool) -> str:
-    """The subhead over the plays list. When the strongest play already leads the briefing, the list
-    holds the plays after it and says so."""
-    if after_lead:
-        return "Play 2" if n == 1 else "Plays 2 and 3" if n == 2 else f"Plays 2 to {n + 1}"
+def _headline(p: dict) -> tuple[str, list]:
+    """(headline, body paragraphs) for a first-screen item. A claim written without a bold headline
+    (some summary verdicts) gives its first line as the headline, so no item shows without one."""
+    title, body = p.get("title") or "", list(p.get("body") or [])
+    if title or not body:
+        return title, body
+    first = str(body[0])
+    head, sep, rest = first.partition("\n")
+    if not sep:
+        m = re.match(r"(.{20,160}?[.!?])\s+(.+)", first, re.S)
+        head, rest = (m.group(1), m.group(2)) if m else (first, "")
+    return head.replace("**", "").strip(), ([rest.strip()] if rest.strip() else []) + body[1:]
+
+
+def _plays_label(n: int, after_lead: bool = False) -> str:
+    """The subhead over a list of plays (the unjudged first screen and the audience view)."""
     return "Top play" if n == 1 else f"Top {n} plays"
 
 
@@ -811,48 +822,66 @@ def _briefing(claims: list, label: str = "Your Daily Briefing",
             + (_callout("sw", "Move", p["so_what"]) if p["so_what"] else "")
             + _vsrc(angle, _fmt_asof(angle.get("as_of"))) + "</div>")
 
-    # THE RANKED FIRST SCREEN (2026-12-09): with a ranking, the strongest play leads the briefing (or
-    # the warning the judge named), in place of the executive-summary lead. A buyer's own written
-    # lead still wins in audience mode. Any trouble here falls back to the lead above.
-    rank, lead_kind, since = _RANK.get(), None, None
+    # THE JUDGED FIRST SCREEN (2026-12-09, scout/plays.py): with a stored result, the briefing shows
+    # the three most important deal movers the judge picked for this morning, most impactful first:
+    # the first leads in the angle box, the other two follow. An item may be a winning play, a
+    # warning (the competitor's strength) or an angle (a summary verdict or a contested point). A
+    # buyer's own written lead still wins in audience mode, where the list stays that buyer's plays.
+    # Any trouble here falls back to the lead and the plays above.
+    rank, lead_kind, since, screen = _RANK.get(), None, None, []
     if rank and not own:
         try:
-            lead_c, lead_kind = plays.lead(claims, rank)
-            if lead_c is not None:
+            screen = plays.first_screen(claims, rank)
+            if screen:
+                lead_c, lead_kind = screen[0]
                 p = _parse_claim(lead_c)
-                why = "".join(f"<p>{_inline(b)}</p>" for b in p["body"])
-                tagtxt = "HEADS UP" if lead_kind == "warning" else "PLAY 01 · STRONGEST TODAY"
+                head, body = _headline(p)
+                why = "".join(f"<p>{_inline(b)}</p>" for b in body)
+                tagtxt = "01 · HEADS UP" if lead_kind == "warning" else "01 · MOST IMPACTFUL TODAY"
                 angle_html = (
                     '<div class="bsub">Today\'s angle</div><div class="angle">'
                     + f'<div class="leadtag">{tagtxt}</div>'
-                    + (f'<p class="ah"><strong>{_inline(p["title"])}</strong></p>' if p["title"] else "")
+                    + (f'<p class="ah"><strong>{_inline(head)}</strong></p>' if head else "")
                     + why
                     + (_callout("sb", "Say", p["soundbite"]) if p["soundbite"] else "")
                     + (_callout("sw", "Move", p["so_what"]) if p["so_what"] else "")
                     + _vsrc(lead_c, _fmt_asof(lead_c.get("as_of"))) + "</div>")
                 angle, since = lead_c, rank.get("lead_since")
-            else:
-                lead_kind = None
         except Exception:
-            lead_kind = None
+            lead_kind, screen = None, []
 
-    wins = _top_wins(claims)
-    first = 1
-    if lead_kind == "play" and angle is not None:
-        # the strongest play already leads: the list holds the plays after it, numbered on
-        wins = [c for c in _top_wins(claims, n=4) if c.get("id") != angle.get("id")][:2]
-        first = 2
     plays_out = []
-    for i, c in enumerate(wins, first):
-        p = _parse_claim(c)
-        badge = _badge(c, "Best for")
-        top = (f'<div class="ptop"><span class="num">PLAY {i:02d}</span>{badge}</div>'
-               if badge else f'<div class="num">PLAY {i:02d}</div>')
-        why = "".join(f"<p>{_inline(b)}</p>" for b in p["body"])
-        sb = _callout("sb", "Soundbite", p["soundbite"]) if p["soundbite"] else ""
-        plays_out.append(f'<div class="play">{top}<h4>{_inline(p["title"])}</h4>{why}{sb}'
-                         f'{_vsrc(c)}</div>')
-    plays_lbl = _plays_label(len(plays_out), first == 2)
+    if screen and not aud:
+        # the other deal movers, in the judge's order
+        for i, (c, kind) in enumerate(screen[1:], 2):
+            p = _parse_claim(c)
+            badge = _badge(c, "Best for")
+            numtxt = f"{i:02d} · HEADS UP" if kind == "warning" else f"DEAL MOVER {i:02d}"
+            top = (f'<div class="ptop"><span class="num">{numtxt}</span>{badge}</div>'
+                   if badge else f'<div class="num">{numtxt}</div>')
+            head, body = _headline(p)
+            why = "".join(f"<p>{_inline(b)}</p>" for b in body)
+            sb = _callout("sb", "Soundbite", p["soundbite"]) if p["soundbite"] else ""
+            sw = _callout("sw", "Move", p["so_what"]) if p["so_what"] else ""
+            plays_out.append(f'<div class="play">{top}<h4>{_inline(head)}</h4>{why}{sb}{sw}'
+                             f'{_vsrc(c, _fmt_asof(c.get("as_of")))}</div>')
+        plays_lbl = "Deal mover 2" if len(plays_out) == 1 else "Deal movers 2 and 3"
+    else:
+        wins = _top_wins(claims)
+        first = 1
+        if lead_kind == "play" and angle is not None:
+            # audience mode: the lead is already shown, so the buyer's list holds the plays after it
+            wins = [c for c in _top_wins(claims, n=4) if c.get("id") != angle.get("id")][:3]
+        for i, c in enumerate(wins, first):
+            p = _parse_claim(c)
+            badge = _badge(c, "Best for")
+            top = (f'<div class="ptop"><span class="num">PLAY {i:02d}</span>{badge}</div>'
+                   if badge else f'<div class="num">PLAY {i:02d}</div>')
+            why = "".join(f"<p>{_inline(b)}</p>" for b in p["body"])
+            sb = _callout("sb", "Soundbite", p["soundbite"]) if p["soundbite"] else ""
+            plays_out.append(f'<div class="play">{top}<h4>{_inline(p["title"])}</h4>{why}{sb}'
+                             f'{_vsrc(c)}</div>')
+        plays_lbl = _plays_label(len(plays_out), False)
     plays_html = (f'<div class="bsub two" id="brief2">{plays_lbl}</div>'
                   f'<div class="playbox">{"".join(plays_out)}</div>') if plays_out else ""
     if aud and not plays_out:
@@ -2114,7 +2143,7 @@ def _content_html(slug: str) -> str:
     nav_ids = set(re.findall(r'id="(u-[a-z0-9-]+)"', secs))   # anchors that actually render
     _OBAR.set("")
     rail = _rail(status, present, plays_n, nav_ids, sources=(slug, _classify.class_counts(claims)),
-                 plays_lbl="Top plays" if _RANK.get() else None)
+                 plays_lbl="Deal movers" if (_RANK.get() and not _PERSONA.get()) else None)
     obar = (f'<div class="sc-obar">{_OBAR.get()}</div>'
             "<script>(function(){var b=document.querySelector('.sc-obar');if(!b)return;"
             "b.addEventListener('click',function(e){var a=e.target.closest('a');if(!a)return;"
@@ -2180,11 +2209,11 @@ def call_sheet_html(slug: str, persona: str | None = None) -> str:
         _PERSONA.reset(token)
 
 
-def _lead_for_sheet(claims: list) -> tuple:
-    """(lead claim, kind) from the render's ranking, or (None, None) when the card has none."""
+def _screen_for_sheet(claims: list) -> list:
+    """The judged first screen for the render's card, or [] when it has none."""
     from scout import plays as _plays      # the function below keeps a local list named `plays`
     rank = _RANK.get()
-    return _plays.lead(claims, rank) if rank else (None, None)
+    return _plays.first_screen(claims, rank) if rank else []
 
 
 def call_sheet_from_claims(claims: list, meta: dict | None) -> str:
@@ -2209,27 +2238,30 @@ def call_sheet_from_claims(claims: list, meta: dict | None) -> str:
         angle_html = (f'<div class="lbl">Today\'s angle</div>'
                       f'<div class="angle"><p>{_inline(text)}</p>{sw}</div>')
 
-    wins, first = _top_wins(claims), 1
-    try:                                    # ranked: the same lead as the page, the plays after it
-        lead_c, lead_kind = _lead_for_sheet(claims)
-        if lead_c is not None:
+    wins, first, sheet_lbl = _top_wins(claims), 1, None
+    try:                                    # judged: the same three as the page, the lead then the rest
+        screen = _screen_for_sheet(claims)
+        if screen:
+            lead_c, _lk = screen[0]
             p = _parse_claim(lead_c)
             text = " ".join(([p["title"]] if p["title"] else []) + p["body"])
             say = f'<p><span class="k">Say:</span> {_inline(p["soundbite"])}</p>' if p["soundbite"] else ""
+            sw = f'<p><span class="k">So what:</span> {_inline(p["so_what"])}</p>' if p["so_what"] else ""
             angle_html = (f'<div class="lbl">Today\'s angle</div>'
-                          f'<div class="angle"><p>{_inline(text)}</p>{say}</div>')
-            if lead_kind == "play":
-                wins, first = [c for c in _top_wins(claims, n=4) if c.get("id") != lead_c.get("id")][:2], 2
+                          f'<div class="angle"><p>{_inline(text)}</p>{say}{sw}</div>')
+            if not _PERSONA.get():
+                wins, first = [c for c, _k in screen[1:]], 2
+                sheet_lbl = "Deal mover 2" if len(wins) == 1 else "Deal movers 2 and 3"
     except Exception:
-        wins, first = _top_wins(claims), 1
+        wins, first, sheet_lbl = _top_wins(claims), 1, None
     plays = []
     for i, c in enumerate(wins, first):
         p = _parse_claim(c)
         why = f'<div class="why">{_inline(" ".join(p["body"]))}</div>' if p["body"] else ""
         sb = f'<div class="sb">{_inline(p["soundbite"])}</div>' if p["soundbite"] else ""
-        plays.append(f'<div class="play"><div class="num">PLAY {i:02d}</div>'
+        plays.append(f'<div class="play"><div class="num">{"DEAL MOVER" if sheet_lbl else "PLAY"} {i:02d}</div>'
                      f'<div class="h">{_inline(p["title"])}</div>{why}{sb}</div>')
-    plays_lbl = _plays_label(len(plays), first == 2)
+    plays_lbl = sheet_lbl or _plays_label(len(plays), False)
     plays_html = (f'<div class="lbl">{plays_lbl}</div>' + "".join(plays)) if plays else ""
 
     objs = sorted([c for c in claims if c.get("section") == "objection_handling"], key=_pkey)

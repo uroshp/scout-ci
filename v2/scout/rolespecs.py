@@ -64,9 +64,8 @@ def _election_schema():
 def _play_rank_schema():
     return {"type": "object", "properties": {
         "top": {"type": "array", "items": {"type": "string"}},
-        "warning": {"type": ["string", "null"]},
         "reasons": {"type": "object"},
-        "rationale": {"type": "string"}}, "required": ["top", "warning", "rationale"]}
+        "rationale": {"type": "string"}}, "required": ["top", "rationale"]}
 
 
 def _persona_schema():
@@ -207,9 +206,9 @@ def parse_election(text):
 
 
 def parse_play_rank(text):
-    """The play ranking (2026-12-09): a label per play the judge put on the first screen, `lead` for
-    the strongest and `top` for the two after it; the plays it left out are the implicit majority, so
-    the unit is the call. The warning rides `extra`."""
+    """The first screen (2026-12-09): a label per item the judge put there, `lead` for the most
+    impactful and `top` for the two after it; what it left out is the implicit majority, so the unit
+    is the call."""
     d = _extract(text)
     if not isinstance(d, dict):
         return None
@@ -222,8 +221,7 @@ def parse_play_rank(text):
             abstain[f"row{i}"] = "wrong_type"
             continue
         items.setdefault(k.strip(), "lead" if not items else "top")
-    w = d.get("warning")
-    return {"items": items, "abstain": abstain, "extra": {"warning": w if isinstance(w, str) and w.strip() else None}}
+    return {"items": items, "abstain": abstain, "extra": {}}
 
 
 def parse_authored(text):

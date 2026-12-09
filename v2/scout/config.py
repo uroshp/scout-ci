@@ -134,13 +134,15 @@ BACKFILL_MAX_PER_RUN = int(os.environ.get("SCOUT_BACKFILL_MAX_PER_RUN", "12"))
 TRIAGE_LONG_WINDOW_DAYS = int(os.environ.get("SCOUT_TRIAGE_LONG_WINDOW_DAYS", "10"))
 TRIAGE_MONTH_SEARCHES_MAX = int(os.environ.get("SCOUT_TRIAGE_MONTH_SEARCHES_MAX", "3"))
 MATERIALITY_BATCH = int(os.environ.get("SCOUT_MATERIALITY_BATCH", "6"))
-# THE PLAY RANKING (2026-12-09): the judge orders a card's plays by how much each moves a deal today,
-# on the morning a play is added, rewritten or retired; the three strongest are the top plays and the
-# strongest leads the briefing (scout/plays.py). Off in code, so tests and dry tools never reach a
-# model; the morning run turns it on in monitor.yml. Without the private pack's ranking block the
-# step skips itself and the first screen keeps its stored order.
+# THE FIRST SCREEN (2026-12-09, scout/plays.py): one judge call per card answers the owner's
+# question, "what are the most important deal movers for my rep facing this competitor this morning?
+# select top 3, most impactful first", from everything on the card a rep can open with. It runs on
+# the morning any of that changed, and again after PLAY_RANK_MAX_AGE_DAYS with no change (a cadence,
+# not a rule about what may lead: there is none). Off in code, so tests and dry tools never reach a
+# model; the morning run turns it on (repo variable SCOUT_PLAY_RANK). Without the private pack's
+# block the step skips itself and the first screen keeps what it shows.
 PLAY_RANK = os.environ.get("SCOUT_PLAY_RANK", "0").strip().lower() not in ("0", "", "false", "off", "no")
-PLAY_RANK_MAX_AGE_DAYS = int(os.environ.get("SCOUT_PLAY_RANK_MAX_AGE_DAYS", "14"))
+PLAY_RANK_MAX_AGE_DAYS = int(os.environ.get("SCOUT_PLAY_RANK_MAX_AGE_DAYS", "7"))
 # the first thorough check of a card looks back to this date once: the days the quick searches missed
 # just before the switch (kept short so the daily caps still apply; "" = no look-back)
 SEARCH_LOOKBACK_FLOOR = os.environ.get("SCOUT_SEARCH_LOOKBACK_FLOOR", "2026-12-08").strip()
