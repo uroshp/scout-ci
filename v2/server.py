@@ -319,6 +319,35 @@ def _deny_listed():
     return None
 
 
+_PAGE_LIMITER = None                                       # built on first use (ratelimit loads below)
+_PAGE_PATHS = ("/", "/slack", "/briefs", "/create")
+_PAGE_PREFIXES = ("/c/", "/print/")
+
+
+def _page_limiter():
+    global _PAGE_LIMITER
+    if _PAGE_LIMITER is None:
+        _PAGE_LIMITER = ratelimit.Limiter(per_minute=config.PAGE_IP_PER_MIN)
+    return _PAGE_LIMITER
+
+
+@app.before_request
+def _page_burst():
+    """An address past the per-minute page ceiling gets an empty 429 until it slows down. Only
+    page loads count (not assets, the API or the health check), and only behind the front end:
+    with no forwarded address this is a local run."""
+    if (config.PAGE_IP_PER_MIN <= 0 or request.method != "GET"
+            or not request.headers.get("X-Forwarded-For")
+            or not (request.path in _PAGE_PATHS or request.path.startswith(_PAGE_PREFIXES))):
+        return None
+    ok, _why = _page_limiter().hit(_client_ip())
+    if ok:
+        return None
+    resp = Response("", status=429, mimetype="text/plain")
+    resp.headers["Retry-After"] = "60"
+    return resp
+
+
 @app.before_request
 def _rc_gate():
     if not config.RC_PASSWORD:
@@ -382,6 +411,29 @@ def _ga_server_events_live() -> bool:
     return analytics._live_runtime()             # one definition, shared with the sender itself
 
 
+_NEW_VISITOR_SEEN = {}                                     # address -> when it last counted as a new visitor
+_NEW_VISITOR_LOCK = threading.Lock()
+
+
+def _first_new_visitor(ip: str, now: float | None = None) -> bool:
+    """True the first time an address arrives without a visitor cookie inside the window
+    (config.NEW_VISITOR_WINDOW_S); False for every other cookie-less load from it until the
+    window ends. In memory, per instance: a restart can let one more through."""
+    window = config.NEW_VISITOR_WINDOW_S
+    if window <= 0:
+        return True
+    now = time.time() if now is None else now
+    with _NEW_VISITOR_LOCK:
+        last = _NEW_VISITOR_SEEN.get(ip)
+        if last is not None and now - last < window:
+            return False
+        _NEW_VISITOR_SEEN[ip] = now
+        if len(_NEW_VISITOR_SEEN) > 5000:
+            for k in [k for k, t in _NEW_VISITOR_SEEN.items() if now - t >= window]:
+                del _NEW_VISITOR_SEEN[k]
+        return True
+
+
 @app.after_request
 def _server_visit(resp):
     try:
@@ -403,11 +455,15 @@ def _server_visit(resp):
         if analytics.suspicious_query(request.query_string.decode("utf-8", "replace")):
             return resp                                    # exploit-spray URLs never mint GA users
         cid = request.cookies.get("scout_cid")
+        new_visitor = not cid
         if not cid:                                        # stable per-visitor id (2-year cookie)
             cid = uuid.uuid4().hex
             resp.set_cookie("scout_cid", cid, max_age=63072000, samesite="Lax")
         if not request.cookies.get("scout_sv"):            # fire once per session
             resp.set_cookie("scout_sv", "1", samesite="Lax")   # session cookie (no max-age)
+            if (new_visitor and request.headers.get("X-Forwarded-For")
+                    and not _first_new_visitor(_client_ip())):
+                return resp                                # a cookie-less burst is one visitor, not hundreds
             card = request.path[3:] if request.path.startswith("/c/") else ""
             ip = analytics._client_ip(dict(request.headers))
             ref = request.headers.get("Referer", "")
