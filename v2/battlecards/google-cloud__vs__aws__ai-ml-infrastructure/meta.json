@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T09:51:55",
+  "last_checked": "2026-12-09T12:06:22",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -52,68 +52,6 @@
     "job_boards": []
   },
   "last_check_reason": "scheduled",
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "Google Cloud announces Gemini Enterprise Agent Platform at Google Cloud Next 2026 (December 8-9, 2026)",
-        "subject_key": "google-cloud | product-launch | gemini-enterprise-agent-platform",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Major new platform launch (Agent Designer, long-running agents, Projects, Agent Gallery) announced at Google Cloud Next 2026 for the first time; not in tracked subjects. Addresses agent-platform maturity contested battlecard with dedicated platform.",
-        "source_hint": "https://www.computerweekly.com/news/366641999/Google-launches-Gemini-Agent-Platform-eighth-generation-TPUs"
-      },
-      {
-        "signal": "Google Cloud announces 8th-generation TPUs (8t: 2.8x TPU 7 performance, 121 FP4 exaflops; 8i: 80% performance-per-dollar improvement) and Virgo Network (134K chips, 47 Pb/s bandwidth) at Google Cloud Next 2026 (December 8-9, 2026)",
-        "subject_key": "google-cloud | hardware-launch | tpu-8t-8i-virgo-announcement",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Tracked subjects mention TPU 8t/Virgo as differentiators, but the detailed announcement with specific performance specs (2.8x, 121 exaflops, 80% per-dollar, 47 Pb/s bandwidth, 134K-chip scale) is new for December 8-9, 2026. Status flip from planned to announced with concrete specs.",
-        "source_hint": "https://www.itpro.com/infrastructure/google-cloud-eighth-generation-tpu-8t-8i-ai-inference-training"
-      },
-      {
-        "signal": "Claude 4.6 (Anthropic's latest model) now generally available on Google Cloud Vertex AI, announced at Google Cloud Next 2026 (December 8-9, 2026)",
-        "subject_key": "google-cloud | model-availability | claude-4-6-vertex-ai",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Claude 4.6 on Vertex AI is not tracked in existing subjects. Expands model breadth on Google Cloud platform (contested battlecard item) and directly counters AWS's Claude dominance via Bedrock.",
-        "source_hint": "https://www.techradar.com/pro/live/google-cloud-next-2026"
-      },
-      {
-        "signal": "Google Cloud announces Agentic Defense partnership with Wiz (merges Google SecOps + threat intelligence with Wiz cloud/AI security platform) at Google Cloud Next 2026 (December 8-9, 2026)",
-        "subject_key": "google-cloud | partnership | agentic-defense-wiz",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "New partnership combining Google Cloud security with Wiz for agentic AI workloads. Not in tracked subjects. Adds capability to focus-area AI/ML infrastructure offering.",
-        "source_hint": "https://www.techradar.com/pro/live/google-cloud-next-2026"
-      },
-      {
-        "signal": "Google Cloud announces Gemini Embedding 2, described as first natively multimodal embedding model, at Google Cloud Next 2026 (December 8-9, 2026)",
-        "subject_key": "google-cloud | model-launch | gemini-embedding-2",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "New AI model capability not in tracked subjects. Advances Gemini model family with native multimodal embeddings for AI/ML infrastructure use cases.",
-        "source_hint": "https://www.techradar.com/pro/live/google-cloud-next-2026"
-      },
-      {
-        "signal": "Google Cloud announces Veo 3.1 Lite video generation capability at Google Cloud Next 2026 (December 8-9, 2026)",
-        "subject_key": "google-cloud | model-launch | veo-3-1-lite",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "New AI model/capability for video generation not explicitly in tracked subjects. Expands Gemini-era product momentum in generative AI.",
-        "source_hint": "https://www.techradar.com/pro/live/google-cloud-next-2026"
-      }
-    ],
-    "since": "2026-12-08",
-    "my_since": "2026-12-08",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
-  },
   "catchup_done": [
     "f_1e37ac633454",
     "f_4558d92f54d9",
