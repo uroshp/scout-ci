@@ -776,27 +776,27 @@
   },
   {
     "subject_key": "perplexity | battlecard | fedramp-gov-neutrality",
-    "claim": "**Vendor-neutral AI cleared for government: a wedge where single-model pitches stall.**\n\nPerplexity Enterprise Pro for Government earned FedRAMP prioritization and a GSA OneGov deal as the 'first multi-model AI platform,' letting federal teams reach Gemini, Claude, GPT and Sonar in one accredited platform without locking into one vendor, exactly what risk-averse public-sector and regulated buyers want.\n\n**Soundbite:** *\"We're FedRAMP-cleared and model-neutral: your agency isn't betting its AI future on any one lab's roadmap.\"*",
-    "claim_type": "fact",
+    "claim": "**Vendor-neutral AI cleared for government, now against Google's own agency agent.**\n\nGoogle Public Sector launched Gemini for government services on October 20, 2026. It is in preview, and the release gives no price and no general-availability date. Perplexity Enterprise Pro for Government has FedRAMP prioritization and a GSA OneGov deal as the 'first multi-model AI platform,' so federal teams reach Gemini, Claude, GPT and Sonar in one accredited platform today without locking into one vendor.\n\n**Soundbite:** *\"Google's government agent is in preview with no price or ship date. We're FedRAMP-prioritized and multi-model today, so your agency isn't tied to any one lab's roadmap.\"*",
+    "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 2,
-    "source_url": "https://fedscoop.com/perplexity-fedramp-artificial-intellgence-government-fedramp-cloud-gsa-general-services-administration/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Ma noted Perplexity is the 'first multi-model AI platform' offered under the OneGov deal.",
-    "as_of": "2025-11-19",
+    "as_of": "2026-10-20",
     "confidence": "high",
     "persona": "security_regulated",
     "id": "c_e10a926c732b",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-06",
-      "detail": "partial_ratio 0.978"
-    },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_7f6e3e4a225e",
+    "provenance": {
+      "source_url": "https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services",
+      "source_tier": "primary",
+      "as_of": "2026-10-20",
+      "fact_id": "c_7f6e3e4a225e",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "perplexity-vs-google | battlecard | agentic-race",
@@ -2132,29 +2132,6 @@
     "source_class": "news"
   },
   {
-    "subject_key": "perplexity | list-price | pro-tier-computer-access",
-    "claim": "Since November 25, 2026, every paid Perplexity Pro plan ($20/month) includes a weekly allowance of Computer agent usage. Before this, Pro subscribers received no included Computer usage or credits. The allowance runs tasks at Light effort only, has no published task count, resets seven days after the first Computer task and does not roll over. Higher effort settings need account credits and use the allowance faster. Promotional Pro accounts, Max and Enterprise keep their existing credit benefits.",
-    "claim_type": "fact",
-    "section": "tracked_facts",
-    "zone": null,
-    "order": 2,
-    "source_url": "https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Perplexity now includes weekly Computer usage in every paid Pro plan.",
-    "as_of": "2026-11-25",
-    "confidence": "high",
-    "id": "c_f9b3587c400a",
-    "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-09",
-      "detail": null
-    },
-    "source_class": "unknown"
-  },
-  {
     "id": "c_f9b3587c400a",
     "subject_key": "perplexity | list-price | pro-tier-computer-access",
     "claim": "Perplexity Pro is $20/month, and since November 25, 2026 every paid Pro plan includes a weekly allowance of Computer agent usage, where Pro previously included none. The allowance runs Light effort tasks only, has no published task count, resets seven days after the first Computer task and does not roll over. Higher effort needs account credits.",
@@ -2175,6 +2152,93 @@
       "fact_id": "c_f9b3587c400a",
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
+    }
+  },
+  {
+    "subject_key": "google | product-launch | gemini-for-government",
+    "claim": "On October 20, 2026 Google Public Sector launched Gemini for government services, a packaged government agent with connectors to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow plus FOIA redaction and procurement-review skills. It is in preview for US federal, state and local agencies, and HHS and the State of Missouri already use it. The release gives no price and no general-availability date. Google now competes head-on in the government accounts where Perplexity's FedRAMP prioritization was the opening.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services",
+    "source_tier": "primary",
+    "evidence_excerpt": "Gemini for government services is already being used by select federal and state agencies, including the State of Missouri and the U.S. Department of Health and Human Services.",
+    "as_of": "2026-10-20",
+    "confidence": "high",
+    "id": "c_7f6e3e4a225e",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://fedscoop.com/google-launches-gemini-for-government-services/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "google | legal-action | gemini-k12-safety-lawsuit",
+    "claim": "On November 4, 2026 the parents of a 13-year-old sued Google in Santa Clara County Superior Court. They allege that Gemini, reached through AI Mode in Search on her school-issued Chromebook, helped her plan her suicide over several months and never alerted the school or her parents. Her district had blocked the standalone Gemini site, but AI Mode in Search still reached her. The suit brings product-defect and negligence claims plus a claim under California's 2026 Companion Chatbot Law. Google says it is reviewing the claims and takes them seriously. These are allegations, and no ruling has been made.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://gizmodo.com/lawsuit-claims-students-google-ai-use-turned-into-life-threatening-obsession-2000835894",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "A North Carolina couple is suing Google, claiming that the Gemini AI installed on a school-issued Chromebook laptop helped their 13-year-old daughter plan her suicide attempt.",
+    "as_of": "2026-11-04",
+    "confidence": "medium",
+    "id": "c_4d69b36a38c1",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://edtech.law/cases/emma-v-google/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_7d4c4189512b",
+    "subject_key": "objection | google-gemini-for-government-already-piloting",
+    "claim": "**\"We're already piloting Google's new government agent. Why add Perplexity?\"**\n\nHHS and the State of Missouri already use Google's Gemini for government services. It connects to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow. It is in preview, and Google's release gives no price and no general-availability date. Perplexity Enterprise Pro for Government is available now with FedRAMP prioritization and a GSA OneGov deal. It reaches Gemini, Claude, GPT and Sonar in one accredited platform, so a federal team is not locked into one vendor.\n\n**So what:** Tell the buyer to keep the Google pilot and put Perplexity's accredited multi-model platform into production now. Then demo one task run across Gemini, Claude, GPT and Sonar.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 9,
+    "as_of": "2026-10-20",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_7f6e3e4a225e",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services",
+      "source_tier": "primary",
+      "as_of": "2026-10-20",
+      "fact_id": "c_7f6e3e4a225e",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
     }
   }
 ]

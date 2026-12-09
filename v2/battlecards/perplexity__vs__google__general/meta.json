@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-09T19:32:35",
+  "last_checked": "2026-12-09T21:09:22",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -45,7 +45,9 @@
     "f_a1e1860b5c4a",
     "f_b0b7510e1c8a",
     "f_e21b480b6a63",
-    "f_d5a0e7f33e63"
+    "f_d5a0e7f33e63",
+    "f_e3cf90191b9a",
+    "f_fefd7170fb79"
   ],
   "monitored": true,
   "lead_election": {
@@ -84,8 +86,8 @@
   "play_rank": {
     "order": [
       "perplexity | battlecard | multi-model-orchestration",
-      "perplexity | battlecard | hybrid-compute-privacy-mac",
       "perplexity | battlecard | fedramp-gov-neutrality",
+      "perplexity | battlecard | hybrid-compute-privacy-mac",
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
@@ -94,7 +96,7 @@
     "lead_kind": "play",
     "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "f555bbe0b1888c95",
+    "basis": "e10917cacd4b8071",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "98492c3d45",
       "perplexity-vs-google | battlecard | agentic-race": "fc11539516",
@@ -102,17 +104,45 @@
       "perplexity | battlecard | ad-free-cited": "b0bc5789f3",
       "perplexity-vs-google | battlecard | price-parity": "72f16b5dc0",
       "google | battlecard | gemini-benchmark-strength": "f773574045",
-      "perplexity | battlecard | fedramp-gov-neutrality": "93a695bb1a",
+      "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
       "google | battlecard | workspace-lockin": "090ebb4ccb",
       "perplexity | battlecard | portable-computer-on-device": "06973dfb13",
       "perplexity | battlecard | hybrid-compute-privacy-mac": "ed3b54147a"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-orchestration": "Since October 8, 2026, Computer has routed tasks across 19 models, including GPT and Grok, while Google's Gemini agent chooses only between Gemini and Claude and was still in private preview, which answers any buyer worried about betting the AI stack on one vendor.",
-      "perplexity | battlecard | hybrid-compute-privacy-mac": "Hybrid Compute shipped on September 1, 2026 and runs on any Apple silicon Mac, keeping credentials and IDs on the device with org-wide admin rules and audit logs, which speaks to the data-risk question regulated buyers must answer.",
-      "perplexity | battlecard | fedramp-gov-neutrality": "FedRAMP prioritization and the GSA OneGov deal (November 2025) are public government decisions a buyer cannot wave away, and they back the model-neutral, no-lock-in pitch for public-sector and regulated deals."
+      "perplexity | battlecard | multi-model-orchestration": "Perplexity's Computer routes across 19 models today, while Google's Gemini agent, announced October 8, 2026, picks only between Gemini and Claude and was still in private preview; any buyer who fears vendor lock-in can use this.",
+      "perplexity | battlecard | fedramp-gov-neutrality": "Google Public Sector's government agent, launched October 20, 2026, is in preview with no price or ship date, while Perplexity already has FedRAMP prioritization and a public GSA OneGov deal as the first multi-model platform, which settles accreditation and lock-in risk for federal buyers.",
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "Hybrid Compute, shipped September 1, 2026, keeps credentials, card numbers and government IDs on the user's own Mac and gives admins org-wide rules and audit logs, which answers the data-exposure risk that security and regulated buyers raise."
     },
-    "rationale": "This is the card's first ranking. The October multi-model play leads because it is the newest play backed by a shipped product and it addresses vendor lock-in. The newer Mac privacy play and the independently accredited FedRAMP play follow. The ad-free play from February relies on our own claim, and the on-device Nvidia play needs specialist hardware, so both rank below the top three. No warning is set: Google's distribution and the matching price are lasting conditions with answers already on t",
+    "rationale": "Multi-model orchestration stays in first place because it has the widest reach and a shipped capability against a competitor still in preview. The FedRAMP play was rewritten around Google's October 20 government agent and now rests on the newest dated proof and a named GSA contract, so it moves up to second and pushes the September 1 Mac privacy play to third; none of Google's strengths is urgent enough this week to need a warning.",
     "judged_by": "claude-opus-5-5"
+  },
+  "backfill_done": {
+    "2026-12-09": [
+      17,
+      45,
+      82,
+      92,
+      102,
+      122
+    ]
+  },
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "October 9, 2026: Nvidia in talks to value Perplexity above $30 billion, up from $20 billion June valuation",
+        "subject_key": "perplexity | valuation",
+        "about": "my_company",
+        "substantial": true,
+        "why_new": "Perplexity valuation climbs to $30B; signals investor confidence and financial stability.",
+        "source_hint": "",
+        "first_seen": "2026-10-10",
+        "backfill_id": 17
+      }
+    ],
+    "since": "2026-10-05",
+    "my_since": "2026-10-05",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
   }
 }

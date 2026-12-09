@@ -76,6 +76,8 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 
 ## Recent Strategic Moves
 
+- On November 4, 2026 the parents of a 13-year-old sued Google in Santa Clara County Superior Court. They allege that Gemini, reached through AI Mode in Search on her school-issued Chromebook, helped her plan her suicide over several months and never alerted the school or her parents. Her district had blocked the standalone Gemini site, but AI Mode in Search still reached her. The suit brings product-defect and negligence claims plus a claim under California's 2026 Companion Chatbot Law. Google says it is reviewing the claims and takes them seriously. These are allegations, and no ruling has been made. ([gizmodo.com](https://gizmodo.com/lawsuit-claims-students-google-ai-use-turned-into-life-threatening-obsession-2000835894))
+- On October 20, 2026 Google Public Sector launched Gemini for government services, a packaged government agent with connectors to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow plus FOIA redaction and procurement-review skills. It is in preview for US federal, state and local agencies, and HHS and the State of Missouri already use it. The release gives no price and no general-availability date. Google now competes head-on in the government accounts where Perplexity's FedRAMP prioritization was the opening. ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services))
 - On October 8, 2026 Google Cloud announced the Gemini agent, a single enterprise agent that plans and finishes work across Workspace, Microsoft 365, Slack and systems like Salesforce, ServiceNow and Snowflake. It routes each task to Gemini or Anthropic's Claude models, with spend caps and admin controls. It is in private preview, with general availability expected around the end of October or early November. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
 - Googlebook laptops go on sale October 4, 2026 in the US and October 5 in Canada, the UK, Ireland, France, Germany and Australia, starting at \$899 from Acer, Dell, HP, ASUS and Lenovo. Every unit bundles 12 months of Google AI Pro with 5TB cloud storage and Gemini Advanced, so Google is subsidizing a full year of its \$19.99/month paid AI tier (about \$240 of value) onto every buyer to embed Gemini in the laptop. ([9to5google.com](https://9to5google.com/2026/09/21/googlebook-launch/))
 - On September 30, 2026 Google launched Gemini 4 Argon, its first flagship frontier model since February, saying it leads benchmarks in long-horizon coding, finance and legal work and lifting the output limit to 1 million tokens. Access is restricted to vetted cyber defenders in Google's Fairwind Program with no public release date; broader access begins later with paid API customers and Google AI Ultra subscribers, at an introductory \$2 per million input and \$10 per million output tokens (rising to \$4 and \$20). ([blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/))
@@ -133,11 +135,11 @@ Perplexity dropped advertising entirely in 2026 and shows inline sources on ever
 
 **Soundbite:** *"Every answer comes with its sources, and we make no money from ads, so what you read is the best answer we can find, not the one someone paid to place."* ([macrumors.com](https://www.macrumors.com/2026/02/18/perplexity-abandons-ai-advertising/))
 
-**Vendor-neutral AI cleared for government: a wedge where single-model pitches stall.**
+**Vendor-neutral AI cleared for government, now against Google's own agency agent.**
 
-Perplexity Enterprise Pro for Government earned FedRAMP prioritization and a GSA OneGov deal as the 'first multi-model AI platform,' letting federal teams reach Gemini, Claude, GPT and Sonar in one accredited platform without locking into one vendor, exactly what risk-averse public-sector and regulated buyers want.
+Google Public Sector launched Gemini for government services on October 20, 2026. It is in preview, and the release gives no price and no general-availability date. Perplexity Enterprise Pro for Government has FedRAMP prioritization and a GSA OneGov deal as the 'first multi-model AI platform,' so federal teams reach Gemini, Claude, GPT and Sonar in one accredited platform today without locking into one vendor.
 
-**Soundbite:** *"We're FedRAMP-cleared and model-neutral: your agency isn't betting its AI future on any one lab's roadmap."* ([fedscoop.com](https://fedscoop.com/perplexity-fedramp-artificial-intellgence-government-fedramp-cloud-gsa-general-services-administration/))
+**Soundbite:** *"Google's government agent is in preview with no price or ship date. We're FedRAMP-prioritized and multi-model today, so your agency isn't tied to any one lab's roadmap."* ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services))
 
 **On-device agents that cost nothing to run. Google's Gemini has no equivalent.**
 
@@ -250,6 +252,12 @@ Argon is real, but it is not something your team can put hands on. Google is rol
 Google's Gemini agent does route each task to Gemini or Anthropic's Claude, with spend caps and admin controls, and it works across Workspace, Microsoft 365 and Slack. Two things separate it from what we sell. It is in private preview, with general availability expected around the end of October or early November. And it covers two model families. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok), routes each subtask to the strongest one, and is available today.
 
 **So what:** Acknowledge Google's Claude routing, then ask which models their teams rely on. Show every one of them running together in Perplexity today, including GPT and Grok, which Google's agent does not route to. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+
+**"We're already piloting Google's new government agent. Why add Perplexity?"**
+
+HHS and the State of Missouri already use Google's Gemini for government services. It connects to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow. It is in preview, and Google's release gives no price and no general-availability date. Perplexity Enterprise Pro for Government is available now with FedRAMP prioritization and a GSA OneGov deal. It reaches Gemini, Claude, GPT and Sonar in one accredited platform, so a federal team is not locked into one vendor.
+
+**So what:** Tell the buyer to keep the Google pilot and put Perplexity's accredited multi-model platform into production now. Then demo one task run across Gemini, Claude, GPT and Sonar. ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services))
 
 ## Cut Log
 
