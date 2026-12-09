@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-08T12:04:59",
+  "last_checked": "2026-12-09T09:16:37",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -65,7 +65,12 @@
     "f_fa95bf1235b6",
     "f_d86c0699ad88",
     "f_af2ae0583eea",
-    "f_ada9c4b5e520"
+    "f_ada9c4b5e520",
+    "f_a13de2c1ff8a",
+    "f_a36bf6c0242b",
+    "f_74f1b69af707",
+    "f_bd93863de709",
+    "f_d55cffcb99b9"
   ],
   "monitored": true,
   "lead_election": {
@@ -84,5 +89,24 @@
       }
     ]
   },
-  "last_check_reason": "scheduled"
+  "last_check_reason": "scheduled",
+  "catchup_done": [
+    "f_0e1fcc07e0e6",
+    "f_15fff423b7e3",
+    "f_ada9c4b5e520",
+    "f_b006eb068190",
+    "f_b438a75ddb1c",
+    "f_ba6eed2648bb",
+    "f_d86c0699ad88",
+    "f_ddcb6ea17519",
+    "f_f0daa4df6f4f"
+  ],
+  "audience_attempts": {
+    "audience-lead | economic_buyer | c_225ad1700304 <- c_057e7e42f152": {
+      "n": 1,
+      "last": "2026-12-09",
+      "persona": "economic_buyer",
+      "reason": "Routing passes. This is a front-foot audience-lead anchored on the Ramp fact (c_057e7e42f152), which is a real change and not a standing-strength fact. It addresses the economic buyer's concerns of peer spend and cost. It does not repeat the general lead's wording. Every figure is grounded: Ramp's 4"
+    }
+  }
 }

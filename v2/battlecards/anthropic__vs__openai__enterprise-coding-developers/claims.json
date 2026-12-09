@@ -88,26 +88,26 @@
   },
   {
     "subject_key": "anthropic | valuation | current",
-    "claim": "Anthropic raised a $65B Series H at a $965B post-money valuation (announced May 28, 2026), surpassing OpenAI's $852B. Both are private, company-stated valuations, not audited figures.",
-    "claim_type": "fact",
+    "claim": "Anthropic raised a $65B Series H at a $965B post-money valuation (announced May 28, 2026). Per Reuters and Bloomberg, OpenAI closed the first $11B of a round at $1.25T on November 6, 2026, below the roughly $1.4T it pitched in September and the $1.5T it first sought, and took a smaller raise (up to $20B total) as investors got stricter on AI valuations. All of these are private valuations, company-stated or sourced to reports.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 0,
-    "source_url": "https://www.cnbc.com/2026/05/28/anthropic-open-ai-startup-value.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Anthropic also reported a $47 billion revenue run rate on Thursday. That's up from a $30 billion run rate earlier this year",
-    "as_of": "2026-05-28",
+    "as_of": "2026-11-06",
     "confidence": "high",
     "id": "c_419dcebbee07",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-04",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_42aa736cdb96",
+    "provenance": {
+      "source_url": "https://thedailyguardian.com/news/science-tech/openai-gets-11-billion-funding-at-1-25-trillion-valuation-source-says-772682/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-06",
+      "fact_id": "c_42aa736cdb96",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "anthropic | revenue-run-rate | current",
@@ -233,26 +233,26 @@
   },
   {
     "subject_key": "anthropic | ipo-filing | 2026",
-    "claim": "Anthropic confidentially filed a draft S-1 for an IPO on June 1, 2026, beating OpenAI to the filing. OpenAI confidentially filed its own draft prospectus around May 22, 2026, targeting a fall-2026 debut. Both are racing to public markets.",
-    "claim_type": "fact",
+    "claim": "Anthropic began trading on Nasdaq as ANT on November 19, 2026, after pricing its IPO at $83 per share. It closed its first day at $97.17, about 17% above the offer price. OpenAI confidentially filed its own draft prospectus around May 22, 2026, targeting a fall-2026 debut.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 6,
-    "source_url": "https://techcrunch.com/2026/06/01/anthropic-files-to-go-public/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "submitted a draft registration statement to the U.S. Securities and Exchange Commission for a proposed initial public offering",
-    "as_of": "2026-06-01",
+    "as_of": "2026-11-20",
     "confidence": "high",
     "id": "c_af07874d0925",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-04",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_01b2bc34e421",
+    "provenance": {
+      "source_url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-ant-swung-111-93-000000419.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-20",
+      "fact_id": "c_01b2bc34e421",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "github-copilot | pricing-model | 2026-06",
@@ -790,18 +790,26 @@
   },
   {
     "subject_key": "objection | claude-outage-capacity | current",
-    "claim": "**\"Claude has had multiple outages this month. Can it handle our production load?\"**\n\nAnthropic's status page logged a run of August incidents, the latest on August 24 (elevated errors on Opus 5, Opus 4.8, Mythos 5 and Fable 5), and third-party tracker IncidentHub now counts 28 disruptions in the past 30 days. Even so, 90-day uptime across surfaces runs 99.35% to 99.84%, and Claude for Government held 100.0% over that period. Customers on Bedrock or Vertex were unaffected by the June 2 outage, and the $65B Series H and SpaceX/Colossus compute deal target the underlying capacity.\n\n**So what:** Deploy production workloads via Bedrock or Vertex with an enterprise SLA rather than the consumer endpoint or direct API. That tier was insulated from the June 2 outage, and with the API now hit directly too, it is the right choice for any workload that cannot tolerate disruption.",
+    "claim": "**\"Claude went down again on September 29. Can we trust it with production?\"**\n\nAnthropic confirmed a September 29 outage that hit Claude, Claude Code, Claude Cowork, the Claude API and the developer console. Single sign-on failed, which blocked new chats and Claude Code sessions. Third-party coverage counts 13 September incidents on the status page, and no root cause has been published. Reported uptime was 99.70% for September, up from 99.01% in July. Customers on Bedrock or Vertex were unaffected by the June 2 outage, and Claude for Government held 100.0% over a 90-day window.\n\n**So what:** Put production workloads on Fable 5.1 through AWS, Google Cloud or Azure, where it is generally available at the same rates as the Claude API, and run it under an enterprise SLA. Keep the consumer endpoint and direct API for work that can tolerate disruption.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 2,
-    "as_of": "2026-08-24",
+    "as_of": "2026-09-29",
     "confidence": "high",
     "id": "c_b7c42bbe9a94",
     "verified": true,
     "persona": "technical_evaluator",
-    "derived_from": "c_76cca1c80e51",
-    "updated_on": "2026-08-25"
+    "derived_from": "c_317dbea2b021",
+    "updated_on": "2026-12-09",
+    "provenance": {
+      "source_url": "https://www.cynoteck.com/news/claude-outage-september-29-2026",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-29",
+      "fact_id": "c_317dbea2b021",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "objection | claude-code-quality-decline-veracode | current",
@@ -1280,27 +1288,27 @@
   },
   {
     "subject_key": "battlecard | platform-breadth-lockin | contested",
-    "claim": "**If the buy is \"one AI platform for everything,\" OpenAI's breadth is a real fight.**\n\nBeyond code, GPT-5.x bundles native image generation, voice I/O, web search, and a public ecosystem of custom GPTs and plugins, breadth Claude does not match (no native image generation, no built-in voice). A buyer consolidating to a single AI vendor will read OpenAI as the safer one-SKU bet. The move is to name it as lock-in, then show Claude runs alongside what they already have, keeping their pricing leverage and a fallback if OpenAI's price or roadmap turns.\n\n**Soundbite:** *\"Putting your coding and everything else on one vendor is lock-in, and lock-in costs you at renewal. Once they know you can't easily walk, your pricing leverage is gone and you're tied to their roadmap and their uptime. Running Claude alongside what you already have keeps a real second option live, which keeps OpenAI honest on price and gives you somewhere to go if their service or direction slips. You're not putting the whole company's AI on one provider.\"*",
-    "claim_type": "fact",
+    "claim": "**If the buy is \"one AI platform for everything,\" OpenAI's breadth is a real fight.**\n\nGPT-5.x bundles native image generation, voice I/O, web search and a public ecosystem of custom GPTs and plugins, breadth Claude does not match (no native image generation, no built-in voice). On September 29, OpenAI added Dots, always-on agents that pursue goals in the background across the 4,000+ apps connected to ChatGPT. Access is limited to Pro, Business Premium and some Enterprise customers, and Dots are unavailable in the EU and UK. The move is to name the one-vendor bet as lock-in, then show Claude runs alongside what they already have, keeping their pricing leverage and a fallback.\n\n**Soundbite:** *\"Putting everything on one vendor is lock-in, and lock-in costs you at renewal. Running Claude alongside what you already have keeps a real second option live, which keeps OpenAI honest on price and gives you somewhere to go if their service or direction slips.\"*",
+    "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 2,
-    "source_url": "https://intuitionlabs.ai/articles/chatgpt-vs-claude-enterprise-comparison",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Enterprises can develop private GPTs or install vetted plugins (e.g. Gmail, Slack, HubSpot connectors)",
-    "as_of": "2026-06-24",
+    "as_of": "2026-09-29",
     "confidence": "medium",
     "id": "c_b53778ff8582",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-23",
-      "detail": null
-    },
     "persona": "exec_top_down",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_e4ca2fe73e37",
+    "provenance": {
+      "source_url": "https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-29",
+      "fact_id": "c_e4ca2fe73e37",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "battlecard | chatgpt-enterprise-install-base | where_they_win",
@@ -3321,5 +3329,28 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "id": "c_dd68b18d0539",
+    "subject_key": "battlecard | barclays-regulated-bank-reference | where_we_win",
+    "claim": "**Barclays is putting half of its developers on Claude Code by the end of 2026.**\n\nOn October 1, 2026 Anthropic announced an expanded collaboration with Barclays. The bank expects half of its developers to be using Claude Code by the end of 2026 and most of them by the end of 2027. Claude also runs across its operations: models in Global Markets process 120,000 client emails a day, and the Colleague Knowledge Assistant is used by more than 16,000 UK employees.\n\n**Soundbite:** A large bank expects half its developers on Claude Code by the end of this year and most by the end of next year, and it already runs Claude on 120,000 client emails a day.",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 14,
+    "as_of": "2026-10-01",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_8a000963d21e",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/barclays-accelerates-ai-rollout-with-anthropic-claude-code/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-10-01",
+      "fact_id": "c_8a000963d21e",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
+    }
   }
 ]
