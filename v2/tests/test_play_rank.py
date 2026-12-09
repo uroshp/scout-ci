@@ -327,3 +327,25 @@ class TheEvalLanes(unittest.TestCase):
         self.assertIsNone(spec["parse"]("no json here"))
         self.assertEqual(spec["parse"]('{"top": []}')["abstain"], {"*": "wrong_type"})
         self.assertIn("top", spec["schema"]()["required"])
+
+
+class TheOldElectionStandsDown(unittest.TestCase):
+    """12/9, the ranking's first live run: the executive-summary election also ran, promoted a claim,
+    and the change feed said "Today's angle changed" while the first screen led with the ranked play.
+    One mechanism decides the lead at a time."""
+
+    def test_the_election_runs_as_before_without_the_ranking(self):
+        from scout import propagate
+        with mock.patch.object(config, "LEAD_ELECTION", True), mock.patch.object(config, "PLAY_RANK", False), \
+             mock.patch.object(config, "PROPAGATE_MODE", "live"):
+            self.assertTrue(propagate._election_on())
+        with mock.patch.object(config, "LEAD_ELECTION", False), mock.patch.object(config, "PROPAGATE_MODE", "live"):
+            self.assertFalse(propagate._election_on())
+        with mock.patch.object(config, "LEAD_ELECTION", True), mock.patch.object(config, "PROPAGATE_MODE", "shadow"):
+            self.assertFalse(propagate._election_on())
+
+    def test_with_the_ranking_on_the_election_does_not_run(self):
+        from scout import propagate
+        with mock.patch.object(config, "LEAD_ELECTION", True), mock.patch.object(config, "PLAY_RANK", True), \
+             mock.patch.object(config, "PROPAGATE_MODE", "live"):
+            self.assertFalse(propagate._election_on())

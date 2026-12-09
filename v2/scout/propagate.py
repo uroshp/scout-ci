@@ -506,6 +506,14 @@ async def _run_election(meta: dict, incumbent: dict, challengers: list[dict]) ->
     return await _drive(user, options, "lead_election")
 
 
+def _election_on() -> bool:
+    """Whether the executive-summary lead election runs. With the play ranking on (2026-12-09) the
+    ranking decides what leads the briefing, so the election stands down: on its first live day both
+    ran, and the change feed said "Today's angle changed" to one claim while the first screen led
+    with another."""
+    return bool(config.LEAD_ELECTION and not config.PLAY_RANK and config.PROPAGATE_MODE in ("review", "live"))
+
+
 def _lead_pinned(meta: dict) -> bool:
     """The human override: a pinned card freezes its angle — the election is skipped entirely."""
     return bool((meta.get("lead_election") or {}).get("pinned"))
@@ -1118,8 +1126,7 @@ def _propagate(meta: dict, facts_with_alerts: list[dict], strength_facts: list[d
     # promote_lead(), done by the monitor's write path); this pass only DECIDES. Review/live only, and
     # skipped on a pinned card. propagate() applies nothing itself, so `election` rides the return.
     election = None
-    if (config.LEAD_ELECTION and config.PROPAGATE_MODE in ("review", "live")
-            and not _lead_pinned(meta)):
+    if _election_on() and not _lead_pinned(meta):
         exec_revises = [op for op in confirmed
                         if op.get("section") == "executive_summary"
                         and op.get("operation") == "revise" and op.get("target_subject_key")]
