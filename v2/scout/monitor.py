@@ -1643,6 +1643,9 @@ def _mentions(text: str, name: str | None) -> bool:
     if not name:
         return False
     terms = [str(name)] + [p for key, ps in PRODUCT_QUERIES.items() if key in str(name).lower() for p in ps]
+    words = str(name).split()
+    if len(words) > 1 and len(words[0]) >= 5:        # "Microsoft Teams" is also named by "Microsoft"
+        terms.append(words[0])
     low = text.lower()
     return any(re.search(r"(?<![a-z0-9])" + re.escape(t.lower()) + r"(?![a-z0-9])", low) for t in terms if t)
 

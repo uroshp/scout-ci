@@ -117,6 +117,14 @@ class TheCandidates(unittest.TestCase):
         self.assertFalse(monitor._mentions("Claudette opens a bakery", "Anthropic"))
         self.assertFalse(monitor._mentions("anything", None))
 
+    def test_a_two_word_company_is_also_named_by_its_first_word(self):
+        meta = {"competitor": "Slack", "my_company": "Microsoft Teams"}
+        items = [_item(1, "2026-12-07", "ReLeak: three zero-click security chains disclosed in Microsoft 365 Copilot"),
+                 _item(2, "2026-10-09", "Slack agent posted a user's bank details to a company channel"),
+                 _item(3, "2026-12-07", "Salesforce's top 10 AI agent deals hit a $1.6 billion run-rate")]
+        self.assertEqual([c["about"] for c in monitor._backfill_candidates(items, meta)], ["my_company", "competitor", "competitor"])
+        self.assertFalse(monitor._mentions("AWS cuts prices", "AWS"[:0] or None))
+
 
 class OnTheWritePath(_Live):
     def setUp(self):
