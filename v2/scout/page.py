@@ -824,7 +824,7 @@ def _briefing(claims: list, label: str = "Your Daily Briefing",
                 tagtxt = "HEADS UP" if lead_kind == "warning" else "PLAY 01 · STRONGEST TODAY"
                 angle_html = (
                     '<div class="bsub">Today\'s angle</div><div class="angle">'
-                    + f'<div class="num">{tagtxt}</div>'
+                    + f'<div class="leadtag">{tagtxt}</div>'
                     + (f'<p class="ah"><strong>{_inline(p["title"])}</strong></p>' if p["title"] else "")
                     + why
                     + (_callout("sb", "Say", p["soundbite"]) if p["soundbite"] else "")
@@ -1638,6 +1638,9 @@ _OVERRIDES = """
 #scout-page .angle .ah{font-family:var(--display);font-size:17px;line-height:1.22;
   letter-spacing:-.01em;margin:0 0 6px;}
 #scout-page .angle .ah strong{font-weight:600;}
+/* the ranked lead's tag (PLAY 01 · STRONGEST TODAY / HEADS UP): the same small mono label as a play's number */
+#scout-page .angle .leadtag{font-family:var(--mono);font-size:10.5px;font-weight:600;letter-spacing:.09em;
+  text-transform:uppercase;color:#2a4658;margin-bottom:5px;}
 
 /* --- Verification trail (2026-09-29) --------------------------------------------------------
    Lineage, Cut Log and claim freshness are the record of how the card was checked, not more of
