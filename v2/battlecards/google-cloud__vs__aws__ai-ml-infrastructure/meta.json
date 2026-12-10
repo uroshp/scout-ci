@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T23:45:09",
+  "last_checked": "2026-12-10T00:54:40",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -58,7 +58,12 @@
     "f_bead006e3361",
     "f_74e12b959d83",
     "f_93938f3b3f55",
-    "f_d4120d924aeb"
+    "f_d4120d924aeb",
+    "f_1f6f3eec9336",
+    "f_4d5080823c5b",
+    "f_e70e7637d9bb",
+    "f_5a67c6b1cd37",
+    "f_354da2bff931"
   ],
   "monitored": true,
   "watch": {
@@ -110,10 +115,10 @@
       "battlecard | win | clearlake-pe-portfolio-reference",
       "battlecard | win | gemini-flash-first-party-velocity"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "eeed6e812fd1c3d0",
+    "ranked_on": "2026-12-10",
+    "basis": "e11edc81ee53156b",
     "seen": {
-      "battlecard | win | tpu-silicon-scale": "d5f86ef7e1",
+      "battlecard | win | tpu-silicon-scale": "57027e7a30",
       "battlecard | contested | model-breadth": "dbaf49aef1",
       "battlecard | lose | aws-incumbency-data-gravity": "e56590c59d",
       "battlecard | win | tpu-external-validation-blackstone": "ed137af9bf",
@@ -126,18 +131,18 @@
       "battlecard | win | gemini-flash-first-party-velocity": "d2301058dc",
       "battlecard | win | bnp-paribas-financial-services-reference": "c6f44adbb0",
       "battlecard | win | salesforce-gemini-enterprise-crm": "702661f3c3",
-      "battlecard | contested | delivery-deployment-muscle": "e3302d19e5",
+      "battlecard | contested | delivery-deployment-muscle": "36150fd05b",
       "google-cloud vs aws | ai-infra-growth | q1-2026": "b3c931c3e7",
-      "google-cloud vs aws | vertical-integration-edge | current": "9532e1ec58",
+      "google-cloud vs aws | vertical-integration-edge | current": "98432f9bd2",
       "google-cloud | tpu-inference-economics | 2026": "bedcc383be",
       "google-cloud | reliability-objection | current": "57711318a8"
     },
     "reasons": {
-      "google-cloud vs aws | ai-infra-growth | q1-2026": "Since December 1, 2026 Bedrock has carried Amazon's Ergo at a price Amazon calls permanent ($1/$3), next to Luna at $0.20/$1.20, while Flash doubles on January 1, 2027, so the AWS rep will lead on price this week and the rep needs this ready-made answer: concede the price, then compare the total bil",
-      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026 AWS AI Factories has run Claude inside the customer's own data center, on top of 100,000+ Claude customers on Bedrock, and a rep facing a Claude-standardized buyer without the Vertex-without-quota-waits answer will lose ground this week.",
-      "battlecard | contested | delivery-deployment-muscle": "IBM began building and certifying industry agents on Bedrock and AgentCore today, December 9, 2026, which turns the June 4 IBM–Google joint practice into shared ground, and the rep can act on it at once by asking which cloud the IBM team plans to build on and answering with Verizon's production Gemi"
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "The buyer will hear that Bedrock's Ergo, launched December 1, 2026 at $1/$3, and Luna at $0.20/$1.20 both cost less than Flash, which doubles to $1.50/$7.50 on January 1, 2027; this angle admits the gap first and moves the talk to total cost of the workload, which is the biggest money question in th",
+      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026, AWS AI Factories runs Claude inside a customer's own data center, on top of 100,000+ Claude customers on Bedrock, so a rep who meets a Claude-standardized buyer without the Vertex answer will lose ground this week.",
+      "battlecard | contested | delivery-deployment-muscle": "IBM started building and certifying agents on Bedrock and AgentCore on December 9, 2026, which weakens our shared IBM practice, so the rep has to ask early which cloud the IBM team will build on and then point to Verizon on Gemini Enterprise and the 134,000-chip TPU fabric."
     },
-    "rationale": "The first screen was three customer references from August and September, all one story, while the card now has news from December 1, 2 and 9 that the AWS rep will raise this week: Ergo's permanent low price, Claude in AI Factories and IBM building on Bedrock. These three now lead. Verizon still appears inside the IBM opener, and BNP and Salesforce move off the first screen as older proof that is not as strong as this week's material.",
+    "rationale": "The first screen stays as it is. The three items stand on evidence from December 1, 2 and 9, and the delivery angle rewritten today covers yesterday's IBM news. The other rewritten items (TPU scale and vertical integration) rest on evidence from October 28 and don't beat any of the three.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -150,5 +155,68 @@
       145,
       148
     ]
+  },
+  "recheck": {
+    "c_be54a30c342c": {
+      "on": "2026-12-10",
+      "result": "contradicted",
+      "evidence_as_of": "2026-04-22",
+      "note": "Searched TPU 8t/8i availability, Trainium news and Google capacity. Found later capacity-constraint and availability data that undercut the soundbite; the 1M-chip fabric claim was not re-verified.",
+      "finding": "The 'you can actually get the capacity, today' point no longer holds. On the Q3 2026 earnings call (Oct 28, 2026), Pichai said Google is capacity constrained daily and compute stays tight into 2027, and Google began using third-party compute at the end of Q3. As of December 2026 Google's own product"
+    },
+    "c_38979e081346": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-19",
+      "note": "Searched the Blackstone venture for later updates (none found) and AWS Trainium outside commitments; the OpenAI and Anthropic figures come from secondary outlets.",
+      "finding": "The Blackstone facts still stand (May 19, 2026, $5B equity, 500MW by 2027). The 'AWS has no comparable outside vote of confidence' comparison is now weaker: by Nov 30, 2026 OpenAI was reported to hold a roughly 2 GW Trainium commitment, and Anthropic has reserved up to 5 GW of Trainium capacity. Nei"
+    },
+    "c_28bf85fdf157": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-24",
+      "note": "Searched the Verizon and Google Cloud partnership; the coverage dated Aug 25, 2026 matches the claim (majority of inbound consumer calls and chats, Agentic Data Cloud) and I found nothing newer."
+    },
+    "c_91e27e807872": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-27",
+      "note": "Searched the Clearlake and Google Cloud partnership; coverage matches the Aug 27, 2026 claim, including Alteryx, and I found no later update."
+    },
+    "c_527e7d309ea3": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-04-22",
+      "note": "Searched TPU 8i status and AWS Trainium news; Trainium3 being largely sold out is still reported, but the Trainium3SR announcement is newer.",
+      "finding": "On Dec 1, 2026 AWS announced Trainium3SR, an SRAM-based chip aimed at speeding inference token generation, and said Trainium4 is on track for H2 2027 at 10x Trainium3 compute and 5x memory bandwidth. This is a newer AWS inference answer than the Trainium3 the claim names. Google's 80% inference pric"
+    },
+    "c_60804619db58": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-06-16",
+      "note": "Searched 2026 Google Cloud outages and Pichai's capacity remarks; found fresher capacity data and no new outage.",
+      "finding": "On the Q3 2026 earnings call (Oct 28, 2026), Pichai said Google is capacity constrained on a daily basis and that capacity stays tight into 2027. Google Cloud's backlog was $561B, and Google began using third-party compute capacity at the end of Q3 and will ramp it in Q4. The search found no new maj"
+    },
+    "c_dc2f92918e4a": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-04-22",
+      "note": "Searched the Vertex AI to Agent Platform transition. Found that the rename was completed in May 2026, but only from secondary sources.",
+      "finding": "As of May 21, 2026, Vertex AI no longer exists as a standalone product name. All Vertex AI services and roadmap evolutions are now delivered only through the Gemini Enterprise Agent Platform. This is a later step than the April 22 announcement the claim cites. The 'evolution' framing still matches G"
+    },
+    "c_4bd20788c827": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-12-02",
+      "note": "Searched Trainium3 cost claims and Neuron SDK status. The 50% figure is unchanged, but the TorchNeuron beta is newer data on the ecosystem point.",
+      "finding": "On October 20, 2026, AWS launched TorchNeuron in public beta. It is an open-source native PyTorch backend for Trainium2 and Trainium3, released with Neuron SDK 2.33.0, and lets PyTorch code run on Trainium with .to('neuron'). This narrows the claim's point that the Neuron ecosystem is narrower than "
+    },
+    "c_f03f09125526": {
+      "on": "2026-12-10",
+      "result": "contradicted",
+      "evidence_as_of": "2026-04-22",
+      "note": "Searched TPU 8t/Virgo scale and AWS UltraClusters 3.0 scale. Google's single-fabric figure is 134k chips, and AWS also claims up to 1M Trainium chips.",
+      "finding": "The AWS half of the claim no longer holds. AWS's Trainium3 launch on December 2, 2025 said UltraClusters 3.0 can scale to as many as one million Trainium chips. That is the same 1M scale Google claims, and the launch predates the claim's April 2026 evidence. Google's own TPU 8t post says a single fa"
+    }
   }
 }

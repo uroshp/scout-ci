@@ -23,25 +23,25 @@
   },
   {
     "subject_key": "google-cloud vs aws | vertical-integration-edge | current",
-    "claim": "AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.\n\nAWS's frontier story still rests on partners it doesn't control: it expanded its Anthropic position to up to $25B, and Anthropic committed to spend more than $100B on AWS over ten years. Since September 8 Bedrock carries OpenAI's GPT-6 Astra, and its whole GPT-6 family since September 22. On December 1, 2026 Amazon launched Ergo, its own open-weights coding and agent model, but Amazon says it trails the newest OpenAI and Anthropic models. Google owns silicon (TPU), the frontier model (Gemini/DeepMind), the platform and the distribution channel under one roof.\n\n**So what:** When procurement asks \"who controls the frontier model roadmap?\", the AWS answer is still Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion.",
+    "claim": "**AWS leans on Anthropic and OpenAI for its frontier models. Google builds its own.**\n\nAWS's frontier story rests on partners it doesn't control: an Anthropic position expanded to up to $25B, Anthropic's commitment to spend more than $100B on AWS over ten years, and OpenAI's GPT-6 family on Bedrock. On December 1, 2026 Amazon launched Ergo, its own open-weights coding and agent model, which Amazon says trails the newest OpenAI and Anthropic models. On October 28 Google announced Gemini 4 Carbon, which Sundar Pichai called Google's strongest frontier model, about two weeks after Gemini 4 Argon. Google owns silicon, the frontier model, the platform and the distribution channel.\n\n**Soundbite:** \"On Google Cloud the frontier model comes from Google, and Gemini 4 Carbon, announced October 28, is its strongest yet.\"\n\n**So what:** When procurement asks \"who controls the frontier model roadmap?\", the AWS answer is still Anthropic and OpenAI, companies with their own agendas. On Google Cloud it's Google. Make roadmap control a buying criterion.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "as_of": "2026-12-01",
+    "as_of": "2026-10-28",
     "confidence": "high",
     "id": "c_d70b80f9e66f",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_64ea8cf7eff0",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_05e4addded75",
     "provenance": {
-      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+      "source_url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
       "source_tier": "primary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_64ea8cf7eff0",
-      "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "as_of": "2026-10-28",
+      "fact_id": "c_05e4addded75",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
     }
   },
   {
@@ -363,26 +363,26 @@
   },
   {
     "subject_key": "aws | positioning | trainium3-vs-gpu-cost",
-    "claim": "AWS positions Trainium3 (launched re:Invent 2025) as a cost play, claiming up to 50% savings vs GPU training. This is AWS's own pre-GA benchmark, not independently audited, and the chip's ecosystem still depends on the AWS Neuron SDK, which is narrower than CUDA.",
+    "claim": "AWS positions Trainium3 (launched re:Invent 2025) as a cost play, claiming up to 50% savings vs GPU training. This is AWS's own pre-GA benchmark, not independently audited. Since October 20, 2026, TorchNeuron, an open source native PyTorch backend, lets developers move PyTorch code to Trainium2 and Trainium3 with .to('neuron'), with eager execution and torch.compile supported. It is a public beta with FP8 support in private beta, and the Neuron ecosystem is still narrower than CUDA. Google's counterpart is Torch TPU, built with Meta.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 1,
-    "source_url": "https://www.datacenterknowledge.com/data-center-chips/aws-launches-tranium3-chip-to-challenge-nvidia-ai-dominance",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "companies can save up to 50% on costs compared to GPU training",
-    "as_of": "2025-12-02",
+    "as_of": "2026-10-20",
     "confidence": "medium",
     "id": "c_4bd20788c827",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_1db527770746",
+    "provenance": {
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-announce-native-pytorch-support-trainium/",
+      "source_tier": "primary",
+      "as_of": "2026-10-20",
+      "fact_id": "c_1db527770746",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "aws | positioning | nvidia-gpu-breadth",
@@ -418,25 +418,34 @@
   },
   {
     "subject_key": "google-cloud | differentiator | tpu-single-cluster-scale",
-    "claim": "Google Cloud's differentiator is fabric-scale custom silicon: with TPU 8t and its Jupiter/Virgo networking, Google says it can knit 1M+ TPU chips into a single training cluster: the same infrastructure that trains Gemini, offered to customers. AWS Trainium scales across multiple clusters, not one fabric of comparable reach.",
+    "claim": "Google's TPU 8t Virgo Network links over 134,000 chips in a single fabric with near-linear scaling, and Google says JAX and Pathways scale one training cluster past 1 million TPU chips across that fabric. AWS claims the same headline number: at its December 2025 Trainium3 launch it said EC2 UltraClusters 3.0 reach up to 1 million Trainium chips. Because AWS can say \"1 million\" too, lead with the 134,000-chip single fabric and its 47 petabits per second of bandwidth, which is the number AWS has not matched in its own materials.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
-    "order": 3,
-    "source_url": "https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26",
+    "order": 1,
+    "source_url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
     "source_tier": "primary",
-    "evidence_excerpt": "1 million+ TPU chips in a single cluster",
-    "as_of": "2026-04-22",
-    "confidence": "high",
+    "evidence_excerpt": "Virgo Network can link over 134,000 TPU 8t chips with up to 47 petabits/sec of non-blocking bi-sectional bandwidth in a single fabric.",
+    "as_of": "2026-12-10",
+    "confidence": "medium",
     "id": "c_f03f09125526",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-05",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
+    "corroboration": [
+      {
+        "source_url": "https://www.datacenterknowledge.com/data-center-chips/aws-launches-tranium3-chip-to-challenge-nvidia-ai-dominance",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
     "source_class": "company_statement"
   },
   {
@@ -487,27 +496,27 @@
   },
   {
     "subject_key": "battlecard | win | tpu-silicon-scale",
-    "claim": "**We win the largest-scale training and inference workloads on silicon depth.**\n\nFor AI-native startups, frontier labs and research-heavy enterprises, Google's 8th-gen TPUs (8t/8i) and single-fabric scale to 1M+ chips are a genuine moat: customers run on the same hardware that trains Gemini. AWS Trainium is competitive on cost-per-token but supply-locked and scales across multiple clusters, not one fabric.\n\n**Soundbite:** *\"You can run on the exact infrastructure that trains Gemini (one fabric, a million-plus chips) and you can actually get the capacity, today.\"*",
+    "claim": "**We win the largest-scale training and inference workloads on silicon depth.**\n\nFor AI-native startups, frontier labs and research-heavy enterprises, Google's 8th-gen TPUs (8t/8i) are a genuine moat: customers run on the same hardware that trains Gemini. The TPU 8t Virgo Network links over 134,000 chips in a single fabric with 47 petabits per second of bandwidth, a figure AWS has not matched in its own materials. AWS also claims up to 1 million Trainium chips in EC2 UltraClusters 3.0, so lead with the single fabric. AWS Trainium is competitive on cost-per-token but supply-locked and scales across multiple clusters, not one fabric.\n\n**Soundbite:** *\"You can run on the same infrastructure that trains Gemini, with over 134,000 chips on one fabric at 47 petabits per second.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 0,
-    "source_url": "https://cloud.google.com/blog/products/compute/ai-infrastructure-at-next26",
-    "source_tier": "primary",
-    "evidence_excerpt": "1 million+ TPU chips in a single cluster",
-    "as_of": "2026-04-22",
+    "as_of": "2026-10-28",
     "confidence": "high",
     "id": "c_be54a30c342c",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "technical_evaluator",
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_1b74af05bcb2",
+    "provenance": {
+      "source_url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+      "source_tier": "primary",
+      "as_of": "2026-10-28",
+      "fact_id": "c_1b74af05bcb2",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "battlecard | win | tpu-external-validation-blackstone",
@@ -728,26 +737,26 @@
   },
   {
     "subject_key": "aws | sentiment | trainium-neuron-sdk-friction",
-    "claim": "Sentiment: developers describe Trainium's Neuron SDK as painful outside AWS's happy path (\"things tend to fall apart immediately\" with custom dependencies) and note the conspicuous absence of public customer endorsements beyond Anthropic. A real adoption-friction signal for the Trainium ecosystem.",
-    "claim_type": "sentiment",
+    "claim": "Sentiment: developers describe Trainium's Neuron SDK as painful outside AWS's happy path (\"things tend to fall apart immediately\" with custom dependencies) and note the conspicuous absence of public customer endorsements beyond Anthropic. Since October 20, 2026 AWS offers TorchNeuron, a native PyTorch backend, so reps should no longer say Trainium forces buyers off standard PyTorch. It is still a public beta, and FP8 support is in private beta.",
+    "claim_type": "interpretation",
     "section": "sentiment",
     "zone": null,
     "order": 2,
-    "source_url": "https://news.ycombinator.com/item?id=46125155",
-    "source_tier": "sentiment_only",
-    "evidence_excerpt": "use your own dependencies and things tend to fall apart immediately",
-    "as_of": "2025-12-15",
+    "as_of": "2026-10-20",
     "confidence": "medium",
     "id": "c_8d94dbdd72cc",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "forum"
+    "source_class": "forum",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_1db527770746",
+    "provenance": {
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-announce-native-pytorch-support-trainium/",
+      "source_tier": "primary",
+      "as_of": "2026-10-20",
+      "fact_id": "c_1db527770746",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "aws | sentiment | bedrock-integration-praise",
@@ -845,25 +854,25 @@
   },
   {
     "subject_key": "objection | gcp-compute-constrained | current",
-    "claim": "**\"Even Pichai says Google Cloud is compute-constrained. We'll be stuck in a queue.\"**\n\nTrue, Pichai said it: \"We are compute constrained in the near term.\" Demand is outrunning supply, and Google is spending \\$180 to 190B in 2026 plus standing up the Blackstone TPU venture to close the gap. AWS is in the same position. On October 23, Jassy said AWS capacity for 2026 is sold out, 2027 is largely sold out and a good chunk of 2028 is committed. AWS holds back some capacity for on-demand EC2 and Bedrock inference, but the big blocks are gone. Securing committed capacity through the account team now beats assuming AWS is more available.\n\n**So what:** Turn the constraint into proof of demand, and lock in committed capacity now, because AWS's big blocks are largely sold out through 2027.",
+    "claim": "**\"Even Pichai says Google Cloud is compute-constrained. We'll be stuck in a queue.\"**\n\nTrue, Pichai said it: \"We are compute constrained in the near term.\" Demand is outrunning supply, and Google is spending \\$180 to 190B in 2026 plus standing up the Blackstone TPU venture to close the gap. On October 28 Google also said it started using third-party compute capacity at the end of Q3 and will ramp that usage in Q4, against a \\$561B backlog. AWS is in the same position. On October 23, Jassy said AWS capacity for 2026 is sold out, 2027 is largely sold out and a good chunk of 2028 is committed. AWS holds back some capacity for on-demand EC2 and Bedrock inference, but the big blocks are gone.\n\n**So what:** Turn the constraint into proof of demand, and lock in committed capacity now through the account team, because AWS's big blocks are largely sold out through 2027. Quote only what Google has stated and promise no delivery dates.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 2,
-    "as_of": "2026-10-23",
+    "as_of": "2026-10-28",
     "confidence": "high",
     "id": "c_4fa73e9786a7",
     "verified": true,
     "persona": "economic_buyer",
     "source_class": "news",
-    "updated_on": "2026-10-28",
-    "derived_from": "c_176b249d264e",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_1b74af05bcb2",
     "provenance": {
-      "source_url": "https://wsau.com/?p=1029422",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-10-23",
-      "fact_id": "c_176b249d264e",
-      "stamped_on": "2026-10-28",
+      "source_url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+      "source_tier": "primary",
+      "as_of": "2026-10-28",
+      "fact_id": "c_1b74af05bcb2",
+      "stamped_on": "2026-12-10",
       "source_class": "unknown"
     }
   },
@@ -1073,24 +1082,24 @@
   },
   {
     "subject_key": "battlecard | contested | delivery-deployment-muscle",
-    "claim": "Since December 9, 2026, IBM builds and certifies industry-specific AI agents on Amazon Bedrock and AgentCore, using its 6,000 pre-built agents, with forward-deployed teams inside customer environments in government, healthcare, energy and utilities and industrial firms. The June 4, 2026 IBM and Google Cloud joint practice is now shared ground. AWS also runs a $1B Forward Deployed Engineering unit (since June 30, 2026), with the NFL, NBA, Cox Automotive and Southwest Airlines as named customers. In a deal, ask early which cloud the IBM team plans to build on, then sell what Google adds: Gemini Enterprise in production at Verizon and TPU single-fabric scale to 1M+ chips.",
+    "claim": "Since December 9, 2026, IBM builds and certifies industry-specific AI agents on Amazon Bedrock and AgentCore, using its 6,000 pre-built agents, with forward-deployed teams inside customer environments in government, healthcare, energy and utilities and industrial firms. The June 4, 2026 IBM and Google Cloud joint practice is now shared ground. AWS also runs a $1B Forward Deployed Engineering unit (since June 30, 2026), with the NFL, NBA, Cox Automotive and Southwest Airlines as named customers. In a deal, ask early which cloud the IBM team plans to build on, then sell what Google adds: Gemini Enterprise in production at Verizon and a TPU single fabric that links over 134,000 chips.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 40,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-10",
     "confidence": "high",
     "id": "c_f4696d5a9412",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_7ca0e2aef7f6",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_f03f09125526",
     "provenance": {
-      "source_url": "https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks",
+      "source_url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
       "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_7ca0e2aef7f6",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-10",
+      "fact_id": "c_f03f09125526",
+      "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
   },
@@ -1794,23 +1803,23 @@
   {
     "id": "c_12a1e9444ae4",
     "subject_key": "objection | gemini-flash-price-doubles-2027 | current",
-    "claim": "**\"Flash doubles in January, and Bedrock's Luna is already at $0.20. Why would I stay on Gemini Flash?\"**\n\nThe buyer is right about the numbers. Flash is $0.75 input and $3.75 output per 1M tokens through December 31, 2026, then $1.50 and $7.50 from January 1, 2027, and cached input goes from $0.075 to $0.15. Bedrock's Luna is $0.20 and $1.20. A per-token price covers only one line of the bill. Google released three Flash models in six weeks, 3.8 Flash scores 73.7% on DeepSWE v1.1 coding against 65.3% for 3.7, and the workload runs on the same TPU hardware that trains Gemini, at single-fabric scale to 1M+ chips.\n\n**So what:** Put the 2027 Flash rates on the table yourself, build the buyer's cost model at $1.50 and $7.50, then walk through the coding gains and TPU scale that the model delivers on those rates.",
+    "claim": "**\"Flash doubles in January, and Bedrock's Luna is already at $0.20. Why would I stay on Gemini Flash?\"**\n\nThe buyer is right about the numbers. Flash is $0.75 input and $3.75 output per 1M tokens through December 31, 2026, then $1.50 and $7.50 from January 1, 2027, and cached input goes from $0.075 to $0.15. Bedrock's Luna is $0.20 and $1.20. A per-token price covers only one line of the bill. Google released three Flash models in six weeks, 3.8 Flash scores 73.7% on DeepSWE v1.1 coding against 65.3% for 3.7, and the workload runs on the same TPU hardware that trains Gemini, on a single fabric that links over 134,000 chips.\n\n**So what:** Put the 2027 Flash rates on the table yourself, build the buyer's cost model at $1.50 and $7.50, then walk through the coding gains and TPU scale that the model delivers on those rates.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 6,
-    "as_of": "2026-12-02",
-    "updated_on": "2026-12-02",
+    "as_of": "2026-12-10",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_7e6887a81c34",
+    "derived_from": "c_f03f09125526",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+      "source_url": "https://cloud.google.com/blog/products/compute/tpu-8t-and-tpu-8i-technical-deep-dive",
       "source_tier": "primary",
-      "as_of": "2026-12-02",
-      "fact_id": "c_7e6887a81c34",
-      "stamped_on": "2026-12-02",
+      "as_of": "2026-12-10",
+      "fact_id": "c_f03f09125526",
+      "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
   },
@@ -2308,5 +2317,138 @@
       }
     ],
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "aws | launch | trainium3sr-2026-12",
+    "claim": "On December 1, 2026, AWS unveiled Trainium3SR, an inference system in which Trainium3 reads the prompt and a new SRAM-based chip generates the answer. Amazon says its Ergo model runs at up to 2,200 output tokens per second on it, nearly 5x Ergo's standard speed. The system is in limited preview, and AWS has not published the price of the faster tier or how many systems that speed takes. AWS also said Trainium4 is on track for 10x Trainium3's compute and 5x its memory bandwidth, arriving in the second half of 2027.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+    "source_tier": "primary",
+    "evidence_excerpt": "Trainium3SR is available today in limited preview, with more capacity to be added over the next few months.",
+    "as_of": "2026-12-01",
+    "confidence": "high",
+    "id": "c_b43958c669f3",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.techtimes.com/articles/331998/20261202/amazon-unveils-trainium3sr-inference-chip-512-gb-sram-per-system-falls-short-ergo-model-weights.htm",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "aws | launch | torchneuron-2026-10",
+    "claim": "On October 20, 2026, AWS released TorchNeuron in public beta. It is an open source native PyTorch backend for Trainium2 and Trainium3. Developers move PyTorch code to Trainium by switching to .to('neuron'), and eager execution and torch.compile both work. It is still a beta, and FP8 support is in private beta. Google's counterpart is Torch TPU, built with Meta, which runs PyTorch models on TPUs.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/10/aws-announce-native-pytorch-support-trainium/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Today, AWS launched the public beta of TorchNeuron, an open source native PyTorch backend for AWS Trainium.",
+    "as_of": "2026-10-20",
+    "confidence": "high",
+    "id": "c_1db527770746",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://pytorch.org/blog/introducing-torchneuron-native-pytorch-backend-for-aws-trainium/",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "google-cloud | capacity-third-party-compute | 2026-10",
+    "claim": "On Alphabet's Q3 2026 earnings call on October 28, 2026, Google said it started using third-party compute capacity at the end of Q3 and will ramp that usage in Q4, expecting near-term Cloud margin headwinds as a result. Google Cloud's backlog was $561B, and Google said it is working hard to bring more capacity online to meet demand.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+    "source_tier": "primary",
+    "evidence_excerpt": "we started utilizing third-party compute capacity at the end of Q3 and will ramp usage in Q4.",
+    "as_of": "2026-10-28",
+    "confidence": "high",
+    "id": "c_1b74af05bcb2",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | model-launch | gemini-4-carbon-2026-10",
+    "claim": "On October 28, 2026, Google announced Gemini 4 Carbon, which Sundar Pichai called Google's strongest frontier model, with state-of-the-art cybersecurity and long-horizon capabilities. It follows Gemini 4 Argon, launched about two weeks earlier.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://s206.q4cdn.com/479360582/files/doc_events/2026/Oct/28/2026_Q3_Earnings_Transcript.pdf",
+    "source_tier": "primary",
+    "evidence_excerpt": "Today we announced Carbon. It's our strongest frontier model",
+    "as_of": "2026-10-28",
+    "confidence": "high",
+    "id": "c_05e4addded75",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_4db83ee212e9",
+    "subject_key": "objection | aws-trainium3sr-inference-speed | current",
+    "claim": "**\"AWS just showed 2,200 tokens per second on Trainium3SR. Why would I run inference on TPU 8i?\"**\n\nThat speed is Amazon's own figure for its Ergo model, on a system that entered limited preview on December 1, 2026. AWS has not published the price of the faster tier or how many systems that speed takes, so the buyer cannot compare cost per token yet. Google's TPU 8i runs on the same hardware family that trains Gemini.\n\n**So what:** Offer to build the cost-per-token model on the buyer's real workload on TPU 8i today, and add AWS's fast tier to the same model once its price per million tokens is published.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 7,
+    "as_of": "2026-12-01",
+    "updated_on": "2026-12-10",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_b43958c669f3",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip",
+      "source_tier": "primary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_b43958c669f3",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   }
 ]
