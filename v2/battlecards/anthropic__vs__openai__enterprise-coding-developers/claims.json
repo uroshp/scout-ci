@@ -1366,26 +1366,26 @@
   },
   {
     "subject_key": "battlecard | platform-breadth-lockin | contested",
-    "claim": "**If the buy is \"one AI platform for everything,\" OpenAI's breadth is a real fight.**\n\nGPT-5.x bundles native image generation, voice I/O, web search and a public ecosystem of custom GPTs and plugins, breadth Claude does not match (no native image generation, no built-in voice). On September 29, OpenAI added Dots, always-on agents that pursue goals in the background across the 4,000+ apps connected to ChatGPT. Access is limited to Pro, Business Premium and some Enterprise customers, and Dots are unavailable in the EU and UK. The move is to name the one-vendor bet as lock-in, then show Claude runs alongside what they already have, keeping their pricing leverage and a fallback.\n\n**Soundbite:** *\"Putting everything on one vendor is lock-in, and lock-in costs you at renewal. Running Claude alongside what you already have keeps a real second option live, which keeps OpenAI honest on price and gives you somewhere to go if their service or direction slips.\"*",
+    "claim": "**If the buy is \"one AI platform for everything,\" OpenAI's breadth is a real fight.**\n\nGPT-5.x bundles native image generation, voice I/O, web search and plugins, breadth Claude does not match (no native image generation, no built-in voice). OpenAI switches off custom GPTs on December 11, 2026 (February 28, 2027 for FedRAMP workspaces and approved Enterprise deferrals), and custom actions do not carry over to the plugin migration. On September 29, OpenAI added Dots, always-on background agents across ChatGPT's 4,000+ connected apps, limited to Pro, Business Premium and some Enterprise customers and unavailable in the EU and UK. The move is to name the one-vendor bet as lock-in, then show Claude runs alongside what they already have, keeping their pricing leverage and a fallback.\n\n**Soundbite:** *\"Putting everything on one vendor is lock-in, and lock-in costs you at renewal. Running Claude alongside what you already have keeps a real second option live, which keeps OpenAI honest on price and gives you somewhere to go if their service or direction slips.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 2,
-    "as_of": "2026-09-29",
+    "as_of": "2026-12-08",
     "confidence": "medium",
     "id": "c_b53778ff8582",
     "verified": true,
     "persona": "exec_top_down",
     "source_class": "unknown",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_e4ca2fe73e37",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_3f963957f8ec",
     "provenance": {
-      "source_url": "https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-09-29",
-      "fact_id": "c_e4ca2fe73e37",
-      "stamped_on": "2026-12-09",
-      "source_class": "news"
+      "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "source_tier": "primary",
+      "as_of": "2026-12-08",
+      "fact_id": "c_3f963957f8ec",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
     }
   },
   {
@@ -4426,5 +4426,60 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "openai | custom-gpt-retirement",
+    "claim": "OpenAI switches off custom GPTs on all ChatGPT plans on December 11, 2026. FedRAMP workspaces and Enterprise workspaces with an approved deferral get until February 28, 2027. A migration tool turns each published GPT into a plugin. The GPT's instructions become a skill and its knowledge files are copied over. Custom actions do not carry over, and neither does the model the builder chose. Any GPT that reached a CRM, database or internal system through a custom action stops working on that date unless someone rebuilds the link as a connector or a custom MCP server. OpenAI's own FAQ says the rebuilt version may not do everything the original did. Enterprise workspaces could no longer create new GPTs after October 26.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+    "source_tier": "primary",
+    "evidence_excerpt": "Custom GPTs are scheduled to retire on Dec 11, 2026.",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "id": "c_3f963957f8ec",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://ppc.land/custom-gpts-face-a-december-11-shutdown-as-openai-moves-them-to-plugins/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "claude-code | dynamic-workflows",
+    "claim": "Claude Code's workflows documentation sets the limits for Dynamic Workflows. A single run can make up to 1,000 agent() calls. Up to 16 agents run concurrently by default, and customers can raise that to a maximum of 256 by setting CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS on Claude Code v2.1.269 or later. Workflows are available on all paid plans, with Anthropic API access, and on Amazon Bedrock, Google Cloud's Agent Platform and Microsoft Foundry. This replaces the older May 2026 description tied to the Opus 4.8 launch, which is no longer the latest Opus.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://code.claude.com/docs/en/workflows",
+    "source_tier": "primary",
+    "evidence_excerpt": "Up to 16 concurrent agents by default, fewer when Claude Code has fewer CPUs available",
+    "as_of": "2026-12-10",
+    "confidence": "high",
+    "id": "c_5933a5abf781",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "company_statement"
   }
 ]

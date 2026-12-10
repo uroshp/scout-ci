@@ -517,23 +517,23 @@
   },
   {
     "subject_key": "microsoft-teams vs slack | ai-agents | contested",
-    "claim": "**The agent race is genuinely contested. Don't wave it away.**\n\nSlack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. The August 26 Claudeforce deal made Claude the default model across Slackbot, Claude Tag and Slack Code, so Slack leads with one integrated frontier model. Since Dreamforce on September 15, Slackbot also runs inside Salesforce Lightning. Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, with more than 30 million paid seats as of June 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.\n\n**Soundbite:** *\"Slack now spans orchestration and coding with Claude as its default, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams with more than 30 million paid seats as of June, no connector wiring and no separate agent to buy per seat.\"*",
+    "claim": "**The agent race is genuinely contested. Don't wave it away.**\n\nSlack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. Salesforce now has the same kind of deal with all three major AI labs: Claudeforce (August 26), ChatGPTforce (December 3) and Geminiforce (December 9). Since Dreamforce on September 15, Slackbot also runs inside Salesforce Lightning. Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, with more than 30 million paid seats as of June 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.\n\n**Soundbite:** *\"Slack now connects to Claude, OpenAI and Gemini, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams with more than 30 million paid seats as of June, no connector wiring and no separate agent to buy per seat.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "as_of": "2026-09-15",
+    "as_of": "2026-12-09",
     "confidence": "medium",
     "id": "c_b2350bd04b5d",
     "verified": true,
     "persona": "technical_evaluator",
-    "derived_from": "c_50a404b8c1c6",
+    "derived_from": "c_830b31ed5d88",
     "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://slack.com/blog/news/ai-powered-interface-for-work",
+      "source_url": "https://www.salesforce.com/news/stories/geminiforce-announcement/",
       "source_tier": "primary",
-      "as_of": "2026-09-15",
-      "fact_id": "c_50a404b8c1c6",
+      "as_of": "2026-12-09",
+      "fact_id": "c_830b31ed5d88",
       "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
@@ -1892,5 +1892,67 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "salesforce-google | geminiforce-partnership",
+    "claim": "On December 9, 2026 Google Cloud and Salesforce launched Geminiforce, which connects Salesforce, Slack and Tableau to Google's Gemini agent. Today Gemini users can search their Slack conversations and send Slack messages from inside Gemini, and Tableau in Gemini is available. Salesforce in Gemini is in beta. Gemini working inside Slack, where a team could @mention it in a thread and get finished Google Docs, Slides or Sheets back, is announced as coming soon with no date. KPMG is the design partner. Salesforce now has the same kind of deal with all three major AI labs: Claudeforce with Anthropic in August and ChatGPTforce with OpenAI on December 3. In Google Workspace shops that run Slack, this weakens the argument that Teams is the only chat tool tied into the productivity suite.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.salesforce.com/news/stories/geminiforce-announcement/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Access Slack business context in Gemini today. Gemini in Slack coming soon.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_830b31ed5d88",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.googlecloudpresscorner.com/2026-12-09-Google-Cloud-and-Salesforce-Launch-Geminiforce-so-Sellers-Can-Prep,-Pitch,-and-Follow-Up-Without-Switching-Apps",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://www.salesforceben.com/salesforce-launches-geminiforce-new-integrations-with-google-cloud/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_1dcbcb904ed8",
+    "subject_key": "slack | objection | gemini-workspace-integration",
+    "claim": "**\"We run Google Workspace and Slack, and Gemini now connects to Slack. Why add Teams?\"**\n\nThe buyer is right about what shipped. Since Geminiforce on December 9, Gemini users can search their Slack conversations and send Slack messages from inside Gemini. The workflow most buyers picture, a team @mentioning Gemini in a Slack thread and getting finished Google Docs, Slides or Sheets back, is announced as coming soon with no date. At meeting scale Teams is ahead: meetings of up to 300 people and webinars to 1,000, against a Slack huddle cap of 50.\n\n**So what:** Grant what shipped today, then separate it from the undated in-thread Gemini feature. Ask how they run large meetings and webinars, and show Teams handling 300-person meetings and 1,000-person webinars.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 12,
+    "as_of": "2026-12-09",
+    "updated_on": "2026-12-10",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_830b31ed5d88",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.salesforce.com/news/stories/geminiforce-announcement/",
+      "source_tier": "primary",
+      "as_of": "2026-12-09",
+      "fact_id": "c_830b31ed5d88",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   }
 ]

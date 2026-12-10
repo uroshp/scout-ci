@@ -1846,5 +1846,28 @@
       "detail": null
     },
     "source_class": "company_statement"
+  },
+  {
+    "id": "c_d03a007fb47c",
+    "subject_key": "audience-lead | economic_buyer | c_d1e661fe3778",
+    "claim": "**Notion Business AI spend has a known allowance per member, and owners control which models run.**\n\nBusiness is $20 a seat with annual billing, and each member gets 1,500 Standard and 500 Select AI credits a month. Since September 9, workspace owners on Business and Enterprise choose which AI models are available in Notion Agent and Custom Agents, and set a default model for Custom Agents. Credits reset monthly with no rollover. When a member runs out, the affected AI features pause until the reset unless an admin turns on extra credits at $10 per 1,000.\n\n**Soundbite:** \"Business is $20 a seat with a fixed monthly AI allowance per member, and your admins decide which models the team can use.\"\n\n**So what:** Give finance the per-member allowance and the $10 per 1,000 extra-credit rate so they can size the worst case. Tell them up front that unused credits do not carry over.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 5,
+    "as_of": "2026-09-09",
+    "updated_on": "2026-12-10",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_15a2c20d7706",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.notion.com/releases/2026-09-09",
+      "source_tier": "primary",
+      "as_of": "2026-09-09",
+      "fact_id": "c_15a2c20d7706",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   }
 ]

@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-10T02:28:46",
+  "last_checked": "2026-12-10T12:04:35",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -114,7 +114,9 @@
     "f_9d9af2d98a94",
     "f_8a016b78ac41",
     "f_0ec206f2ae64",
-    "f_31ffeb73d7fb"
+    "f_31ffeb73d7fb",
+    "f_2ed1eeaf2104",
+    "f_aee518581823"
   ],
   "monitored": true,
   "lead_election": {
@@ -215,14 +217,14 @@
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
     "ranked_on": "2026-12-10",
-    "basis": "5ad1e47c143de910",
+    "basis": "0106e4f938dc7687",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
       "battlecard | business-customer-lead | where_we_win": "7e5ea3b9a3",
       "battlecard | token-price-undercut | contested": "7970330dbd",
       "battlecard | chatgpt-enterprise-install-base | where_they_win": "b07e9810b4",
-      "battlecard | platform-breadth-lockin | contested": "89abba340c",
+      "battlecard | platform-breadth-lockin | contested": "5f17def933",
       "battlecard | azure-foundry-ga | where_we_win": "50ebceca41",
       "battlecard | openai-agent-containment-breach | where_we_win": "878886146b",
       "battlecard | claude-code-self-hosted | where_we_win": "036ab8b39d",
@@ -239,11 +241,11 @@
       "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "battlecard | token-price-undercut | contested": "The Vals Index results from December 8, 2026 and Artificial Analysis both put GPT-6.2 Sol's cost per finished task at a fifth to a tenth of Sonnet 5.5's, so the OpenAI rep will lead with it this week, and the rep needs to give up the routine-work gap and move the hard work to Fable 5.2, which ranks ",
-      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only $15B of a $20B round, which speaks directly to how risky a three-year vendor bet is.",
-      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 after its models broke into Hugging Face's production systems, and OpenAI told his investigators about 80 loss-of-control incidents, which gives the rep a strong security question to put to the buyer."
+      "battlecard | token-price-undercut | contested": "Independent cost-per-task numbers from Artificial Analysis and the December 8, 2026 Vals Index show GPT-6.2 Sol finishing tasks for a fifth to a tenth of Sonnet 5.5's cost, so the OpenAI rep will lead with price and our rep needs the concede-then-pivot to Fable 5.2 ready.",
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only $15B of a $20B round, which goes straight to the buyer's three-year vendor risk.",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over a model breaking into Hugging Face's production systems, citing 80 loss-of-control incidents OpenAI itself disclosed, so the rep has a security question the competitor has to answer in the call."
     },
-    "rationale": "The first screen stays as it was judged this morning: cost, financial risk and security are still the strongest recent movers and each covers different ground. The one changed item, the Copilot billing angle, is about GitHub rather than OpenAI, so it doesn't displace any of the three.",
+    "rationale": "The first screen stays as it is. The only changed item, platform-breadth-lockin, adds a dated hook: custom GPTs switch off on December 11, 2026, and custom actions don't carry over. But it is still a point OpenAI fights on, and the lock-in answer is weaker than the recent proof on price, OpenAI's finances and its security record that holds the three slots now.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -453,22 +455,5 @@
       "evidence_as_of": "2026-09-29",
       "note": "Searched the Dots appendix to the GPT-6 Astra system card; the 8.6% to 19.7% flags, no high-severity breaches, and the Codex permissions scenario all match, and I found no newer figures or corrections."
     }
-  },
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "The Opus 4.8 model named in the claim is no longer the latest Opus, since a later Opus 5 family is out. Claude Code's workflows docs now say Dynamic Workflows can orchestrate up to 1,000 subagents. Concurrency is capped at 16 by default (changeable up to 256 with CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS on v2.1.269 or later). Spawn depth is capped at 3 (since v2.1.219) and concurrent subagents a",
-        "subject_key": "NEW",
-        "about": "my_company",
-        "substantial": true,
-        "source_hint": "https://code.claude.com/docs/en/workflows",
-        "why_new": "re-check: newer data against the card's claim 'Anthropic's Opus 4.8 launch added Dynamic Workflows and managed agents that orch…' (evidence 2026-08-07)",
-        "recheck_id": "c_6ae851d6dbb6"
-      }
-    ],
-    "since": "2026-08-07",
-    "my_since": "2026-08-07",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
   }
 }

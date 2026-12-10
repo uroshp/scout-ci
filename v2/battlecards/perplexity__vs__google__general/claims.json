@@ -2508,5 +2508,51 @@
       "stamped_on": "2026-12-10",
       "source_class": "news"
     }
+  },
+  {
+    "subject_key": "perplexity | product | multiplayer-teammates",
+    "claim": "On December 9, 2026 Perplexity launched multiplayer Teammates, which lets colleagues and several AI Teammates share one Project workspace, work from the same files and edit the same deliverables. It is live on the web for Max subscribers. Enterprise admins turn Teammates on in admin settings, and Perplexity says broader access rolls out in the coming weeks. A Teammate can also be added to a Slack channel.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.testingcatalog.com/perplexity-launches-multiplayer-teammates-for-projects/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Multiplayer Teammates is available now on the web for Perplexity Max subscribers.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_69ed3e1dd9a1",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "perplexity | product | security-teammates",
+    "claim": "On December 8, 2026 Perplexity launched security Teammates and built-in security plugins and skills on Perplexity Enterprise. Six roles cover alert triage, bug bounty triage, dependency security, cloud security, compliance and customer security questionnaires. The Security Triage Analyst investigates alerts, collects evidence and drafts containment plans. A team member must approve consequential actions such as locking down a device, merging a code change, updating a policy or communicating externally.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.unite.ai/perplexity-brings-security-teammates-to-enterprise-customers/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity launched security Teammates and built-in security plugins and skills on Perplexity Enterprise on December 8, 2026",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "id": "c_ef5ae0bdcbe2",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "news"
   }
 ]

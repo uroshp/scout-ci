@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-10T02:06:53",
+  "last_checked": "2026-12-10T12:12:10",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -46,7 +46,8 @@
     "f_b15009028602",
     "f_f60fcf5a2daa",
     "f_0bc21ed9611d",
-    "f_f2bd4531a7f0"
+    "f_f2bd4531a7f0",
+    "f_badc6ea4e0c9"
   ],
   "monitored": true,
   "watch": {
@@ -73,12 +74,12 @@
   "play_rank": {
     "movers": [
       "salesforce-slack | differentiator | crm-deal-attach",
-      "microsoft-teams vs slack | ai-agent-battleground | current",
+      "microsoft-teams vs slack | ai-agents | contested",
       "microsoft-teams | product-quality-exposure | current"
     ],
     "kinds": {
       "salesforce-slack | differentiator | crm-deal-attach": "warning",
-      "microsoft-teams vs slack | ai-agent-battleground | current": "angle",
+      "microsoft-teams vs slack | ai-agents | contested": "angle",
       "microsoft-teams | product-quality-exposure | current": "angle"
     },
     "lead": "salesforce-slack | differentiator | crm-deal-attach",
@@ -89,9 +90,9 @@
       "microsoft-teams | differentiator | all-in-one-video"
     ],
     "ranked_on": "2026-12-10",
-    "basis": "694441704cd0a594",
+    "basis": "5df24a78cec11d6f",
     "seen": {
-      "microsoft-teams vs slack | ai-agents | contested": "da047d2d53",
+      "microsoft-teams vs slack | ai-agents | contested": "81f64aee20",
       "slack | differentiator | slack-connect": "97aa660439",
       "microsoft-teams | differentiator | all-in-one-video": "c143b69fee",
       "slack | differentiator | app-ecosystem": "42a3d219e3",
@@ -102,11 +103,11 @@
       "microsoft-teams | product-quality-exposure | current": "9faf54b663"
     },
     "reasons": {
-      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's own fiscal Q3 disclosure, dated December 7, 2026, says Slack was in all 10 of its largest deals, worth $1.6 billion, so the rep has to reach the CRM signer and make the paying-twice comparison before the bundle is set.",
-      "microsoft-teams vs slack | ai-agent-battleground | current": "Rewritten today with Salesforce's fiscal Q3 numbers (41% new-logo growth and 2 million Slackbot monthly users), it gives the rep a scale comparison a buyer cannot wave away: Copilot had 30 million paid seats by June 2026.",
-      "microsoft-teams | product-quality-exposure | current": "The global Microsoft 365 outage of November 12 to 14, 2026 is fresh enough that the Slack rep will raise it, and this item lets the rep defuse it with a fact (Teams chat and meeting joins kept working) and the dated fix for the meeting controls."
+      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce disclosed on December 7 that Slack was in all 10 of its largest fiscal Q3 deals, worth $1.6 billion in contract value, so the rep has to reach the CRM signer and frame the comparison as paying twice before the bundle is set.",
+      "microsoft-teams vs slack | ai-agents | contested": "Salesforce announced Geminiforce on December 9, a week after ChatGPTforce on December 3, so Slack now has deals with all three major AI labs; this item gives the rep a ready answer: Copilot with more than 30 million paid seats as of June, already in Teams, with no separate agent to buy per seat.",
+      "microsoft-teams | product-quality-exposure | current": "The Slack rep will raise the November 12 to 14 Microsoft 365 outage, and this item lets our rep defuse it on the spot with the dated meeting-UI fix and the fact that Teams chat and meeting joins kept working."
     },
-    "rationale": "The first screen stands. Two angles were rewritten today, the contested AI-agents point and the overall position, but both rest on September 15 evidence that the battleground item already covers with newer fiscal Q3 numbers, so neither is stronger than the three items already shown.",
+    "rationale": "The AI-agent item was rewritten today with the December 9 Geminiforce deal, which is the freshest thing a buyer will hear, so it replaces the December 2 AI-battleground angle in second place. Keeping both would spend two of the three slots on one story. The CRM-bundle warning stays first and the outage defuse stays third.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

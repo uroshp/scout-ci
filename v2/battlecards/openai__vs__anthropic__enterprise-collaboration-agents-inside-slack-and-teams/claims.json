@@ -208,26 +208,26 @@
   },
   {
     "subject_key": "openai | flagship-product | collaboration-agent",
-    "claim": "OpenAI's counterparts are Workspace Agents, launched April 2026 in ChatGPT Business and Enterprise (they plug into Slack and other apps and run on the Codex execution substrate), and Dots, launched at DevDay on September 29. Dots are always-on ChatGPT agents on GPT-6 Astra with their own cloud computer, reachable through ChatGPT, Slack and Microsoft Teams, and they work alongside staff on shared Pages in ChatGPT Space, which replaces Library for Pro, Business and Enterprise users.",
-    "claim_type": "interpretation",
-    "section": "snapshot",
+    "claim": "On December 9, 2026 OpenAI began testing outbound phone calls for Dots with a small group of users. Samir Ahmed, who works on Dots and ChatGPT, announced the test on X. A Dot will always identify itself as an AI assistant on the call. OpenAI has not said which plans or regions are included or when the test will widen.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 4,
-    "as_of": "2026-09-29",
+    "order": 2,
+    "source_url": "https://www.igeeksblog.com/chatgpt-dots-phone-calls-test/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "OpenAI has started testing outbound calls with a small group of users, so a Dot can dial a number and talk on your behalf.",
+    "as_of": "2026-12-09",
     "confidence": "medium",
     "id": "c_87321b84b715",
     "verified": true,
-    "source_class": "news",
-    "updated_on": "2026-10-04",
-    "derived_from": "c_b2db840c40ad",
-    "provenance": {
-      "source_url": "https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-09-29",
-      "fact_id": "c_b2db840c40ad",
-      "stamped_on": "2026-10-04",
-      "source_class": "news"
-    }
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
   },
   {
     "subject_key": "anthropic | rate-limit-change | 2026",
@@ -494,7 +494,7 @@
   },
   {
     "subject_key": "openai | differentiator | multi-surface",
-    "claim": "**OpenAI's agents work across Slack and Teams today; Claude Tag is Slack-only.**\n\nClaude Tag left beta on December 8, and Anthropic says more than 20,000 organizations in over 100 countries use it each week. The release covers Slack only. Workspace Agents plug into Slack and other apps today, and GPT is available in Teams through Copilot, where Claude is now also offered and can power Copilot Studio agents. Since September 29, Dots, OpenAI's always-on ChatGPT agents with their own cloud computer, talk to users in ChatGPT, Slack and Teams. For Enterprise, Dots is a beta that an administrator enables. Anthropic says its goal is to bring Claude Tag to other places teams work, which is a roadmap statement.\n\n**Soundbite:** *\"Claude Tag has real traction in Slack, and the product itself is Slack-only. Our agents already work in Slack and Teams, so one agent can follow your people across both.\"*",
+    "claim": "**OpenAI's agents work across Slack and Teams today; Claude Tag is Slack-only.**\n\nClaude Tag left beta on December 8, and Anthropic says more than 20,000 organizations in over 100 countries use it each week. The release covers Slack only. Since September 29, Dots, OpenAI's always-on ChatGPT agents with their own cloud computer, talk to users in ChatGPT, Slack and Teams. Salesforce confirmed on December 2 that teams can assign Dots work in Slack shared channels and that Dots can use Salesforce customer information. GPT is also available in Teams through Copilot, where Claude is now offered too. For Enterprise, Dots is a beta that an administrator enables. Anthropic's goal of bringing Claude Tag to other places teams work is a roadmap statement.\n\n**Soundbite:** *\"Claude Tag has real traction in Slack, and the product itself is Slack-only. Our agents already work in Slack and Teams, and Salesforce lets teams assign them work in Slack shared channels.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
@@ -506,14 +506,14 @@
     "verified": true,
     "source_class": "news",
     "updated_on": "2026-12-10",
-    "derived_from": "c_4f26abc85b15",
+    "derived_from": "c_65dc662f33f9",
     "provenance": {
-      "source_url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035",
+      "source_url": "https://openai.com/index/expanding-our-salesforce-partnership/",
       "source_tier": "primary",
-      "as_of": "2026-09-22",
-      "fact_id": "c_4f26abc85b15",
+      "as_of": "2026-12-02",
+      "fact_id": "c_65dc662f33f9",
       "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "source_class": "company_statement"
     }
   },
   {
@@ -1271,6 +1271,29 @@
         "source_class": "unknown"
       }
     ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai | partnership | salesforce-chatgptforce",
+    "claim": "On December 2, 2026 OpenAI and Salesforce expanded their partnership. Teams can assign dots work in ChatGPT or Slack, including in shared channels, and dots can use Salesforce customer information. Slack Voice, powered by OpenAI's GPT-Live models, will let users talk to Slackbot by voice, and Slack plans to offer OpenAI models as an option in Slackbot for GovSlack once they are available on Bedrock for government workloads. Salesforce is also making ChatGPT Enterprise and Codex available to all of its developers and knowledge workers.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://openai.com/index/expanding-our-salesforce-partnership/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Teams can assign them work in ChatGPT or Slack, including in shared channels.",
+    "as_of": "2026-12-02",
+    "confidence": "high",
+    "id": "c_65dc662f33f9",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
     "source_class": "company_statement"
   }
 ]

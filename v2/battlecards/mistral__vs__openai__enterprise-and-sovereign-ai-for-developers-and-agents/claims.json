@@ -2203,15 +2203,15 @@
   },
   {
     "subject_key": "openai | product-launch | dots-agents-2026",
-    "claim": "OpenAI made Dots, its always-on agents, generally available to eligible ChatGPT Enterprise, Edu and Healthcare workspaces on November 4, 2026, and they switched on by default on November 18 unless an admin opted out. New dots support EU and US inference residency and Enterprise Key Management, and are HIPAA-eligible in covered workspaces. They still run in OpenAI's cloud.",
+    "claim": "On December 2, 2026 OpenAI opened Dots, its always-on agents, to ChatGPT Plus users in supported regions and to Pro users in the EEA, the UK and Switzerland. Dots are on by default in ChatGPT Enterprise. Enterprise teams use them free through January 13, 2027, and billing starts January 14.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 2,
-    "source_url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes",
+    "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
     "source_tier": "primary",
-    "evidence_excerpt": "New dots support data residency and Enterprise Key Management, with inference residency in the EU and US.",
-    "as_of": "2026-11-04",
+    "evidence_excerpt": "Dots are available to ChatGPT Plus users aged 18 and older in supported regions.",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_963cae2aa0b9",
     "verified": true,
@@ -2219,9 +2219,18 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-09",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
+    "corroboration": [
+      {
+        "source_url": "https://www.tribuneindia.com/news/ai-agents/openai-expands-ai-agents-to-chatgpt-plus-users-globally-widening-access-through-cheaper-subscription-plan",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
     "source_class": "company_statement"
   },
   {
@@ -3283,6 +3292,93 @@
       "fact_id": "c_6349bc700d30",
       "stamped_on": "2026-12-10",
       "source_class": "unknown"
+    }
+  },
+  {
+    "subject_key": "openai | product-discontinuation | custom-gpts-2026",
+    "claim": "OpenAI retires custom GPTs on every ChatGPT plan on December 11, 2026, and moves creators to plugins. Instructions and knowledge files carry over, but custom actions do not transfer. Any GPT that called an outside system has to be rebuilt, which may require a custom MCP server. Only FedRAMP workspaces and Enterprise workspaces with an approved deferral get until February 28, 2027.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+    "source_tier": "primary",
+    "evidence_excerpt": "Custom GPTs are scheduled to retire on Dec 11, 2026.",
+    "as_of": "2026-12-11",
+    "confidence": "high",
+    "id": "c_f068e80dfe76",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.notebookcheck.net/ChatGPT-custom-GPTs-shut-down-on-December-11-How-to-migrate-yours.1469902.0.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "mistral | partnership | cloudera-sovereign-2026",
+    "claim": "On November 24, 2026 Cloudera launched Cloudera for Digital Sovereignty, a platform that runs Mistral's open-weight models and Mistral Forge next to governed customer data inside sovereign clouds, private data centers and fully air-gapped environments. It builds on the Cloudera and Mistral partnership first announced September 10, 2026. Europe is the first market, and Cloudera says it will add sovereign cloud and implementation partners, though it has not named them or given dates.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://siliconangle.com/2026/11/24/cloudera-launches-digital-sovereignty-platform-spanning-ai-and-infrastructure/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The integrated offering supports deployment across sovereign clouds, private data centers and fully air-gapped environments that have no connection to external networks.",
+    "as_of": "2026-11-24",
+    "confidence": "high",
+    "id": "c_420a53cdbc1f",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.vktr.com/ai-platforms/cloudera-launches-sovereign-ai-platform-with-mistral-models/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_addc0ada8c69",
+    "subject_key": "openai | pricing-model | dots-enterprise-billing-2027",
+    "claim": "OpenAI's Dots are on by default in ChatGPT Enterprise and free for Enterprise teams through January 13, 2027. Billing starts January 14.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 6,
+    "as_of": "2026-12-02",
+    "updated_on": "2026-12-10",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_963cae2aa0b9",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_963cae2aa0b9",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
     }
   }
 ]

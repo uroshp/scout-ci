@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-10T02:12:24",
+  "last_checked": "2026-12-10T12:23:38",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -50,7 +50,8 @@
     "f_b820018505d2",
     "f_b54419f7fb99",
     "f_4b569f5234d3",
-    "f_966c4aee70ff"
+    "f_966c4aee70ff",
+    "f_92dbdc0df9aa"
   ],
   "monitored": true,
   "lead_election": {
@@ -86,12 +87,6 @@
       "last": "2026-12-09",
       "persona": "economic_buyer",
       "reason": "Rejected for three reasons. (1) Wrong anchor and valence. derived_from is c_0740ba2933f8, the expanded Atlassian–OpenAI partnership. That fact is back-foot for Notion: Rovo now runs on two frontier model vendors, so the 'Atlassian is locked to one model' argument no longer holds. Rule (3) for audien"
-    },
-    "audience-lead | economic_buyer | c_d1e661fe3778 <- c_15a2c20d7706": {
-      "n": 1,
-      "last": "2026-12-10",
-      "persona": "economic_buyer",
-      "reason": "What passes: the routing is right. This is a front-foot audience lead for the economic buyer, anchored on c_15a2c20d7706 (Notion ships model controls), which is a real change and not a standing-strength fact. Every factual statement traces to an admissible fact: model controls and 'keeps costs predi"
     }
   },
   "search_mode": "extended",

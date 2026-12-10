@@ -38,6 +38,14 @@ Custom Agents moved from free to paid credits on May 4, 2026. Business and Enter
 
 **So what:** Rehearse the honest answers now. For the breach, lead with the response: Notion cut vendor traffic, deleted the data and told affected users to rotate credentials shared in those chats. Tell buyers Workers billing is coming after the beta, and quote no date. ([scworld.com](https://www.scworld.com/brief/notion-discloses-data-exposure-following-security-breach-at-ai-vendor))
 
+**Notion Business AI spend has a known allowance per member, and owners control which models run.**
+
+Business is \$20 a seat with annual billing, and each member gets 1,500 Standard and 500 Select AI credits a month. Since September 9, workspace owners on Business and Enterprise choose which AI models are available in Notion Agent and Custom Agents, and set a default model for Custom Agents. Credits reset monthly with no rollover. When a member runs out, the affected AI features pause until the reset unless an admin turns on extra credits at \$10 per 1,000.
+
+**Soundbite:** "Business is \$20 a seat with a fixed monthly AI allowance per member, and your admins decide which models the team can use."
+
+**So what:** Give finance the per-member allowance and the \$10 per 1,000 extra-credit rate so they can size the worst case. Tell them up front that unused credits do not carry over. ([notion.com](https://www.notion.com/releases/2026-09-09))
+
 ## Snapshot
 
 - Atlassian's Q1 FY2027 revenue (quarter ended September 30, 2026) was \$1,772 million, up 24% year over year. Cloud revenue was \$1,302 million, up 31%. The company swung to an 11% GAAP operating margin from a 7% loss a year earlier. Growth is slowing: Atlassian guides full-year FY2027 revenue growth to about 13.75%, and the quarter was roughly flat with the prior quarter's \$1.77B. Atlassian is still large and now profitable, but it is no longer growing above 30%. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm))

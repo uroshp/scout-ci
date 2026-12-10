@@ -2450,5 +2450,28 @@
       "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "google-cloud | customer-win | shutterstock-ai-data-platform-2026-12",
+    "claim": "On December 9, 2026, Shutterstock launched an AI data platform built on Google Cloud, using Gemini Enterprise. The catalog holds more than 1.5 billion licensable assets (42 petabytes) for AI model training. Google is listed as both infrastructure provider and customer, alongside ElevenLabs and Canva.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://aiweekly.co/alerts/shutterstock-opens-ai-data-platform-of-15b-assets-on-google-cloud",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The platform is built on Google Cloud, using Gemini Enterprise.",
+    "as_of": "2026-12-09",
+    "confidence": "medium",
+    "id": "c_68f53ac0fe38",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

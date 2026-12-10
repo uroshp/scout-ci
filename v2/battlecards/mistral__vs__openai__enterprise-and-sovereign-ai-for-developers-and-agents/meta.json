@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-10T02:07:15",
+  "last_checked": "2026-12-10T12:17:30",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -102,7 +102,10 @@
     "f_87dc1ef10fe7",
     "f_6e28106063a6",
     "f_92dbdc0df9aa",
-    "f_ff95dc7d264c"
+    "f_ff95dc7d264c",
+    "f_c59e30680cc4",
+    "f_9f2e4a15caab",
+    "f_ce33815520fd"
   ],
   "monitored": true,
   "lead_election": {
@@ -330,31 +333,5 @@
       "persona": "eng_led",
       "reason": "Routing passes. This is a front-foot fact (we shipped) used as a proactive lead for an engineering-led reader, in that reader's terms, naming no other audience. It does not duplicate the general lead. The feature list in the body is grounded: skills, code sandboxes, subagents, approval hooks, OpenTe"
     }
-  },
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "Mistral launched Vibe on Dec 5, 2026, rebuilding Le Chat. It runs on Mistral Large 4, and the CLI is open source under Apache 2.0. Mistral reports Mistral Cloud models are being added too. The Series D facts, the Microsoft deal and the Foundry/Copilot Studio/Azure Local availability still stand.",
-        "subject_key": "NEW",
-        "about": "my_company",
-        "substantial": true,
-        "source_hint": "https://mistral.ai/news/vibe-agent/",
-        "why_new": "re-check: newer data against the card's claim '\"Mistral is small. Will you even be around in three years?\"' (evidence 2026-09-08)",
-        "recheck_id": "c_482f89f830f8"
-      },
-      {
-        "signal": "Mistral launched Vibe on Dec 5, 2026 as a rebuild of Le Chat. Work Mode now lists connectors for Gmail, Outlook, Slack, Notion, Linear, GitHub, Atlassian, Google Drive, SharePoint and Stripe. Code Mode runs via the CLI, a VS Code extension, a web sandbox and desktop apps.",
-        "subject_key": "NEW",
-        "about": "my_company",
-        "substantial": true,
-        "source_hint": "https://mistral.ai/news/vibe-agent/",
-        "why_new": "re-check: newer data against the card's claim '\"Your ecosystem is smaller, with fewer integrations and guides.\"' (evidence 2026-07-21)",
-        "recheck_id": "c_84efa1221718"
-      }
-    ],
-    "since": "2026-02-26",
-    "my_since": "2026-02-26",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
   }
 }

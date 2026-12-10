@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-10T01:43:34",
+  "last_checked": "2026-12-10T12:26:40",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -37,7 +37,9 @@
     "f_8bf46f22df08",
     "f_f3ff794b56f5",
     "f_e2acadd5ac47",
-    "f_30373471ad1b"
+    "f_30373471ad1b",
+    "f_b77aa7d23050",
+    "f_c84ee807c03b"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -65,20 +67,20 @@
     "lead": "openai | differentiator | multi-surface",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
-    "lead_as_of": "2026-09-22",
+    "lead_as_of": "2026-12-08",
     "order": [
       "openai | differentiator | multi-surface",
       "openai | differentiator | microsoft-distribution",
       "openai | differentiator | federal-defense-procurement"
     ],
     "ranked_on": "2026-12-10",
-    "basis": "b00e0602153b489f",
+    "basis": "95355bc5c2f08478",
     "seen": {
       "openai | differentiator | microsoft-distribution": "ae9babccb5",
       "coding-benchmarks | comparison | current": "fe038f28bc",
       "anthropic | differentiator | slack-default": "a0d60a9aee",
       "anthropic | market-share | coding": "00cff919e2",
-      "openai | differentiator | multi-surface": "3fb445a6e2",
+      "openai | differentiator | multi-surface": "34eb05e7d3",
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
       "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
       "anthropic | trust-brand-erosion | current": "0b114a8837",
@@ -86,11 +88,11 @@
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 and covers Slack only, while OpenAI's agents work in Slack and Teams today (Dots since September 29), so the rep can answer the launch the buyer has just heard about with a shipped capability.",
-      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers that their contact and spend data may have been exposed, which is proof the buyer cannot wave away against Anthropic's safety-and-trust pitch on a security and career-risk decision.",
-      "anthropic | capacity-ceiling | current": "Anthropic's S-1 says its cloud providers would not supply all the compute it asked for, and that filing lets the rep question whether an always-on Claude Tag will stay reliable, with a ready answer on OpenAI's September Pro sign-up pause."
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, while OpenAI's Dots already works in Slack and Teams, as Salesforce confirmed on December 2; the buyer has just seen this launch, so the rep can answer it head-on.",
+      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers their contact and spend data may have been exposed, which is a disclosure the buyer cannot wave away and goes straight to the security and career risk of the decision.",
+      "anthropic | capacity-ceiling | current": "Anthropic's S-1 says its cloud providers would not supply all the compute it asked for, and that undercuts the always-on Claude Tag agent it launched on December 8 with a reliability question the rep can ask in the call."
     },
-    "rationale": "The first screen stands: the rewritten multi-surface play now carries the December 8 Claude Tag release and rightly stays first, and the trust and capacity angles remain strong, well-proven points on separate ground. The rewritten Menlo coding-share warning (November 3) is a real contender, but it is no stronger than the capacity angle, so it does not justify a reshuffle.",
+    "rationale": "The first screen stands: the only item rewritten today, multi-surface, already holds first place with the freshest proof (December 8). The other two are recent, cover different ground and come from Anthropic's own documents. The Menlo coding-share warning is strong, but its November 3 evidence is not new since the last judgment, and it is no stronger than the items already on the screen.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -178,6 +180,12 @@
       "last": "2026-12-10",
       "persona": "technical_evaluator",
       "reason": "WRONG VALENCE ANCHOR and a muddled argument. The op rests on c_4f26abc85b15, which is a back-foot fact for OpenAI: 'Microsoft no longer gives GPT a Copilot seat to itself', and GPT is now 'one of two choices on the same surfaces.' An audience lead must not be anchored on a back-foot fact. The prose "
+    },
+    "audience-lead | technical_evaluator | c_5d892feadbdc <- c_65dc662f33f9": {
+      "n": 1,
+      "last": "2026-12-10",
+      "persona": "technical_evaluator",
+      "reason": "What holds up: the routing is right. This is a front-foot audience-lead for the technical evaluator, anchored on c_65dc662f33f9 (OpenAI ships). Every sentence about dots is grounded: since Dec 2 teams can assign work from ChatGPT or Slack, including shared channels, and dots can use Salesforce custo"
     }
   }
 }
