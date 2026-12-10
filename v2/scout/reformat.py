@@ -67,8 +67,13 @@ def reformat_claim(claim_text: str, section: str, zone=None, tries: int = 2,
         except Exception as e:
             print(f"[reformat] attempt failed ({type(e).__name__}: {e})", file=sys.stderr)
             continue
-        if isinstance(new, str) and new.strip() and not schema.render_structure_errors(
-                {"section": section, "zone": zone, "claim": new}):
+        # The buyer tag (persona) is a FIELD the caller holds, not prose: this call sees the text only.
+        # Until 2026-12-10 the gate below also asked for the tag, so a condensed play or objection
+        # could never pass, every over-cap one was HELD for the owner, and the repair was reported as
+        # "exhausted" although its text was sound (two such holds on 12/10: 203 and 187 words).
+        if isinstance(new, str) and new.strip() and not [
+                e for e in schema.render_structure_errors({"section": section, "zone": zone, "claim": new})
+                if "persona" not in e]:
             return new
     return None
 

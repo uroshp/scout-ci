@@ -317,13 +317,17 @@ class DispatchedRun(unittest.TestCase):
             for c in common:
                 es.enter_context(c)
             es.enter_context(mock.patch.object(monitor, "check", side_effect=lambda slug, write=False: self._res("a")))
-            es.enter_context(mock.patch("scout.notify.send_run_fyi", side_effect=lambda cards, cost, dry_run=True, **kw: sent.__setitem__("fyi", (cards, cost)) or {"sent": True}))
+            es.enter_context(mock.patch("scout.notify.send_run_fyi", side_effect=lambda cards, cost, dry_run=True, **kw: sent.__setitem__("fyi", (cards, cost)) or sent.__setitem__("kw", kw) or {"sent": True}))
             es.enter_context(mock.patch("scout.notify.send_run_issues", return_value={"sent": False}))
             monitor._run_all_impl(write=True, send=True, email_dry_run=True, force=True)               # the scheduled run
         cards, cost = sent["fyi"]
         self.assertEqual([c["slug"] for c in cards], ["a"]); self.assertEqual(cards[0]["alerts"][0]["headline"], "8-K: guidance raised")
         self.assertEqual(cards[0]["meta"]["competitor"], "X")                                              # meta re-attached
-        self.assertAlmostEqual(cost, 0.8)                                                                 # both runs' cost in one line
+        # 2026-12-10: this run's cost and the earlier run's are reported apart, and the stashed card
+        # carries its run's stamp so the email can fold it into the card's one section
+        self.assertAlmostEqual(cost, 0.4)
+        self.assertAlmostEqual(sent["kw"].get("earlier_cost"), 0.4)
+        self.assertTrue(cards[0].get("dispatched"))
         self.assertEqual(json.loads(files["signals/_pending_fyi.json"]), [])                                # cleared once taken
         # the lifecycle audit of a written run lands in the SAME fake store (2026-10-10: it reached the real one)
         self.assertGreaterEqual(len([p for p in files if p.startswith("lifecycle/")]), 1)   # both runs may share a second

@@ -5,7 +5,7 @@ import json
 import unittest
 from unittest import mock
 
-from scout import reformat
+from scout import reformat, schema
 
 # well-formed: So-what block AND a persona (the buyer badge)
 GOOD = {"section": "objection_handling", "zone": None, "persona": "economic_buyer",
@@ -130,6 +130,36 @@ class CondenseAndVerify(unittest.TestCase):
         reformat.repair_or_hold("s", LONG, reformatter=rf, persona_classifier=_boom,
                                 condense_verifier=lambda *a, **k: (True, "ok"), cost=acc)
         self.assertAlmostEqual(acc["reformat"], 0.05)
+
+
+class TheCondenseStepCanPassItsOwnGate(unittest.TestCase):
+    """12/10: two updates the judge had confirmed were held for the owner, 203 and 187 words against
+    a 180-word cap. The condense step produced sound text each time and then failed its own check,
+    which asked for the buyer tag: a field the caller holds and this step never sees. Every over-cap
+    play or objection had been held this way since the tag joined the render contract."""
+
+    PLAY = "**We win on uptime.**\n\nShort body.\n\n**Soundbite:** \"x\""
+    OBJECTION = "**\"What about reliability?\"**\n\nShort answer.\n\n**So what:** cite it."
+
+    def _condense(self, text, section, zone):
+        async def fake(claim_text, sec, zn, errors=None):
+            return {"text": json.dumps({"claim": text}), "cost_usd": 0.01}
+        with mock.patch.object(reformat, "_run_reformat", fake):
+            return reformat.reformat_claim("long " * 200, section, zone, tries=1, errors=["over the cap"])
+
+    def test_a_condensed_winning_play_is_returned(self):
+        self.assertEqual(self._condense(self.PLAY, "battlecard", "where_we_win"), self.PLAY)
+
+    def test_a_condensed_objection_is_returned(self):
+        self.assertEqual(self._condense(self.OBJECTION, "objection_handling", None), self.OBJECTION)
+
+    def test_text_that_still_breaks_the_contract_is_not(self):
+        self.assertIsNone(self._condense("**We win.**\n\nNo soundbite here.", "battlecard", "where_we_win"))
+        self.assertIsNone(self._condense("word " * 300 + "\n\n**Soundbite:** x", "battlecard", "where_we_win"))
+
+    def test_the_caller_still_requires_the_tag_on_the_finished_claim(self):
+        claim = {"section": "battlecard", "zone": "where_we_win", "claim": self.PLAY}
+        self.assertTrue(any("persona" in e for e in schema.render_structure_errors(claim)))
 
 
 if __name__ == "__main__":

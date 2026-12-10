@@ -456,3 +456,19 @@ class TheStampNeverReadsAsTomorrow(unittest.TestCase):
         self.assertEqual(page._fmt_asof(None), "")
         self.assertEqual(page._fmt_asof("not a date"), "")
         self.assertEqual(page._fmt_asof(20261210), "")
+
+
+class NoFactIsDatedAfterTheDayItWasFound(unittest.TestCase):
+    """12/10: a fact about a product retirement on December 11 was stamped December 11, a day ahead.
+    The page hid it; the stored date was wrong and the product check reported it."""
+
+    def test_a_future_stamp_becomes_the_run_day(self):
+        c = monitor._no_future_date({"as_of": "2026-12-11", "claim": "Retires on December 11, 2026."}, today="2026-12-10")
+        self.assertEqual(c["as_of"], "2026-12-10")
+        self.assertIn("December 11", c["claim"], "the event's own date stays in the text")
+
+    def test_today_and_the_past_are_left_alone(self):
+        self.assertEqual(monitor._no_future_date({"as_of": "2026-12-10"}, today="2026-12-10")["as_of"], "2026-12-10")
+        self.assertEqual(monitor._no_future_date({"as_of": "2026-09-22"}, today="2026-12-10")["as_of"], "2026-09-22")
+        self.assertEqual(monitor._no_future_date({}, today="2026-12-10"), {})
+        self.assertEqual(monitor._no_future_date({"as_of": None}, today="2026-12-10"), {"as_of": None})

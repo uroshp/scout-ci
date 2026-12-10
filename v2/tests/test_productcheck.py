@@ -85,6 +85,25 @@ class WhatAVisitorWouldNotice(unittest.TestCase):
     def test_a_december_date_read_in_january_is_last_year(self):
         self.assertEqual(productcheck.first_screen_problems(_page(lead_asof="Dec 30"), date(2027, 1, 2)), [])
 
+    def test_a_paragraph_shown_as_a_headline(self):
+        """12/10: the Google Cloud card's third item had no headline, so 690 characters showed as one."""
+        wall = "Since December 9, IBM builds agents on Bedrock, " * 14
+        out = productcheck.first_screen_problems(_page(items=(("The agent layer", "Dec 2"), (wall.strip(), "Dec 9"))), TODAY)
+        self.assertEqual(len(out), 1)
+        self.assertIn("a first-screen item has no headline", out[0])
+        longest_real = "On independent tests, OpenAI's mid tier finishes a task for a fifth to a tenth of what Claude Sonnet 5.5 costs, and Sonnet's quality lead is down to a few points."
+        self.assertEqual(productcheck.first_screen_problems(_page(lead=longest_real), TODAY), [])
+
+    def test_a_long_paragraph_gets_its_first_sentence_as_the_headline(self):
+        from scout import page as _page_mod
+        first = ("Since December 9, 2026, IBM builds and certifies industry-specific AI agents on Amazon Bedrock and "
+                 "AgentCore, using its 6,000 pre-built agents, with forward-deployed teams inside customer environments "
+                 "in government, healthcare, energy and utilities and industrial firms.")
+        head, body = _page_mod._headline({"title": "", "body": [first + " The June 4 joint practice is now shared ground. Ask early."]})
+        self.assertEqual(head, first)
+        self.assertEqual(body, ["The June 4 joint practice is now shared ground. Ask early."])
+        self.assertEqual(_page_mod._headline({"title": "A title", "body": ["x"]}), ("A title", ["x"]))
+
     def test_a_crash_trace(self):
         self.assertIn("the page shows a crash trace",
                       productcheck.first_screen_problems(_page() + "Traceback (most recent call last)", TODAY))

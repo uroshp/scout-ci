@@ -944,15 +944,73 @@ def _lifecycle_lines(lc: dict | None) -> list[str]:
     return out
 
 
+_CARD_LISTS = ("alerts", "applied", "held", "unjudged", "exhausted", "provenance_issues")
+
+
+def merge_cards(cards: list[dict]) -> list[dict]:
+    """One entry per card. A run's emails also carry what earlier dispatched runs stashed (a re-check,
+    a catch-up), and each of those arrived as its own entry: on 12/10 the subject counted 19 cards
+    where 8 exist and one card had three sections. Entries of the same card are folded into one, in
+    order of first appearance; every item that came from an earlier run keeps that run's stamp in
+    `earlier` so the email can say which run did what."""
+    out, by = [], {}
+    for c in cards or []:
+        key = c.get("slug") or _card_label(c.get("meta") or {})
+        when = c.get("dispatched")
+        if key not in by:
+            by[key] = {k: v for k, v in c.items() if k not in _CARD_LISTS and k != "dispatched"}
+            for k in _CARD_LISTS:
+                by[key][k] = []
+            by[key]["deferred_n"] = 0
+            out.append(by[key])
+        m = by[key]
+        for k in _CARD_LISTS:
+            for item in c.get(k) or []:
+                m[k].append(dict(item, earlier=when) if (when and isinstance(item, dict)) else item)
+        m["deferred_n"] += int(c.get("deferred_n") or 0)
+        if c.get("election"):
+            m["election"] = c["election"]
+        if c.get("meta"):
+            m["meta"] = c["meta"]
+    return out
+
+
+def _run_when(stamp) -> str:
+    """'Dec 9, 5:21 PM PT' for a run's UTC stamp ('' when it cannot be read)."""
+    try:
+        from zoneinfo import ZoneInfo
+        d = datetime.fromisoformat(str(stamp)[:19]).replace(tzinfo=timezone.utc).astimezone(ZoneInfo("America/Los_Angeles"))
+        return d.strftime("%b %-d, %-I:%M %p PT")
+    except Exception:
+        return ""
+
+
+def _now_then(items: list) -> tuple[list, list]:
+    """(items of this run, items an earlier run stashed)."""
+    items = items or []
+    return ([i for i in items if not (isinstance(i, dict) and i.get("earlier"))],
+            [i for i in items if isinstance(i, dict) and i.get("earlier")])
+
+
 def render_run_fyi(cards: list[dict], cost_total: float | None = None, health: list[dict] | None = None,
-                   sensors: dict | None = None, lifecycle: dict | None = None) -> tuple[str, str, str]:
+                   sensors: dict | None = None, lifecycle: dict | None = None,
+                   earlier_cost: float | None = None) -> tuple[str, str, str]:
     """(subject, text, html) for the run's single FYI. `cards`: [{meta, alerts, applied (decisions
     that landed), deferred_n, election}] for cards where anything happened. `health` (2026-10-03):
     every checked card's step table, rendered as the run-health footer. `sensors` (Release 2): the
     shadow comparison block and the cutover streak."""
-    n_alerts = sum(len(c.get("alerts") or []) for c in cards)
-    n_applied = sum(len(c.get("applied") or []) for c in cards)
-    n_cards = len(cards)
+    cards = merge_cards(cards)
+    # THIS run's work is counted apart from what earlier dispatched runs left (2026-12-10: one line
+    # said "68 material changes, 93 card updates (19 cards)" for a morning run that landed 12 and 5 on 7)
+    n_alerts = sum(len(_now_then(c.get("alerts"))[0]) for c in cards)
+    n_applied = sum(len(_now_then(c.get("applied"))[0]) for c in cards)
+    e_alerts = sum(len(_now_then(c.get("alerts"))[1]) for c in cards)
+    e_applied = sum(len(_now_then(c.get("applied"))[1]) for c in cards)
+    n_cards = len([c for c in cards if _now_then(c.get("alerts"))[0] or _now_then(c.get("applied"))[0]
+                   or c.get("election") or c.get("deferred_n")]) or (0 if (e_alerts or e_applied) else len(cards))
+    e_bits = ([f"{e_alerts} change{'s' if e_alerts != 1 else ''}"] if e_alerts else []) + \
+             ([f"{e_applied} update{'s' if e_applied != 1 else ''}"] if e_applied else [])
+    earlier_note = (" and ".join(e_bits) + " from earlier runs") if e_bits else ""
     bits = []
     if n_alerts:
         bits.append(f"{n_alerts} material change{'s' if n_alerts != 1 else ''}")
@@ -974,9 +1032,12 @@ def render_run_fyi(cards: list[dict], cost_total: float | None = None, health: l
         head = "nothing new on any card" + ("; " + "; ".join(why) if why else "")
     else:
         head = ", ".join(bits)
-    subject = "Scout this morning: " + head + (f" ({n_cards} card{'s' if n_cards != 1 else ''})" if n_cards else "")
+    subject = ("Scout this morning: " + head + (f" ({n_cards} card{'s' if n_cards != 1 else ''})" if n_cards else "")
+               + (f"; plus {earlier_note}" if earlier_note else ""))
     lead = (f'<p><strong>{", ".join(bits) if bits else "Nothing material"}</strong> across {n_cards or n_checked} '
-            f'card{"s" if (n_cards or n_checked) != 1 else ""}. Updates are already on the cards; nothing here needs approval.</p>')
+            f'card{"s" if (n_cards or n_checked) != 1 else ""} this morning. Updates are already on the cards; nothing here needs approval.</p>'
+            + (f'<p style="{_C_MUTED};font-size:13px">Also listed, under each card: {_esc(earlier_note)} (runs dispatched since the last report).</p>'
+               if earlier_note else ""))
     text_lines = [subject, ""]
     blocks = []
     for c in cards:
@@ -984,12 +1045,26 @@ def render_run_fyi(cards: list[dict], cost_total: float | None = None, health: l
         label = _card_label(meta)
         blocks.append(f'<h2 style="font-size:17px;margin:22px 0 8px">{_esc(label)}</h2>')
         text_lines.append(f"== {label} ==")
-        for a in c.get("alerts") or []:
-            blocks.append(_alert_block_html(a))
-            text_lines.append(f"- CHANGE {a.get('headline') or a.get('subject_key')}: {a.get('old_value') or ''} -> {a.get('new_value') or ''}")
-        for d in c.get("applied") or []:
-            blocks.append(_decision_card_html(d))
-            text_lines.append(f"- APPLIED {str(d.get('operation') or '').upper()} {d.get('subject_key')}: {_flat(d.get('feed_note') or d.get('new_text') or '')[:200]}")
+        now_a, then_a = _now_then(c.get("alerts"))
+        now_d, then_d = _now_then(c.get("applied"))
+        runs = []                                          # earlier runs, oldest first, each once
+        for i in then_a + then_d:
+            if i.get("earlier") not in runs:
+                runs.append(i.get("earlier"))
+        groups = [(None, now_a, now_d)] + [(r, [a for a in then_a if a.get("earlier") == r],
+                                            [d for d in then_d if d.get("earlier") == r]) for r in sorted(runs, key=str)]
+        for run, alerts_, applied_ in groups:
+            if run and (alerts_ or applied_):
+                when = _run_when(run) or "an earlier run"
+                blocks.append(f'<div style="{_C_MUTED};font-size:12px;letter-spacing:.04em;text-transform:uppercase;margin:14px 0 4px">'
+                              f'From the run of {_esc(when)}</div>')
+                text_lines.append(f"(from the run of {when})")
+            for a in alerts_:
+                blocks.append(_alert_block_html(a))
+                text_lines.append(f"- CHANGE {a.get('headline') or a.get('subject_key')}: {a.get('old_value') or ''} -> {a.get('new_value') or ''}")
+            for d in applied_:
+                blocks.append(_decision_card_html(d))
+                text_lines.append(f"- APPLIED {str(d.get('operation') or '').upper()} {d.get('subject_key')}: {_flat(d.get('feed_note') or d.get('new_text') or '')[:200]}")
         if c.get("election"):
             el = c["election"]
             blocks.append(_hcard(f'<div style="font-weight:700">Today\'s angle changed</div><div style="margin-top:4px">'
@@ -1006,8 +1081,9 @@ def render_run_fyi(cards: list[dict], cost_total: float | None = None, health: l
         blocks.append(s_html)
         text_lines += [""] + s_lines + [""]
     if cost_total is not None:
-        foot.append(f'<div style="{_C_MUTED};font-size:13px">Run cost: ${cost_total:.2f}</div>')
-        text_lines.append(f"Run cost: ${cost_total:.2f}")
+        more = f" (the earlier runs listed above cost ${earlier_cost:.2f})" if earlier_cost else ""
+        foot.append(f'<div style="{_C_MUTED};font-size:13px">This run cost: ${cost_total:.2f}{more}</div>')
+        text_lines.append(f"This run cost: ${cost_total:.2f}{more}")
     hl = _health_lines(health or [])
     if hl:
         bad = not _health_clean(health or [])
@@ -1027,7 +1103,8 @@ def render_run_fyi(cards: list[dict], cost_total: float | None = None, health: l
 
 
 def send_run_fyi(cards: list[dict], cost_total: float | None = None, dry_run: bool = True,
-                 health: list[dict] | None = None, sensors: dict | None = None, lifecycle: dict | None = None) -> dict:
+                 health: list[dict] | None = None, sensors: dict | None = None, lifecycle: dict | None = None,
+                 earlier_cost: float | None = None) -> dict:
     # the FYI goes out every run day while sensors run in SHADOW (his decision 10/3: he watches the
     # streak), whenever the lifecycle audit is red or amber, and whenever the run's health has something
     # to say (2026-10-10: a failure is one line here, never a second email); a quiet morning sends nothing.
@@ -1036,7 +1113,8 @@ def send_run_fyi(cards: list[dict], cost_total: float | None = None, dry_run: bo
     if not cards and not (sensors and sensors.get("rows") and sensors.get("mode") == "shadow") \
             and str((lifecycle or {}).get("verdict") or "GREEN") in ("GREEN", "EMPTY") and _health_clean(health or []):
         return {"sent": False, "reason": "nothing to report"}
-    subject, text, html = render_run_fyi(cards, cost_total, health=health, sensors=sensors, lifecycle=lifecycle)
+    subject, text, html = render_run_fyi(cards, cost_total, health=health, sensors=sensors, lifecycle=lifecycle,
+                                         earlier_cost=earlier_cost)
     return _dispatch(subject, text, dry_run=dry_run, html=html)
 
 
@@ -1067,6 +1145,7 @@ def render_run_issues(cards: list[dict]) -> tuple[str, str, str]:
     an item is something that waits on him (a held or unjudged update, a deal-moving point that could
     not be written, a provenance block). A step or check that did not finish is a line in the FYI's
     run health, never an item here; the words URGENT and ERROR appear nowhere."""
+    cards = merge_cards(cards)                            # one section per card, whichever run found the item
     n = sum(len(c.get(k) or []) for c in cards for k in ISSUE_KINDS)
     subject = f"Scout needs you: {n} item{'s' if n != 1 else ''} on {len(cards)} card{'s' if len(cards) != 1 else ''}"
     lead = ('<p><strong>These wait on you.</strong> Each says why and what to do. Everything else this morning '
@@ -1088,8 +1167,14 @@ def render_run_issues(cards: list[dict]) -> tuple[str, str, str]:
                                  + _decision_card_html(d), accent="#e2c98a"))
             text_lines.append(f"- NOT JUDGED {d.get('subject_key')}")
         for d in c.get("exhausted") or []:
-            blocks.append(_hcard('<div style="font-weight:700;color:#8a4a1c">Could not be written</div>' + _undrafted_card_html(d), accent="#d9b48a"))
-            text_lines.append(f"- COULD NOT BE WRITTEN {d.get('subject_key')}: {_flat(d.get('judge_reason') or '')[:400]}")
+            # a rewrite of an existing point that did not land leaves the OLD text on the card: say so
+            # (2026-12-10: a winning play the new fact contradicted stayed live behind this item)
+            live = (str(d.get("operation") or "").lower() == "revise")
+            still = "The card still shows this point's earlier text. " if live else ""
+            blocks.append(_hcard('<div style="font-weight:700;color:#8a4a1c">Could not be written</div>'
+                                 + (f'<div style="font-size:13px;margin:4px 0 6px">{_esc(still.strip())}</div>' if live else "")
+                                 + _undrafted_card_html(d), accent="#d9b48a"))
+            text_lines.append(f"- COULD NOT BE WRITTEN {d.get('subject_key')}: {still}{_flat(d.get('judge_reason') or '')[:400]}")
         for i in c.get("provenance_issues") or []:
             blocks.append(_hcard('<div style="font-weight:700;color:#8a4a1c">Provenance gate: nothing from this card\'s propagation was written</div>'
                                  f'<div style="margin-top:4px">{_esc(str(i))}</div>', accent="#d9b48a"))

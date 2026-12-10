@@ -941,6 +941,7 @@ def _my_company_facts_one(slug, meta, since, my_substantial, claims):
         c["id"] = claim_id(slug, str(c["subject_key"]))
         c["verified"] = True
         normalize_claim(c)                                   # representation is code's job (10/4)
+        _no_future_date(c)                                   # found today, so never dated after today (12/10)
         cand = _candidate_variants(c)
         if cand and not c.get("source_url"):
             c.update(source_url=cand[0]["source_url"], source_tier=cand[0]["source_tier"],
@@ -1124,6 +1125,7 @@ def _competitor_arm_one(slug, meta, since, substantial, claims, result, sig_bloc
             continue
         normalize_claim(c)                                   # representation is code's job (10/4)
         _adopt_home(c, claims)                               # a revision keeps the stored key and home (10/5)
+        _no_future_date(c)                                   # found today, so never dated after today (12/10)
         c["id"] = claim_id(slug, str(c["subject_key"]))
         c["verified"] = True
         cand = _candidate_variants(c)
@@ -1396,6 +1398,19 @@ def _adopt_home(c: dict, claims: list) -> dict:
 
 
 _BLOCK_SECTIONS = ("battlecard", "executive_summary", "objection_handling")
+
+
+def _no_future_date(c: dict, today: str | None = None) -> dict:
+    """A fact's evidence date is never later than the day it was found. The fact check sometimes stamps
+    a fact with the date the event WILL happen (12/10: a product retirement on December 11 was dated
+    December 11, a day ahead). The event's date stays in the text; the stamp becomes the run day."""
+    try:
+        day = today or max(datetime.now().date(), datetime.now(timezone.utc).date()).isoformat()
+        if str(c.get("as_of") or "")[:10] > day[:10]:
+            c["as_of"] = day[:10]
+    except Exception:
+        pass
+    return c
 
 
 def _refile_as_fact(c: dict, claims: list) -> dict:
@@ -3152,13 +3167,18 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             print(f"[monitor] quiet run: {len(fyi_cards)} FYI card(s), {len(issue_cards)} issue card(s) stashed for the next FYI")
         else:
             prior = _take_pending_fyi() if write else []
+            earlier_cost = 0.0
             for p_ in prior:
-                fyi_cards = [dict(c, meta=store.load_meta(c["slug"]) or {}) for c in p_.get("fyi_cards", [])] + fyi_cards
-                issue_cards = [dict(c, meta=store.load_meta(c["slug"]) or {}) for c in p_.get("issue_cards", [])] + issue_cards
+                # each stashed entry keeps its run's stamp, so the emails fold it into its card's one
+                # section and count it apart from this run's work (2026-12-10)
+                fyi_cards = [dict(c, meta=store.load_meta(c["slug"]) or {}, dispatched=p_.get("run_ts"))
+                             for c in p_.get("fyi_cards", [])] + fyi_cards
+                issue_cards = [dict(c, meta=store.load_meta(c["slug"]) or {}, dispatched=p_.get("run_ts"))
+                               for c in p_.get("issue_cards", [])] + issue_cards
                 # a dispatched run's health (a step that did not finish) rides the next FYI too (2026-10-10)
                 health_rows = [dict(h, meta=store.load_meta(h["slug"]) or {}, dispatched=p_.get("run_ts"))
                                for h in p_.get("health_rows", [])] + health_rows
-                run_cost += float(p_.get("cost_usd") or 0)
+                earlier_cost += float(p_.get("cost_usd") or 0)
             sensors_block = None
             if config.SENSORS_MODE != "off" and sensor_rows:
                 try:
@@ -3171,7 +3191,7 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
                     sensors_block = {"mode": config.SENSORS_MODE, "rows": sensor_rows, "streak": None, "error": f"{type(e).__name__}: {e}"}
             try:
                 fyi = notify.send_run_fyi(fyi_cards, run_cost, dry_run=email_dry_run, health=health_rows, sensors=sensors_block,
-                                          lifecycle=lifecycle_doc)
+                                          lifecycle=lifecycle_doc, **({"earlier_cost": earlier_cost} if earlier_cost else {}))
                 print(f"[monitor] run FYI: {fyi}")
             except Exception as e:
                 print(f"[monitor] run FYI skipped ({type(e).__name__}: {e})", file=sys.stderr)

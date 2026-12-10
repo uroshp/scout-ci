@@ -12,6 +12,13 @@ on:
     paths:
       - "v2/**"
       - ".github/workflows/**"
+  # The morning run pushes its card changes with the workflow's own token, and a push made that way
+  # starts no other workflow, so the cards a visitor sees after 4 AM were not probed until the mini's
+  # 8 AM canary (found 2026-12-10). This fires the probe when a monitor run on main finishes.
+  workflow_run:
+    workflows: [monitor]
+    types: [completed]
+    branches: [main]
 
 permissions:
   contents: read

@@ -37,6 +37,9 @@ SELLING = ("battlecard", "executive_summary", "objection_handling")
 # windows (one window of 6). Oct 14 to Dec 8, when it returned stale pages: 0 to 14 in 48 of 48.
 SIX_MORNINGS_FLOOR = 15
 SIX_MORNINGS_DAYS = 7                 # six run mornings (Mon to Sat) span seven calendar days
+# A headline is one sentence. On 12/10 the longest real one on the site ran 163 characters and the
+# Google Cloud card showed a 690-character paragraph as a heading.
+HEADLINE_MAX = 340
 
 
 def _title(claim: dict) -> str:
@@ -146,6 +149,10 @@ def first_screen_problems(html: str, today: date | None = None) -> list[str]:
             out.append(f"two first-screen items carry the same headline: '{h[:70]}'")
             break
         seen.add(k)
+    long = [h for h in heads if len(h) > HEADLINE_MAX]
+    if long:
+        out.append(f"a first-screen item has no headline: a {len(long[0])}-character paragraph shows as one "
+                   f"('{long[0][:60]}...')")
     if "**" in fs["text"]:
         out.append("raw formatting marks (**) show on the first screen")
     today = today or _pt_today()

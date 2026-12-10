@@ -89,8 +89,10 @@ def _headline(p: dict) -> tuple[str, list]:
         return title, body
     first = str(body[0])
     head, sep, rest = first.partition("\n")
-    if not sep:
-        m = re.match(r"(.{20,160}?[.!?])\s+(.+)", first, re.S)
+    if not sep or len(head) > 320:
+        # the first sentence is the headline, however long the paragraph (12/10: a 690-character
+        # paragraph rendered as one heading because its first sentence ran past the old 160 limit)
+        m = re.match(r"(.{20,320}?[.!?])\s+(.+)", first, re.S)
         head, rest = (m.group(1), m.group(2)) if m else (first, "")
     return head.replace("**", "").strip(), ([rest.strip()] if rest.strip() else []) + body[1:]
 
