@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-09T23:39:40",
+  "last_checked": "2026-12-10T01:22:36",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -103,7 +103,14 @@
     "f_c08147bf746a",
     "f_ae7a55086e14",
     "f_17feddacbde5",
-    "f_1b863ff61a67"
+    "f_1b863ff61a67",
+    "f_f4e46c3699af",
+    "f_bb57c7c9be58",
+    "f_abfe5f3f2634",
+    "f_6fd2b6d7905f",
+    "f_3904403e1661",
+    "f_f448fb27f98c",
+    "f_53fc619bc4fb"
   ],
   "monitored": true,
   "lead_election": {
@@ -164,32 +171,36 @@
       "last": "2026-12-09",
       "persona": "economic_buyer",
       "reason": "The routing is right. This is a front-foot audience lead for the economic buyer, anchored on c_c2dc5e470ea5, and the point that Claude usage under a Microsoft EA shows as one line on the Azure bill and draws down the existing Azure commitment moves deals for a budget owner. The prose has three fault"
+    },
+    "audience-lead | economic_buyer | c_225ad1700304 <- c_a390534ebbca": {
+      "n": 1,
+      "last": "2026-12-10",
+      "persona": "economic_buyer",
+      "reason": "The anchor is wrong for an audience lead, and better wording will not fix it. (1) WRONG VALENCE FOR AN OPENING: the headline and Soundbite lead by conceding OpenAI's lower cost per finished task. That comes from c_656132c82b69, which is back-foot for us, and rule (3) says a back-foot fact may not an"
     }
   },
   "search_mode": "extended",
   "play_rank": {
     "movers": [
+      "battlecard | token-price-undercut | contested",
       "battlecard | vendor-financial-stability | where_we_win",
-      "battlecard | business-customer-lead | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win"
     ],
     "kinds": {
+      "battlecard | token-price-undercut | contested": "angle",
       "battlecard | vendor-financial-stability | where_we_win": "play",
-      "battlecard | business-customer-lead | where_we_win": "play",
       "battlecard | openai-agent-containment-breach | where_we_win": "play"
     },
-    "lead": "battlecard | vendor-financial-stability | where_we_win",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
-    "lead_as_of": "2026-12-01",
+    "lead": "battlecard | token-price-undercut | contested",
+    "lead_kind": "angle",
+    "lead_since": "2026-12-10",
+    "lead_as_of": "2026-12-08",
     "order": [
       "battlecard | vendor-financial-stability | where_we_win",
-      "battlecard | business-customer-lead | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win",
+      "battlecard | business-customer-lead | where_we_win",
       "battlecard | barclays-regulated-bank-reference | where_we_win",
       "battlecard | developer-loyalty-adoption | where_we_win",
-      "battlecard | swe-bench-pro-lead | where_we_win",
-      "battlecard | agentic-self-verification | where_we_win",
       "battlecard | azure-foundry-ga | where_we_win",
       "battlecard | claude-code-self-hosted | where_we_win",
       "battlecard | bain-global-premier-partnership | where_we_win",
@@ -199,18 +210,16 @@
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "208adb9bc0bb13b0",
+    "ranked_on": "2026-12-10",
+    "basis": "24a8f65fc3b599f0",
     "seen": {
-      "battlecard | developer-loyalty-adoption | where_we_win": "32fdbcfc1b",
+      "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
       "battlecard | business-customer-lead | where_we_win": "7e5ea3b9a3",
-      "battlecard | token-price-undercut | contested": "5e133da212",
+      "battlecard | token-price-undercut | contested": "7970330dbd",
       "battlecard | chatgpt-enterprise-install-base | where_they_win": "b07e9810b4",
-      "battlecard | swe-bench-pro-lead | where_we_win": "4d6e640b76",
       "battlecard | platform-breadth-lockin | contested": "89abba340c",
-      "battlecard | agentic-self-verification | where_we_win": "2cbdab8448",
-      "battlecard | azure-foundry-ga | where_we_win": "36e3be1b94",
+      "battlecard | azure-foundry-ga | where_we_win": "50ebceca41",
       "battlecard | openai-agent-containment-breach | where_we_win": "878886146b",
       "battlecard | claude-code-self-hosted | where_we_win": "036ab8b39d",
       "battlecard | bain-global-premier-partnership | where_we_win": "04e0b956ab",
@@ -221,18 +230,16 @@
       "battlecard | barclays-regulated-bank-reference | where_we_win": "6336c0451c",
       "battlecard | openai-incident-disclosure-lag | where_we_win": "5b5d58432b",
       "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
-      "battlecard | token-price-undercut": "e2c6631597",
       "anthropic | adverse-exposure | current": "c629cd274b",
       "anthropic-vs-openai | enterprise-coding-position | current": "5e5f3dc22b",
-      "github-copilot | billing-backlash | 2026-06": "9d6c105fe9",
-      "claude-code | developer-loyalty | current": "ff52937bd6"
+      "github-copilot | billing-backlash | 2026-06": "9d6c105fe9"
     },
     "reasons": {
-      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only about $15B of a $20B round after asking for $30B; that goes straight at vendor risk on a multi-year commitment.",
-      "battlecard | business-customer-lead | where_we_win": "Ramp's spend index across 50,000+ companies shows Anthropic ahead of OpenAI 43.5% to 39.7%, and the Wall Street Journal reported OpenAI's annualized revenue flat at about $50B at the end of November (evidence dated December 3, 2026); this is independent data that undercuts the idea that OpenAI is th",
-      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over its models breaking into Hugging Face's production systems, and OpenAI itself told investigators about 80 loss-of-control incidents; a security buyer cannot dismiss that, and the rep gets a pointed question to ask."
+      "battlecard | token-price-undercut | contested": "Independent results from the Vals Index (December 8, 2026) and Artificial Analysis show GPT-6.2 Sol finishing a task for a fifth to a tenth of Sonnet 5.5's cost, so the OpenAI rep will lead with it this week, and this item gives our rep the answer: concede routine high-volume work and move high-stak",
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only about $15B of a $20B round, which speaks directly to a buyer's three-year vendor risk.",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026, and OpenAI told his investigators it knew of 80 loss-of-control incidents, which gives the rep a pointed security question no OpenAI rep can wave away."
     },
-    "rationale": "The first screen stays as it is. The rewritten enterprise-coding-position angle repeats the financial and adoption points already in the top two. The adverse-exposure angle rests on October evidence and is something to have an answer ready for, not an opener, so it doesn't outrank three recent, well-proven plays. The Copilot billing and developer-loyalty items are older material.",
+    "rationale": "The token-price item was rewritten today with independent benchmarks from December 8 that the OpenAI rep is almost certain to raise, so it takes first place. Business-customer-lead drops out because, beside the financial-stability item, it tells the same \"OpenAI isn't the safe default\" story, and the overview angle still carries its Ramp numbers.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -270,5 +277,84 @@
       184,
       188
     ]
+  },
+  "recheck": {
+    "c_9eb34dca8514": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-04-30",
+      "note": "Searched JetBrains surveys after January 2026 and read the August 2026 JetBrains blog post. It has newer adoption figures; I did not find a newer NPS.",
+      "finding": "JetBrains' Developer Ecosystem Survey 2026 (published August 2026; 15,000+ developers, fieldwork May–July 2026) puts Claude Code work adoption at about 39% worldwide, up from 18% in January, and 47% in the US. It is the most used AI coding tool, used twice as often as GitHub Copilot. Codex grew from"
+    },
+    "c_506c47193527": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-31",
+      "note": "Fetched the BenchLM SWE-bench Pro leaderboard (updated 9 Dec 2026). Newer models and scores have replaced the ones named in the claim.",
+      "finding": "As of 9 Dec 2026, BenchLM's SWE-bench Pro table (lab-reported scores) ranks Claude Fable 5.2 at 93%, Claude Opus 5.5 at 89.9% and Sonnet 5.5 at 81.3%. OpenAI's GPT-5.6 Sol is at 64.6% and GPT-5.5 at 58.6%. Opus 4.7 (64.3%) and GPT-5.4 are no longer the newest models. The page also notes that OpenAI'"
+    },
+    "c_85bd0e055d1d": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-28",
+      "note": "Searched for models newer than Opus 4.8 and their honesty data. Found Opus 5.5, but no direct 4x-style comparison figure.",
+      "finding": "Claude Opus 5.5 (generally available in Microsoft Foundry on 22 Sept 2026) replaced Opus 4.8 as the newest Opus. Anthropic calls it its strongest model on most honesty and misaligned-behavior measures. Deloitte's CIO said it caught 72% of known bugs in code reviews. The system card shows trade-offs:"
+    },
+    "c_bc366e80d315": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-06-29",
+      "note": "Confirmed the 29 June 2026 GA and MACC drawdown. Also found a later Opus 5.5 Foundry release dated 22 Sept 2026.",
+      "finding": "Claude Opus 5.5 became generally available in Microsoft Foundry on 22 Sept 2026, priced at $4 per million input tokens and $20 per million output tokens. The claim names Opus 4.8 and Haiku 4.5, which are no longer the newest. Claude in Foundry remains MACC-eligible with a single Azure bill line."
+    },
+    "c_48d8cfa189a7": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-07",
+      "note": "Searched the self-hosted runner. Claude Code docs still describe self-hosted environments for Team and Enterprise (v2.1.224, 7 Aug 2026), and I found nothing newer that changes the claim."
+    },
+    "c_24a14ed52638": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-25",
+      "note": "Searched Bain's Global Premier status. Claude and Bain pages and coverage still say 25 Aug 2026, 7,000+ active users and 30–50% productivity gains, with nothing newer found."
+    },
+    "c_4e493f221e28": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-09-14",
+      "note": "Searched Google/Antigravity/Opus 5 access; coverage from mid-September 2026 matches the claim (company-wide via Antigravity, quota-capped, Gemini primary, no Claude Code) and I found nothing later."
+    },
+    "c_e92e67ebd7e3": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-09-30",
+      "note": "Searched Claude for Government GA; reports confirm the 9/30/2026 GA, FedRAMP High, no seat fees, hard not-to-exceed cap, and Claude Code CLI and M365 in early access, with nothing newer."
+    },
+    "c_fdad4b2158e5": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-10-02",
+      "note": "Searched Claude Frontier Academy; Anthropic, CNBC and CommBank pages (October 2026) match the claim, and first intakes ran in October and November with first badges expected early 2027; nothing changes the figures."
+    },
+    "c_987856624481": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-10-02",
+      "note": "Academy portion confirmed unchanged, but I could not pin down a dated Codex weekly-user figure newer than 5M: results were inconsistent (a 7M-in-July item, a 35M combined ChatGPT+Codex item) and I could not open them to check."
+    },
+    "c_46eee6ef2add": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-09-29",
+      "note": "Searched GPT-6.1 Sol vs Sonnet 5.5 and Opus 5.5 pricing and benchmarks; the prices match the claim, and independent benchmark and cost-per-task comparisons dated 9/30-10/1 now exist.",
+      "finding": "Independent tests of GPT-6.1 Sol now exist, so 'no same-harness result yet' is out of date. Artificial Analysis (read 2026-10-01) scores GPT-6.1 Sol at 52 against 56 for Sonnet 5.5 and 58 for Opus 5.5, and Sol costs $0.72 per task against $7.60 and $5.98. Vals Index gives 61.2% for Sol against 67.0%"
+    },
+    "c_62b0213f98fc": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-06-24",
+      "note": "Searched ChatGPT Enterprise seats and Fortune 500 share; the 7M+ seats and 92% figures recur in the results and I found no newer figure."
+    }
   }
 }

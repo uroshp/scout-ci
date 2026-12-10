@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T23:43:33",
+  "last_checked": "2026-12-10T01:30:38",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -31,7 +31,8 @@
     "f_3e36c6204922",
     "f_fd7ad50e0eb4",
     "f_23f7fcf0e3c9",
-    "f_37479fa6281c"
+    "f_37479fa6281c",
+    "f_69bf128daae2"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -48,12 +49,12 @@
     "movers": [
       "superman | inherited-franchise-damage | current",
       "competitive-verdict | sequel-gap-exposure | current",
-      "superman | international-box-office-weakness | current"
+      "superman | dcu-momentum-reset | current"
     ],
     "kinds": {
       "superman | inherited-franchise-damage | current": "play",
       "competitive-verdict | sequel-gap-exposure | current": "angle",
-      "superman | international-box-office-weakness | current": "play"
+      "superman | dcu-momentum-reset | current": "warning"
     },
     "lead": "superman | inherited-franchise-damage | current",
     "lead_kind": "play",
@@ -65,11 +66,11 @@
       "superman | key-person-concentration | current",
       "the batman | franchise-standalone-strength | current"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "f26927cf501aebf9",
+    "ranked_on": "2026-12-10",
+    "basis": "4c0c37072d25477b",
     "seen": {
       "the batman | franchise-standalone-strength | current": "079a64a929",
-      "superman | dcu-momentum-reset | current": "eec3426d04",
+      "superman | dcu-momentum-reset | current": "633096b089",
       "superman | domestic-milestone-300m | current": "a722e4632b",
       "superman | international-box-office-weakness | current": "1b8026012f",
       "superman | inherited-franchise-damage | current": "8c41395507",
@@ -80,11 +81,70 @@
       "competitive-verdict | superman-key-person-risk | current": "0c7ac61b0b"
     },
     "reasons": {
-      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, and the Hollywood Reporter says Skydance felt Superman lacked pop culture impact; together with the 2023 slate's estimated $1.1-1.2B collapse, this is the freshest and largest risk point a buyer is weighing this week.",
-      "competitive-verdict | sequel-gap-exposure | current": "Batman Part II's October 5 production pause is our open flank against Man of Tomorrow's July 2027 date, and the October 26, 2026 evidence gives the rep the answer to raise first: filming has resumed and February 18, 2028 still holds.",
-      "superman | international-box-office-weakness | current": "A named analyst called Superman's $95M international opening disappointing in July 2025, and under 43% of its gross came from abroad, which gives the rep a standing, number-backed reason Batman is the safer global bet."
+      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, citing the Hollywood Reporter account that Superman fell short on impact, and that sits on top of a 2023 slate that lost an estimated $1.1 to 1.2B; this is the freshest and largest risk point a buyer can weigh against Superman this week.",
+      "competitive-verdict | sequel-gap-exposure | current": "Our biggest weakness is timing: Man of Tomorrow arrives in July 2027 and Batman Part II is dated February 18, 2028 after the October 2026 filming pause, so the rep has to raise it first, confirm that filming has resumed and the date is unchanged, and then pivot to standalone strength.",
+      "superman | dcu-momentum-reset | current": "The competitor's rep will lead with Superman's $125M opening and A- CinemaScore, and this item, rewritten today, lets our rep concede that and answer with Supergirl's August 2026 result: $125.9M worldwide on a $170M budget, with a reported loss near $200M."
     },
-    "rationale": "Key-person-concentration and inherited-franchise-damage both rest on the December 1 Gunn removal, so they count as one mover; the stronger one stays in first place and the slot it frees goes to the rewritten sequel-gap angle, because a rep who can't answer the Part II pause would lose ground this week. International weakness stays third rather than being swapped for box-office leadership, which is about as strong, to avoid churn.",
+    "rationale": "The Superman momentum warning was rewritten today with Supergirl's money-losing August 2026 result, so it replaces the international-weakness play, whose evidence dates from July 2025. That gives the rep an answer to Superman's strongest claim. The December 1 leadership change stays in first place and the sequel-gap angle stays second. The key-person items tell the same leadership story as the lead, so they were not given a separate slot.",
     "judged_by": "claude-opus-5-5"
+  },
+  "recheck": {
+    "c_d810d74b6dac": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2023-06-20",
+      "note": "Searched the analyst quote and Batman's standalone box-office record; found nothing newer that changes it, though the quote itself was not located. The \"$1.141 billion\" figure in the results is unreliable: it conflicts with The Batman's rou"
+    },
+    "c_84301739aed5": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-07-16",
+      "note": "Searched Superman's final box office; the final split matches the claim's share, and the final totals are fresher data than the opening-weekend numbers.",
+      "finding": "Superman's final worldwide gross is about $618.7M, made up of roughly $354.2M domestic and $264.5M international. That is about 42.7% from abroad, so the final tally agrees with the under-43% claim and gives final figures to replace the opening-weekend data."
+    },
+    "c_42fb723fd38c": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-06-27",
+      "note": "Searched Supergirl's final results; the opening-weekend figures in the claim have been superseded by final totals and a lower RT score.",
+      "finding": "Supergirl finished its run at about $125.9M worldwide ($72.1M domestic, $53.8M international) against a budget of roughly $170-186M, and is reported as the lowest-grossing modern DC film. Its Rotten Tomatoes critics' score is now about 55%, and its second weekend dropped about 74% (July 10, 2026 rep"
+    },
+    "c_ae10b4127e8c": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-07-31",
+      "note": "Searched Superman's final domestic gross and found a final figure above the claimed milestone.",
+      "finding": "Superman finished with about $354.2M domestic, well above the $300M milestone the claim cites."
+    },
+    "c_d9cfac393114": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2025-08-22",
+      "note": "Superman's final $618.7M against The Batman's roughly $772.3-772.5M gives a gap of about $154M, so the claim's figure holds. I did not check the budget figures."
+    },
+    "c_fd2b9caf9f01": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2025-07-16",
+      "note": "Superman's final international share is $264.5M of $618.7M, about 42.7%, which matches the claim. I did not verify The Batman's 52% overseas share."
+    },
+    "c_b7bc62f6c1b2": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2025-07-10",
+      "note": "Searched Gunn's 'nothing more edgy than him not being cynical' quote; it traces to the 2025-07-10 NPR interview and I found no later restatement or reversal."
+    },
+    "c_58d83afb9a17": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2022-02-28",
+      "note": "Searched The Batman's positioning and its current status. The only newer news is that The Batman Part II was moved to 2028-02-18 (July 2026) and filming paused in October 2026, which doesn't change the 2022 noir/no-powers positioning."
+    },
+    "c_6c01fae99544": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2025-07-08",
+      "note": "Searched Superman 2025 vs The Batman 2022 critic scores. Aggregates (RT 82% vs 85%, Metacritic 69 vs 72) still favor The Batman, and I found no newer Variety ranking or revision."
+    }
   }
 }

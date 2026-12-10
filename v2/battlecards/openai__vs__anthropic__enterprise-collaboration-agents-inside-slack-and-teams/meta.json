@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-09T23:56:47",
+  "last_checked": "2026-12-10T01:43:34",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -32,7 +32,12 @@
     "f_bb71b86a0724",
     "f_c142d26c1534",
     "f_d9ebb3f8a4f8",
-    "f_673efc7d5996"
+    "f_673efc7d5996",
+    "f_a891c076b688",
+    "f_8bf46f22df08",
+    "f_f3ff794b56f5",
+    "f_e2acadd5ac47",
+    "f_30373471ad1b"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -60,33 +65,32 @@
     "lead": "openai | differentiator | multi-surface",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
-    "lead_as_of": "2026-12-08",
+    "lead_as_of": "2026-09-22",
     "order": [
       "openai | differentiator | multi-surface",
       "openai | differentiator | microsoft-distribution",
       "openai | differentiator | federal-defense-procurement"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "4ad53b5c7bccb98b",
+    "ranked_on": "2026-12-10",
+    "basis": "b00e0602153b489f",
     "seen": {
       "openai | differentiator | microsoft-distribution": "ae9babccb5",
       "coding-benchmarks | comparison | current": "fe038f28bc",
       "anthropic | differentiator | slack-default": "a0d60a9aee",
-      "anthropic | market-share | coding": "79ed32654a",
-      "openai | differentiator | multi-surface": "ca740f36b3",
+      "anthropic | market-share | coding": "00cff919e2",
+      "openai | differentiator | multi-surface": "3fb445a6e2",
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
-      "openai-vs-anthropic | slack-default-verdict | current": "c32ffa3b30",
-      "anthropic | adoption-share | current": "1680ebafed",
+      "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
       "anthropic | trust-brand-erosion | current": "0b114a8837",
-      "anthropic | capacity-ceiling | current": "9f303e4ce1",
-      "openai | distribution-moat | current": "43e162cbb5"
+      "anthropic | capacity-ceiling | current": "9721a13a1b",
+      "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag came out of beta on December 8 and works only in Slack, while OpenAI's agents already run in both Slack and Teams, so the rep can answer the news the buyer saw yesterday with something we have shipped.",
-      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers that their contact and spend data may have been exposed, which a buyer can't dismiss when weighing security risk against Anthropic's trust brand.",
-      "anthropic | capacity-ceiling | current": "Anthropic's S-1, filed around October 26, says its cloud providers would not supply all the compute it asked for, which questions whether an always-on agent like Claude Tag can be relied on."
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 and covers Slack only, while OpenAI's agents work in Slack and Teams today (Dots since September 29), so the rep can answer the launch the buyer has just heard about with a shipped capability.",
+      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers that their contact and spend data may have been exposed, which is proof the buyer cannot wave away against Anthropic's safety-and-trust pitch on a security and career-risk decision.",
+      "anthropic | capacity-ceiling | current": "Anthropic's S-1 says its cloud providers would not supply all the compute it asked for, and that filing lets the rep question whether an always-on Claude Tag will stay reliable, with a ready answer on OpenAI's September Pro sign-up pause."
     },
-    "rationale": "Multi-surface stays first because its December 8 evidence is the freshest on the card. Microsoft distribution drops off because its July evidence is the same Teams/Copilot point that multi-surface already makes. Federal drops off because it only applies to defense deals. The Anthropic data-exposure notice (November 7) and its own filing on compute limits (late October) take their places, because both are Anthropic's own disclosures and both bear on risk.",
+    "rationale": "The first screen stands: the rewritten multi-surface play now carries the December 8 Claude Tag release and rightly stays first, and the trust and capacity angles remain strong, well-proven points on separate ground. The rewritten Menlo coding-share warning (November 3) is a real contender, but it is no stronger than the capacity angle, so it does not justify a reshuffle.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -105,5 +109,75 @@
       167,
       213
     ]
+  },
+  "recheck": {
+    "c_4f0fe6eb9575": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-07-09",
+      "note": "Searched the GPT-5.6 preferred-model news, later Copilot model updates and Claude in Teams; found the Sept 22 GPT-6 Sol and Opus 5.5 rollout and a Nov 17 Teams status.",
+      "finding": "On Sept 22, 2026 Microsoft rolled out OpenAI GPT-6 Sol and Anthropic Claude Opus 5.5 together across Word, Excel, PowerPoint, Copilot Chat, Cowork and Copilot Studio. GPT-5.6 (preferred since July 9) is no longer the newest OpenAI model in Copilot, and Claude is now a selectable model on the same Mi"
+    },
+    "c_2dd57b21f6c7": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-06-30",
+      "note": "Searched SWE-bench Pro results for December 2026 and found only third-party aggregator leaderboards with mixed benchmark variants and no primary lab source, so I could not confirm anything on the 'close and self-reported' point."
+    },
+    "c_ca9a865aa806": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-26",
+      "note": "Searched Claudeforce and Slackbot; later coverage (Nov 2026) still confirms Claude as the default model for Slackbot and Slack AI, with nothing reversing it. I did not re-check the 8.1M hours figure."
+    },
+    "c_f178ff3731b8": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-12-01",
+      "note": "Searched Menlo's 2026 report; found the Nov 3, 2026 overall shares and coding market size, but the coding-specific split is unclear.",
+      "finding": "Menlo Ventures' State of Enterprise AI report of Nov 3, 2026 is newer than the claim's evidence. It puts Anthropic at 55% of enterprise LLM API spend against OpenAI's 31% (up from 40% and 27% a year earlier). It sizes the 2026 enterprise AI coding market at $34.0B, with Claude Code and Codex taking "
+    },
+    "c_5d892feadbdc": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-26",
+      "note": "Checked Claudeforce status, Copilot model changes and the Teams agent status; found the Sept 22 model update and the Nov 17 waitlist status.",
+      "finding": "Claudeforce itself still holds. But the 'GPT is the preferred model' premise has moved: since Sept 22, 2026 Microsoft 365 Copilot offers GPT-6 Sol alongside Claude Opus 5.5 across Word, Excel, PowerPoint and Chat, and Copilot Cowork has been Claude-powered since March 2026. As of Nov 17, 2026, Anthr"
+    },
+    "c_8d1399311c9f": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-12",
+      "note": "Fetched Ramp's Nov 2026 index page and read the adoption figures directly; I did not check the claim's Ramp conversion and capacity points.",
+      "finding": "Ramp's November 2026 AI Index, covering October data, has Anthropic at 44.8% of US businesses (up 1.1 points) and OpenAI flat at 40.6%, so the lead is now 4.2 points. Ramp also reports SpaceXAI at 6.3% and a 69.5% share of spend for frontier models (Opus, Fable, Sol, Astra)."
+    },
+    "c_f65bd1942833": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-14",
+      "note": "Searched OpenAI run rate, Microsoft 365 Copilot and Claude in Teams. The Substack page returned a 403 on fetch, so the $50B figure comes from the search snippet and is secondary. I did not check which GPT model is preferred in Copilot.",
+      "finding": "A Substack analysis (reported to be dated end of November 2026) puts OpenAI's annualized revenue at about $50 billion, with no growth since September. That is above the $40 billion run rate in the claim. A Nov 17, 2026 eesel guide still says Claude has no @mentionable Teams agent: Claude Tag is Slac"
+    },
+    "c_0d1b872c842c": {
+      "on": "2026-12-10",
+      "result": "contradicted",
+      "evidence_as_of": "2026-09-10",
+      "note": "Searched the Astra Pro sign-up pause. The September 10 pause is confirmed, and the September 30 lift comes from a single search summary that I did not open at the source.",
+      "finding": "The Pro pause no longer holds: reports say OpenAI lifted it on September 30, 2026, and new ChatGPT Pro sign-ups are open again. The reopened $200 plan reportedly carries about half the prior usage allowance (10x Plus, down from 20x)."
+    },
+    "c_b9936e5f424b": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-08-26",
+      "note": "I searched for the Claudeforce announcement and the Amodei quote, but results were generic Amodei profiles. I found no Claudeforce page, so I could not confirm the quote or any newer trust-related event."
+    }
+  },
+  "audience_attempts": {
+    "audience-lead | technical_evaluator | c_5d892feadbdc <- c_4f26abc85b15": {
+      "n": 1,
+      "last": "2026-12-10",
+      "persona": "technical_evaluator",
+      "reason": "WRONG VALENCE ANCHOR and a muddled argument. The op rests on c_4f26abc85b15, which is a back-foot fact for OpenAI: 'Microsoft no longer gives GPT a Copilot seat to itself', and GPT is now 'one of two choices on the same surfaces.' An audience lead must not be anchored on a back-foot fact. The prose "
+    }
   }
 }

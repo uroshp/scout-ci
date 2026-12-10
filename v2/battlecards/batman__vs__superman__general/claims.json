@@ -455,18 +455,26 @@
   },
   {
     "subject_key": "superman | dcu-momentum-reset | current",
-    "claim": "**Superman genuinely reset DC's momentum. Don't pretend otherwise.**\n\nThe reboot opened to $125M, the biggest DC debut since The Batman, with strong reviews and an A- CinemaScore. After years of DC misfires, Gunn put real critical and commercial goodwill back on the board. The second DCU film, Supergirl, did not carry that forward: it opened June 26 to roughly $40M domestically, the low end of tracking that had it at $47-50M, fell behind Toy Story 5's second weekend, and drew 57% on Rotten Tomatoes.\n\n**Soundbite:** *\"Credit where it's due: Gunn stuck the landing with Superman. The follow-up just opened to $40M with 57% reviews. One strong reset does not deliver a self-sustaining franchise.\"*",
+    "claim": "**Superman genuinely reset DC's momentum. Don't pretend otherwise.**\n\nThe reboot opened to $125M, the biggest DC debut since The Batman, with strong reviews and an A- CinemaScore. After years of DC misfires, Gunn put real critical and commercial goodwill back on the board. The second DCU film, Supergirl, did not carry that forward. It opened to roughly $40M domestically and 57% on Rotten Tomatoes, then ended its run in August 2026 with $125.9M worldwide against a reported $170M budget. That is the lowest worldwide gross for a major DC film since Catwoman in 2004, with the studio's loss reported near $200M.\n\n**Soundbite:** *\"Credit where it's due: Gunn stuck the landing with Superman. The follow-up, Supergirl, finished at $125.9M worldwide on a $170M budget. One strong reset does not deliver a self-sustaining franchise.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 0,
-    "as_of": "2026-06-27",
+    "as_of": "2026-08-06",
     "confidence": "high",
     "id": "c_42fb723fd38c",
     "verified": true,
     "persona": "economic_buyer",
     "derived_from": "c_3241e22881cf",
-    "updated_on": "2026-06-27"
+    "updated_on": "2026-12-10",
+    "provenance": {
+      "source_url": "https://www.the-numbers.com/movie/Supergirl-(2026)",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-08-06",
+      "fact_id": "c_3241e22881cf",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "superman | domestic-milestone-300m | current",
@@ -807,15 +815,15 @@
   },
   {
     "subject_key": "supergirl | box-office-tracking",
-    "claim": "Supergirl (2026) confirmed a soft $40M domestic opening on June 26, the low end of tracking and below 2023's The Flash ($55M), on a reported $170M to $186M production budget. It drew a B- CinemaScore, under the A- Superman earned a year earlier, plus 57% on Rotten Tomatoes and a 52% PostTrak definite-recommend. It stands as the DCU's first box-office stumble under James Gunn, denting the momentum story the competitor leans on.",
+    "claim": "Supergirl, the second film in the rebooted DCU, ended its theatrical run in August 2026 with $125.9M worldwide ($72.1M domestic and $53.8M international) against a reported $170M production budget. That is the lowest worldwide gross for a major DC film since 2004's Catwoman. It finished below Blue Beetle and Shazam! Fury of the Gods, and reports put the studio's loss near $200M.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
-    "order": 10,
-    "source_url": "https://deadline.com/2026/06/box-office-supergirl-toy-story-5-1236968254/",
+    "order": 1,
+    "source_url": "https://www.the-numbers.com/movie/Supergirl-(2026)",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Supergirl right now is coming in at the low end with $40M at 3,602",
-    "as_of": "2026-06-27",
+    "evidence_excerpt": "Production Budget: $170,000,000 (worldwide box office is 0.7 times production budget)",
+    "as_of": "2026-08-06",
     "confidence": "high",
     "id": "c_3241e22881cf",
     "verified": true,
@@ -823,19 +831,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-28",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://comicbook.com/movies/news/supergirl-box-office-opening-weekend-officially-lower-than-the-flash/",
+        "source_url": "https://tribune.com.pk/story/2622392/supergirl-ends-theatrical-run-as-lowest-grossing-dc-film-while-james-gunn-offers-perspective",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "unknown"
       },
       {
-        "source_url": "https://screenrant.com/supergirl-2026-box-office-opening-weekend-domestic-chart-report/",
+        "source_url": "https://comicbookmovie.com/supergirl/supergirl-concludes-its-box-office-run-as-the-lowest-grossing-dc-movie-since-2004s-catwoman-a229205",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,

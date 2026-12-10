@@ -45,24 +45,24 @@
   },
   {
     "subject_key": "claude-code | developer-loyalty | current",
-    "claim": "**Claude's durable moat is that developers actually prefer it.**\n\nJetBrains' January 2026 survey of 10,000+ professional developers put Claude Code at 18% workplace adoption (24% in the US/Canada), up roughly 6x in nine months, with the highest loyalty metrics on the market: CSAT 91 and NPS 54. That preference is the asset OpenAI's scale can't directly buy.\n\n**So what:** When a deal stalls on \"OpenAI is bigger,\" pivot to the people who'll use it daily: the developers your champion manages already rate Claude Code highest.",
+    "claim": "JetBrains' Developer Ecosystem Survey 2026 (15,000+ professional developers, fieldwork May to July 2026) reports that around 39% of developers worldwide use Claude Code at work, up from 18% in January 2026, and 47% in the US. JetBrains calls it by far the most widely adopted AI coding tool at work, used twice as often as GitHub Copilot. Codex grew from 3% to 16% over the same period. Claude Code is the single most used tool for 31% of developers. Copilot fell from 29% a year ago to 21%.",
     "claim_type": "fact",
-    "section": "executive_summary",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 4,
-    "source_url": "https://blog.jetbrains.com/research/2026/04/which-ai-coding-tools-do-developers-actually-use-at-work/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "It also has the highest product loyalty metrics on the market, with a CSAT (satisfaction) of 91% and an NPS (likelihood to recommend) of 54",
-    "as_of": "2026-04-30",
+    "order": 1,
+    "source_url": "https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/",
+    "source_tier": "primary",
+    "evidence_excerpt": "around 39% of professional developers worldwide were using Claude Code at work , up from 18% in January 2026.",
+    "as_of": "2026-08-01",
     "confidence": "high",
     "id": "c_556a033530a9",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-04",
-      "detail": "partial_ratio 0.993"
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
     },
     "source_class": "unknown"
   },
@@ -614,27 +614,27 @@
   },
   {
     "subject_key": "battlecard | developer-loyalty-adoption | where_we_win",
-    "claim": "**Developers prefer Claude Code, and they're the ones who'll live in the tool.**\n\nJetBrains' January 2026 survey of 10,000+ professional developers gives Claude Code the market's highest loyalty (CSAT 91, NPS 54) alongside ~6x adoption growth in nine months to 18% (24% in the US/Canada). Strongest with hands-on engineering teams who get a real vote in the tool choice.\n\n**Soundbite:** *\"JetBrains' own survey of 10,000 engineers shows Claude Code has the highest satisfaction and recommend scores of any AI coding tool. Adoption follows preference.\"*",
-    "claim_type": "fact",
+    "claim": "**Developers prefer Claude Code, and they're the ones who'll live in the tool.**\n\nJetBrains' Developer Ecosystem Survey 2026 (15,000+ professional developers, fieldwork May to July) finds around 39% of developers worldwide use Claude Code at work, up from 18% in January, and 47% in the US. JetBrains calls it by far the most widely adopted AI coding tool at work, used twice as often as GitHub Copilot, and it is the single most used tool for 31% of developers. Codex grew from 3% to 16% over the same period. JetBrains' January survey gave Claude Code the market's highest loyalty (CSAT 91, NPS 54). Strongest with hands-on engineering teams who get a real vote in the tool choice.\n\n**Soundbite:** *\"JetBrains' 2026 survey of 15,000 developers shows 39% use Claude Code at work, twice as many as Copilot. Your engineers are likely already using it.\"*",
+    "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 0,
-    "source_url": "https://blog.jetbrains.com/research/2026/04/which-ai-coding-tools-do-developers-actually-use-at-work/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "a 6x increase from roughly 3% in April–June 2025. In the US and Canada, its adoption even reached 24% in January 2026",
-    "as_of": "2026-04-30",
+    "as_of": "2026-08-01",
     "confidence": "high",
     "id": "c_9eb34dca8514",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-04",
-      "detail": "partial_ratio 0.992"
-    },
     "persona": "eng_led",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_556a033530a9",
+    "provenance": {
+      "source_url": "https://blog.jetbrains.com/research/2026/08/ai-coding-agent-adoption-2026/",
+      "source_tier": "primary",
+      "as_of": "2026-08-01",
+      "fact_id": "c_556a033530a9",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "battlecard | business-customer-lead | where_we_win",
@@ -661,27 +661,44 @@
   },
   {
     "subject_key": "battlecard | swe-bench-pro-lead | where_we_win",
-    "claim": "**On the hardest, least-gameable coding benchmark, Claude leads.**\n\nSWE-bench Verified is increasingly saturated and contamination-prone; SWE-bench Pro uses harder, non-public tasks. There, Claude Opus 4.7 leads at 64.3% vs GPT-5.4's 59.1%. For engineering leaders who care about messy real-world tickets rather than leaderboard optics, that's the number that matters.\n\n**Soundbite:** *\"GPT wins the saturated benchmark by a point; Claude wins the hard one, SWE-bench Pro with real tasks, by five. Ask which one looks like your codebase.\"*",
+    "claim": "**OpenAI has publicly disowned SWE-bench Pro, so cite Claude's lead on the independent Vals Index.**\n\nOn July 8, 2026 OpenAI said about 30% of SWE-Bench Pro's 731 public tasks are broken and retracted its recommendation that the field use it as a leading coding test. OpenAI no longer reports new models on it. Every score now posted for SWE-bench Pro comes from the lab that built the model, so an OpenAI rep will answer any Claude SWE-bench Pro number by pointing to that audit. The Vals Index is run by an independent evaluator and covers coding, finance, legal and tax work. As of December 8, 2026 it ranks Claude Fable 5.2 first at 70.06%, with Sonnet 5.5 second at 69.45% and GPT-6.2 Astra at 66.36%.",
     "claim_type": "fact",
-    "section": "battlecard",
-    "zone": "where_we_win",
-    "order": 2,
-    "source_url": "https://www.marc0.dev/en/leaderboard",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Claude Opus 4.7 leads at 64.3% (Anthropic-reported, April 2026 release). GPT-5.4 (xHigh) reaches 59.1%",
-    "as_of": "2026-05-31",
-    "confidence": "medium",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://x.com/OpenAI/status/2074972179385720836",
+    "source_tier": "primary",
+    "evidence_excerpt": "We find 30% of SWE-Bench Pro tasks to be broken, and are retracting our previous recommendation that the research community use it as a leading coding eval.",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "persona": null,
     "id": "c_506c47193527",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-04",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
-    "persona": "technical_evaluator",
-    "source_class": "unknown"
+    "corroboration": [
+      {
+        "source_url": "https://www.vals.ai/benchmarks/vals_index",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://alphasignal.ai/news/openai-retracts-swe-bench-pro-after-finding-30-of-tasks-broken",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "forum",
+    "source_class_conflict": "forum"
   },
   {
     "subject_key": "battlecard | agentic-self-verification | where_we_win",
@@ -705,7 +722,11 @@
       "detail": null
     },
     "persona": "security_regulated",
-    "source_class": "news"
+    "source_class": "news",
+    "status": "retired",
+    "retired_on": "2026-12-10",
+    "retired_reason": "superseded: still cites Opus 4.8, replaced per the linked update (c_a390534ebbca)",
+    "derived_from": "c_a390534ebbca"
   },
   {
     "subject_key": "battlecard | swe-bench-verified-headline | contested",
@@ -1101,17 +1122,25 @@
   {
     "id": "c_d77edb839591",
     "subject_key": "objection | export-ban-international-defection | current",
-    "claim": "**\"International buyers are moving to Mistral and Cohere because of the export ban. Is Anthropic losing ground internationally?\"**\n\nReal, but the driver is resolved: France picked Mistral for its civil service and Cohere saw an inbound surge while the June 12 export directive restricted Mythos 5 and Fable 5. Commerce lifted those controls entirely on June 30, and Fable 5 returned to global users on July 1. What survived the episode unchanged is the product case: Claude Opus 4.7 leads SWE-bench Pro at 64.3% and holds the highest developer loyalty scores in the JetBrains survey (CSAT 91, NPS 54).\n\n**So what:** Acknowledge the defections as a real cost of the ban, then move the conversation back to workload results: offer to benchmark the buyer's specific coding workload head-to-head against the alternative they are evaluating.",
+    "claim": "**\"International buyers are moving to Mistral and Cohere because of the export ban. Is Anthropic losing ground internationally?\"**\n\nReal, but the driver is resolved: France picked Mistral for its civil service and Cohere saw an inbound surge while the June 12 export directive restricted Mythos 5 and Fable 5. Commerce lifted those controls entirely on June 30, and Fable 5 returned to global users on July 1. The product case held up. On the independent Vals Index (December 8, 2026), Claude Fable 5.2 ranks first at 70.06% and Sonnet 5.5 second at 69.45%. Claude Code also holds the highest developer loyalty scores in the JetBrains survey (CSAT 91, NPS 54). Skip SWE-bench Pro: OpenAI has retracted its recommendation of that test, so it will not hold up in the room.\n\n**So what:** Acknowledge the defections as a real cost of the ban, then cite the Vals ranking and offer to benchmark the buyer's specific coding workload head-to-head against the alternative they are evaluating.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 7,
-    "as_of": "2026-06-30",
+    "as_of": "2026-12-08",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_737554eeb37c",
-    "updated_on": "2026-07-02",
-    "persona": "exec_top_down"
+    "derived_from": "c_506c47193527",
+    "updated_on": "2026-12-10",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://x.com/OpenAI/status/2074972179385720836",
+      "source_tier": "sentiment_only",
+      "as_of": "2026-12-08",
+      "fact_id": "c_506c47193527",
+      "stamped_on": "2026-12-10",
+      "source_class": "forum"
+    }
   },
   {
     "subject_key": "openai-shazeer-hire",
@@ -1305,24 +1334,24 @@
   },
   {
     "subject_key": "battlecard | token-price-undercut | contested",
-    "claim": "**OpenAI's mid tier matches Claude's price, and its new GPT-6.1 Sol claims near-Astra performance at one-fifth of Astra's price. Cost per finished task is the open question.**\n\nOpenAI launched GPT-6 Sol on September 22, 2026 at $2/$10 per million tokens, matching Claude's mid-tier rate and half of Claude Opus 5.5's $4/$20 (itself a 20% cut from Opus 5's $5/$25). GPT-6 Luna dropped to $0.10/$0.50, below anything Anthropic sells. OpenAI says both rates are permanent. One week later, at DevDay on September 29, OpenAI launched GPT-6.1 Sol, which it says nearly matches GPT-6 Astra on agentic coding, computer use and professional work at one-fifth of Astra's standard token prices. Those figures are OpenAI's own. Anthropic answers at the same price point: Claude Sonnet 5.5 keeps $2/$10 but runs 30%+ faster than Sonnet 5 and costs up to 30% less for most work, and Opus 5.5 runs about 40% cheaper than Opus 5 on typical workloads. No same-harness result yet pits either Sol against these models.",
+    "claim": "**On independent tests, OpenAI's mid tier finishes a task for a fifth to a tenth of what Claude Sonnet 5.5 costs, and Sonnet's quality lead is down to a few points.**\n\nGPT-6.2 Sol and Sonnet 5.5 both list at $2 input and $10 output per million tokens. Independent testers now measure the cost of a finished task. On Artificial Analysis, Sol scores 57 at $1.01 per task and Sonnet 5.5 scores 55 at $10.02, because it writes about seven times as many output tokens. On the Vals Index (December 8, 2026), Sonnet 5.5 scores 69.45% at $16.18 per test and Sol scores 65.07% at $3.18. Concede the cost gap on high-volume, routine work. Where a wrong answer is expensive, point to Claude Fable 5.2: it ranks first on Vals at 70.06% and scores 65 on Artificial Analysis, ahead of GPT-6.2 Astra's 62.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 1,
-    "as_of": "2026-09-29",
+    "as_of": "2026-12-08",
     "confidence": "high",
     "id": "c_46eee6ef2add",
     "verified": true,
     "persona": "economic_buyer",
-    "derived_from": "c_fcfe880ad067",
-    "updated_on": "2026-10-04",
+    "derived_from": "c_656132c82b69",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://github.blog/changelog/2026-09-29-gpt-6-1-sol-in-github-copilot/",
-      "source_tier": "primary",
-      "as_of": "2026-09-29",
-      "fact_id": "c_fcfe880ad067",
-      "stamped_on": "2026-10-04",
+      "source_url": "https://www.vals.ai/benchmarks/vals_index",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-08",
+      "fact_id": "c_656132c82b69",
+      "stamped_on": "2026-12-10",
       "source_class": "unknown"
     }
   },
@@ -1512,17 +1541,25 @@
   {
     "id": "c_bc366e80d315",
     "subject_key": "battlecard | azure-foundry-ga | where_we_win",
-    "claim": "**Claude is now in Microsoft Azure Foundry, on an EA customer's existing Azure commitment.**\n\nAs of June 29, 2026, Claude Opus 4.8 and Haiku 4.5 are generally available in Microsoft Foundry, hosted on Azure. Anthropic operates the inference. For enterprises on a Microsoft Enterprise Agreement, Claude usage draws down the existing Azure commitment and appears as a single line on the Azure bill, with Azure-native identity, billing and governance plus a choice of Global or US data zone. A buyer who has already committed Azure budget can deploy Claude without a separate procurement event.\n\n**Soundbite:** *\"Your Azure commitment is already paid for. Add Claude through Foundry and it shows up on that same bill. Anthropic runs the inference, no separate contract to sign.\"*",
+    "claim": "**Claude is now in Microsoft Azure Foundry, on an EA customer's existing Azure commitment.**\n\nClaude models have been generally available in Microsoft Foundry, hosted on Azure, since June 29, 2026. Claude Opus 5.5 became generally available there on September 22, replacing Opus 4.8 as the newest Opus, at $4 per million input tokens and $20 per million output tokens. Anthropic operates the inference. For enterprises on a Microsoft Enterprise Agreement, Claude usage draws down the existing Azure commitment and appears as a single line on the Azure bill, with Azure-native identity, billing and governance plus a choice of Global or US data zone. A buyer who has already committed Azure budget can deploy Claude without a separate procurement event.\n\n**Soundbite:** *\"Your Azure commitment is already paid for. Add Claude through Foundry, including Opus 5.5, and it shows up on that same bill. Anthropic runs the inference, no separate contract to sign.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 4,
-    "as_of": "2026-06-29",
-    "updated_on": "2026-06-30",
+    "as_of": "2026-09-22",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_c2dc5e470ea5",
-    "persona": "economic_buyer"
+    "derived_from": "c_a390534ebbca",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-opus-5-5-comes-to-microsoft-foundry-for-long-running-coding-and-knowledge/4558051",
+      "source_tier": "primary",
+      "as_of": "2026-09-22",
+      "fact_id": "c_a390534ebbca",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "anthropic | sonnet-5-launch",
@@ -1845,7 +1882,7 @@
     "verified": true,
     "source_class": "news",
     "updated_on": "2026-09-29",
-    "derived_from": "c_e7f3b8a5c50d",
+    "derived_from": "c_656132c82b69",
     "provenance": {
       "source_url": "https://www.anthropic.com/claude-sonnet-5-5",
       "source_tier": "primary",
@@ -1853,7 +1890,10 @@
       "fact_id": "c_e7f3b8a5c50d",
       "stamped_on": "2026-09-29",
       "source_class": "company_statement"
-    }
+    },
+    "status": "retired",
+    "retired_on": "2026-12-10",
+    "retired_reason": "invalidated: Removed the older copy of the mid-tier price play. It said Claude wins on cost per finished task with no independent test, but independent tests now show GPT-6.2 Sol is far cheaper per task than Sonnet 5.5."
   },
   {
     "subject_key": "anthropic-claude-external-containment-breach",
@@ -2516,24 +2556,24 @@
   {
     "id": "c_e02f3441c5ce",
     "subject_key": "objection | gpt6-astra-beats-claude-cheaper | current",
-    "claim": "**\"OpenAI's Astra beats Claude on computer use, and now it's cheaper too. Doesn't that put us behind?\"**\n\nThe benchmark figures are OpenAI reporting on its own models. GPT-6.2 Astra, released November 17, 2026, lists at $8/$40, 20% below GPT-6 Astra. Claude Fable 5.2 lists at the same $8/$40, and Opus 5.5 lists at $4/$20, half of Astra's price. On FrontierCode 2.0, Anthropic reports Opus 5.5 at 45.5% and Fable 5.2 at Xhigh effort at 49.1%, both ahead of GPT-6 Astra at 42.8%. That is the previous Astra version, and we have no FrontierCode score for GPT-6.2 Astra. At the low end, Sonnet 5.5 holds the same $2/$10 as Sol. On cost, OpenAI said on November 25 that after a billing mistake Codex users would hit their limits 40% faster on Astra and 25% faster on Sol, which a Codex buyer should factor in.\n\n**So what:** Put Opus 5.5 in front of the buyer today at half Astra's list price, or Fable 5.2 at the same $8/$40. Against Sol, offer Sonnet 5.5 at the same $2/$10.",
+    "claim": "**\"OpenAI's Astra beats Claude on computer use, and now it's cheaper too. Doesn't that put us behind?\"**\n\nThe computer-use figures are OpenAI reporting on its own models. On independent tests, Claude Fable 5.2 ranks first on the Vals Index at 70.06% and scores 65 on Artificial Analysis, ahead of GPT-6.2 Astra's 62. Fable 5.2 lists at the same $8/$40 as Astra, and Opus 5.5 lists at $4/$20, half of Astra's price. At the low end, Sol's cost per finished task is a fifth to a tenth of Sonnet 5.5's on independent tests, even though both list at $2/$10. OpenAI also said on November 25 that Codex users would hit limits 40% faster on Astra and 25% faster on Sol.\n\n**So what:** Where a wrong answer is expensive, put Fable 5.2 in front of the buyer at the same $8/$40 as Astra, or Opus 5.5 at half Astra's list price. Concede Sol's lower cost per task on routine work and keep the conversation on work where accuracy pays for itself.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 12,
-    "as_of": "2026-11-17",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-12-08",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_95433de0d222",
+    "derived_from": "c_656132c82b69",
     "persona": "technical_evaluator",
     "provenance": {
-      "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
-      "source_tier": "primary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_95433de0d222",
-      "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_url": "https://www.vals.ai/benchmarks/vals_index",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-08",
+      "fact_id": "c_656132c82b69",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
     }
   },
   {
@@ -2557,7 +2597,11 @@
       "fetched_at": "2026-12-09",
       "detail": null
     },
-    "source_class": "news"
+    "source_class": "news",
+    "status": "retired",
+    "retired_on": "2026-12-10",
+    "retired_reason": "superseded: still cites GPT-6.1 Sol, replaced per the linked update (c_656132c82b69)",
+    "derived_from": "c_656132c82b69"
   },
   {
     "id": "c_cde33845e2b7",
@@ -4281,5 +4325,68 @@
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
     }
+  },
+  {
+    "subject_key": "battlecard | token-price-undercut | contested | fact",
+    "claim": "**On independent tests, OpenAI's mid tier finishes a task for a fifth to a tenth of what Claude Sonnet 5.5 costs, and Sonnet's quality lead is down to a few points.**\n\nGPT-6.2 Sol and Sonnet 5.5 both list at $2 input and $10 output per million tokens. Independent testers now measure the cost of a finished task, and the gap is large. On Artificial Analysis, GPT-6.2 Sol scores 57 at $1.01 per task. Sonnet 5.5 scores 55 at $10.02 per task because it writes about seven times as many output tokens. On the Vals Index (December 8, 2026), Sonnet 5.5 scores 69.45% at $16.18 per test and GPT-6.2 Sol scores 65.07% at $3.18. Concede the cost gap on high-volume, routine work. Where a wrong answer is expensive, point to Claude Fable 5.2: it ranks first on Vals at 70.06% and scores 65 on Artificial Analysis, ahead of GPT-6.2 Astra's 62.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.vals.ai/benchmarks/vals_index",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "As of December 8, 2026, Claude Fable 5.2 ranks first on the Vals Index with 70.06%, followed by Claude Sonnet 5.5 (69.45%) and Gemini 4 Neon (69.23%).",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "persona": null,
+    "id": "c_656132c82b69",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://artificialanalysis.ai/models/gpt-6-2-sol",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://artificialanalysis.ai/models/claude-sonnet-5-5",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "azure-foundry-distribution | 2026-06",
+    "claim": "Claude Opus 5.5 became generally available in Microsoft Foundry, hosted on Azure, on September 22, 2026, replacing Opus 4.8 as the newest Opus there. Microsoft lists it at $4 per million input tokens and $20 per million output tokens, with cache hits at $0.20 per million.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://techcommunity.microsoft.com/blog/azure-ai-foundry-blog/claude-opus-5-5-comes-to-microsoft-foundry-for-long-running-coding-and-knowledge/4558051",
+    "source_tier": "primary",
+    "evidence_excerpt": "Claude Opus 5.5 is available today in Microsoft Foundry.",
+    "as_of": "2026-09-22",
+    "confidence": "high",
+    "id": "c_a390534ebbca",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-09T23:59:32",
+  "last_checked": "2026-12-10T01:51:11",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -47,7 +47,12 @@
     "f_e21b480b6a63",
     "f_d5a0e7f33e63",
     "f_e3cf90191b9a",
-    "f_fefd7170fb79"
+    "f_fefd7170fb79",
+    "f_95e172737876",
+    "f_db04fea63934",
+    "f_7991dd3441d7",
+    "f_12208334b72a",
+    "f_7b5ab047998d"
   ],
   "monitored": true,
   "lead_election": {
@@ -86,18 +91,18 @@
   "play_rank": {
     "movers": [
       "perplexity | battlecard | multi-model-orchestration",
-      "perplexity | battlecard | fedramp-gov-neutrality",
-      "perplexity | battlecard | hybrid-compute-privacy-mac"
+      "google | battlecard | workspace-lockin",
+      "perplexity | battlecard | fedramp-gov-neutrality"
     ],
     "kinds": {
       "perplexity | battlecard | multi-model-orchestration": "play",
-      "perplexity | battlecard | fedramp-gov-neutrality": "play",
-      "perplexity | battlecard | hybrid-compute-privacy-mac": "play"
+      "google | battlecard | workspace-lockin": "warning",
+      "perplexity | battlecard | fedramp-gov-neutrality": "play"
     },
     "lead": "perplexity | battlecard | multi-model-orchestration",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
-    "lead_as_of": "2026-10-08",
+    "lead_as_of": "2026-12-09",
     "order": [
       "perplexity | battlecard | multi-model-orchestration",
       "perplexity | battlecard | fedramp-gov-neutrality",
@@ -105,31 +110,30 @@
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "d76c358692addedf",
+    "ranked_on": "2026-12-10",
+    "basis": "87be9da322be0f43",
     "seen": {
-      "perplexity | battlecard | multi-model-orchestration": "98492c3d45",
-      "perplexity-vs-google | battlecard | agentic-race": "fc11539516",
+      "perplexity | battlecard | multi-model-orchestration": "fcd162d836",
+      "perplexity-vs-google | battlecard | agentic-race": "dedb205105",
       "google | battlecard | distribution-moat": "4aadd52d42",
       "perplexity | battlecard | ad-free-cited": "b0bc5789f3",
       "perplexity-vs-google | battlecard | price-parity": "72f16b5dc0",
-      "google | battlecard | gemini-benchmark-strength": "f773574045",
+      "google | battlecard | gemini-benchmark-strength": "72c09e7d87",
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
-      "google | battlecard | workspace-lockin": "090ebb4ccb",
-      "perplexity | battlecard | portable-computer-on-device": "06973dfb13",
+      "google | battlecard | workspace-lockin": "6fa37887f9",
+      "perplexity | battlecard | portable-computer-on-device": "166aa8f2da",
       "perplexity | battlecard | hybrid-compute-privacy-mac": "ed3b54147a",
       "perplexity-vs-google | price-vs-value | 2026": "44ce02eef7",
-      "perplexity-vs-google | competitive-frame | 2026": "d855270751",
+      "perplexity-vs-google | competitive-frame | 2026": "64c1f6d959",
       "perplexity | legal-exposure | 2026": "2250a6b9ac",
-      "google | distribution-under-legal-attack | 2026": "b14396d352",
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-orchestration": "Google announced its Gemini agent on October 8, 2026, and it routes only between Gemini and Claude while still in private preview; Perplexity's Computer routes across 19 models today, which gives the rep a live lock-in answer to put to a technical evaluator.",
-      "perplexity | battlecard | fedramp-gov-neutrality": "Google Public Sector launched its government Gemini in preview on October 20, 2026 with no price or ship date; against that, the rep can point to Perplexity's FedRAMP prioritization and its GSA OneGov multi-model deal, which bear directly on high-stakes, high-risk regulated deals.",
-      "perplexity | battlecard | hybrid-compute-privacy-mac": "Hybrid Compute shipped in September 2026 and masks sensitive data on Macs the buyer already owns, with org-wide admin rules and audit logs; a security buyer can see that demonstrated in the call, and Google has nothing like it."
+      "perplexity | battlecard | multi-model-orchestration": "Google's Gemini agent became generally available on December 9 with Claude and, from next week, OpenAI in preview, so the buyer has just heard the model-choice pitch; the rep can answer it today by pointing to 19 models already routing in Computer, including Grok.",
+      "google | battlecard | workspace-lockin": "Since the December 9 launch, Google's agent works inside the Gmail, Docs and Chat its 3B Workspace users already have, and new Team plans reach small teams that don't use Workspace, so a rep without the 'additive layer, not a replacement' answer loses ground this week.",
+      "perplexity | battlecard | fedramp-gov-neutrality": "Google's government agent is still a preview with no price or ship date (October 20 launch), while Perplexity has FedRAMP prioritization and the GSA OneGov multi-model deal today, which settles the high-risk, career-sized question of whether a regulated buyer can use it now."
     },
-    "rationale": "The first screen stays as it is. The five items changed since the last judgment rest on evidence from August 2026 or earlier (one dates from September 2025), and the competitive-frame rewrite repeats the multi-model story already in first place, so none of them beats the current three. The price-parity angle (November 25) is newer than all three, but it was already weighed this morning against the same three, so this is not a reason to reshuffle.",
+    "rationale": "Google's agent went generally available on December 9 and puts Gemini inside Workspace, which makes the newly rewritten lock-in warning a point the rep must defuse this week. It replaces the September Mac hybrid-compute play, whose evidence is older and narrower. Multi-model orchestration stays first: it is the direct answer to Google's new model-choice claim. The agentic-race and competitive-frame angles tell the same story, so they stay off the first screen.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -142,42 +146,64 @@
       122
     ]
   },
-  "pending_candidates": {
-    "competitor": [
-      {
-        "signal": "Gemini agent for business goes live globally with Claude & OpenAI routing enabled (Dec 9, 2026)",
-        "subject_key": "google | product-launch | gemini-agent-enterprise",
-        "about": "competitor",
-        "valence": "back_foot",
-        "substantial": true,
-        "why_new": "Oct 8 tracking noted the Cloud announcement; Dec 9 is execution date. Status flip: Gemini agent now live globally with Claude Opus 5.5/Sonnet 5.5 routing available NOW (not coming) and OpenAI models in preview next week. Cross-model routing is live, not planned.",
-        "source_hint": "https://appdevelopermagazine.com/gemini-agent-for-business-goes-global/"
-      }
-    ],
-    "my_company": [
-      {
-        "signal": "Perplexity staff attrition: 614 departures in 12 months (5% monthly rate, 4.5x peer average) reported Dec 9, 2026",
-        "subject_key": "NEW",
-        "about": "my_company",
-        "valence": "back_foot",
-        "substantial": true,
-        "why_new": "Staffing attrition/organizational health not tracked in baseline claims. Coresignal data reports 614 departures Dec 2025–Nov 2026 (headcount ~1,049, down 4.7%), with 5% monthly attrition rate running 4.5x higher than Mistral (1.1%) and 4.9x higher than ElevenLabs (1.0%)—a material adverse signal contradicting the tracked 'growing fast' and 'disciplined pre-IPO' narrative.",
-        "source_hint": "https://fourweekmba.com/ai-perplexity-lost-614-staff-in-a-year-coresignal-data-shows/"
-      },
-      {
-        "signal": "October 9, 2026: Nvidia in talks to value Perplexity above $30 billion, up from $20 billion June valuation",
-        "subject_key": "perplexity | valuation",
-        "about": "my_company",
-        "substantial": true,
-        "why_new": "Perplexity valuation climbs to $30B; signals investor confidence and financial stability.",
-        "source_hint": "",
-        "first_seen": "2026-10-10",
-        "backfill_id": 17
-      }
-    ],
-    "since": "2026-12-09",
-    "my_since": "2026-10-05",
-    "reason": "run ceiling",
-    "attempts": 1
+  "recheck": {
+    "c_a80db928d73b": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-02-18",
+      "note": "Searched Perplexity's ad status; several outlets confirm it ended ads in February 2026 and is subscription-only, and I found nothing newer that changes it."
+    },
+    "c_15756b9c9274": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-25",
+      "note": "Searched Portable Computer and Windows; found the September 2026 Windows release, which replaces the claim's 'arriving in September'.",
+      "finding": "Windows support for Portable Computer has shipped. Perplexity and Nvidia announced it in mid-September 2026 for GeForce RTX and RTX PRO GPUs with 24GB or more of VRAM. It also adds local MCP support."
+    },
+    "c_14c372549426": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-09-01",
+      "note": "Searched Hybrid Compute on Mac; coverage dated around 1 September 2026 matches the claim's details (privacy gate, Apple silicon, macOS 15+), and I found nothing later that changes it."
+    },
+    "c_49e406ca9a75": {
+      "on": "2026-12-10",
+      "result": "contradicted",
+      "evidence_as_of": "2026-09-30",
+      "note": "Searched Gemini 4 Argon access; the 30 September Fairwind-only launch was followed by a reported general release on 13 October 2026, so the 'no public release date' premise no longer holds.",
+      "finding": "Gemini 4 Argon is no longer limited to vetted Fairwind defenders. One search summary says Google made it generally available on October 13, 2026 through the Gemini API and to Google AI Pro and Ultra subscribers, with cyber guardrails kept on in the public version. I did not open a primary page to co"
+    },
+    "c_0188e8fc232e": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-04-22",
+      "note": "Searched Workspace user counts; the 3B+ users and 13M customers figures come from Google's April 2026 announcement, and I found no newer total."
+    },
+    "c_b5664c37e73b": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-25",
+      "note": "Searched AI Mode reach, Gemini pricing and Portable Computer; AI Mode passed 1B monthly users at I/O in May 2026 and is still free, and I found nothing that undoes the price framing. I did not confirm the government-clearance point (a FedRA"
+    },
+    "c_ad25e7c14361": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-24",
+      "note": "Searched revenue and the Amazon case. Found the $1B run-rate announcement (Nov 16), the rehearing denial and the Dec 9 district court ruling. I did not re-check the count of nine publisher suits.",
+      "finding": "On November 16, 2026, Srinivas said Perplexity had crossed $1B in annual run-rate revenue, up from the $750M+ in August (it was under $250M at the start of 2026). On December 9, 2026, Judge Chesney let Amazon's claim over Comet for iOS proceed, while dismissing some federal claims about the desktop "
+    },
+    "c_96b52a46596d": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-09-02",
+      "note": "Searched the Mehta remedies, the appeals and the DMA fine. Found the July 2026 fine and the April 2026 appeal notices. I did not check the DuckDuckGo ~84% figure.",
+      "finding": "The EU fined Google €890M under the DMA on July 23, 2026: €460M for self-preferencing in Search and €430M for Play anti-steering. So the fine is no longer 'being finalized'. The DOJ and states filed notices of appeal on April 13, 2026 against the Sept 2025 remedies ruling, and Mehta's remedies remai"
+    },
+    "c_6cad74ca0241": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-04-08",
+      "note": "Searched the AI Overviews accuracy analysis and Perplexity's ad status. Found the April 2026 coverage of the ~91% SimpleQA accuracy study (about 57M wrong answers per hour in one estimate), and Perplexity's February 2026 confirmation that i"
+    }
   }
 }

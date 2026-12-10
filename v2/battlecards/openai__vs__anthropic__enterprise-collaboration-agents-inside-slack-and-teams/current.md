@@ -6,13 +6,9 @@
 
 On August 26 Salesforce and Anthropic launched Claudeforce, wiring Claude in as the default model for Slack AI, Slackbot and Agentforce Coworker across Slack's install base. In a Slack-committed account, Claude is already running unless an admin turns it off.
 
-**So what:** In Slack-first accounts, stop debating which model is better inside Slack and move the fight to Microsoft 365 and Teams, where GPT is the preferred model and Anthropic has no shipping agent yet. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
+**Soundbite:** "Claude is the default inside Slack, and our agents also work in Teams, so you are not limited to one surface."
 
-**Anthropic leads enterprise AI adoption today, and your buyer has already seen the chart.**
-
-Ramp's corporate-card index puts Anthropic at 43.5% of US business AI adoption against OpenAI's 39.7%, and the gap widened through the summer. This is the first stat a Claude champion reaches for.
-
-**So what:** Concede the adoption lead and shift the ground to dollar-weighted value and reliability: Ramp's own data shows Anthropic's priciest model struggles to convert, and Anthropic cannot always serve the demand it wins. ([ramp.com](https://ramp.com/data/ai-index-august-2026))
+**So what:** In Slack-first accounts, stop debating which model is better inside Slack. Move the fight to Microsoft 365 and Teams, where Copilot now offers GPT-6 Sol next to Claude Opus 5.5, and lead with OpenAI's agents that already work in Slack and Teams. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 **Anthropic's trust brand now includes a customer-data exposure notice.**
 
@@ -28,20 +24,26 @@ Anthropic's S-1 states that it asked its cloud providers for more compute than t
 
 **Soundbite:** "Anthropic's own SEC filing says its cloud providers would not give it all the compute it asked for, and an always-on agent needs that compute every day."
 
-**So what:** For reliability-sensitive buyers, cite the filing and press the persistence-versus-throttling gap. Frame OpenAI's capacity around Enterprise commitments backed by Microsoft, and be ready that OpenAI paused new consumer Pro sign-ups on September 10. ([anthropic.com](https://www.anthropic.com/news))
+**So what:** For reliability-sensitive buyers, cite the filing and press the persistence-versus-throttling gap. Frame OpenAI's capacity around Enterprise commitments backed by Microsoft. If the buyer raises the September 10 pause on new Pro sign-ups, say it ended: \$200 Pro sign-ups reopened September 29, and on October 29 OpenAI canceled the lower allowance and raised those subscribers to the higher limit. ([help.openai.com](https://help.openai.com/en/articles/6825453-chatgpt-release-notes))
 
-**OpenAI's real moat is distribution: GPT is the preferred model inside Microsoft 365 and Teams.**
+**In Microsoft 365, GPT is now one of two Copilot models, so lead with OpenAI's agents in Slack and Teams.**
 
-OpenAI now says enterprise is the majority of its revenue at a \$40 billion run rate, and GPT-5.6 is the preferred model across Word, Excel, PowerPoint and Copilot. Anthropic's Slack win is one collaboration surface. The Microsoft install base is a far larger one.
+Since September 22, Copilot offers Claude Opus 5.5 next to GPT-6 Sol across Word, Excel, PowerPoint, Chat, Cowork and Copilot Studio, and users pick per task.
 
-**So what:** In Microsoft-standardized accounts, anchor on zero-procurement reach through Copilot and on the fact that Claude has no Teams agent shipping today. ([cnbc.com](https://www.cnbc.com/2026/08/14/openai-cfo-friar-tells-investors-that-enterprise-bigger-than-consumer.html))
+**Soundbite:** "In Copilot your people can use GPT-6 Sol today, and our agents also work in both Slack and Teams."
+
+**So what:** In Microsoft-standardized accounts, do not call GPT the preferred model. Put GPT-6 Sol in Copilot on the table and lead with Dots working in ChatGPT, Slack and Teams (beta for Enterprise, enabled by an administrator). ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 ## Snapshot
 
 - Anthropic is public. It priced its IPO on November 18, 2026 at \$83 a share, above the \$70 to \$78 range, and sold about 980 million shares instead of the planned 825 million. That raised \$81.3 billion, the largest IPO on record, at about \$1.5 trillion fully diluted, and ANT began trading on Nasdaq on November 19. Its last private round was \$65 billion at a \$965 billion post-money valuation in May 2026. AMD, Broadcom, Google, Micron, Microsoft, Nvidia and TSMC agreed to buy another \$26 billion of stock at the IPO price. ([cnbc.com](https://www.cnbc.com/2026/11/18/anthropic-ipo-ai-offering-price.html))
+- **Anthropic's lead in business adoption grew in October, and a third vendor is coming up fast.**
+
+Ramp's November 2026 index puts Anthropic at 44.8% of US businesses, up 1.1 points in a month. OpenAI held flat at 40.6%, so the gap is now 4.2 points. SpaceXAI jumped 2.2 points to 6.3%. Ramp's economist now expects a three-way race that will push prices down for both OpenAI and Anthropic. ([ramp.com](https://ramp.com/data/ai-index-nov-2026))
 - OpenAI closed a record \$122 billion funding round at an \$852 billion post-money valuation in March 2026, and said it was generating \$2 billion in revenue per month after \$13.1 billion in revenue the prior year. ([cnbc.com](https://www.cnbc.com/2026/03/31/openai-funding-round-ipo.html))
 - Claude Tag is out of beta. Anthropic made it generally available in Slack on December 8, 2026 and says more than 20,000 organizations in over 100 countries use it each week. It comes with Team and Enterprise plans at no per-seat charge, and channel work bills by usage under spend limits. The release covers Slack only. Claude Tag is unavailable to organizations that use zero data retention, customer-managed encryption keys or the HIPAA configuration, and it does not support data residency. ([claude.com](https://claude.com/resources/articles/claude-tag-generally-available-in-slack))
 - OpenAI's annualized revenue run rate reached \$40 billion by August 2026, and CFO Sarah Friar told investors enterprise revenue had overtaken consumer for the first time. OpenAI later told investors September annualized revenue was almost \$50 billion, below the roughly \$70 billion it had signaled earlier. Per Reuters, the gap came mainly from comparing directly with Anthropic: OpenAI does not count revenue sold through cloud partners such as AWS and Google Cloud, while Anthropic does. OpenAI still expects about \$70 billion by year-end, per people familiar with the matter. ([zawya.com](https://www.zawya.com/en/special-coverage/openais-september-annualized-revenue-nears-50bln-less-than-previously-indicated-source-says-1586243))
+- Menlo Ventures' November 3, 2026 enterprise survey puts Anthropic at 55% of enterprise LLM API spend, up from 40% a year earlier. OpenAI rose from 27% to 31%. The same report says Claude Code and Codex together take \$24.0 billion of the \$34.0 billion enterprise coding market. That makes coding a two-vendor market, with Anthropic holding the larger share of API dollars. ([menlovc.com](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/))
 - OpenAI's counterparts are Workspace Agents, launched April 2026 in ChatGPT Business and Enterprise (they plug into Slack and other apps and run on the Codex execution substrate), and Dots, launched at DevDay on September 29. Dots are always-on ChatGPT agents on GPT-6 Astra with their own cloud computer, reachable through ChatGPT, Slack and Microsoft Teams, and they work alongside staff on shared Pages in ChatGPT Space, which replaces Library for Pro, Business and Enterprise users. ([venturebeat.com](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams))
 
 ## Recent Strategic Moves
@@ -60,7 +62,7 @@ OpenAI now says enterprise is the majority of its revenue at a \$40 billion run 
 ## Positioning and Differentiation
 
 - Anthropic positions Claude as the safe, trusted enterprise choice; CEO Dario Amodei's line in the Claudeforce announcement is that the world's leading businesses turn to Claude for their most important work. This is a company claim, and it is the exact ground where the recent trust stumbles hurt most. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
-- OpenAI positions on distribution: Microsoft named GPT-5.6 the preferred model for Microsoft 365 Copilot in July 2026, putting GPT natively inside the productivity suite enterprises already license. OpenAI is also working with Microsoft to bring its specialist Dots into Microsoft Agent 365, so businesses can govern them through Microsoft's security and management systems. This is at the focused enterprise pilot stage and no pricing has been disclosed. (OpenAI's newer GPT-6 Astra began rolling into Copilot Cowork and Studio in September 2026.) ([venturebeat.com](https://venturebeat.com/technology/openai-launches-dots-always-on-ai-agent-coworkers-and-chatgpt-space-where-they-can-collaborate-with-human-teams))
+- Microsoft no longer gives GPT a Copilot seat to itself. Since September 22, 2026, Copilot has offered Anthropic's Claude Opus 5.5 next to OpenAI's GPT-6 Sol in Word, Excel, PowerPoint, Chat, Cowork and Copilot Studio. Users pick the model per task. OpenAI's advantage in a Microsoft shop is now one of two choices on the same surfaces, and Claude can also power the Copilot Studio agents a buyer runs in Teams. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 ## Pricing and Packaging
 
@@ -80,9 +82,9 @@ Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Co
 
 **OpenAI's agents work across Slack and Teams today; Claude Tag is Slack-only.**
 
-Claude Tag left beta on December 8, and Anthropic says more than 20,000 organizations in over 100 countries use it each week. The release covers Slack only. Workspace Agents plug into Slack and other apps today, and GPT is native in Teams through Copilot. Since September 29, Dots, OpenAI's always-on ChatGPT agents with their own cloud computer, talk to users in ChatGPT, Slack and Teams. For Enterprise, Dots is a beta that an administrator enables. Anthropic says its goal is to bring Claude Tag to other places teams work, which is a roadmap statement.
+Claude Tag left beta on December 8, and Anthropic says more than 20,000 organizations in over 100 countries use it each week. The release covers Slack only. Workspace Agents plug into Slack and other apps today, and GPT is available in Teams through Copilot, where Claude is now also offered and can power Copilot Studio agents. Since September 29, Dots, OpenAI's always-on ChatGPT agents with their own cloud computer, talk to users in ChatGPT, Slack and Teams. For Enterprise, Dots is a beta that an administrator enables. Anthropic says its goal is to bring Claude Tag to other places teams work, which is a roadmap statement.
 
-**Soundbite:** *"Claude Tag has real traction in Slack, and it is only in Slack. Our agents already work in Slack and Teams, so if your people are on both, you don't have to wait for Anthropic to get to Teams."* ([claude.com](https://claude.com/resources/articles/claude-tag-generally-available-in-slack))
+**Soundbite:** *"Claude Tag has real traction in Slack, and the product itself is Slack-only. Our agents already work in Slack and Teams, so one agent can follow your people across both."* ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 **In federal and defense deals, OpenAI is already inside the Pentagon and Anthropic is out.**
 
@@ -104,11 +106,11 @@ Under Claudeforce, Slackbot on Business+ and Enterprise+ plans already runs on C
 
 **Soundbite:** *"If they are all-in on Slack, do not fight Claude on that turf. Concede it, then ask where the rest of their work happens, because that is Teams and Office, and that is ours."* ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
 
-**Engineering teams lean Claude for coding, and that pull is real.**
+**Coding is now a two-vendor market, and engineering teams lean Claude Code.**
 
-Menlo Ventures' enterprise survey put Anthropic at roughly 54% of the coding-model market against OpenAI's 21%, a lead driven by Claude Code and strongest at small and mid-size companies. This is an analyst estimate, not an audited figure, and it favors Anthropic in eng-led deals.
+Menlo Ventures' November 3 survey says Claude Code and Codex together take \$24.0 billion of the \$34.0 billion enterprise coding market. On overall enterprise LLM API spend, it puts Anthropic at 55% and OpenAI at 31%. Menlo's earlier coding-share estimate had Anthropic at roughly 54% against OpenAI's 21%, strongest at small and mid-size companies.
 
-**Soundbite:** *"Claude has real developer love, no argument. The place to win is the largest accounts, where existing GitHub and Microsoft contracts and a predictable bill still tip the coding decision our way."* ([officechai.com](https://officechai.com/ai/anthropic-google-gain-market-share-at-openais-expense-in-enterprise-api-llm-usage-menlo-ventures-report/))
+**Soundbite:** *"Claude has real developer love, no argument. Coding is a two-vendor market between Claude Code and Codex, so run Codex on your own repos next to it before you decide."* ([menlovc.com](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/))
 
 ## Sentiment
 
@@ -121,21 +123,15 @@ Menlo Ventures' enterprise survey put Anthropic at roughly 54% of the coding-mod
 
 **"Anthropic passed you in revenue, so why would we bet on OpenAI?"**
 
-Your buyer can now quote the filing. Anthropic's S-1 shows \$16.3 billion of revenue in the first half of 2026, up from \$1.2 billion a year earlier, with a first-half operating loss of \$693 million. Concede those numbers, then point out that the two companies count revenue differently: OpenAI leaves out revenue sold through cloud partners such as AWS and Google Cloud, while Anthropic includes it. Then point to what the buyer's own stack looks like: Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so OpenAI reaches every Microsoft 365 user with no new procurement. OpenAI's agents also run in Slack and Teams today, while Claude Tag is Slack-only. The same S-1 says Anthropic asked its cloud providers for more compute than they were willing to supply.
+Your buyer can now quote the filing. Anthropic's S-1 shows \$16.3 billion of revenue in the first half of 2026, up from \$1.2 billion a year earlier, with a first-half operating loss of \$693 million. Concede those numbers, then point out that the two companies count revenue differently: OpenAI leaves out revenue sold through cloud partners such as AWS and Google Cloud, while Anthropic includes it. Then point to agents: OpenAI's Dots agents run in ChatGPT, Slack and Teams today (a beta an administrator enables for Enterprise), while Claude Tag is Slack-only. The same S-1 says Anthropic asked its cloud providers for more compute than they were willing to supply.
 
-**So what:** Concede the filing's numbers, explain that revenue is counted differently, then compete on reach and on the capacity to serve what you sell. ([zawya.com](https://www.zawya.com/en/special-coverage/openais-september-annualized-revenue-nears-50bln-less-than-previously-indicated-source-says-1586243))
+**So what:** Concede the filing's numbers, explain that revenue is counted differently, then compete on agents that work in both Slack and Teams and on the capacity to serve what you sell. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 **"Even Microsoft offers Claude in Copilot, and now it's buying Anthropic stock, so why not just use Claude?"**
 
-This comes up because Microsoft added Claude as a model choice inside Microsoft 365 Copilot, and it is now among the buyers of the \$26 billion of Anthropic IPO stock, so it has money in both labs. The honest framing is that GPT is still the preferred, default model across the suite and Claude is an opt-in alternative in specific agents. Microsoft's multi-model posture gives buyers choice. It does not make Claude the standard.
+Both parts are true. Since September 22, Copilot offers Claude Opus 5.5 next to GPT-6 Sol across Word, Excel, PowerPoint, Chat, Cowork and Copilot Studio, and users pick per task. Microsoft is also among the buyers of the \$26 billion of Anthropic IPO stock. GPT-6 Sol is one of the two models on every one of those surfaces.
 
-**So what:** Reframe from 'Microsoft trusts Claude' to 'Microsoft ships GPT to everyone by default and lets power users opt into others.' ([sec.gov](https://www.sec.gov/Archives/edgar/data/0002130357/000162828026072484/anthropicpbc-sx1ax2.htm))
-
-**"You just paused Pro sign-ups. Can you even scale for us?"**
-
-The pause is real: on September 10 OpenAI stopped new \$200 consumer Pro subscriptions because demand for Astra outran infrastructure. The important detail is that it hit net-new consumer Pro only, and Business, Enterprise and API access were unaffected. It reflects demand for a frontier model, and Enterprise capacity is committed separately and backed by Microsoft.
-
-**So what:** Separate the consumer tier from the Enterprise commitment, and contrast it with Anthropic metering its paid Claude Code plans harder each quarter. ([techcrunch.com](https://techcrunch.com/2026/09/10/openai-puts-pro-subscriptions-on-hold-due-to-astra-demand/))
+**So what:** Agree that Copilot gives choice, then say GPT-6 Sol is one of the two models in it. Add that OpenAI's Dots agents already work in ChatGPT, Slack and Teams (a beta an administrator enables for Enterprise), while Claude Tag is Slack-only. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 **"Anthropic is the safe, trustworthy choice for a regulated shop."**
 
@@ -151,9 +147,9 @@ Wikimedia reported on October 5 unauthorized edits, mostly in sandbox areas, a f
 
 **"OpenAI is cutting off Cursor. How do we know you won't do that to us?"**
 
-Procurement raises this when they want a supplier-risk argument. On August 28 OpenAI told SpaceX it intends to wind down its contract providing OpenAI models to Cursor, with a proposed shutoff date of November 12. OpenAI cites concern that SpaceX will not use its technology within OpenAI's terms of service. The sources reviewed call the date proposed, and none confirms the shutoff has been carried out. Cursor co-founder Michael Truell has said OpenAI accounts for about 5% of Cursor's model traffic. Then bring the conversation back to the buyer's own stack: Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so OpenAI reaches every Microsoft 365 user with no new procurement.
+Procurement raises this when they want a supplier-risk argument. On August 28 OpenAI told SpaceX it intends to wind down its contract providing OpenAI models to Cursor, with a proposed shutoff date of November 12. OpenAI cites concern that SpaceX will not use its technology within OpenAI's terms of service. The sources reviewed call the date proposed, and none confirms the shutoff has been carried out. Cursor co-founder Michael Truell has said OpenAI accounts for about 5% of Cursor's model traffic. Then bring the conversation back to the buyer's own stack: Microsoft Copilot offers GPT-6 Sol next to Claude Opus 5.5 in Word, Excel, PowerPoint, Chat, Cowork and Copilot Studio, so the buyer's people can use GPT there today.
 
-**So what:** Describe it accurately as one contract wind-down with one named counterparty and a stated reason, then lead with Microsoft 365 reach. ([infoworld.com](https://www.infoworld.com/article/4216503/cursor-customers-will-lose-access-to-openai-coding-models-in-november.html))
+**So what:** Describe it accurately as one contract wind-down with one named counterparty and a stated reason, then point to GPT-6 Sol in Copilot and OpenAI's agents in Slack and Teams. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 **"Claude Tag has 20,000 organizations using it every week. Why would we pick anything else for agents in our chat?"**
 
@@ -163,9 +159,9 @@ The traction is real: Anthropic reports weekly use across more than 100 countrie
 
 **"Google's own agent already runs Claude, so why would we put OpenAI in the mix?"**
 
-That is true on launch day: since December 9, Workspace admins can switch on Claude Opus 5.5 and Sonnet 5.5 inside the Gemini agent. OpenAI models reach the same agent as a preview starting December 14, so a Google agent rollout does not shut GPT out. Where the buyer also runs Microsoft 365, Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so GPT already reaches every employee there with no new procurement. OpenAI's agents also work in Slack and Teams today.
+That is true on launch day: since December 9, Workspace admins can switch on Claude Opus 5.5 and Sonnet 5.5 inside the Gemini agent. OpenAI models reach the same agent as a preview starting December 14, so a Google agent rollout does not shut GPT out. Where the buyer also runs Microsoft 365, Copilot offers GPT-6 Sol next to Claude Opus 5.5 and users pick per task, so GPT is available there too. OpenAI's agents also work in Slack and Teams today.
 
-**So what:** Say that GPT is coming into the same Gemini agent as a preview on December 14, and do not call it generally available there. Then move the conversation to the Microsoft and Slack/Teams surfaces where OpenAI is already live today. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
+**So what:** Say that GPT is coming into the same Gemini agent as a preview on December 14, and do not call it generally available there. Then move the conversation to Copilot and the Slack and Teams surfaces where OpenAI is already live today. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 ## Cut Log
 

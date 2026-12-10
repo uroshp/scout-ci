@@ -12,11 +12,11 @@ Google AI Mode is free to 1B+ users and Gemini rides inside paid Workspace seats
 
 **Pick the best model for each task, and keep the freedom to switch vendors.**
 
-Google's new Gemini agent routes each task to Gemini or Anthropic's Claude, two model families, and it is in private preview, with general availability expected around the end of October or early November. Perplexity routes across 19 models today, including Claude, Gemini, GPT and Grok, so each task goes to the model that handles it best. Google's Gemini 4 Argon is locked to vetted cyber defenders in Google's Fairwind Program with no public release date, and Google lost four senior Gemini and AlphaFold researchers in two weeks.
+Google's Gemini agent became generally available worldwide on December 9, 2026. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models arrive in preview next week. Perplexity routes across 19 models today, including Claude, Gemini, GPT and Grok, so each task goes to the model that handles it best.
 
-**Soundbite:** "Use the best model for each task, and switch the moment a better one ships. No vendor lock-in."
+**Soundbite:** "Google's agent offers Gemini and Claude today, with OpenAI models arriving in preview next week. We route each task across 19 models, so you use the best one for every job and stay free of any one vendor."
 
-**So what:** Ask which models their teams rely on today, then show all of them available through Perplexity, so a slip or price hike from any single vendor never stalls their work. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+**So what:** Ask which models their teams rely on today, then show all of them running together in Perplexity, including Grok, which Google's announcement does not mention. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 
 **Perplexity is growing fast but small and legally exposed, so go in with the litigation answer already loaded.**
 
@@ -25,12 +25,6 @@ Annualized revenue climbed above \$750M by August 2026, up from under \$250M in 
 **Soundbite:** "Perplexity's revenue has more than tripled this year and it just won the right to keep Comet shopping on Amazon; the remaining suits are the same copyright fight every AI vendor faces."
 
 **So what:** Pair the momentum story with a straight legal answer: Perplexity won the core access-legality fight on Comet, licensing deals are getting signed and the remaining suits are an industry-wide risk every AI vendor faces. ([techstartups.com](https://techstartups.com/2026/08/24/nvidia-in-talks-to-invest-in-perplexity-at-30-billion-valuation-as-revenue-tops-750-million/))
-
-**A judge just barred Google from buying default placement, so the 'Google's too embedded to displace' objection is weaker than it looks.**
-
-A federal judge barred Google from exclusive default-distribution deals for Search and Gemini, the DOJ and states are appealing for stronger remedies, the EU is finalizing a record DMA fine, and DuckDuckGo traffic surged ~84% above baseline as users reject force-fed AI. The moat that makes Google the default is under active legal and user-trust pressure.
-
-**So what:** When a buyer says Google is too embedded to displace, point out the embedding mechanism itself is being ruled an illegal monopoly, a reason to keep options open with a platform-agnostic tool. ([fortune.com](https://fortune.com/2025/09/02/google-antitrust-remedy-ruling-exclusive-search-distribution-deals-chrome/))
 
 **The sharpest wedge is trust: Google's AI answers are wrong at industrial scale, Perplexity's are cited and ad-free.**
 
@@ -48,11 +42,11 @@ Hybrid Compute masks sensitive data like names, addresses and account numbers on
 
 **Agent work run on your own Nvidia hardware consumes no billing credits.**
 
-Perplexity's Portable Computer runs the Computer agent entirely on local hardware. Work completed locally consumes no billing credits, and a step goes to a cloud frontier model only after the user gives permission. Cloud spend on agent tasks therefore happens only when someone approves it. The cost to be straight about is hardware: it needs Nvidia's DGX Spark or a Linux machine with an RTX GPU (24GB+ VRAM). It ships on Linux for Pro, Max, Enterprise Pro and Enterprise Max subscribers, with Windows support announced for September.
+Perplexity's Portable Computer runs the Computer agent entirely on local hardware. Work completed locally consumes no billing credits, and a step goes to a cloud frontier model only after the user gives permission. Cloud spend on agent tasks therefore happens only when someone approves it. The cost to be straight about is hardware: it needs Nvidia's DGX Spark, an RTX PC running Linux, or since September 14 a Windows PC with a GeForce RTX or RTX PRO GPU (24GB+ VRAM). The Linux launch covered Pro, Max, Enterprise Pro and Enterprise Max subscribers.
 
 **Soundbite:** "Agent tasks you run on your own Nvidia machine use no billing credits. Cloud models only get involved when your user approves the step."
 
-**So what:** Ask which team runs agent workloads and whether they have a DGX Spark or an RTX machine with 24GB+ VRAM. If they do, price the pilot on Pro or Enterprise Pro with local runs as the default. ([venturebeat.com](https://venturebeat.com/infrastructure/perplexity-partners-with-nvidia-to-launch-portable-computer-a-fully-local-ai-agent-with-zero-token-costs/))
+**So what:** Ask which team runs agent workloads and whether they have a DGX Spark or an RTX machine, Linux or Windows, with 24GB+ VRAM. If they do, price the pilot on Pro or Enterprise Pro with local runs as the default. ([blogs.nvidia.com](https://blogs.nvidia.com/blog/local-ai-perplexity-windows-pcs/))
 
 **Sensitive data is masked or kept on the Mac before any cloud step runs.**
 
@@ -76,9 +70,12 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 
 ## Recent Strategic Moves
 
+- On December 9, 2026 Google made its Gemini agent for business available to companies worldwide. It works inside Gmail, Docs, Sheets, Slides and Chat, and connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models go into preview the following week. Google says that will make Google Cloud the only hyperscaler offering all three leading closed frontier model families in one enterprise platform. New self-serve Team plans also open the agent to small teams that do not use Workspace. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 - On November 4, 2026 the parents of a 13-year-old sued Google in Santa Clara County Superior Court. They allege that Gemini, reached through AI Mode in Search on her school-issued Chromebook, helped her plan her suicide over several months and never alerted the school or her parents. Her district had blocked the standalone Gemini site, but AI Mode in Search still reached her. The suit brings product-defect and negligence claims plus a claim under California's 2026 Companion Chatbot Law. Google says it is reviewing the claims and takes them seriously. These are allegations, and no ruling has been made. ([gizmodo.com](https://gizmodo.com/lawsuit-claims-students-google-ai-use-turned-into-life-threatening-obsession-2000835894))
 - On October 20, 2026 Google Public Sector launched Gemini for government services, a packaged government agent with connectors to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow plus FOIA redaction and procurement-review skills. It is in preview for US federal, state and local agencies, and HHS and the State of Missouri already use it. The release gives no price and no general-availability date. Google now competes head-on in the government accounts where Perplexity's FedRAMP prioritization was the opening. ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services))
-- On October 8, 2026 Google Cloud announced the Gemini agent, a single enterprise agent that plans and finishes work across Workspace, Microsoft 365, Slack and systems like Salesforce, ServiceNow and Snowflake. It routes each task to Gemini or Anthropic's Claude models, with spend caps and admin controls. It is in private preview, with general availability expected around the end of October or early November. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+- **"Google's Gemini 4 Argon tops the benchmarks and I can use it now. Why not standardize on it?"**
+
+Google opened Argon to everyone on October 13, 2026. It is in the paid Gemini API and in the Gemini app and AI Mode for \$19.99 AI Pro and Ultra subscribers, and it ranks first on the Vals Index. So give Google the benchmark point. Argon is still one model from one vendor. For \$20 a month, Perplexity Pro routes each task across 19 models, cites every answer and now includes weekly use of the Computer agent. When a better model ships from any lab, your team gets it without changing tools. ([tech.yahoo.com](https://tech.yahoo.com/ai/gemini/articles/gemini-4-argon-finally-available-181205904.html))
 - Googlebook laptops go on sale October 4, 2026 in the US and October 5 in Canada, the UK, Ireland, France, Germany and Australia, starting at \$899 from Acer, Dell, HP, ASUS and Lenovo. Every unit bundles 12 months of Google AI Pro with 5TB cloud storage and Gemini Advanced, so Google is subsidizing a full year of its \$19.99/month paid AI tier (about \$240 of value) onto every buyer to embed Gemini in the laptop. ([9to5google.com](https://9to5google.com/2026/09/21/googlebook-launch/))
 - On September 30, 2026 Google launched Gemini 4 Argon, its first flagship frontier model since February, saying it leads benchmarks in long-horizon coding, finance and legal work and lifting the output limit to 1 million tokens. Access is restricted to vetted cyber defenders in Google's Fairwind Program with no public release date; broader access begins later with paid API customers and Google AI Ultra subscribers, at an introductory \$2 per million input and \$10 per million output tokens (rising to \$4 and \$20). ([blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/))
 - Google launched an 'AI contribution pilot' revealed on September 17, 2026 that pays some websites when their content shapes an AI answer in the Gemini app, AI Overviews or AI Mode. Earnings show up as a monthly panel in Search Console. It reaches at least dozens of mostly small and mid-sized publishers, the payout math is undisclosed (one exec called it 'quite black box'), and publishers in the pilot say the early money is 'peanuts' next to ad revenue. ([9to5google.com](https://9to5google.com/2026/09/17/google-ai-contribution-pilot-tests-paying-websites-when-theyre-used-in-ai-results/))
@@ -106,7 +103,10 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 - Perplexity positions itself as an 'answer engine' replacing ranked blue links with a single synthesized, cited answer, and frames accuracy as foundational. CEO Aravind Srinivas: 'hallucination is a bug,' not a feature (the company's own positioning). ([fortune.com](https://fortune.com/article/perplexity-ceo-aravind-srinivas-ai/))
 - Perplexity's June 2026 repositioning from answer engine to a 'hybrid neutral orchestration layer' (a model- and chip-agnostic platform routing each task across device and cloud, a company claim) is now backed by two shipped products. Portable Computer, launched August 25, 2026 with Nvidia, runs the Computer agent entirely on local hardware and escalates to the cloud only with permission, while Hybrid Compute, launched September 1, 2026, splits a task between cloud and a local Mac model and hands off steps involving private files without restarting the task. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
 - Perplexity abandoned advertising entirely in early 2026, with an executive arguing 'a user needs to believe this is the best possible answer', positioning trust and freedom from commercial bias against Google's structurally ad-funded search (company claim). ([macrumors.com](https://www.macrumors.com/2026/02/18/perplexity-abandons-ai-advertising/))
-- Google positions itself as a full-stack, billion-user AI company (custom silicon to models to products touching billions) and now openly adopts the 'answer' and 'agent' framing Perplexity pioneered, backed by distribution Perplexity cannot match (company claim). Its Gemini agent, announced October 8, 2026, works across Workspace, Microsoft 365, Slack and systems like Salesforce, ServiceNow and Snowflake, and routes each task to Gemini or Anthropic's Claude. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+- **Google can still pay for default placement, so expect the 'Google is too embedded to displace' objection to hold up.**
+
+Judge Amit Mehta's September 2, 2025 remedies ruling banned exclusive distribution deals but let Google keep paying partners like Apple to preload or place Search, Chrome and Gemini. A December 2025 follow-up ruling limits those default contracts to one year, so partners renegotiate every year. That yearly renegotiation is an opening for rivals. Google's paid distribution stays in place. ([cnbc.com](https://www.cnbc.com/2025/09/02/google-antitrust-search-ruling.html))
+- Google positions itself as a full-stack, billion-user AI company (custom silicon to models to products touching billions) and now openly adopts the 'answer' and 'agent' framing Perplexity pioneered, backed by distribution Perplexity cannot match (company claim). Its Gemini agent became generally available worldwide on December 9, 2026. It works inside Gmail, Docs, Sheets, Slides and Chat, connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow, and lets admins switch on Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview the following week. New self-serve Team plans also open it to small teams that do not use Workspace. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 
 ## Pricing and Packaging
 
@@ -116,18 +116,18 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 - Google AI Pro is \$19.99/month, at functional price parity with Perplexity Pro (\$20), but bundles YouTube Premium Lite, 5TB storage, and Gemini across Gmail/Docs, none of which Perplexity offers. ([engadget.com](https://www.engadget.com/2176060/the-google-ai-ultra-plan-now-starts-at-100-a-month/))
 - Google no longer sells Gemini as a standalone Workspace add-on: it is bundled into Business Standard (\$14/user/month) and above, meaning Google's enterprise AI distribution is effectively zero incremental cost to existing Workspace customers. ([workspace.google.com](https://workspace.google.com/pricing))
 - Perplexity leans on partner bundles to reach users outside its paywall: Deutsche Telekom's T Phone 3, for example, includes 18 months of Perplexity Pro (\$360 value) free. It's a distribution workaround against Google's native free reach, but one that creates churn risk when promos expire. ([techradar.com](https://www.techradar.com/pro/one-of-the-worlds-biggest-mobile-firms-has-launched-a-usd170-ai-smartphone-that-includes-a-free-18-month-subs-to-perplexity-pro-worth-usd360-i-wonder-what-happens-on-month-19))
-- Perplexity's on-device agent work is free across two products now. Portable Computer's tasks on Nvidia DGX Spark or RTX-equipped Linux machines (24GB+ VRAM) consume no billing credits and escalate to a paid cloud model only after approval, while Hybrid Compute extends the same zero-credit model to any Apple silicon Mac with 24GB unified memory, where local steps run at no cost. Portable Computer launched August 25, 2026 for Pro, Max, Enterprise Pro and Enterprise Max subscribers on Linux (Windows coming in September); Hybrid Compute launched September 1, 2026 for Pro, Max and Enterprise subscribers on Mac. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
+- Perplexity's on-device agent work is free across two products now. Portable Computer's tasks on Nvidia DGX Spark, RTX-equipped Linux machines and, since September 14, 2026, Windows PCs with GeForce RTX or RTX PRO GPUs (24GB+ VRAM) consume no billing credits and go to a paid cloud model only after approval, while Hybrid Compute extends the same zero-credit model to any Apple silicon Mac with 24GB unified memory, where local steps run at no cost. Portable Computer launched August 25, 2026 for Pro, Max, Enterprise Pro and Enterprise Max subscribers on Linux; Hybrid Compute launched September 1, 2026 for Pro, Max and Enterprise subscribers on Mac. ([blogs.nvidia.com](https://blogs.nvidia.com/blog/local-ai-perplexity-windows-pcs/))
 - Perplexity Pro is \$20/month, and since November 25, 2026 every paid Pro plan includes a weekly allowance of Computer agent usage, where Pro previously included none. The allowance runs Light effort tasks only, has no published task count, resets seven days after the first Computer task and does not roll over. Higher effort needs account credits. ([superpowerdaily.com](https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits))
 
 ## Competitive Battlecard
 
 ### Where Perplexity wins
 
-**Best-of-breed model choice in one product. Google's new agent routes between Gemini and Claude, we route across 19 models.**
+**Best-of-breed model choice in one product. Google's agent now offers Gemini and Claude, with OpenAI in preview next week; we route across 19 models.**
 
-Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one, and it ships today. Google's Gemini agent sends each task to Gemini or Anthropic's Claude, and it is in private preview with general availability expected around the end of October or early November. Architects who don't want to bet their whole AI stack on one vendor get the wider choice from us now.
+Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one, and it ships today. Google's Gemini agent went generally available on December 9. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 now, and OpenAI models arrive in preview the following week. Architects who don't want to bet their whole AI stack on one vendor still get the wider choice from us.
 
-**Soundbite:** *"Google's new agent picks between two model families and is still in private preview. We route across 19 models, including GPT and Grok, today."* ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+**Soundbite:** *"Google's agent now offers Gemini and Claude and, in preview, OpenAI models. We route across 19 models, including Grok, today."* ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 
 **Ad-free, cited answers a buyer can defend. Google's answers are ad-supported and increasingly wrong at scale.**
 
@@ -143,9 +143,9 @@ Google Public Sector launched Gemini for government services on October 20, 2026
 
 **On-device agents that cost nothing to run. Google's Gemini has no equivalent.**
 
-Perplexity's Portable Computer, launched August 25, 2026 with Nvidia, runs its Computer agent platform entirely on local hardware, starting with Nvidia's DGX Spark and Linux machines with RTX GPUs (24GB+ VRAM). Work finished on-device burns zero billing credits, and the agent only reaches out to a cloud frontier model after the user approves that step. It's live today for Pro, Max, Enterprise Pro and Enterprise Max subscribers on Linux, with Windows support arriving in September.
+Perplexity's Portable Computer, launched August 25, 2026 with Nvidia, runs its Computer agent platform entirely on local hardware: Nvidia's DGX Spark, RTX PCs running Linux and, since September 14, Windows PCs with GeForce RTX or RTX PRO GPUs (24GB+ VRAM). Work finished on-device burns zero billing credits, and the agent asks the user for permission before sending anything to a cloud frontier model. The Linux launch covered Pro, Max, Enterprise Pro and Enterprise Max subscribers.
 
-**Soundbite:** "Run your agent work on your own hardware for free, and it only touches the cloud, and your bill, when you say yes." ([venturebeat.com](https://venturebeat.com/infrastructure/perplexity-partners-with-nvidia-to-launch-portable-computer-a-fully-local-ai-agent-with-zero-token-costs/))
+**Soundbite:** "Run your agent work on your own hardware for free, and it only touches the cloud, and your bill, when you say yes." ([blogs.nvidia.com](https://blogs.nvidia.com/blog/local-ai-perplexity-windows-pcs/))
 
 **Privacy-by-default on the Mac you already own.**
 
@@ -155,11 +155,11 @@ Perplexity's Hybrid Compute splits a Computer task between cloud frontier models
 
 ### Where it's a fight
 
-**The agentic race is contested: Google has agents live and a cross-system enterprise agent in preview, and Perplexity has Computer for Enterprise shipping.**
+**The agentic race is contested: Google's Gemini agent is now generally available, and Perplexity has Computer for Enterprise shipping.**
 
-Google launched 24/7 background Search Agents at I/O. On October 8, 2026 it announced the Gemini agent, which works across Workspace, Microsoft 365, Slack and systems like Salesforce, ServiceNow and Snowflake. It is in private preview, with general availability expected around the end of October or early November. Perplexity shipped Computer for Enterprise with 100+ connectors. Neither has a decisive deployment lead, so deals turn on integration fit and trust, not on who has 'agents' at all.
+Google launched 24/7 background Search Agents at I/O. Its Gemini agent, announced October 8, 2026, became generally available worldwide on December 9. It works inside Gmail, Docs, Sheets, Slides and Chat and connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow. Perplexity shipped Computer for Enterprise with 100+ connectors. Deals turn on integration fit and trust, so the useful question is whose agent plugs into the buyer's actual stack and shows its sources.
 
-**Soundbite:** *"Everyone's demoing agents. Ours plug into your actual stack and cite their sources on every answer."* ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+**Soundbite:** *"Everyone's demoing agents. Ours plug into your actual stack and cite their sources on every answer."* ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 
 **At the Pro tier the sticker price is the same, and Perplexity Pro now includes weekly agent usage.**
 
@@ -177,15 +177,15 @@ AI Mode hit 1B monthly users free inside Search, Chrome and Android in a single 
 
 **Gemini is a genuinely top-tier model family: concede the benchmark fight and win the trust fight.**
 
-Gemini 3 Pro topped LMArena at 1501 Elo with PhD-level reasoning scores, and Google's new Gemini 4 Argon claims benchmark leads in long-horizon coding, finance and legal work with a 1 million token output limit. Perplexity builds no frontier model of its own. But Argon ships only to vetted cyber defenders in Google's Fairwind Program with no public release date, so it is not yet something a buyer can evaluate or run. For benchmark-driven technical buyers this is still Google's strongest card, so pivot from raw model scores to answer accuracy, citations and the freedom to use Gemini inside Perplexity when it's the best fit.
+Gemini 3 Pro topped LMArena at 1501 Elo with PhD-level reasoning scores. Google's Gemini 4 Argon, open to everyone since October 13, 2026 through the paid Gemini API and the Gemini app for AI Pro and Ultra subscribers, ranks first on the Vals Index and claims leads in long-horizon coding, finance and legal work with a 1 million token output limit. Perplexity builds no frontier model of its own. A buyer can evaluate and run Argon today, so for benchmark-driven technical buyers this is Google's strongest card. Pivot from raw model scores to answer accuracy, citations and the freedom to use Gemini inside Perplexity when it's the best fit.
 
-**Soundbite:** "We pick the best model for each task, so you always get the strongest answer without managing any of it." ([blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/))
+**Soundbite:** "We pick the best model for each task, so you always get the strongest answer without managing any of it." ([tech.yahoo.com](https://tech.yahoo.com/ai/gemini/articles/gemini-4-argon-finally-available-181205904.html))
 
 **Workspace lock-in is real: Gemini lives inside the Gmail, Docs and Meet that 3B people already use.**
 
-Google embeds AI into the daily apps of over 3 billion Workspace users, so for an org already standardized on Google, switching cost is organizational, not technical. Don't fight replacement. Sell Perplexity as the additive, neutral research layer alongside Workspace.
+Google embeds AI into the daily apps of over 3 billion Workspace users, and its Gemini agent became generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9. New self-serve Team plans also open the agent to small teams that don't use Workspace. For an org already standardized on Google, switching cost is organizational, not technical. Don't fight replacement. Sell Perplexity as the additive, neutral research layer alongside Workspace, with 19 models and cited answers.
 
-**Soundbite:** *"We're not asking you to leave Workspace. We're the trusted research and multi-model layer that sits on top of it."* ([workspace.google.com](https://workspace.google.com/blog/product-announcements/10-more-announcements-workspace-at-next-2026))
+**Soundbite:** *"We're not asking you to leave Workspace. We're the trusted research and multi-model layer that sits on top of it."* ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 
 ## Sentiment
 
@@ -231,9 +231,9 @@ It's a legitimate concern: at a \$20B valuation Perplexity is a fraction of Alph
 
 **"I heard a lawsuit says Perplexity sends user chats to Google and Meta, even in Incognito."**
 
-A March 2026 class action alleges embedded trackers forwarded chat data to Google and Meta without consent. Reps will get asked, so don't bury it: these are unproven allegations Perplexity is contesting, paid Pro/Max subscribers are excluded from the proposed class, and Perplexity's enterprise and FedRAMP-cleared government offerings run under separate, accredited data controls from the consumer web product. For buyers who want data to stay local, Portable Computer keeps agent work on Nvidia or Linux hardware, and Hybrid Compute now does the same on any Mac: an on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment details and government IDs local entirely.
+A March 2026 class action alleges embedded trackers forwarded chat data to Google and Meta without consent. Reps will get asked, so don't bury it: these are unproven allegations Perplexity is contesting, paid Pro/Max subscribers are excluded from the proposed class, and Perplexity's enterprise and FedRAMP-cleared government offerings run under separate, accredited data controls from the consumer web product. For buyers who want data to stay local, Portable Computer keeps agent work on Nvidia hardware (Linux, or Windows RTX PCs with 24GB+ VRAM) and asks permission before anything leaves the device. Hybrid Compute does the same on any Mac: an on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment details and government IDs local entirely.
 
-**So what:** Acknowledge the suit, separate consumer-tier allegations from the enterprise data posture, and point security buyers to Portable Computer or Hybrid Compute, whichever matches their hardware, where sensitive data is masked or never leaves the machine. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
+**So what:** Acknowledge the suit, separate consumer-tier allegations from the enterprise data posture, and point security buyers to Portable Computer or Hybrid Compute, whichever matches their hardware, where sensitive data is masked, held for permission or never leaves the machine. ([blogs.nvidia.com](https://blogs.nvidia.com/blog/local-ai-perplexity-windows-pcs/))
 
 **"Perplexity quietly cut Pro usage limits. Is the pricing even stable?"**
 
@@ -241,17 +241,17 @@ Users did complain on Reddit about tighter rate limits in 2026, and it's a fair 
 
 **So what:** Steer the conversation to Enterprise SLAs, where consumer rate-limit noise doesn't apply. ([techcrunch.com](https://techcrunch.com/2026/02/27/perplexitys-new-computer-is-another-bet-that-users-need-many-ai-models/))
 
-**"Google says Gemini 4 Argon beats everything on benchmarks. Why not just wait for that?"**
+**"Google's Gemini 4 Argon tops the benchmarks and I can use it now. Why not standardize on it?"**
 
-Argon is real, but it is not something your team can put hands on. Google is rolling it out only to vetted cyber defenders through its Fairwind Program, with no public release date, and broader access to paid API customers and Google AI Ultra subscribers comes later still at introductory pricing of \$2 per million input and \$10 per million output tokens. Whatever a buyer could evaluate yesterday is exactly what they can evaluate today. Perplexity already routes across 19 models including Gemini, so a team gets the strongest available model for each task without waiting on Google's rollout schedule.
+Google opened Argon to everyone on October 13, 2026. It is in the paid Gemini API and in the Gemini app and AI Mode for \$19.99 AI Pro and Ultra subscribers, and it ranks first on the Vals Index. Give Google the benchmark point. Argon is still one model from one vendor. For \$20 a month, Perplexity Pro routes each task across 19 models, cites every answer and includes weekly use of the Computer agent. When a better model ships from any lab, your team gets it without changing tools.
 
-**So what:** Tell the buyer to run their evaluation on what is actually available now, Gemini included, inside Perplexity's multi-model routing, instead of waiting on Argon's undated rollout. ([blog.google](https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-argon/))
+**So what:** Agree that Argon is strong, then offer Perplexity Pro at \$20 a month so the team gets Gemini plus 18 other models and cited answers today, and whatever model leads next. ([tech.yahoo.com](https://tech.yahoo.com/ai/gemini/articles/gemini-4-argon-finally-available-181205904.html))
 
-**"Google just said its agent routes to Claude too. Isn't that multi-model already?"**
+**"Google's agent now has Claude in it, and OpenAI is coming. Isn't that multi-model already?"**
 
-Google's Gemini agent does route each task to Gemini or Anthropic's Claude, with spend caps and admin controls, and it works across Workspace, Microsoft 365 and Slack. Two things separate it from what we sell. It is in private preview, with general availability expected around the end of October or early November. And it covers two model families. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok), routes each subtask to the strongest one, and is available today.
+Yes, Google has closed part of the gap. Its Gemini agent became generally available on December 9, with spend caps and admin controls. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 today, OpenAI models arrive in preview the following week, and it works across Workspace, Microsoft 365 and Slack. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one today. Every answer is also ad-free and cited.
 
-**So what:** Acknowledge Google's Claude routing, then ask which models their teams rely on. Show every one of them running together in Perplexity today, including GPT and Grok, which Google's agent does not route to. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/gemini-at-work/))
+**So what:** Acknowledge Google's Claude and OpenAI support, then ask which models their teams rely on. Show every one of them running together in Perplexity today, including Grok, which Google's announcement does not mention. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
 
 **"We're already piloting Google's new government agent. Why add Perplexity?"**
 
