@@ -555,7 +555,11 @@
       "detail": null
     },
     "persona": "exec_top_down",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "status": "retired",
+    "retired_on": "2026-12-09",
+    "retired_reason": "neutralized: Removed the IBM delivery win: on December 9, 2026 IBM and AWS launched a group that builds certified industry AI agents on Bedrock, so IBM delivery is available on both clouds.",
+    "derived_from": "c_7ca0e2aef7f6"
   },
   {
     "subject_key": "battlecard | contested | model-breadth",
@@ -1069,35 +1073,26 @@
   },
   {
     "subject_key": "battlecard | contested | delivery-deployment-muscle",
-    "claim": "On June 30, 2026 at AWS Summit Washington DC, AWS launched Forward Deployed Engineering (FDE), a $1B organization that embeds thousands of engineers (pods of five to six, working alongside AI agents) inside customers to build and ship production AI in weeks. AWS is the first hyperscaler to stand up this kind of unit; named early customers include the NFL, NBA, Cox Automotive and Southwest Airlines. This directly contests the enterprise-delivery muscle Google claimed via its June 4 IBM joint practice.",
-    "claim_type": "fact",
+    "claim": "Since December 9, 2026, IBM builds and certifies industry-specific AI agents on Amazon Bedrock and AgentCore, using its 6,000 pre-built agents, with forward-deployed teams inside customer environments in government, healthcare, energy and utilities and industrial firms. The June 4, 2026 IBM and Google Cloud joint practice is now shared ground. AWS also runs a $1B Forward Deployed Engineering unit (since June 30, 2026), with the NFL, NBA, Cox Automotive and Southwest Airlines as named customers. In a deal, ask early which cloud the IBM team plans to build on, then sell what Google adds: Gemini Enterprise in production at Verizon and TPU single-fabric scale to 1M+ chips.",
+    "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 40,
-    "source_url": "https://www.aboutamazon.com/news/aws/aws-1-billion-forward-deployed-ai-engineers",
-    "source_tier": "primary",
-    "evidence_excerpt": "A new AWS Forward Deployed Engineering organization will embed thousands of experts with customers to co-develop and deploy agentic AI solutions in days.",
-    "as_of": "2026-06-30",
+    "as_of": "2026-12-09",
     "confidence": "high",
     "id": "c_f4696d5a9412",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-07-02",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://www.cnbc.com/2026/06/30/aws-amazon-ai-forward-deployed-engineers.html",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-09",
+    "derived_from": "c_7ca0e2aef7f6",
+    "provenance": {
+      "source_url": "https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks",
+      "source_tier": "primary",
+      "as_of": "2026-12-09",
+      "fact_id": "c_7ca0e2aef7f6",
+      "stamped_on": "2026-12-09",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "aws | launch | secret-cloud-for-industry-2026-06",
@@ -2198,27 +2193,27 @@
     "source_class": "unknown"
   },
   {
-    "subject_key": "google-cloud | list-price | gemini-argon-pricing-2026-12",
-    "claim": "Gemini 4 Argon's introductory API price ended November 30, 2026. From December 1, 2026 the standard price is $4 per million input tokens and $20 per million output tokens, double the $2 and $10 introductory rates, the same as Gemini 4 Carbon. Cached input doubles from $0.10 to $0.20. On Vertex AI, Argon is $4.40 input and $22 output on non-global endpoints, 10% above the global endpoint.",
-    "claim_type": "fact",
-    "section": "tracked_facts",
-    "zone": null,
-    "order": 1,
-    "source_url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "From Dec. 1, Argon costs the same $4 and $20 as Carbon",
-    "as_of": "2026-12-01",
-    "confidence": "high",
     "id": "c_5588d33dc284",
+    "subject_key": "google-cloud | list-price | gemini-argon-pricing-2026-12",
+    "claim": "Gemini 4 Argon's introductory API price ended November 30, 2026. From December 1 the standard price is $4 per million input tokens and $20 per million output tokens, double the $2 and $10 introductory rates and the same as Gemini 4 Carbon. Cached input doubles from $0.10 to $0.20. On Vertex AI, non-global endpoints are $4.40 input and $22 output, 10% above the global endpoint.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 7,
+    "as_of": "2026-12-01",
+    "updated_on": "2026-12-09",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-09",
-      "detail": null
-    },
-    "source_class": "news"
+    "confidence": "medium",
+    "derived_from": "c_5588d33dc284",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_5588d33dc284",
+      "stamped_on": "2026-12-09",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "google-cloud | tpu-portfolio-expansion-2026",
@@ -2276,26 +2271,42 @@
     "source_class": "news"
   },
   {
-    "id": "c_5588d33dc284",
-    "subject_key": "google-cloud | list-price | gemini-argon-pricing-2026-12",
-    "claim": "Gemini 4 Argon's introductory API price ended November 30, 2026. From December 1 the standard price is $4 per million input tokens and $20 per million output tokens, double the $2 and $10 introductory rates and the same as Gemini 4 Carbon. Cached input doubles from $0.10 to $0.20. On Vertex AI, non-global endpoints are $4.40 input and $22 output, 10% above the global endpoint.",
-    "claim_type": "interpretation",
-    "section": "pricing",
+    "subject_key": "aws | partnership | ibm-transformation-group-2026-12",
+    "claim": "On December 9, 2026, IBM and AWS launched the IBM AWS Transformation Group. IBM Consulting will build, train and certify industry-specific AI agents on Amazon Bedrock, Bedrock AgentCore and Amazon Connect, drawing on its 6,000 pre-built agents, and sell them through AWS Marketplace. IBM's forward-deployed teams will work alongside AWS engineers inside customer environments, aimed at government, healthcare, energy and utilities and industrial firms. The group also modernizes mainframe and SAP systems so agents can reach that data, and it offers post-quantum cryptography migration on AWS. IBM Consulting already holds 24,000 AWS certifications. IBM is now building enterprise AI delivery on both clouds, so a rep can no longer present the June 2026 IBM and Google Cloud joint practice as something only Google has.",
+    "claim_type": "fact",
+    "section": "recent_moves",
     "zone": null,
-    "order": 7,
-    "as_of": "2026-12-01",
-    "updated_on": "2026-12-09",
+    "order": 1,
+    "source_url": "https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks",
+    "source_tier": "primary",
+    "evidence_excerpt": "IBM Consulting will build, train, and certify new AI agents for specific industries, leveraging AWS technologies such as Amazon Bedrock, Amazon Bedrock AgentCore, and Amazon Connect",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_7ca0e2aef7f6",
     "verified": true,
-    "confidence": "medium",
-    "derived_from": "c_5588d33dc284",
-    "persona": "economic_buyer",
-    "provenance": {
-      "source_url": "https://www.techtimes.com/articles/331799/20261130/google-gemini-api-price-increase-tuesday-puts-gemini-4-argon-carbons-4-20-neon-costs-25-less.htm",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_5588d33dc284",
-      "stamped_on": "2026-12-09",
-      "source_class": "news"
-    }
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://newsroom.ibm.com/2026-12-09-ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://www.channelinsider.com/security/ibm-aws-transformation-group-quantum-security/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

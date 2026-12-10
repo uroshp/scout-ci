@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T21:13:42",
+  "last_checked": "2026-12-09T23:45:09",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -56,7 +56,9 @@
     "f_a041c3e2762e",
     "f_b67c9e1be7d1",
     "f_bead006e3361",
-    "f_74e12b959d83"
+    "f_74e12b959d83",
+    "f_93938f3b3f55",
+    "f_d4120d924aeb"
   ],
   "monitored": true,
   "watch": {
@@ -85,29 +87,37 @@
     }
   },
   "play_rank": {
+    "movers": [
+      "google-cloud vs aws | ai-infra-growth | q1-2026",
+      "battlecard | lose | aws-anthropic-claude-depth",
+      "battlecard | contested | delivery-deployment-muscle"
+    ],
+    "kinds": {
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "angle",
+      "battlecard | lose | aws-anthropic-claude-depth": "warning",
+      "battlecard | contested | delivery-deployment-muscle": "angle"
+    },
+    "lead": "google-cloud vs aws | ai-infra-growth | q1-2026",
+    "lead_kind": "angle",
+    "lead_since": "2026-12-09",
+    "lead_as_of": "2026-12-01",
     "order": [
       "battlecard | win | bnp-paribas-financial-services-reference",
       "battlecard | win | verizon-gemini-enterprise-reference",
       "battlecard | win | salesforce-gemini-enterprise-crm",
       "battlecard | win | tpu-silicon-scale",
       "battlecard | win | tpu-external-validation-blackstone",
-      "battlecard | win | ibm-delivery-partnership",
       "battlecard | win | clearlake-pe-portfolio-reference",
       "battlecard | win | gemini-flash-first-party-velocity"
     ],
-    "warning": null,
-    "lead": "battlecard | win | bnp-paribas-financial-services-reference",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "509e08032e217318",
+    "basis": "eeed6e812fd1c3d0",
     "seen": {
       "battlecard | win | tpu-silicon-scale": "d5f86ef7e1",
       "battlecard | contested | model-breadth": "dbaf49aef1",
       "battlecard | lose | aws-incumbency-data-gravity": "e56590c59d",
       "battlecard | win | tpu-external-validation-blackstone": "ed137af9bf",
       "battlecard | lose | aws-anthropic-claude-depth": "5624266a66",
-      "battlecard | win | ibm-delivery-partnership": "82edaef0b5",
       "battlecard | contested | nvidia-gpu-availability": "724e5be91d",
       "battlecard | lose | aws-service-breadth-ecosystem": "4fb3943474",
       "battlecard | contested | agent-platform-maturity": "b488342a0d",
@@ -116,14 +126,18 @@
       "battlecard | win | gemini-flash-first-party-velocity": "d2301058dc",
       "battlecard | win | bnp-paribas-financial-services-reference": "c6f44adbb0",
       "battlecard | win | salesforce-gemini-enterprise-crm": "702661f3c3",
-      "battlecard | contested | delivery-deployment-muscle": "aa0d8c7ba8"
+      "battlecard | contested | delivery-deployment-muscle": "e3302d19e5",
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "b3c931c3e7",
+      "google-cloud vs aws | vertical-integration-edge | current": "9532e1ec58",
+      "google-cloud | tpu-inference-economics | 2026": "bedcc383be",
+      "google-cloud | reliability-objection | current": "57711318a8"
     },
     "reasons": {
-      "battlecard | win | bnp-paribas-financial-services-reference": "A named global bank announced a five-year deal for Google's AI infrastructure, Gemini and Gemini Enterprise on September 24, 2026, starting with an assistant for more than 65,000 employees, which is the most recent large commitment on the card and speaks to regulated buyers' risk concerns.",
-      "battlecard | win | verizon-gemini-enterprise-reference": "On August 24, 2026, Verizon announced it runs production AI across customer experience, network operations and data on Google Cloud, with Gemini Enterprise already handling most of its inbound consumer calls and chats, proof at carrier scale that any executive can check.",
-      "battlecard | win | salesforce-gemini-enterprise-crm": "At Dreamforce on September 15, 2026, Salesforce connected its workflows and Tableau to Gemini Enterprise, and Gemini already powers Agentforce's Reasoning Engine, which gives Salesforce-heavy buyers a shipped integration their budget owners will recognize."
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "Since December 1, 2026 Bedrock has carried Amazon's Ergo at a price Amazon calls permanent ($1/$3), next to Luna at $0.20/$1.20, while Flash doubles on January 1, 2027, so the AWS rep will lead on price this week and the rep needs this ready-made answer: concede the price, then compare the total bil",
+      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026 AWS AI Factories has run Claude inside the customer's own data center, on top of 100,000+ Claude customers on Bedrock, and a rep facing a Claude-standardized buyer without the Vertex-without-quota-waits answer will lose ground this week.",
+      "battlecard | contested | delivery-deployment-muscle": "IBM began building and certifying industry agents on Bedrock and AgentCore today, December 9, 2026, which turns the June 4 IBM–Google joint practice into shared ground, and the rep can act on it at once by asking which cloud the IBM team plans to build on and answering with Verizon's production Gemi"
     },
-    "rationale": "The first screen stays as it is. The only play that changed since the last ranking is the contested agent-platform-maturity play. It describes a fight with answers on both sides, including the Zenity Labs finding and the question to put to the buyer's security team, so it doesn't call for a warning. No winning play gained newer or stronger proof that would justify moving the top three.",
+    "rationale": "The first screen was three customer references from August and September, all one story, while the card now has news from December 1, 2 and 9 that the AWS rep will raise this week: Ergo's permanent low price, Claude in AI Factories and IBM building on Bedrock. These three now lead. Verizon still appears inside the IBM opener, and BNP and Salesforce move off the first screen as older proof that is not as strong as this week's material.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

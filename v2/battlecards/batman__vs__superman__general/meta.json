@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T18:58:34",
+  "last_checked": "2026-12-09T23:43:33",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -45,32 +45,46 @@
   ],
   "search_mode": "extended",
   "play_rank": {
-    "order": [
+    "movers": [
       "superman | inherited-franchise-damage | current",
-      "superman | key-person-concentration | current",
-      "superman | international-box-office-weakness | current",
-      "the batman | franchise-standalone-strength | current"
+      "competitive-verdict | sequel-gap-exposure | current",
+      "superman | international-box-office-weakness | current"
     ],
-    "warning": null,
+    "kinds": {
+      "superman | inherited-franchise-damage | current": "play",
+      "competitive-verdict | sequel-gap-exposure | current": "angle",
+      "superman | international-box-office-weakness | current": "play"
+    },
     "lead": "superman | inherited-franchise-damage | current",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
+    "lead_as_of": "2026-12-01",
+    "order": [
+      "superman | inherited-franchise-damage | current",
+      "superman | international-box-office-weakness | current",
+      "superman | key-person-concentration | current",
+      "the batman | franchise-standalone-strength | current"
+    ],
     "ranked_on": "2026-12-09",
-    "basis": "0db7a1fa41338ca6",
+    "basis": "f26927cf501aebf9",
     "seen": {
       "the batman | franchise-standalone-strength | current": "079a64a929",
       "superman | dcu-momentum-reset | current": "eec3426d04",
       "superman | domestic-milestone-300m | current": "a722e4632b",
       "superman | international-box-office-weakness | current": "1b8026012f",
       "superman | inherited-franchise-damage | current": "8c41395507",
-      "superman | key-person-concentration | current": "33a7f504b7"
+      "superman | key-person-concentration | current": "33a7f504b7",
+      "competitive-verdict | sequel-gap-exposure | current": "298beed188",
+      "competitive-verdict | box-office-leadership | current": "12b81efaf1",
+      "competitive-verdict | superman-international-weakness | current": "e0f16fb5cb",
+      "competitive-verdict | superman-key-person-risk | current": "0c7ac61b0b"
     },
     "reasons": {
-      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, and a Hollywood Reporter account says Skydance felt Superman lacked pop culture impact; this sits on top of a 2023 slate that lost an estimated $1.1 to 1.2B, so it puts money and risk in front of the buyer with proof only days old.",
-      "superman | key-person-concentration | current": "Skydance removed Gunn from the top job effective December 1, 2026, Jeremy Latcham now runs the slate and the DCU plan is up for revision, so the buyer can see that the Superman bet depended on one person.",
-      "superman | international-box-office-weakness | current": "A named analyst called Superman's $95M international opening disappointing in July 2025, and under 43% of its gross came from abroad, an independent number any economic buyer with a worldwide audience can use."
+      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, and the Hollywood Reporter says Skydance felt Superman lacked pop culture impact; together with the 2023 slate's estimated $1.1-1.2B collapse, this is the freshest and largest risk point a buyer is weighing this week.",
+      "competitive-verdict | sequel-gap-exposure | current": "Batman Part II's October 5 production pause is our open flank against Man of Tomorrow's July 2027 date, and the October 26, 2026 evidence gives the rep the answer to raise first: filming has resumed and February 18, 2028 still holds.",
+      "superman | international-box-office-weakness | current": "A named analyst called Superman's $95M international opening disappointing in July 2025, and under 43% of its gross came from abroad, which gives the rep a standing, number-backed reason Batman is the safer global bet."
     },
-    "rationale": "This is the card's first ranking. The two plays built on the December 1, 2026 leadership change lead because they are the most recent and carry the biggest money and risk, and the July 2025 international numbers come third. The 2023 standalone-strength play rests on an undated analyst quote and stays below them. No warning is needed: Supergirl's weak June 2026 opening counts against Superman's momentum, and the domestic $300M fight is a 2025 point the rep can answer without going on the defensiv",
+    "rationale": "Key-person-concentration and inherited-franchise-damage both rest on the December 1 Gunn removal, so they count as one mover; the stronger one stays in first place and the slot it frees goes to the rewritten sequel-gap angle, because a rep who can't answer the Part II pause would lose ground this week. International weakness stays third rather than being swapped for box-office leadership, which is about as strong, to avoid churn.",
     "judged_by": "claude-opus-5-5"
   }
 }
