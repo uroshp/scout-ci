@@ -351,11 +351,13 @@ class ClosingTheLoopOnTheWritePath(OnTheWritePath):
         def prop(meta, facts_with_alerts, strength_facts, claims, **k):
             seen["severities"] = [p["alert"].get("severity") for p in facts_with_alerts]
             seen["rows"] = route.RECHECK.get()
+            seen["gate"] = config.CONSEQUENTIAL_FILTER
             return {"ops": [], "surface_ops": [], "no_surface": [], "no_change": [], "run_verdict": {"verdict": "routine"},
                     "floor_results": [], "verdicts": {}, "confirmed": [], "decisions": [], "cost_usd": {"route": 0.1}, "election": None}
         verdicts = {a: {"verdict": "contradicted", "finding": "Cognition says the figure no longer holds as of December 2026."},
                     b: {"verdict": "current"}, c: {"verdict": "current"}}
         with mock.patch.object(config, "RECHECK", True), mock.patch.object(config, "RECHECK_MAX_PER_RUN", 3), \
+             mock.patch.object(config, "CONSEQUENTIAL_FILTER", "gate"), \
              mock.patch.object(monitor.judgment, "optional", side_effect=lambda name, subs=None: "BLOCK" if name == "monitor._RECHECK_SYSTEM" else None), \
              mock.patch.object(monitor, "_run_recheck", self._answer(verdicts)), \
              mock.patch.object(monitor, "_sensor_screen", side_effect=AssertionError("no sensors screen on a re-check")), \
@@ -365,10 +367,13 @@ class ClosingTheLoopOnTheWritePath(OnTheWritePath):
              mock.patch.object(monitor, "propagate", prop), \
              mock.patch("scout.audience.refresh", self.audience_fake([])):
             res = monitor.check(SLUG, write=True)
+            seen["gate_after"] = config.CONSEQUENTIAL_FILTER
         self.assert_no_failed(res)
         self.assertEqual(seen["severities"], ["act"], "a watch-graded fact of a re-check still reaches card writing")
         self.assertEqual([(r["verdict"]) for r in seen["rows"]], ["contradicted"])
         self.assertIsNone(route.RECHECK.get(), "the note is set for the routing call only")
+        self.assertEqual(seen["gate"], "shadow", "the consequentiality gate records its verdict and does not defer a re-check")
+        self.assertEqual(seen["gate_after"], "gate", "and is restored after the call")
         self.assertEqual(self.alerts_on_disk()[-1]["severity"], "watch", "the feed keeps the judge's own grade")
         # nothing rewrote the contradicted claim, so it is put in front of the owner
         self.assertEqual([u["subject_key"] for u in res["recheck_unresolved"]],

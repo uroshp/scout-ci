@@ -2290,7 +2290,9 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         # a caught-up set is written on his word (2026-12-09), so the consequentiality gate records
         # its verdict for this call and does not defer the set
         _gate = config.CONSEQUENTIAL_FILTER
-        if catchup_pairs and _gate == "gate":
+        # likewise a re-check's facts: each was found against a claim a rep reads, so "routine" must not
+        # defer them (2026-12-09 second rehearsal: the gate deferred the only edit of the run)
+        if (catchup_pairs or recheck_out) and _gate == "gate":
             config.CONSEQUENTIAL_FILTER = "shadow"
         try:
             today = checked_at[:10]
@@ -2772,9 +2774,10 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             summary.append({"slug": slug, "skipped": "backfill: nothing left for this card"})
             health_rows.append({"slug": slug, "meta": meta, "skipped": "backfill: nothing left for this card"})
             continue
-        if config.RECHECK and not config.BACKFILL_RECORD and not meta.get("pending_candidates") \
-                and not _recheck_items(meta, store.load_claims(slug))[0]:
-            # likewise a re-check run touches only cards with claims still to look at
+        if config.RECHECK and not config.BACKFILL_RECORD and not _recheck_items(meta, store.load_claims(slug))[0]:
+            # likewise a re-check run touches only cards with claims still to look at. Candidates a
+            # card still carries wait for the morning run: with no claim to look at, this run would
+            # otherwise become an ordinary search.
             summary.append({"slug": slug, "skipped": "re-check: nothing left for this card"})
             health_rows.append({"slug": slug, "meta": meta, "skipped": "re-check: nothing left for this card"})
             continue
