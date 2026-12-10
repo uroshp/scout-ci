@@ -150,6 +150,20 @@ everything else.
   searches a window, and a run that reaches its ceiling stops. It runs on Uroš's word only: a real bill,
   about $0.27 a claim on 12/9. Card names in `slugs` must match the folder names exactly; a wrong one is
   silently not selected.
+- **The finished card is checked, not only the run** (v2, 2026-12-09, `scout/productcheck.py`). On 12/9
+  every failure Uroš saw was invisible to the run: the search had returned stale pages for two months, a
+  first screen led with an old play, a rewrite moved a lead's date from December 8 to September 22, a
+  card showed tomorrow's date. The product check reads the finished card the way a visitor reads it:
+  pure functions over the card's files and its rendered HTML, no model, no network. Three callers share
+  the rules. `monitor._page_step` adds one `page_check` step to every written check, and a problem is
+  one "on the page:" line in the FYI's run health (the step row fails only when the check itself could
+  not finish). `monitor._search_alive_row` adds one "all cards" line when fewer than
+  `productcheck.SIX_MORNINGS_FLOOR` facts landed on all cards in six mornings (measured on the cards'
+  history: 16 to 50 while the search worked, 0 to 14 while it was blind). `scripts/probe_hosts.py`
+  (`probe_cards`) reads every card linked from the home page on the deployed site, after each deploy
+  and in the daily canary; a card problem rides the canary's report, never a post-deploy email. There
+  is deliberately no rule about a claim's age. Lever: repo variable `SCOUT_PAGE_CHECK=0`. When the page
+  turns out wrong in a new way, add the rule here with a test named for the failure.
 - **Model is pinned** to `MODEL = "claude-sonnet-4-6"` in `v1/research.py` — a pinned ID, not an evergreen alias, for reproducibility. Don't swap it for an alias. (Note: `v1/test.py` independently hardcodes an older model for its smoke test.)
 - Every saved brief begins with the exact line `# Competitive Intelligence Brief` — multiple functions key off this string to trim preamble. Don't change that title phrasing without updating `_from_title`, `clean_output`, and `format_report`.
 - The Cut Log is a **user-facing feature**, not an internal note. Its `## Cut Log` header and the `**CUT — …:**` / `**REVISED — …:**` entry format are load-bearing (CUT = removed from body, REVISED = corrected but still present). Preserve that distinction in prompt edits.

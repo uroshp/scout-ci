@@ -149,6 +149,10 @@ class QuietMorning(_Live):
         for name in ("materiality", "own_company", "propagation", "audience"):
             self.assertEqual(rows[name]["status"], "skipped", name)
         self.assertEqual(rows["write"]["status"], "ran")
+        # the product check reads the finished card on every written check, and finds it sound
+        self.assertEqual(rows["page_check"]["status"], "ran")
+        self.assertIn("the first screen shows a lead", rows["page_check"]["detail"])
+        self.assertNotIn("page_problems", res)
         self.assertEqual(calls, [], "the quiet path spends nothing on audience leads")
         # the archive card sat at attempt 2 of 3: this hold is the third -> the window abandons, loudly
         self.assertIn("abandoned_window", res)
@@ -718,3 +722,83 @@ class SearchMode(_Live):
         self.assertEqual(run(yesterday + "T12:00:00"), (yesterday, yesterday), "an ordinary morning is unchanged")
         self.assertEqual(run(three + "T12:00:00"), (three, three), "a longer gap keeps its own start")
         self.assertEqual(run(three + "T12:00:00", since_override=today.isoformat())[0], today.isoformat(), "a forced cutoff is obeyed")
+
+
+class ProductCheckOnTheWritePath(_Live):
+    """12/9: every failure Uroš saw was invisible to the run. The finished card is now read after each
+    written check; a problem is a plain line in the morning report's run health."""
+
+    def _quiet(self):
+        with mock.patch.object(monitor, "_run_triage", _triage([])), \
+             mock.patch("scout.audience.refresh", self.audience_fake([])):
+            return monitor.check(SLUG, write=True)
+
+    def test_a_date_that_moved_backward_during_the_check_is_reported(self):
+        play = next(c for c in self.claims0 if c.get("section") == "battlecard" and c.get("claim_type") != "fact"
+                    and str(c.get("status", "active")) == "active" and c.get("as_of"))
+        real = monitor._check
+
+        def moved(slug, write, since_override, escalate, steps):
+            res = real(slug, write, since_override, escalate, steps)
+            claims = store.load_claims(slug)
+            for c in claims:
+                if c["id"] == play["id"]:
+                    c["as_of"] = "2020-01-01"
+            store.write_baseline(slug, claims, store.load_meta(slug), monitor._current_md(slug))
+            return res
+        with mock.patch.object(monitor, "_check", moved):
+            res = self._quiet()
+        self.assert_no_failed(res)
+        row = self.rows(res)["page_check"]
+        self.assertEqual(row["status"], "ran", "the check finished; what it found is a note, not a failed step")
+        self.assertEqual(len(res["page_problems"]), 1)
+        self.assertIn("lost their evidence date to an older one", res["page_problems"][0])
+        self.assertIn("2020-01-01", res["page_problems"][0])
+
+    def test_a_page_that_cannot_render_is_reported_and_the_run_goes_on(self):
+        from scout import page
+        with mock.patch.object(page, "render_page", side_effect=RuntimeError("boom")):
+            res = self._quiet()
+        self.assert_no_failed(res)
+        self.assertIn("the page did not render (RuntimeError: boom)", res["page_problems"])
+        self.assertEqual(_load(os.path.join(self.card, "claims.json")), self.claims0, "the check never writes")
+
+    def test_the_lever_turns_it_off(self):
+        with mock.patch.object(config, "PAGE_CHECK", False):
+            res = self._quiet()
+        self.assertNotIn("page_check", self.rows(res))
+
+    def test_the_problem_is_one_plain_line_in_the_morning_report(self):
+        from scout import notify
+        health = [{"slug": SLUG, "meta": self.meta0, "steps": [{"step": "page_check", "status": "ran", "detail": "1 problem(s)"}],
+                   "notes": ["on the page: the daily briefing has no lead"]}]
+        lines = notify._health_lines(health)
+        self.assertEqual(len(lines), 1)
+        self.assertIn("on the page: the daily briefing has no lead", lines[0])
+        self.assertFalse(notify._health_clean(health))
+        self.assertNotIn("ERROR", " ".join(lines))
+
+
+class SearchAliveLine(_Live):
+    def _feed(self, days):
+        with open(os.path.join(self.card, "alerts.jsonl"), "w") as f:
+            for d in days:
+                f.write(json.dumps({"detected_at": d + "T12:00:00", "headline": "x"}) + "\n")
+
+    def test_a_week_with_almost_nothing_landed_is_one_run_level_line(self):
+        self._feed(["2026-12-03", "2026-12-05", "2026-11-01"])
+        row = monitor._search_alive_row(8, today="2026-12-08")
+        self.assertEqual(row["slug"], "all cards")
+        self.assertIn("only 2 fact(s) landed on all cards in the last six mornings", row["notes"][0])
+        from scout import notify
+        self.assertIn("all cards: only 2 fact(s)", " | ".join(notify._health_lines([row])))
+
+    def test_a_healthy_week_says_nothing(self):
+        self._feed(["2026-12-0%d" % (2 + i % 6) for i in range(20)])
+        self.assertIsNone(monitor._search_alive_row(8, today="2026-12-08"))
+
+    def test_a_partial_run_says_nothing_about_the_week(self):
+        self._feed([])
+        self.assertIsNone(monitor._search_alive_row(2, today="2026-12-08"))
+        with mock.patch.object(config, "PAGE_CHECK", False):
+            self.assertIsNone(monitor._search_alive_row(8, today="2026-12-08"))

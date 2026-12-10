@@ -114,6 +114,46 @@ def probe_engine(url):
     return None
 
 
+def probe_cards(base: str) -> list[str]:
+    """Every card a visitor can open from the home page shows a sound first screen (2026-12-09, the
+    product check: a lead with a headline, a list under it, nothing repeated, no raw marks, no date
+    later than today). The cards are server-rendered, so a plain fetch reads what a visitor reads.
+    Returns one plain line per problem."""
+    import httpx
+    from scout import productcheck
+    base = base.rstrip("/")
+    headers = {"User-Agent": PROBE_UA}
+
+    def get(path):
+        last = None
+        for _ in range(2):                             # one retry: cold starts, blips
+            try:
+                r = httpx.get(base + path, timeout=60, headers=headers, follow_redirects=True)
+                if r.status_code == 200:
+                    return r.text, None
+                last = f"HTTP {r.status_code}"
+            except Exception as e:
+                last = f"{type(e).__name__}: {e}"
+        return None, last
+
+    home, err = get("/")
+    if home is None:
+        return [f"cards: the home page did not load ({err})"]
+    import re
+    slugs = sorted(set(re.findall(r'href="/c/([A-Za-z0-9_.\-]+)"', home)))
+    if not slugs:
+        return ["cards: the home page links to no card"]
+    out = []
+    for slug in slugs:
+        page_html, err = get("/c/" + slug)
+        label = slug.split("__")[0] + " vs " + (slug.split("__vs__")[1].split("__")[0] if "__vs__" in slug else "?")
+        if page_html is None:
+            out.append(f"card {label}: the page did not load ({err})")
+            continue
+        out += [f"card {label}: {p}" for p in productcheck.first_screen_problems(page_html)]
+    return out
+
+
 def run_probe():
     failures = []
     with sync_playwright() as p:
@@ -125,6 +165,11 @@ def run_probe():
             if err:
                 failures.append(err)
         browser.close()
+    if not failures:                                   # a host that does not render has said enough
+        try:
+            failures += probe_cards(HOSTS["agent-scout.ai"])
+        except Exception as e:
+            failures.append(f"cards: the first-screen check did not finish ({type(e).__name__}: {e})")
     engine = os.environ.get("SCOUT_ASK_ENGINE_URL", "").strip()
     if engine:
         err = probe_engine(engine) or None
@@ -139,18 +184,22 @@ def main():
     failures = run_probe()
     for f in failures:
         print(f)
-    if failures and os.environ.get("PROBE_EMAIL") == "1":
+    # A card's first-screen problem is reported once a day by the canary (it folds this script's
+    # output into its own report), never by a second email after each deploy (email policy 2026-10-10).
+    down = [f for f in failures if not f.startswith(("card ", "cards:"))]
+    if down and os.environ.get("PROBE_EMAIL") == "1":
         from scout import notify
         notify._dispatch(
-            f"Scout post-deploy probe: {len(failures)} HOST(S) BROKEN",
+            f"Scout post-deploy probe: {len(down)} HOST(S) BROKEN",
             "A push just deployed and the rendered-surface probe failed:\n\n"
-            + "\n".join(failures)
+            + "\n".join(down)
             + "\n\nVisitors are seeing this RIGHT NOW. Streamlit fix: Manage app -> Reboot."
             "\n\n— probe_hosts via postdeploy.yml",
             dry_run=False,
         )
     if not failures:
-        print("OK both hosts render card content" + (" + engine answers" if os.environ.get("SCOUT_ASK_ENGINE_URL") else ""))
+        print("OK both hosts render card content + every card's first screen is sound"
+              + (" + engine answers" if os.environ.get("SCOUT_ASK_ENGINE_URL") else ""))
     sys.exit(1 if failures else 0)
 
 

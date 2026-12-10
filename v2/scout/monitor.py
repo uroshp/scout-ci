@@ -25,7 +25,7 @@ import json
 import os
 import re
 import sys
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 
 from claude_agent_sdk import ClaudeAgentOptions
 
@@ -1924,6 +1924,70 @@ def _rank_step(slug: str, steps: list, result: dict) -> None:
               getattr(e, "scout_cost_usd", None) or cost)
 
 
+def _page_step(slug: str, steps: list, result: dict, before: list | None) -> None:
+    """THE PRODUCT CHECK step: after a written check, read the finished card the way a visitor does.
+    The card's files: the first screen names only claims on the card, no claim a rep reads lost its
+    evidence date to an older one in this run, no claim is dated later than today. The rendered page:
+    the briefing has a lead, the list under it is not empty, nothing repeats, no raw marks, no date
+    later than today. A problem is a plain sentence in result["page_problems"] (one line in the
+    morning report's run health); the step row records what was read. Never raises, never writes."""
+    if not config.PAGE_CHECK:
+        return
+    try:
+        from scout import productcheck
+        claims, meta = store.load_claims(slug), (store.load_meta(slug) or {})
+        # the day on whichever clock is ahead (the runner stamps in UTC, the mini in Pacific time):
+        # a stamp the run itself just wrote is never "later than today"
+        day = max(datetime.now().date(), datetime.now(timezone.utc).date()).isoformat()
+        problems = productcheck.card_problems(before, claims, meta, day, rank_on=config.PLAY_RANK)
+        shown = None
+        try:
+            from scout import page
+            html = page.render_page(slug)
+        except Exception as e:
+            problems.append(f"the page did not render ({type(e).__name__}: {e})")
+        else:
+            problems += productcheck.first_screen_problems(html)
+            shown = productcheck.first_screen(html)
+        if problems:
+            result["page_problems"] = problems
+        _step(steps, "page_check", "ran",
+              (f"{len(problems)} problem(s): " + "; ".join(problems))[:600] if problems else
+              (f"the first screen shows a lead and {len(shown['items'])} more item(s)" if shown else "the card's files")
+              + "; no evidence date moved backward; no date is later than today")
+    except Exception as e:
+        result["page_problems"] = [f"the product check did not finish ({type(e).__name__}: {e})"]
+        _step(steps, "page_check", "failed", f"{type(e).__name__}: {e}")
+
+
+def _search_alive_row(checked: int, today: str | None = None) -> dict | None:
+    """The run-level line of the product check: facts landed on ALL live cards over the last six
+    mornings. Below the floor (productcheck.SIX_MORNINGS_FLOOR, measured on the cards' history) the
+    search has gone quiet everywhere, which is what 10/7 to 12/9 looked like while every run reported
+    success. Returns a health row for the morning report, or None when the search is alive or fewer
+    than four cards were checked (a partial run says nothing about the week). Never raises."""
+    if not config.PAGE_CHECK or checked < 4:
+        return None
+    try:
+        from scout import productcheck
+        from scout.display import list_battlecards
+        days = []
+        for slug in list_battlecards():
+            if (store.load_meta(slug) or {}).get("monitored") is False:
+                continue
+            days += [str(a.get("detected_at") or a.get("date") or "")[:10]
+                     for a in _feed_rows(slug) if isinstance(a, dict)]
+        alive, n = productcheck.search_alive(days, today or datetime.now().date().isoformat())
+        if alive:
+            return None
+        return {"slug": "all cards", "steps": [], "notes": [
+            f"only {n} fact(s) landed on all cards in the last six mornings (a healthy week lands 16 to 50): "
+            "the search may be missing news"]}
+    except Exception as e:
+        print(f"[monitor] search-alive line skipped ({type(e).__name__}: {e})", file=sys.stderr)
+        return None
+
+
 def check(slug: str, write: bool = False, since_override: str | None = None, escalate: bool = True) -> dict:
     """One monitoring check. write=False measures without mutating the store (for cost runs).
     since_override forces the detection window (e.g. an old date to simulate a stale baseline).
@@ -1932,9 +1996,16 @@ def check(slug: str, write: bool = False, since_override: str | None = None, esc
     so far on the exception (`scout_steps`) so run_all can report them."""
     steps: list = []
     try:
+        before = None
+        if write and config.PAGE_CHECK:
+            try:
+                before = [dict(c) for c in store.load_claims(slug)]
+            except Exception:
+                before = None
         res = _check(slug, write, since_override, escalate, steps)
         if write:
             _rank_step(slug, steps, res)          # the first screen follows the card as this run left it
+            _page_step(slug, steps, res, before)  # and the finished card is read the way a visitor reads it
         return res
     except BaseException as e:
         try:
@@ -2875,6 +2946,8 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             step_errors.append((f"the briefing now leads with '{pr.get('lead_title')}' (was '{pr.get('old_lead_title')}')"
                                 if pr.get("lead_changed") else "the lead stands")
                                + (f"; {len(pr['entered'])} new item(s) in the top three" if pr.get("entered") else ""))
+        for problem in res.get("page_problems") or []:
+            step_errors.append(f"on the page: {problem}")
         missed = sum(int((r or {}).get("other") or 0) for r in (res.get("search") or {}).values())
         if missed:
             step_errors.append(f"{missed} search(es) did not go out in {_MODE_WORDS.get(config.SEARCH_MODE, config.SEARCH_MODE)} "
@@ -3050,6 +3123,12 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             "total": _run_total(cost),
             "steps": list(res.get("steps") or []),   # the step table rides the ledger: the canary reads it
         })
+    # THE SEARCH IS ALIVE (2026-12-09): one run-level line when facts stopped landing everywhere. Only
+    # the scheduled morning run over the whole set speaks for the week.
+    if write and not quiet and not slugs and not since_override and not config.REHEARSAL:
+        quiet_week = _search_alive_row(len(cost_rows))
+        if quiet_week:
+            health_rows.append(quiet_week)
     # LIFECYCLE AUDIT (Uroš 2026-10-04): every finding of this run followed from the searches to the
     # card and to the eval lanes, against the promise's rules; RED reaches the needs-you email, the
     # FYI footer and the canary. Reads what the run already wrote; never raises; $0.

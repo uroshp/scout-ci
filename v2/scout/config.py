@@ -158,6 +158,10 @@ MATERIALITY_BATCH = int(os.environ.get("SCOUT_MATERIALITY_BATCH", "6"))
 # block the step skips itself and the first screen keeps what it shows.
 PLAY_RANK = os.environ.get("SCOUT_PLAY_RANK", "0").strip().lower() not in ("0", "", "false", "off", "no")
 PLAY_RANK_MAX_AGE_DAYS = int(os.environ.get("SCOUT_PLAY_RANK_MAX_AGE_DAYS", "7"))
+# THE PRODUCT CHECK (2026-12-09, scout/productcheck.py): after a written check the finished card is
+# read the way a visitor reads it (its first screen, its dates) and a problem is one plain line in the
+# morning report. No model, no network. On in code; SCOUT_PAGE_CHECK=0 turns it off without a deploy.
+PAGE_CHECK = os.environ.get("SCOUT_PAGE_CHECK", "1").strip().lower() not in ("0", "false", "off", "no")
 # the first thorough check of a card looks back to this date once: the days the quick searches missed
 # just before the switch (kept short so the daily caps still apply; "" = no look-back)
 SEARCH_LOOKBACK_FLOOR = os.environ.get("SCOUT_SEARCH_LOOKBACK_FLOOR", "2026-12-08").strip()
