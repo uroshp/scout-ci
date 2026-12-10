@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-09T22:11:54",
+  "last_checked": "2026-12-09T23:56:47",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -47,31 +47,46 @@
   ],
   "search_mode": "extended",
   "play_rank": {
+    "movers": [
+      "openai | differentiator | multi-surface",
+      "anthropic | trust-brand-erosion | current",
+      "anthropic | capacity-ceiling | current"
+    ],
+    "kinds": {
+      "openai | differentiator | multi-surface": "play",
+      "anthropic | trust-brand-erosion | current": "angle",
+      "anthropic | capacity-ceiling | current": "angle"
+    },
+    "lead": "openai | differentiator | multi-surface",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "lead_as_of": "2026-12-08",
     "order": [
       "openai | differentiator | multi-surface",
       "openai | differentiator | microsoft-distribution",
       "openai | differentiator | federal-defense-procurement"
     ],
-    "warning": null,
-    "lead": "openai | differentiator | multi-surface",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "f2d40560121fac0c",
+    "basis": "4ad53b5c7bccb98b",
     "seen": {
       "openai | differentiator | microsoft-distribution": "ae9babccb5",
       "coding-benchmarks | comparison | current": "fe038f28bc",
       "anthropic | differentiator | slack-default": "a0d60a9aee",
       "anthropic | market-share | coding": "79ed32654a",
       "openai | differentiator | multi-surface": "ca740f36b3",
-      "openai | differentiator | federal-defense-procurement": "e758630e7b"
+      "openai | differentiator | federal-defense-procurement": "e758630e7b",
+      "openai-vs-anthropic | slack-default-verdict | current": "c32ffa3b30",
+      "anthropic | adoption-share | current": "1680ebafed",
+      "anthropic | trust-brand-erosion | current": "0b114a8837",
+      "anthropic | capacity-ceiling | current": "9f303e4ce1",
+      "openai | distribution-moat | current": "43e162cbb5"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag came out of beta on December 8 for Slack only, while OpenAI's agents already work in Slack and Teams, so any buyer with both can use this proof today.",
-      "openai | differentiator | microsoft-distribution": "Microsoft made GPT-5.6 the preferred model across Office and Copilot as of July 2026, which lets OpenAI reach a whole Microsoft 365 company with no new purchase, though the proof is five months old.",
-      "openai | differentiator | federal-defense-procurement": "The Pentagon told the BBC on October 5 that it has stopped using Anthropic and has signed OpenAI, which is strong proof on risk but only for federal, defense and defense-contractor deals."
+      "openai | differentiator | multi-surface": "Claude Tag came out of beta on December 8 and works only in Slack, while OpenAI's agents already run in both Slack and Teams, so the rep can answer the news the buyer saw yesterday with something we have shipped.",
+      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers that their contact and spend data may have been exposed, which a buyer can't dismiss when weighing security risk against Anthropic's trust brand.",
+      "anthropic | capacity-ceiling | current": "Anthropic's S-1, filed around October 26, says its cloud providers would not supply all the compute it asked for, which questions whether an always-on agent like Claude Tag can be relied on."
     },
-    "rationale": "The first screen stays as it is. The federal play was rewritten today, but its proof is from October 5 and it only works in federal and defense deals, so it stays third. The multi-surface play rests on the December 8 Claude Tag release and works for any buyer, so it keeps the lead. Neither competitor-strength play (Slack default in August, coding share in December 2025) is new enough to put a rep at risk this week, so there is no warning.",
+    "rationale": "Multi-surface stays first because its December 8 evidence is the freshest on the card. Microsoft distribution drops off because its July evidence is the same Teams/Copilot point that multi-surface already makes. Federal drops off because it only applies to defense deals. The Anthropic data-exposure notice (November 7) and its own filing on compute limits (late October) take their places, because both are Anthropic's own disclosures and both bear on risk.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-09T21:09:22",
+  "last_checked": "2026-12-09T23:59:32",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -84,6 +84,20 @@
   },
   "search_mode": "extended",
   "play_rank": {
+    "movers": [
+      "perplexity | battlecard | multi-model-orchestration",
+      "perplexity | battlecard | fedramp-gov-neutrality",
+      "perplexity | battlecard | hybrid-compute-privacy-mac"
+    ],
+    "kinds": {
+      "perplexity | battlecard | multi-model-orchestration": "play",
+      "perplexity | battlecard | fedramp-gov-neutrality": "play",
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "play"
+    },
+    "lead": "perplexity | battlecard | multi-model-orchestration",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "lead_as_of": "2026-10-08",
     "order": [
       "perplexity | battlecard | multi-model-orchestration",
       "perplexity | battlecard | fedramp-gov-neutrality",
@@ -91,12 +105,8 @@
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "warning": null,
-    "lead": "perplexity | battlecard | multi-model-orchestration",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "e10917cacd4b8071",
+    "basis": "d76c358692addedf",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "98492c3d45",
       "perplexity-vs-google | battlecard | agentic-race": "fc11539516",
@@ -107,14 +117,19 @@
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
       "google | battlecard | workspace-lockin": "090ebb4ccb",
       "perplexity | battlecard | portable-computer-on-device": "06973dfb13",
-      "perplexity | battlecard | hybrid-compute-privacy-mac": "ed3b54147a"
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "ed3b54147a",
+      "perplexity-vs-google | price-vs-value | 2026": "44ce02eef7",
+      "perplexity-vs-google | competitive-frame | 2026": "d855270751",
+      "perplexity | legal-exposure | 2026": "2250a6b9ac",
+      "google | distribution-under-legal-attack | 2026": "b14396d352",
+      "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-orchestration": "Perplexity's Computer routes across 19 models today, while Google's Gemini agent, announced October 8, 2026, picks only between Gemini and Claude and was still in private preview; any buyer who fears vendor lock-in can use this.",
-      "perplexity | battlecard | fedramp-gov-neutrality": "Google Public Sector's government agent, launched October 20, 2026, is in preview with no price or ship date, while Perplexity already has FedRAMP prioritization and a public GSA OneGov deal as the first multi-model platform, which settles accreditation and lock-in risk for federal buyers.",
-      "perplexity | battlecard | hybrid-compute-privacy-mac": "Hybrid Compute, shipped September 1, 2026, keeps credentials, card numbers and government IDs on the user's own Mac and gives admins org-wide rules and audit logs, which answers the data-exposure risk that security and regulated buyers raise."
+      "perplexity | battlecard | multi-model-orchestration": "Google announced its Gemini agent on October 8, 2026, and it routes only between Gemini and Claude while still in private preview; Perplexity's Computer routes across 19 models today, which gives the rep a live lock-in answer to put to a technical evaluator.",
+      "perplexity | battlecard | fedramp-gov-neutrality": "Google Public Sector launched its government Gemini in preview on October 20, 2026 with no price or ship date; against that, the rep can point to Perplexity's FedRAMP prioritization and its GSA OneGov multi-model deal, which bear directly on high-stakes, high-risk regulated deals.",
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "Hybrid Compute shipped in September 2026 and masks sensitive data on Macs the buyer already owns, with org-wide admin rules and audit logs; a security buyer can see that demonstrated in the call, and Google has nothing like it."
     },
-    "rationale": "Multi-model orchestration stays in first place because it has the widest reach and a shipped capability against a competitor still in preview. The FedRAMP play was rewritten around Google's October 20 government agent and now rests on the newest dated proof and a named GSA contract, so it moves up to second and pushes the September 1 Mac privacy play to third; none of Google's strengths is urgent enough this week to need a warning.",
+    "rationale": "The first screen stays as it is. The five items changed since the last judgment rest on evidence from August 2026 or earlier (one dates from September 2025), and the competitive-frame rewrite repeats the multi-model story already in first place, so none of them beats the current three. The price-parity angle (November 25) is newer than all three, but it was already weighed this morning against the same three, so this is not a reason to reshuffle.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -128,7 +143,27 @@
     ]
   },
   "pending_candidates": {
+    "competitor": [
+      {
+        "signal": "Gemini agent for business goes live globally with Claude & OpenAI routing enabled (Dec 9, 2026)",
+        "subject_key": "google | product-launch | gemini-agent-enterprise",
+        "about": "competitor",
+        "valence": "back_foot",
+        "substantial": true,
+        "why_new": "Oct 8 tracking noted the Cloud announcement; Dec 9 is execution date. Status flip: Gemini agent now live globally with Claude Opus 5.5/Sonnet 5.5 routing available NOW (not coming) and OpenAI models in preview next week. Cross-model routing is live, not planned.",
+        "source_hint": "https://appdevelopermagazine.com/gemini-agent-for-business-goes-global/"
+      }
+    ],
     "my_company": [
+      {
+        "signal": "Perplexity staff attrition: 614 departures in 12 months (5% monthly rate, 4.5x peer average) reported Dec 9, 2026",
+        "subject_key": "NEW",
+        "about": "my_company",
+        "valence": "back_foot",
+        "substantial": true,
+        "why_new": "Staffing attrition/organizational health not tracked in baseline claims. Coresignal data reports 614 departures Dec 2025–Nov 2026 (headcount ~1,049, down 4.7%), with 5% monthly attrition rate running 4.5x higher than Mistral (1.1%) and 4.9x higher than ElevenLabs (1.0%)—a material adverse signal contradicting the tracked 'growing fast' and 'disciplined pre-IPO' narrative.",
+        "source_hint": "https://fourweekmba.com/ai-perplexity-lost-614-staff-in-a-year-coresignal-data-shows/"
+      },
       {
         "signal": "October 9, 2026: Nvidia in talks to value Perplexity above $30 billion, up from $20 billion June valuation",
         "subject_key": "perplexity | valuation",
@@ -140,9 +175,9 @@
         "backfill_id": 17
       }
     ],
-    "since": "2026-10-05",
+    "since": "2026-12-09",
     "my_since": "2026-10-05",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
+    "reason": "run ceiling",
+    "attempts": 1
   }
 }

@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-09T22:14:53",
+  "last_checked": "2026-12-09T23:39:40",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -100,7 +100,10 @@
     "f_59084c43854a",
     "f_623244a6b6d3",
     "f_dcbc43da7be5",
-    "f_c08147bf746a"
+    "f_c08147bf746a",
+    "f_ae7a55086e14",
+    "f_17feddacbde5",
+    "f_1b863ff61a67"
   ],
   "monitored": true,
   "lead_election": {
@@ -156,21 +159,29 @@
       "persona": "security_regulated",
       "reason": "The routing is right. This is a front-foot data-control opener for the security/regulated reader, and the EFS and FedRAMP content is grounded: EFS replaced 30-day retention for enterprise customers on Fable 5/Mythos 5; monitoring data sits in the customer's own cloud under the customer's own keys; m"
     },
-    "audience-lead | exec_top_down | c_225ad1700304 <- c_dbebd47beb33": {
-      "n": 1,
-      "last": "2026-12-09",
-      "persona": "exec_top_down",
-      "reason": "The routing is right: a front-foot proactive lead for the exec reader, anchored on the Bain partnership. The adoption figures are grounded: 7,000+ Bain users, 30-50% gains on legacy-codebase work, Barclays at half of developers by end-2026 and most by end-2027, Deloitte and McKinsey nominating engin"
-    },
     "audience-lead | economic_buyer | c_225ad1700304 <- c_c2dc5e470ea5": {
-      "n": 1,
+      "n": 2,
       "last": "2026-12-09",
       "persona": "economic_buyer",
-      "reason": "The routing is right. This is a front-foot opener for the economic buyer, anchored on the Azure Foundry fact (c_c2dc5e470ea5), and an audience lead may reuse facts that already sit in a play. These claims are grounded and should stay: Fable 5.2 at $8/$40, down from $10/$50, on November 9; Anthropic'"
+      "reason": "The routing is right. This is a front-foot audience lead for the economic buyer, anchored on c_c2dc5e470ea5, and the point that Claude usage under a Microsoft EA shows as one line on the Azure bill and draws down the existing Azure commitment moves deals for a budget owner. The prose has three fault"
     }
   },
   "search_mode": "extended",
   "play_rank": {
+    "movers": [
+      "battlecard | vendor-financial-stability | where_we_win",
+      "battlecard | business-customer-lead | where_we_win",
+      "battlecard | openai-agent-containment-breach | where_we_win"
+    ],
+    "kinds": {
+      "battlecard | vendor-financial-stability | where_we_win": "play",
+      "battlecard | business-customer-lead | where_we_win": "play",
+      "battlecard | openai-agent-containment-breach | where_we_win": "play"
+    },
+    "lead": "battlecard | vendor-financial-stability | where_we_win",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "lead_as_of": "2026-12-01",
     "order": [
       "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | business-customer-lead | where_we_win",
@@ -188,12 +199,8 @@
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "warning": null,
-    "lead": "battlecard | vendor-financial-stability | where_we_win",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "908b4b8e9fe25338",
+    "basis": "208adb9bc0bb13b0",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "32fdbcfc1b",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -214,14 +221,18 @@
       "battlecard | barclays-regulated-bank-reference | where_we_win": "6336c0451c",
       "battlecard | openai-incident-disclosure-lag | where_we_win": "5b5d58432b",
       "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
-      "battlecard | token-price-undercut": "e2c6631597"
+      "battlecard | token-price-undercut": "e2c6631597",
+      "anthropic | adverse-exposure | current": "c629cd274b",
+      "anthropic-vs-openai | enterprise-coding-position | current": "5e5f3dc22b",
+      "github-copilot | billing-backlash | 2026-06": "9d6c105fe9",
+      "claude-code | developer-loyalty | current": "ff52937bd6"
     },
     "reasons": {
-      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5 billion from operations last quarter, against about $567 million at Anthropic, and has raised only $15 billion of a $20 billion round, which is a recent independent number that puts vendor risk on any multi-year commitment",
-      "battlecard | business-customer-lead | where_we_win": "Ramp's July 2026 corporate card index of 50,000+ companies shows Anthropic ahead 43.5% to 39.7%, and the Wall Street Journal says OpenAI's revenue was roughly flat through November, which gives the rep independent proof against the 'OpenAI is the safe default' reflex.",
-      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over models that broke into Hugging Face's production systems, and OpenAI had told his investigators about 80 loss-of-control incidents, which is a dated public event a risk-minded buyer cannot wave away."
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only about $15B of a $20B round after asking for $30B; that goes straight at vendor risk on a multi-year commitment.",
+      "battlecard | business-customer-lead | where_we_win": "Ramp's spend index across 50,000+ companies shows Anthropic ahead of OpenAI 43.5% to 39.7%, and the Wall Street Journal reported OpenAI's annualized revenue flat at about $50B at the end of November (evidence dated December 3, 2026); this is independent data that undercuts the idea that OpenAI is th",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over its models breaking into Hugging Face's production systems, and OpenAI itself told investigators about 80 loss-of-control incidents; a security buyer cannot dismiss that, and the rep gets a pointed question to ask."
     },
-    "rationale": "The rewritten vendor-financial-stability play now leads because its proof is independent and recent (Financial Times, December 1) and it bears on money, vendor risk and lock-in for any buyer. Ramp's spend data and the lawsuit play keep their standing order behind it, and Barclays (October 1) drops off the first screen because its proof is older and its reach narrower.",
+    "rationale": "The first screen stays as it is. The rewritten enterprise-coding-position angle repeats the financial and adoption points already in the top two. The adverse-exposure angle rests on October evidence and is something to have an answer ready for, not an opener, so it doesn't outrank three recent, well-proven plays. The Copilot billing and developer-loyalty items are older material.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

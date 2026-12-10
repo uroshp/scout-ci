@@ -4203,5 +4203,83 @@
       "stamped_on": "2026-12-09",
       "source_class": "news"
     }
+  },
+  {
+    "subject_key": "anthropic-cryptanalysis-ban",
+    "claim": "On December 8, 2026 Anthropic updated its Usage Policy to prohibit using Claude to develop novel or improved methods to break widely used cryptography, or to solve the math problems that cryptography relies on. The expanded safeguards are live on Claude Opus 5.5, Fable 5.2 and Mythos 5.2, apply to all customers including those in the Cyber Verification Program, and Anthropic expects them to affect less than 0.006% of sessions on Opus. Anthropic says the safeguards may block some permitted work, such as new cryptography design and overlapping number theory research, and that adding encryption to an app or fixing weak cipher suites remains allowed.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://claude.com/changelog/cyber-safeguards-cryptanalysis",
+    "source_tier": "primary",
+    "evidence_excerpt": "Starting today, our Usage Policy will prohibit using Claude to develop novel or improved methods to break widely used cryptography",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "id": "c_1dc8a6857f71",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thehackernews.com/2026/12/anthropic-bans-use-of-claude-ai-to.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic-claude-enterprise-security-center-ga",
+    "claim": "Anthropic made Security Center generally available on Claude Enterprise on December 9, 2026. Enterprise Owners, and members they choose, can review chat, Cowork and Claude Code security settings on one page, with each control showing its current value and a recommended value where one configuration is clearly better. Anthropic describes it as guidance based on its configuration best practices, not a compliance certification, and it is off by default for HIPAA-ready organizations.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://claude.com/changelog/security-center-is-generally-available",
+    "source_tier": "primary",
+    "evidence_excerpt": "Security Center is now generally available on Claude Enterprise, so you can see where your organization's security settings stand on one page.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_ce332bc809a8",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-09",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_e42568950782",
+    "subject_key": "audience-lead | exec_top_down | c_225ad1700304",
+    "claim": "**Bain, which rolled Claude out firm-wide, is now a Global Premier partner in the Claude Partner Network.**\n\nBain announced the partnership on August 25, naming itself to the program's top tier. Within weeks of its firm-wide deployment, more than 7,000 Bain employees were actively using Claude, and Bain reports 30% to 50% productivity gains on client engagements involving complex legacy codebases. Bain is also among the firms nominating engineers to Claude Frontier Academy, our $100 million program to train 10,000 Frontier Deployed Engineers by the end of 2027.\n\n**Soundbite:** \"Bain put Claude in front of its whole firm first, then became our top-tier partner.\"\n\n**So what:** Use Bain as the proof that a large organization has already deployed Claude enterprise-wide. Attribute the 30% to 50% gains to Bain, since they are Bain's own figures.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 6,
+    "as_of": "2026-08-25",
+    "updated_on": "2026-12-09",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_dbebd47beb33",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://www.bain.com/about/media-center/press-releases/2026/bain-company-announces-partnership-with-anthropic-to-accelerate-clients-enterprise-ai-transformations/",
+      "source_tier": "primary",
+      "as_of": "2026-08-25",
+      "fact_id": "c_dbebd47beb33",
+      "stamped_on": "2026-12-09",
+      "source_class": "unknown"
+    }
   }
 ]

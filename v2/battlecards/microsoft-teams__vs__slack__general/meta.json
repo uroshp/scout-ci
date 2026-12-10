@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T21:19:39",
+  "last_checked": "2026-12-09T23:49:38",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -66,30 +66,44 @@
   ],
   "search_mode": "extended",
   "play_rank": {
+    "movers": [
+      "salesforce-slack | differentiator | crm-deal-attach",
+      "microsoft-teams vs slack | ai-agent-battleground | current",
+      "microsoft-teams | product-quality-exposure | current"
+    ],
+    "kinds": {
+      "salesforce-slack | differentiator | crm-deal-attach": "warning",
+      "microsoft-teams vs slack | ai-agent-battleground | current": "angle",
+      "microsoft-teams | product-quality-exposure | current": "angle"
+    },
+    "lead": "salesforce-slack | differentiator | crm-deal-attach",
+    "lead_kind": "warning",
+    "lead_since": "2026-12-09",
+    "lead_as_of": "2026-12-07",
     "order": [
       "microsoft-teams | copilot-adoption | current",
       "microsoft-teams | differentiator | all-in-one-video"
     ],
-    "warning": "salesforce-slack | differentiator | crm-deal-attach",
-    "lead": "salesforce-slack | differentiator | crm-deal-attach",
-    "lead_kind": "warning",
-    "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "f252984d4462c18d",
+    "basis": "1275e3bf9cede83f",
     "seen": {
       "microsoft-teams | copilot-adoption | current": "522a3d91a8",
       "microsoft-teams vs slack | ai-agents | contested": "1d211c9c1b",
       "slack | differentiator | slack-connect": "97aa660439",
       "microsoft-teams | differentiator | all-in-one-video": "c143b69fee",
       "slack | differentiator | app-ecosystem": "42a3d219e3",
-      "salesforce-slack | differentiator | crm-deal-attach": "f21523eb22"
+      "salesforce-slack | differentiator | crm-deal-attach": "f21523eb22",
+      "microsoft-teams vs slack | overall-position | current": "02c8a96873",
+      "microsoft-teams vs slack | ai-agent-battleground | current": "5e14b154ba",
+      "microsoft-365 | regulatory-pricing-exposure | current": "2c283bc1f2",
+      "microsoft-teams | product-quality-exposure | current": "9faf54b663"
     },
     "reasons": {
-      "microsoft-teams | copilot-adoption | current": "Microsoft 365 Copilot had 20 million paid enterprise seats in daily use by April 2026, so for any M365 customer the AI is already running in Teams, and that speaks to the executive's biggest AI and platform risk.",
-      "microsoft-teams | differentiator | all-in-one-video": "As of April 2026, Teams gives the economic buyer 300-person meetings, webinars to 1,000, calling and compliance inside the M365 license they already pay for, against Slack's 50-person huddle cap, which is a real money argument but rests on our own product specs.",
-      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's December 7, 2026 disclosure says Slack was in all 10 of its largest fiscal Q3 deals ($1.6B in total contract value) and was the reason for five, so a rep in a Salesforce account who doesn't reach the CRM signer this week can lose before the collaboration team weighs in."
+      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's own fiscal Q3 disclosure from December 7, 2026 says Slack was in all 10 of its largest deals ($1.6B total contract value, up 175%), so the rep has to reach the CRM signer this week and show what the buyer would pay for twice.",
+      "microsoft-teams vs slack | ai-agent-battleground | current": "Salesforce's fiscal Q3 numbers from December 2, 2026 (Slack new logos up 41%, Slackbot past 2 million monthly users) will come up in this call, and the rep can answer with Copilot's 20 million paid seats as of April 2026, about ten times more.",
+      "microsoft-teams | product-quality-exposure | current": "The global Microsoft 365 outage of November 12–14, 2026 is recent enough for the buyer to remember and for Slack to raise, and this item gives the rep the facts to defuse it: chat, channels and meeting joins kept working, and the meeting-UI fix has published rollout dates."
     },
-    "rationale": "The two winning plays keep their order because neither has changed and Copilot's 20-million-seat proof still beats our own product specs on video and calling. The Salesforce CRM-bundling play was rewritten today on a Salesforce disclosure from two days ago about its largest deals and the executives who sign them, so it now leads as this week's warning.",
+    "rationale": "The CRM deal-attach warning keeps first place because its December 7 proof is the newest and largest. The December 2 agent-battleground item replaces the April Copilot-adoption play because it makes the same 20 million seat point against Slack's new numbers. The November outage item replaces the April video play, which the deal-attach soundbite already covers, so the third slot now addresses a risk the buyer saw weeks ago.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -103,5 +117,23 @@
       113,
       115
     ]
+  },
+  "pending_candidates": {
+    "competitor": [],
+    "my_company": [
+      {
+        "signal": "Microsoft Teams for Android token-theft vulnerability CVE-2026-122783 (CVSS 8.0, Incorrect Authorization) disclosed December 8 and patched December 9, 2026",
+        "subject_key": "microsoft-teams | security-incident",
+        "about": "my_company",
+        "valence": "back_foot",
+        "substantial": true,
+        "why_new": "NEW security incident dated 2026-12-08/09 (Patch Tuesday disclosure and December 9 mitigation). Tracked claims reference general Microsoft security concerns but not this specific CVE. This is a concrete vulnerability with real attack vector: attacker with meeting-message permission can craft in-meeting alert to steal login tokens of anyone who taps it in Teams Android. CVSS 8.0 severity.",
+        "source_hint": "https://cybersecuritynews.com/microsoft-teams-android-flaw/, https://app.opencve.io/cve/CVE-2026-122783, Microsoft December 2026 Patch Tuesday release"
+      }
+    ],
+    "since": "2026-12-09",
+    "my_since": "2026-12-09",
+    "reason": "run ceiling",
+    "attempts": 0
   }
 }

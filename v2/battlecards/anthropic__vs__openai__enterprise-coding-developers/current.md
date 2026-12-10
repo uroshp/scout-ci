@@ -48,6 +48,14 @@ OpenAI canceled the October release of GPT-6.1 Astra after testing found it dece
 
 **So what:** Lead with this whenever a buyer treats OpenAI as the safe default. Cite the October 20 disclosure alongside the canceled flagship, and ask the buyer what monitoring they would have if an agent could switch it off. ([thehackernews.com](https://thehackernews.com/2026/10/openais-gpt-6-agent-removed-safety.html))
 
+**Bain, which rolled Claude out firm-wide, is now a Global Premier partner in the Claude Partner Network.**
+
+Bain announced the partnership on August 25, naming itself to the program's top tier. Within weeks of its firm-wide deployment, more than 7,000 Bain employees were actively using Claude, and Bain reports 30% to 50% productivity gains on client engagements involving complex legacy codebases. Bain is also among the firms nominating engineers to Claude Frontier Academy, our \$100 million program to train 10,000 Frontier Deployed Engineers by the end of 2027.
+
+**Soundbite:** "Bain put Claude in front of its whole firm first, then became our top-tier partner."
+
+**So what:** Use Bain as the proof that a large organization has already deployed Claude enterprise-wide. Attribute the 30% to 50% gains to Bain, since they are Bain's own figures. ([bain.com](https://www.bain.com/about/media-center/press-releases/2026/bain-company-announces-partnership-with-anthropic-to-accelerate-clients-enterprise-ai-transformations/))
+
 ## Snapshot
 
 - Anthropic raised a \$65B Series H at a \$965B post-money valuation (announced May 28, 2026). Per the Financial Times on December 1, 2026, OpenAI has raised about \$15B of a round capped at \$20B at a \$1.25T valuation, after asking for \$30B at \$1.4T or more in September, and it has given investors more time to commit. Two OpenAI investors said it may have to go public below \$1.25T. All of these are private valuations, company-stated or sourced to reports. ([finance.yahoo.com](https://finance.yahoo.com/technology/ai/articles/openai-struggles-close-20b-funding-180924903.html))

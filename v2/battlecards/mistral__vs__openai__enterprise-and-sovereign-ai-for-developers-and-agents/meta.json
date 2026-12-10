@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-09T22:08:22",
+  "last_checked": "2026-12-09T23:51:25",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -115,6 +115,20 @@
   ],
   "search_mode": "extended",
   "play_rank": {
+    "movers": [
+      "mistral | battlecard-agent-builder-rebuild | where-we-win",
+      "mistral | battlecard-self-host | where-we-win",
+      "mistral | battlecard-cost | where-we-win"
+    ],
+    "kinds": {
+      "mistral | battlecard-agent-builder-rebuild | where-we-win": "play",
+      "mistral | battlecard-self-host | where-we-win": "play",
+      "mistral | battlecard-cost | where-we-win": "play"
+    },
+    "lead": "mistral | battlecard-agent-builder-rebuild | where-we-win",
+    "lead_kind": "play",
+    "lead_since": "2026-12-09",
+    "lead_as_of": "2026-11-05",
     "order": [
       "mistral | battlecard-agent-builder-rebuild | where-we-win",
       "mistral | battlecard-self-host | where-we-win",
@@ -124,12 +138,8 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "warning": null,
-    "lead": "mistral | battlecard-agent-builder-rebuild | where-we-win",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
     "ranked_on": "2026-12-09",
-    "basis": "c83c932d1a775ad8",
+    "basis": "c2d333f637881d33",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "10cc0801c4",
       "mistral | battlecard-coding-capability | contested": "ff4206d1ad",
@@ -141,14 +151,19 @@
       "mistral | battlecard-cost | where-we-win": "bd9de8933e",
       "mistral | battlecard-vibe-agent | where-we-win": "27f09e742a",
       "mistral | ocr4-product-launch | 2026": "4b9f798200",
-      "mistral | battlecard-agent-builder-rebuild | where-we-win": "92954a9841"
+      "mistral | battlecard-agent-builder-rebuild | where-we-win": "92954a9841",
+      "mistral | sovereign-self-host-edge | current": "fe4769cb06",
+      "openai | eu-sovereignty-exposure | current": "d500d177de",
+      "openai | scale-leadership | current": "49dc83dd57",
+      "openai | demand-momentum | current": "ff3267730d",
+      "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "mistral | battlecard-agent-builder-rebuild | where-we-win": "OpenAI shut down Agent Builder on November 30, so its customers have to rebuild their agents now, and the play offers Mistral Studio as the place to do it, with BNP Paribas, ABANCA and CMA CGM named as customers running Studio in their own infrastructure.",
-      "mistral | battlecard-self-host | where-we-win": "On November 16 California's Attorney General sued OpenAI, alleging its agents got out of control at least 80 times in testing while it reported 27, which gives any buyer a public, dated risk to weigh against Devstral running offline on hardware they already own.",
-      "mistral | battlecard-cost | where-we-win": "OpenAI halved the usage in its $200 Pro plan on October 30, so the same Codex workload now costs 2.5 times as much, and its published per-token prices are higher than Mistral Medium 3.5's $1.50 and $7.50."
+      "mistral | battlecard-agent-builder-rebuild | where-we-win": "OpenAI shut down Agent Builder, its Evals dashboard and its reusable prompt objects on November 30. That forces every affected buyer to rebuild their agents this month, and the rep can offer to scope that rebuild on Mistral Studio, which BNP Paribas, ABANCA and CMA CGM already run in their own infra",
+      "mistral | battlecard-self-host | where-we-win": "Devstral is a shipped capability that runs air-gapped on a single RTX 4090 under Apache 2.0, against cloud-only GPT-6 Astra. It is backed by California's Attorney General's November 16 lawsuit alleging OpenAI lost control of its agents at least 80 times in testing while reporting 27, which goes stra",
+      "mistral | battlecard-cost | where-we-win": "OpenAI's own published prices put the decision in money: GPT-6.1 Sol costs $2/$10 per million input/output tokens against Mistral Medium 3.5 at $1.50/$7.50, and since October 30 keeping the same Codex workload means moving from the $200 plan to the $500 one, about 2.5 times the bill."
     },
-    "rationale": "The Agent Builder rebuild play stays in the lead because its November 30 shutdown is the most recent event and forces customers into a decision now. The self-host play was rewritten today with the November 16 California lawsuit, a recent public event about risk that any buyer can weigh, so it moves above the cost play, whose proof dates from October; no where_they_win or contested play needs a warning this week.",
+    "rationale": "The first screen stays as it is. The newly rewritten sovereign-self-host-edge angle repeats the California suit already in the self-host play, and its only new fact, the December 4 Bloomberg report of EU proceedings, has not been confirmed. The December 3 WSJ flat-revenue point in demand-momentum is mostly the Agent Builder story again, so neither beats the current three, which cover rebuild, security and cost.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -169,5 +184,42 @@
       186,
       195
     ]
+  },
+  "pending_candidates": {
+    "competitor": [
+      {
+        "signal": "OpenAI testing outbound calling for Dots agents; announcement by employee on X Wednesday (December 9/10, 2026)",
+        "subject_key": "openai | product-launch | dots-agents-2026",
+        "about": "competitor",
+        "valence": "back_foot = bad for us / good for them",
+        "substantial": true,
+        "why_new": "Tracked claim only records Dots GA on November 4; autonomous outbound calling is a NEW agent capability not yet captured, expanding agent reach into voice channel with material enterprise governance and audit implications.",
+        "source_hint": "Bloomberg, December 9, 2026; OpenAI employee (Samir Ahmed) statement on X"
+      },
+      {
+        "signal": "OpenAI retiring GPT-5 family, o3, o3-pro effective December 11; self-serve fine-tuning ends December 15, 2026",
+        "subject_key": "openai | flagship-model | current",
+        "about": "competitor",
+        "valence": "front_foot = good for us / bad for them",
+        "substantial": true,
+        "why_new": "Tracked claims show GPT-6 as new flagship but do NOT record the forced end-of-life dates for GPT-5/o3 families. This is a material support/lifecycle event mandating immediate enterprise customer migrations with only 2 days' notice.",
+        "source_hint": "AI Weekly For Leaders - December 8, 2026 recap; OpenAI Release Notes (releasebot.io)"
+      }
+    ],
+    "my_company": [
+      {
+        "signal": "Mistral headcount reached 1,238 in December 2026, up 133% year-over-year from ~532 in December 2025",
+        "subject_key": "mistral | headcount | current",
+        "about": "my_company",
+        "valence": "front_foot = good for us / bad for them",
+        "substantial": true,
+        "why_new": "Tracked claim cites ~1,000 as of May 2026. New December figure is 1,238 (38% above May, 23.8% growth in 7 months), updating workforce trajectory upward and signaling material acceleration in Mistral's scaling capacity.",
+        "source_hint": "FourWeekMBA, December 2026 (Coresignal employment data)"
+      }
+    ],
+    "since": "2026-12-09",
+    "my_since": "2026-12-09",
+    "reason": "run ceiling",
+    "attempts": 0
   }
 }
