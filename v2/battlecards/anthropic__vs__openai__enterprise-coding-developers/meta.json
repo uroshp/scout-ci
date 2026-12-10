@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-10T02:00:22",
+  "last_checked": "2026-12-10T02:28:46",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -439,6 +439,36 @@
       "evidence_as_of": "2026-05-21",
       "note": "The Cherny and Amodei quotes were not re-confirmed, but I found newer Claude Code agentic-engineering product evidence dated Nov to Dec 2026.",
       "finding": "On Nov 23, 2026 Anthropic launched \"Claude Ship\", a packaged agent flow combining Code Review (GA) with PR Steward and Claude Approvals (beta) to review, fix and, where policy permits, approve GitHub pull requests. Claude Code also kept shipping releases through Dec 4 (v2.1.337), and Claude Code and"
+    },
+    "c_6ae851d6dbb6": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-07",
+      "note": "Searched the v2.1.224 cap removal, Dynamic Workflows and the current Claude Code limits; the cap removal is confirmed, but the model name is stale and newer concurrency settings exist.",
+      "finding": "The Opus 4.8 model named in the claim is no longer the latest Opus, since a later Opus 5 family is out. Claude Code's workflows docs now say Dynamic Workflows can orchestrate up to 1,000 subagents. Concurrency is capped at 16 by default (changeable up to 256 with CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_"
+    },
+    "c_202614bcb1f8": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-09-29",
+      "note": "Searched the Dots appendix to the GPT-6 Astra system card; the 8.6% to 19.7% flags, no high-severity breaches, and the Codex permissions scenario all match, and I found no newer figures or corrections."
     }
+  },
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "The Opus 4.8 model named in the claim is no longer the latest Opus, since a later Opus 5 family is out. Claude Code's workflows docs now say Dynamic Workflows can orchestrate up to 1,000 subagents. Concurrency is capped at 16 by default (changeable up to 256 with CLAUDE_CODE_WORKFLOW_MAX_CONCURRENT_AGENTS on v2.1.269 or later). Spawn depth is capped at 3 (since v2.1.219) and concurrent subagents a",
+        "subject_key": "NEW",
+        "about": "my_company",
+        "substantial": true,
+        "source_hint": "https://code.claude.com/docs/en/workflows",
+        "why_new": "re-check: newer data against the card's claim 'Anthropic's Opus 4.8 launch added Dynamic Workflows and managed agents that orch…' (evidence 2026-08-07)",
+        "recheck_id": "c_6ae851d6dbb6"
+      }
+    ],
+    "since": "2026-08-07",
+    "my_since": "2026-08-07",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
   }
 }
