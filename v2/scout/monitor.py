@@ -1903,6 +1903,14 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # grounding retries. Keeps the my_company arm from re-scanning (and re-grounding) old own-co
     # stories every day a window stays open (2026-07-02 cost pass; Uroš's design).
     my_since = _since_date(since_override or meta.get("last_checked") or meta.get("baseline_date"))
+    # THE WINDOW ALWAYS REACHES BACK A FULL DAY (2026-12-09). The cutoff is the DATE of the last check,
+    # so a forced or late check shrank the next morning's window to a few hours: a 1 AM catch-up left
+    # the 4 AM run searching "since today", and a check after 4 PM Pacific (the next UTC day) would
+    # leave the next morning blind to that evening's news. A check never starts later than yesterday.
+    if not since_override:
+        day_floor = (datetime.now() - timedelta(days=1)).date().isoformat()
+        since = min(since or day_floor, day_floor)
+        my_since = min(my_since or day_floor, day_floor)
     # the first thorough check of a card looks back once to the days the quick searches missed
     lookback = None if since_override else _search_lookback(meta)
     if lookback:

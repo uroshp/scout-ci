@@ -683,6 +683,38 @@ class SearchMode(_Live):
         self.assertIn(f"first thorough check, window from {floor}", row)
         self.assertEqual(first["search"]["triage"]["total"], 6)
         self.assertEqual(_load(os.path.join(self.card, "meta.json")).get("search_mode"), "extended")
-        # the next check: the ordinary window (the day of the last check), no second look-back
-        self.assertEqual(seen[1][0], today.isoformat())
+        # the next check: no second look-back. The card was just checked today, and the window still
+        # reaches back a full day (2026-12-09: a forced or late check must not shrink the next morning's
+        # window to a few hours)
+        self.assertEqual(seen[1][0], yesterday)
         self.assertNotIn("first thorough check", self.rows(second)["triage"]["detail"])
+
+    def test_the_window_reaches_back_a_full_day_and_no_further_than_the_last_check(self):
+        from datetime import timedelta
+        today = datetime.now().date()
+        seen = []
+
+        async def _fake(meta, since, claims, my_since=None, extra="", **kw):
+            seen.append((since, my_since))
+            return {"text": json.dumps({"has_candidates": False, "candidates": []}), "cost_usd": 0.1}
+
+        def run(last_checked, **kw):
+            meta = dict(self.meta0)
+            for k in ("unresolved_since", "unresolved_retries", "pending_candidates"):
+                meta.pop(k, None)
+            meta.update(last_checked=last_checked, search_mode="extended")
+            with open(os.path.join(self.card, "meta.json"), "w") as f:
+                json.dump(meta, f)
+            with mock.patch.object(monitor, "_run_triage", _fake), mock.patch.object(config, "TRIAGE_FOCUS_FORCE", False), \
+                 mock.patch.object(monitor, "_competitor_arm", side_effect=AssertionError("must not run")), \
+                 mock.patch.object(monitor, "_my_company_facts", side_effect=AssertionError("must not run")), \
+                 mock.patch.object(monitor, "propagate", side_effect=AssertionError("must not run")), \
+                 mock.patch("scout.audience.refresh", self.audience_fake([])):
+                monitor.check(SLUG, write=True, **kw)
+            return seen[-1]
+        yesterday = (today - timedelta(days=1)).isoformat()
+        three = (today - timedelta(days=3)).isoformat()
+        self.assertEqual(run(today.isoformat() + "T01:15:00"), (yesterday, yesterday), "checked a few hours ago: still a full day")
+        self.assertEqual(run(yesterday + "T12:00:00"), (yesterday, yesterday), "an ordinary morning is unchanged")
+        self.assertEqual(run(three + "T12:00:00"), (three, three), "a longer gap keeps its own start")
+        self.assertEqual(run(three + "T12:00:00", since_override=today.isoformat())[0], today.isoformat(), "a forced cutoff is obeyed")
