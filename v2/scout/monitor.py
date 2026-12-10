@@ -2790,6 +2790,12 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
         if since_override:
             kw["since_override"] = since_override
         if config.RUN_MAX_USD and run_spend >= config.RUN_MAX_USD:
+            if config.RECHECK or config.BACKFILL_RECORD:
+                # a re-check or backfill run that reaches its ceiling stops there: the cards left keep
+                # their items for the next such run. It must never fall back to an ordinary search.
+                summary.append({"slug": slug, "skipped": "run ceiling reached: left for the next run of this kind"})
+                health_rows.append({"slug": slug, "meta": meta, "skipped": "run ceiling reached: left for the next run of this kind"})
+                continue
             kw["escalate"] = False
         try:
             res = check(slug, write=write, **kw)
