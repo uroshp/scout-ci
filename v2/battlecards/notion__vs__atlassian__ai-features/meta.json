@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T23:55:02",
+  "last_checked": "2026-12-10T01:14:33",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -45,7 +45,10 @@
     "f_40a82a3765d9",
     "f_18f842f7c2b7",
     "f_74c91775c725",
-    "f_960c0a97f866"
+    "f_960c0a97f866",
+    "f_fa7f5eaf4aec",
+    "f_b820018505d2",
+    "f_b54419f7fb99"
   ],
   "monitored": true,
   "lead_election": {
@@ -87,12 +90,12 @@
   "play_rank": {
     "movers": [
       "notion-vs-atlassian | ai-pricing-verdict | current",
-      "battlecard | data-governance | where-we-win",
+      "battlecard | engineering-sdlc | where-they-win",
       "notion | adverse-readiness-verdict | current"
     ],
     "kinds": {
       "notion-vs-atlassian | ai-pricing-verdict | current": "angle",
-      "battlecard | data-governance | where-we-win": "play",
+      "battlecard | engineering-sdlc | where-they-win": "warning",
       "notion | adverse-readiness-verdict | current": "angle"
     },
     "lead": "notion-vs-atlassian | ai-pricing-verdict | current",
@@ -104,12 +107,12 @@
       "battlecard | model-choice | where-we-win",
       "battlecard | cross-functional-buyers | where-we-win"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "d715f2fc2b11f22f",
+    "ranked_on": "2026-12-10",
+    "basis": "7fedd23845365685",
     "seen": {
       "battlecard | cross-functional-buyers | where-we-win": "383ec5c371",
-      "battlecard | agent-orchestration | contested": "2676d00f8e",
-      "battlecard | engineering-sdlc | where-they-win": "4e1bc878ae",
+      "battlecard | agent-orchestration | contested": "d310e29c41",
+      "battlecard | engineering-sdlc | where-they-win": "577da71675",
       "battlecard | data-governance | where-we-win": "748e22a11e",
       "battlecard | ai-pricing-credits | contested": "0c53d6b50e",
       "battlecard | vendor-scale | where-they-win": "4861ab23e2",
@@ -121,11 +124,11 @@
       "notion | adverse-readiness-verdict | current": "a89d799d78"
     },
     "reasons": {
-      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian raised Cloud prices 3% to 10% on October 13, 2026 and started per-step credit metering on December 3, 2026, six days ago, so finance buyers are seeing it now; the rep can set that against Notion's unchanged $20 seat and fixed monthly allowance.",
-      "battlecard | data-governance | where-we-win": "Since August 17, 2026, Atlassian trains on Jira and Confluence content by default and only Enterprise customers can opt out, while Notion contractually trains no models on customer data; this is a dated policy that security and legal buyers cannot wave away.",
-      "notion | adverse-readiness-verdict | current": "Notion disclosed the Fireworks AI vendor breach in November and moved Business AI to credits on November 2, 2026, so the Atlassian rep will raise both, especially against our data-governance pitch, and the card gives the rep a ready answer."
+      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian raised list prices 3% to 10% on October 13, 2026, and on December 3, 2026 started billing chats, automation steps and code reviews from one shared credit pool, while Notion Business stays at $20 a seat with a fixed allowance; a finance buyer can't wave that away, and it hits their budget t",
+      "battlecard | engineering-sdlc | where-they-win": "Atlassian shipped Bitbucket Code Reviewer and Agentic Pipelines on December 8, 2026 and says its own median pull request cycle time fell 31%, so its rep will lead with it this week, and our rep needs the ready answer: concede the build pipeline and win the specs, docs and cross-team work around the ",
+      "notion | adverse-readiness-verdict | current": "Notion disclosed the Fireworks AI vendor breach in November and moved Business AI to credits on November 2, 2026, and the competitor will raise both, so the rep needs to lead with how Notion responded: it cut the vendor's traffic and deleted the data."
     },
-    "rationale": "The rewritten pricing verdict now leads because Atlassian's December 3 metering, on top of the October price rise, is the freshest money point on the card. Data governance stays as the standing security win. Notion's November vendor breach replaces older plays at third, because a rep without an answer to it would lose ground on governance this week. Model choice and the cross-functional play rest on older or contested evidence and drop off.",
+    "rationale": "The engineering warning was rewritten around Atlassian's December 8 Bitbucket launch, which its rep will push in deals this week, so it moves into second place. It replaces the data-governance play, whose evidence is from July and which most buyers have probably heard. That play is still strong and should come up if the buyer is security-sensitive. The pricing verdict keeps first place because the December 3 metering is a week old.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -145,40 +148,65 @@
       81
     ]
   },
-  "pending_candidates": {
-    "competitor": [
-      {
-        "signal": "Atlassian at Barclays conference (Dec 9, 2026): 9× YoY growth in agentic automations, 10 million monthly human-agent interactions; Teamwork Collection 3K customers (7× YoA)",
-        "subject_key": "atlassian | agentic-adoption-velocity",
-        "about": "competitor",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Tracked subjects cite Rovo's Fortune-500 penetration (75% F500) but not velocity metrics (9× growth, 10M interactions/month). Conference presentation 12/9/2026 surfaces adoption acceleration directly competing with Notion's agent offering.",
-        "source_hint": "https://www.investing.com/news/transcripts/atlassian-at-barclays-tech-conference-ai-drives-platform-growth"
-      },
-      {
-        "signal": "Atlassian rolls out Bitbucket AI features for automated code review, governance, and delivery (Dec 9, 2026)",
-        "subject_key": "atlassian | bitbucket-ai-launch",
-        "about": "competitor",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "No tracked subject covers Bitbucket AI launch. Extends Atlassian's AI footprint into a new product tier (source-code platform), beyond Jira/Rovo/Confluence. Status flip: Bitbucket moving from AI-free to AI-enabled.",
-        "source_hint": "https://simplywall.st/stocks/us/software/nasdaq-team/atlassian/news/how-investors-may-respond-to-atlassian-team-bitbucket-ai-rol"
-      },
-      {
-        "signal": "Atlassian discloses high-severity Confluence Data Center auth vulnerability CVE-2026-21610 (Dec 9, 2026): broken authentication allows authenticated attackers to impersonate other users",
-        "subject_key": "atlassian | data-center-security-exploits",
-        "about": "competitor",
-        "valence": "back_foot",
-        "substantial": true,
-        "why_new": "Tracked subject documents two critical flaws from October 6, 2026. This Dec 9 CVE is a third, distinct vulnerability in Data Center auth layer within six weeks; high-severity with active threat vector. New security incident after prior pair.",
-        "source_hint": "https://confluence.atlassian.com/security/security-bulletin-december-9-2026-1904017739.html"
-      }
-    ],
-    "my_company": [],
-    "since": "2026-12-09",
-    "my_since": "2026-12-09",
-    "reason": "run ceiling",
-    "attempts": 0
+  "recheck": {
+    "c_627b6df0212e": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-05-20",
+      "note": "I searched Atlassian's AI roadmap for developer and non-developer focus. I found newer coding-agent news (Oct 2026 Team '26 Europe keynote) but nothing that clearly changes the non-engineering claim."
+    },
+    "c_55992b01152c": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-07-31",
+      "note": "I searched the Aug 17, 2026 Atlassian AI-training policy. Coverage confirms it took effect with the same tiers (Free, Standard and Premium cannot opt out of metadata, only Enterprise can). I found nothing that changes it."
+    },
+    "c_eadeb2e1945c": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-20",
+      "note": "I searched Rovo Dev, Cursor in Jira and Notion's agent offerings. Atlassian's agent lineup has changed since May, and Notion now hosts external coding agents.",
+      "finding": "Atlassian's Jira now launches a coding agent of the buyer's choice (Claude Code, Cursor, Copilot, Codex) from any work item, and its Oct 7, 2026 Team '26 Europe keynote showed a Jira board with seven agent sessions from Cursor, Codex and Claude Code. Separately, Notion launched a Developer Platform "
+    },
+    "c_98b591345bf9": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-07-31",
+      "note": "I searched the Aug 17, 2026 policy and its tier opt-out rules. They match the claim, and I found no reversal or delay."
+    },
+    "c_4258fc2fd6df": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-06",
+      "note": "I searched Atlassian's Rovo adoption figures in its earnings. The Q1 FY2027 call gives updated percentages.",
+      "finding": "Atlassian's Q1 FY2027 results (Nov 5-6, 2026) say more than 87% of enterprise Cloud customers use Rovo and more than 80% of the Fortune 500 use Rovo. Earlier, Rovo was reported at over 5 million monthly active users as of Q2 FY2026. This replaces the '90% of enterprises, 75% of the Fortune 500' figu"
+    },
+    "c_d4786c427348": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-08-10",
+      "note": "I confirmed the RovoBlast server-side fix by July 8 and the PromptArmor Aug 5 disclosure. Later coverage (CSA note Aug 11, TechNadu) still called it unfixed, but I found no newer dated confirmation of a fix or of the status as of December."
+    },
+    "c_24796c5c7a8f": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-07-01",
+      "note": "Searched External Agents, 3.6 and later Notion releases; confirmed the 3.6 facts and found the 3.7 and 3.8 releases that came after.",
+      "finding": "Notion shipped further releases after 3.6 (July 1, 2026). Version 3.7 (September 2026) added team-wide agent skills, custom agents delegating to sub-agents, an Agent SDK and a Notion Agents iOS app. Version 3.8 (October 2026) added MCP connections to 150+ external tools such as HubSpot, Stripe and C"
+    },
+    "c_e026260eff58": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-01-26",
+      "note": "Searched Atlassian market cap and layoffs, and Notion valuation, ARR and IPO status; the market cap and ARR figures have moved and the layoff date is confirmed as March.",
+      "finding": "Atlassian's market cap was about $33.85B on Dec 9, 2026 (about $35B on Dec 7), not $26B. Its ~10% cut (about 1,600 roles) was announced Mar 11, 2026, so it is not recent. Sacra estimates Notion's ARR at about $865M in July 2026, up 82% YoY. Notion is still private at the $11B January tender valuatio"
+    },
+    "c_9deb693c9e65": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-01-01",
+      "note": "Searched Database Sync and Notion limits and found documented row and rate limits; I did not find a newer source for the 5,000-record slowdown figure.",
+      "finding": "Notion's documentation now gives a hard capacity of up to 250,000 rows per database. Database Sync, which runs on Workers, has stated rate limits: 600 sync runs per hour and 1,000,000 database operations per hour per workspace. The API is capped at about 3 requests per second. Large imports are slow"
+    }
   }
 }

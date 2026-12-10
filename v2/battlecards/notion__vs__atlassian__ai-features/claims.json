@@ -128,15 +128,15 @@
   },
   {
     "subject_key": "atlassian | rovo-adoption-claim | current",
-    "claim": "Atlassian states (self-reported, unaudited) that Rovo is used by 75% of the Fortune 500 and more than 90% of its enterprise customers, but Rovo is auto-activated on paid plans, so this reflects activation more than deliberate, deep usage.",
+    "claim": "Atlassian's newest Rovo adoption figure is more than 87% of its enterprise Cloud customers, stated by CEO Mike Cannon-Brookes on the November 5, 2026 Q1 FY2027 earnings call. It replaces the earlier claim of more than 90% of enterprise customers. The 85% of the Fortune 500 that Atlassian cites is for its software overall, and it gave no Rovo-specific Fortune 500 figure this quarter. Atlassian also says users of Rovo Agents doubled in six months and Rovo agentic automations grew 9x year over year. Rovo is switched on by default for paid Cloud plans, so the 87% counts accounts using Rovo at all and says little about how deeply they use it.",
     "claim_type": "fact",
     "section": "snapshot",
     "zone": null,
-    "order": 1,
-    "source_url": "https://www.atlassian.com/blog/company-news/founder-update-team-26",
+    "order": 5,
+    "source_url": "https://s206.q4cdn.com/270053503/files/doc_financials/2027/q1/Atlassian-First-Quarter-Fiscal-Year-2027-Earnings_Transcript.pdf",
     "source_tier": "primary",
-    "evidence_excerpt": "Rovo is used by 75% of the Fortune 500 and more than 90% of our enterprise customers.",
-    "as_of": "2026-05-06",
+    "evidence_excerpt": "More than 87% of our enterprise Cloud customers are now using Rovo",
+    "as_of": "2026-11-05",
     "confidence": "high",
     "id": "c_b69c7591113c",
     "verified": true,
@@ -144,10 +144,26 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-05",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
-    "source_class": "company_statement"
+    "corroboration": [
+      {
+        "source_url": "https://www.atlassian.com/blog/company-news/shareholder-letter-q1fy27",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://www.fool.com/earnings/call-transcripts/2026/11/06/atlassian-team-q1-2027-earnings-call-transcript/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "unknown"
   },
   {
     "subject_key": "notion | valuation | 2026",
@@ -220,23 +236,23 @@
   },
   {
     "subject_key": "notion | flagship-ai-product | current",
-    "claim": "Notion's AI flagship is its agent platform. Release 3.6 (July 1, 2026) made External Agents generally available, with Claude and Cursor mentionable like teammates beside Notion's own Custom Agents. Release 3.7 (September 15, 2026) added Agent Skills, a shared library of reusable instructions that can be downloaded as SKILL.md files for Claude Code, Codex, Cursor, Gemini and Grok, plus Custom Agents that call other Custom Agents as sub-agents and a model picker covering Opus 5, GPT-5.6 Sol and Kimi K3.",
+    "claim": "Notion's AI flagship is its agent platform. Release 3.6 (July 1, 2026) made External Agents generally available, with Claude and Cursor mentionable like teammates beside Notion's own Custom Agents. Release 3.7 (September 15, 2026) added Agent Skills, SKILL.md downloads for Claude Code, Codex, Cursor, Gemini and Grok, Custom Agents that call other Custom Agents as sub-agents and a model picker covering Opus 5, GPT-5.6 Sol and Kimi K3. Release 3.8 (October 13, 2026) connects Notion Agent and Custom Agents to more than 150 external tools through MCP and lets any MCP-compatible agent read and update workspace context.",
     "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 5,
-    "as_of": "2026-09-15",
+    "as_of": "2026-10-13",
     "confidence": "high",
     "id": "c_bfa9f35ac2e3",
     "verified": true,
-    "derived_from": "c_a6ac93c9e407",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_5a9c632f6879",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://www.notion.com/releases/2026-09-15",
+      "source_url": "https://www.notion.com/releases/2026-10-13",
       "source_tier": "primary",
-      "as_of": "2026-09-15",
-      "fact_id": "c_a6ac93c9e407",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-10-13",
+      "fact_id": "c_5a9c632f6879",
+      "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
   },
@@ -449,27 +465,26 @@
   },
   {
     "subject_key": "notion | developer-platform-positioning | current",
-    "claim": "Notion's CEO publicly acknowledged the historical \"not for developers\" gap and has now closed it: release 3.6, shipped July 1, 2026, makes External Agents generally available, with Claude and Cursor assignable from a shared team board and mentionable like teammates alongside Notion's own Custom Agents. The May 2026 developer platform announcement is now a shipped product, not a roadmap promise.",
-    "claim_type": "fact",
+    "claim": "Notion's CEO publicly acknowledged the historical \"not for developers\" gap and has now closed it: release 3.6, shipped July 1, 2026, makes External Agents generally available, with Claude and Cursor assignable from a shared team board and mentionable like teammates alongside Notion's own Custom Agents. Release 3.8 (October 13, 2026) goes further: any MCP-compatible agent can read and update Notion workspace context, and Notion's own agents can act in more than 150 external tools. The May 2026 developer platform announcement is now a shipped product.",
+    "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 3,
-    "as_of": "2026-07-01",
+    "as_of": "2026-10-13",
     "confidence": "high",
     "id": "c_b04857cc4138",
     "verified": true,
-    "updated_on": "2026-07-04",
-    "source_url": "https://www.notion.com/releases/2026-07-01",
-    "source_tier": "primary",
-    "evidence_excerpt": "Claude and Cursor are the first two External Agents in Notion.",
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-07-04",
-      "detail": "partial_ratio 0.984"
-    },
-    "source_class": "company_statement"
+    "updated_on": "2026-12-10",
+    "source_class": "company_statement",
+    "derived_from": "c_5a9c632f6879",
+    "provenance": {
+      "source_url": "https://www.notion.com/releases/2026-10-13",
+      "source_tier": "primary",
+      "as_of": "2026-10-13",
+      "fact_id": "c_5a9c632f6879",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "atlassian | rovo-overage-billing | current",
@@ -544,24 +559,24 @@
   },
   {
     "subject_key": "notion | ai-pricing | current",
-    "claim": "Notion Business stays at $20 per seat with annual billing. Since November 2, 2026, Business and Enterprise AI runs on monthly allowances of 1,500 Standard and 500 Select credits per member, which reset monthly and do not roll over. When a member runs out, the affected AI features pause until the reset unless an admin turns on extra credits at $10 per 1,000. Custom Agents have consumed credits at $10 per 1,000 since May 4, 2026. Workers, the automation feature that syncs data and powers Custom Agent tool calls, is free during its beta on Business and Enterprise and will move to the same credits at about $0.0023 per run. Notion has not published a start date.",
+    "claim": "Notion Business stays at $20 per seat with annual billing. Since November 2, 2026, Business and Enterprise AI runs on monthly allowances of 1,500 Standard and 500 Select credits per member, which reset monthly and do not roll over. When a member runs out, the affected AI features pause until the reset unless an admin turns on extra credits at $10 per 1,000. Since release 3.8 (October 13, 2026), Business and Enterprise customers can also cover Notion AI usage with a ChatGPT Plus or Pro plan, with no markup. Custom Agents have consumed credits at $10 per 1,000 since May 4, 2026. Workers, the automation feature that syncs data and powers Custom Agent tool calls, is free during its beta on Business and Enterprise and will move to the same credits at about $0.0023 per run. Notion has not published a start date.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 2,
-    "as_of": "2026-11-02",
+    "as_of": "2026-10-13",
     "confidence": "high",
     "id": "c_d705b7279cf7",
     "verified": true,
-    "derived_from": "c_4b7476546119",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_5a9c632f6879",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://www.nuclino.com/articles/notion-pricing-changes-2026",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-02",
-      "fact_id": "c_4b7476546119",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "source_url": "https://www.notion.com/releases/2026-10-13",
+      "source_tier": "primary",
+      "as_of": "2026-10-13",
+      "fact_id": "c_5a9c632f6879",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
     }
   },
   {
@@ -629,25 +644,25 @@
   },
   {
     "subject_key": "battlecard | agent-orchestration | contested",
-    "claim": "**The \"agent orchestration hub\" race is genuinely contested, and both sides shipped another round.**\n\nNotion's 3.6 release (July 1, 2026) made External Agents generally available, with Claude and Cursor mentionable like teammates beside Custom Agents. Notion 3.7 (September 15) added a shared Agent Skills library, SKILL.md downloads for Claude Code, Codex, Cursor, Gemini and Grok, and Custom Agents that call other Custom Agents as sub-agents. Atlassian added @mentionable agents, shared chats and custom skills to Rovo Chat (September 17), then launched AMP, which puts agents in Jira, Confluence and Loom as named teammates with their own identity, scoped permissions and an audit trail, so it leads with governance. Neither side has won. It turns on which agents your teams actually build.",
+    "claim": "**The \"agent orchestration hub\" race is genuinely contested, and both sides keep shipping.**\n\nNotion now has External Agents with Claude and Cursor, a shared Agent Skills library and Custom Agents that call other Custom Agents as sub-agents (3.6 and 3.7). Since 3.8 (October 13), Notion Agent and Custom Agents connect to more than 150 external tools through MCP, any MCP-compatible agent can read and update workspace context, and admins get MCP controls plus column permissions. Atlassian added @mentionable agents, shared chats and custom skills to Rovo Chat (September 17), then launched AMP, which puts agents in Jira, Confluence and Loom as named teammates with their own identity, scoped permissions and an audit trail. Neither side has won. It turns on which agents your teams actually build.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "as_of": "2026-11-05",
+    "as_of": "2026-10-13",
     "confidence": "high",
     "id": "c_3d60e00b22b8",
     "verified": true,
     "persona": "eng_led",
-    "derived_from": "c_fa033bce86a9",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_5a9c632f6879",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm",
+      "source_url": "https://www.notion.com/releases/2026-10-13",
       "source_tier": "primary",
-      "as_of": "2026-11-05",
-      "fact_id": "c_fa033bce86a9",
-      "stamped_on": "2026-12-09",
-      "source_class": "filing"
+      "as_of": "2026-10-13",
+      "fact_id": "c_5a9c632f6879",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
     }
   },
   {
@@ -675,27 +690,27 @@
   },
   {
     "subject_key": "battlecard | engineering-sdlc | where-they-win",
-    "claim": "**Atlassian wins engineering-led, Jira-native organizations. Don't fight there.**\n\nFor teams already running Jira and Bitbucket, Rovo Dev plus Cursor in Jira deliver an AI-native software workflow Notion simply doesn't offer. Notion has no coding agent of its own.\n\n**Soundbite:** *\"If your evaluation is purely about an AI coding agent inside Jira, Atlassian has the better tool today. Where we win is everything around the code: the docs, decisions and cross-team work Jira was never meant to hold.\"*",
+    "claim": "**Atlassian wins engineering-led, Jira-native organizations. Don't fight there.**\n\nFor teams already running Jira and Bitbucket, Rovo Dev plus Cursor in Jira deliver an AI-native software workflow Notion doesn't offer. Since December 8, 2026, Bitbucket also has Code Reviewer and Agentic Pipelines, so Atlassian covers the path from ticket to deploy, and it says its own median pull request cycle time fell 31% after rolling out Code Reviewer internally. Notion has no product in that space.\n\n**Soundbite:** *\"If your evaluation is about coding agents and the build pipeline, Atlassian has the better tool today. Where we win is everything around the code: the specs, docs, decisions and cross-team work Jira was never meant to hold.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 0,
-    "source_url": "https://www.atlassian.com/blog/company-news/cursor-in-jira",
-    "source_tier": "primary",
-    "evidence_excerpt": "Starting today, Jira teams can assign work directly to Cursor, where a cloud agent will pick it up and begin working",
-    "as_of": "2026-05-20",
+    "as_of": "2026-12-08",
     "confidence": "high",
     "id": "c_eadeb2e1945c",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "eng_led",
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_7657d502033c",
+    "provenance": {
+      "source_url": "https://finance.yahoo.com/technology/ai/articles/atlassian-invests-bitbucket-delivery-platform-210500395.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-08",
+      "fact_id": "c_7657d502033c",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "battlecard | vendor-scale | where-they-win",
@@ -723,27 +738,27 @@
   },
   {
     "subject_key": "objection | atlassian-ubiquity | current",
-    "claim": "**\"Atlassian says Rovo is already in 90% of enterprises and 75% of the Fortune 500. Why switch?\"**\n\nThat number reflects activation, not deliberate use: Rovo is auto-turned-on across paid Atlassian plans, so \"has it\" and \"relies on it\" are very different things. The honest question back is how many of their people actually run Rovo workflows versus just having it enabled.\n\n**So what:** Reframe from \"is it installed\" to \"is it adopted,\" then point to where Notion AI gets used daily by non-engineers: the teams Rovo reaches least.",
+    "claim": "**\"Atlassian says Rovo is already at more than 87% of its enterprise Cloud customers, and 85% of the Fortune 500. Why switch?\"**\n\nThe 85% is Atlassian's figure for its software overall, and it gave no Rovo-specific Fortune 500 number this quarter. The 87% counts accounts using Rovo at all. Rovo is switched on by default for paid Cloud plans, so that number says little about how deeply anyone uses it. The honest question back is how many of their people actually run Rovo workflows versus just having it enabled.\n\n**So what:** Move the conversation from \"is it installed\" to \"is it adopted,\" then point to where Notion AI gets used daily by non-engineers: the teams Rovo reaches least.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 0,
-    "source_url": "https://www.atlassian.com/blog/company-news/founder-update-team-26",
-    "source_tier": "primary",
-    "evidence_excerpt": "Rovo is used by 75% of the Fortune 500 and more than 90% of our enterprise customers.",
-    "as_of": "2026-05-06",
+    "as_of": "2026-11-05",
     "confidence": "high",
     "id": "c_4258fc2fd6df",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "exec_top_down",
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_b69c7591113c",
+    "provenance": {
+      "source_url": "https://s206.q4cdn.com/270053503/files/doc_financials/2027/q1/Atlassian-First-Quarter-Fiscal-Year-2027-Earnings_Transcript.pdf",
+      "source_tier": "primary",
+      "as_of": "2026-11-05",
+      "fact_id": "c_b69c7591113c",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "objection | notion-security-vuln | current",
@@ -785,24 +800,24 @@
   },
   {
     "subject_key": "objection | notion-not-for-devs | current",
-    "claim": "**\"Notion isn't really built for developers.\"**\n\nThat was a fair criticism, and Notion's CEO said so himself. Notion answered with a developer platform announced May 13, 2026, and has now shipped it: release 3.6 on July 1, 2026 made External Agents generally available, with Claude and Cursor as the first two, assignable from a shared team board and mentionable like teammates alongside Notion's own Custom Agents.\n\n**So what:** Concede the history, pivot to the shipped platform. For dev-adjacent teams, Notion now runs Claude and Cursor as live agents on the same board as the rest of the company's work, not a roadmap promise.",
+    "claim": "**\"Notion isn't really built for developers.\"**\n\nThat was a fair criticism, and Notion's CEO said so himself. Notion answered with a developer platform announced May 13, 2026, and has now shipped it: release 3.6 on July 1, 2026 made External Agents generally available, with Claude and Cursor as the first two, assignable from a shared team board and mentionable like teammates alongside Notion's own Custom Agents. Release 3.8 (October 13, 2026) added MCP connections to more than 150 external tools, and any MCP-compatible agent can now read and update Notion workspace context.\n\n**So what:** Concede the history, pivot to the shipped platform. For dev-adjacent teams, Notion runs Claude and Cursor as live agents on the same board as the rest of the company's work, connects to 150+ tools over MCP, and lets their own MCP agents work in the workspace today.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 3,
-    "as_of": "2026-07-01",
+    "as_of": "2026-10-13",
     "confidence": "high",
     "id": "c_24796c5c7a8f",
     "verified": true,
     "persona": "eng_led",
-    "derived_from": "c_b04857cc4138",
-    "updated_on": "2026-07-04",
+    "derived_from": "c_5a9c632f6879",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://www.notion.com/releases/2026-07-01",
+      "source_url": "https://www.notion.com/releases/2026-10-13",
       "source_tier": "primary",
-      "as_of": "2026-07-01",
-      "fact_id": "c_b04857cc4138",
-      "stamped_on": "2026-09-28",
+      "as_of": "2026-10-13",
+      "fact_id": "c_5a9c632f6879",
+      "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
   },
@@ -1427,24 +1442,24 @@
   {
     "id": "c_f631a4265344",
     "subject_key": "objection | agent-governance-amp | current",
-    "claim": "**\"Atlassian's agents get their own identity, scoped permissions and an audit trail. What do Notion's agents get?\"**\n\nAtlassian did launch AMP with governance as its lead feature. Two things are true on Notion's side today. In Notion 3.7, connected tools such as GitHub (via Custom MCP, in beta on Business and Enterprise) change nothing until the user approves. And Notion contractually does not use customer data to train any models, while Atlassian has trained its AI on Jira, Confluence and Jira Service Management content by default since August 17, 2026, and only Enterprise can opt out of metadata contribution.\n\n**So what:** Acknowledge AMP in one sentence, then show the approval step on connected tools and put the training-default contrast in front of the security buyer.",
+    "claim": "**\"Atlassian's agents get their own identity, scoped permissions and an audit trail. What do Notion's agents get?\"**\n\nAtlassian did launch AMP with governance as its lead feature. Three things are true on Notion's side today. Since release 3.8 (October 13, 2026), admins can see who connected each AI tool, check when it was last used and revoke one person's access, and column permissions let database owners control which properties each person or agent can view or edit. In Notion 3.7, connected tools such as GitHub (via Custom MCP, in beta on Business and Enterprise) change nothing until the user approves. And Notion contractually does not use customer data to train any models, while Atlassian has trained its AI on Jira, Confluence and Jira Service Management content by default since August 17, 2026, and only Enterprise can opt out of metadata contribution.\n\n**So what:** Acknowledge AMP in one sentence, then show the admin MCP controls and column permissions, and put the training-default contrast in front of the security buyer.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 7,
-    "as_of": "2026-11-05",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-10-13",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_fa033bce86a9",
+    "derived_from": "c_5a9c632f6879",
     "persona": "security_regulated",
     "provenance": {
-      "source_url": "https://www.sec.gov/Archives/edgar/data/0001650372/000165037226000049/ex991q1fy27.htm",
+      "source_url": "https://www.notion.com/releases/2026-10-13",
       "source_tier": "primary",
-      "as_of": "2026-11-05",
-      "fact_id": "c_fa033bce86a9",
-      "stamped_on": "2026-12-09",
-      "source_class": "filing"
+      "as_of": "2026-10-13",
+      "fact_id": "c_5a9c632f6879",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
     }
   },
   {
@@ -1735,5 +1750,69 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "atlassian | bitbucket-ai-launch",
+    "claim": "On December 8, 2026 Atlassian added AI agents to Bitbucket. Code Reviewer, which reviews every pull request first, and Agentic Pipelines, which assigns agents to fix broken builds, repair tests and update dependencies, are both available now. Merge queues and MCP support for Claude, Codex and Cursor also shipped, including on self-hosted Bitbucket Data Center. Atlassian says its own median pull request cycle time fell 31% after it rolled out Code Reviewer internally. Native code scanning, risk-based delivery checks and stacked pull requests are due in beta in the coming months. With Jira coordinating the coding agents and Bitbucket now reviewing and shipping their output, Atlassian covers the whole path from ticket to deploy, and Notion has no product in that space.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/technology/ai/articles/atlassian-invests-bitbucket-delivery-platform-210500395.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Agentic Pipelines, Code Reviewer, merge queues, custom checks, dynamic pipelines, and MCP support are available today.",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "id": "c_7657d502033c",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.atlassian.com/blog/bitbucket/delivery-platform-for-agentic-development",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "notion | mcp-connections-3-8",
+    "claim": "On October 13, 2026 Notion shipped release 3.8, \"Context for your agents\". Notion Agent and Custom Agents can now draw on context from, and take action in, more than 150 external tools through MCP connections, with HubSpot, Stripe and Cloudflare named as examples. The release also lets any MCP-compatible agent read and update Notion workspace context, gives admins MCP controls to see who connected each AI tool, check when it was last used and revoke one person's access, adds column permissions so database owners control which properties each person or agent can view or edit, and lets Business and Enterprise customers cover Notion AI usage with a ChatGPT Plus or Pro plan with no markup.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.notion.com/releases/2026-10-13",
+    "source_tier": "primary",
+    "evidence_excerpt": "Connect your Notion Agents to 150+ tools with MCP Bring the tools your team already uses into Notion.",
+    "as_of": "2026-10-13",
+    "confidence": "high",
+    "id": "c_5a9c632f6879",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://createwith.com/tool/notion/updates/notion-adds-150-mcp-connections-for-its-agents",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

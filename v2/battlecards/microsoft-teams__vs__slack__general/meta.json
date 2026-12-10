@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-09T23:49:38",
+  "last_checked": "2026-12-10T01:08:28",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -41,7 +41,12 @@
     "f_67541c6cf52e",
     "f_0fa944be43c5",
     "f_09153dad5e37",
-    "f_4fb22108b193"
+    "f_4fb22108b193",
+    "f_d6c672a2db3a",
+    "f_b15009028602",
+    "f_f60fcf5a2daa",
+    "f_0bc21ed9611d",
+    "f_f2bd4531a7f0"
   ],
   "monitored": true,
   "watch": {
@@ -81,29 +86,27 @@
     "lead_since": "2026-12-09",
     "lead_as_of": "2026-12-07",
     "order": [
-      "microsoft-teams | copilot-adoption | current",
       "microsoft-teams | differentiator | all-in-one-video"
     ],
-    "ranked_on": "2026-12-09",
-    "basis": "1275e3bf9cede83f",
+    "ranked_on": "2026-12-10",
+    "basis": "694441704cd0a594",
     "seen": {
-      "microsoft-teams | copilot-adoption | current": "522a3d91a8",
-      "microsoft-teams vs slack | ai-agents | contested": "1d211c9c1b",
+      "microsoft-teams vs slack | ai-agents | contested": "da047d2d53",
       "slack | differentiator | slack-connect": "97aa660439",
       "microsoft-teams | differentiator | all-in-one-video": "c143b69fee",
       "slack | differentiator | app-ecosystem": "42a3d219e3",
       "salesforce-slack | differentiator | crm-deal-attach": "f21523eb22",
-      "microsoft-teams vs slack | overall-position | current": "02c8a96873",
-      "microsoft-teams vs slack | ai-agent-battleground | current": "5e14b154ba",
+      "microsoft-teams vs slack | overall-position | current": "e4f25d67c5",
+      "microsoft-teams vs slack | ai-agent-battleground | current": "9b4678ad10",
       "microsoft-365 | regulatory-pricing-exposure | current": "2c283bc1f2",
       "microsoft-teams | product-quality-exposure | current": "9faf54b663"
     },
     "reasons": {
-      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's own fiscal Q3 disclosure from December 7, 2026 says Slack was in all 10 of its largest deals ($1.6B total contract value, up 175%), so the rep has to reach the CRM signer this week and show what the buyer would pay for twice.",
-      "microsoft-teams vs slack | ai-agent-battleground | current": "Salesforce's fiscal Q3 numbers from December 2, 2026 (Slack new logos up 41%, Slackbot past 2 million monthly users) will come up in this call, and the rep can answer with Copilot's 20 million paid seats as of April 2026, about ten times more.",
-      "microsoft-teams | product-quality-exposure | current": "The global Microsoft 365 outage of November 12–14, 2026 is recent enough for the buyer to remember and for Slack to raise, and this item gives the rep the facts to defuse it: chat, channels and meeting joins kept working, and the meeting-UI fix has published rollout dates."
+      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's own fiscal Q3 disclosure, dated December 7, 2026, says Slack was in all 10 of its largest deals, worth $1.6 billion, so the rep has to reach the CRM signer and make the paying-twice comparison before the bundle is set.",
+      "microsoft-teams vs slack | ai-agent-battleground | current": "Rewritten today with Salesforce's fiscal Q3 numbers (41% new-logo growth and 2 million Slackbot monthly users), it gives the rep a scale comparison a buyer cannot wave away: Copilot had 30 million paid seats by June 2026.",
+      "microsoft-teams | product-quality-exposure | current": "The global Microsoft 365 outage of November 12 to 14, 2026 is fresh enough that the Slack rep will raise it, and this item lets the rep defuse it with a fact (Teams chat and meeting joins kept working) and the dated fix for the meeting controls."
     },
-    "rationale": "The CRM deal-attach warning keeps first place because its December 7 proof is the newest and largest. The December 2 agent-battleground item replaces the April Copilot-adoption play because it makes the same 20 million seat point against Slack's new numbers. The November outage item replaces the April video play, which the deal-attach soundbite already covers, so the third slot now addresses a risk the buyer saw weeks ago.",
+    "rationale": "The first screen stands. Two angles were rewritten today, the contested AI-agents point and the overall position, but both rest on September 15 evidence that the battleground item already covers with newer fiscal Q3 numbers, so neither is stronger than the three items already shown.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -118,22 +121,79 @@
       115
     ]
   },
-  "pending_candidates": {
-    "competitor": [],
-    "my_company": [
-      {
-        "signal": "Microsoft Teams for Android token-theft vulnerability CVE-2026-122783 (CVSS 8.0, Incorrect Authorization) disclosed December 8 and patched December 9, 2026",
-        "subject_key": "microsoft-teams | security-incident",
-        "about": "my_company",
-        "valence": "back_foot",
-        "substantial": true,
-        "why_new": "NEW security incident dated 2026-12-08/09 (Patch Tuesday disclosure and December 9 mitigation). Tracked claims reference general Microsoft security concerns but not this specific CVE. This is a concrete vulnerability with real attack vector: attacker with meeting-message permission can craft in-meeting alert to steal login tokens of anyone who taps it in Teams Android. CVSS 8.0 severity.",
-        "source_hint": "https://cybersecuritynews.com/microsoft-teams-android-flaw/, https://app.opencve.io/cve/CVE-2026-122783, Microsoft December 2026 Patch Tuesday release"
-      }
-    ],
-    "since": "2026-12-09",
-    "my_since": "2026-12-09",
-    "reason": "run ceiling",
-    "attempts": 0
+  "recheck": {
+    "c_93fb573e1657": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-04-29",
+      "note": "Searched Copilot paid seat counts; found July 2026 figure of 30M+ and that October dropped the metric. The claim's Outlook-engagement comparison was not checked.",
+      "finding": "Microsoft's Q4 FY26 results in July 2026 reported more than 30 million paid Microsoft 365 Copilot seats, up from the 20 million reported in April. The Q1 FY27 call on Oct 28, 2026 did not update the seat count."
+    },
+    "c_158803b3ee3e": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-04-27",
+      "note": "Searched Teams and Slack participant limits. Found a Sept 2026 Teams webinar breakout-room update and Enterprise limits above 300, but no Microsoft primary page. Slack's 50-person huddle cap is unchanged.",
+      "finding": "Teams webinars still support 1,000 attendees. Since September 2026, organizers can split a webinar into breakout rooms of up to 1,000 participants and 100 rooms. Third-party sources also say Enterprise Teams meetings allow up to 1,000 interactive participants, with up to 10,000 view-only. These sour"
+    },
+    "c_b2350bd04b5d": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-26",
+      "note": "Searched Copilot seats, Claudeforce and Dreamforce 2026. Found newer seat counts and Slack announcements. I did not check the MCP client or Slack Code claims separately.",
+      "finding": "Microsoft reported more than 30 million paid M365 Copilot seats in July 2026, and the 20 million figure is from April. Salesforce's Claudeforce plugin entered open beta on Sept 15, 2026. At Dreamforce 2026, Slackbot (powered by Claude) passed 1 million monthly active users, and Salesforce announced "
+    },
+    "c_ee0e98de70c6": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2022-04-01",
+      "note": "Searched Slack Connect Fortune 100 usage. The 77-of-100 figure is still the cited April 2022 number, and Slack has a blog titled 'nearly 80% of Fortune 100 rely on Slack Connect'. I found no newer figure with a date."
+    },
+    "c_13492fd76bae": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-06-05",
+      "note": "Searched the 690% AI-app growth figure and Slack ecosystem news. Found fresher Dreamforce stats but no newer replacement for the 690% number.",
+      "finding": "Dreamforce 2026 materials (October 2026) say Slackbot passed 1 million monthly active users, up 145% quarter over quarter. Slack's marketplace advertises more than 2,600 apps as of October 2026. The 690% year-over-year growth for AI-enabled apps still appears in the results, but I could not date it."
+    },
+    "c_edfe64d0cee3": {
+      "on": "2026-12-10",
+      "result": "contradicted",
+      "evidence_as_of": "2026-08-26",
+      "note": "Searched Claudeforce open beta, Slackforce and Copilot seat counts. Open beta is dated Sept 15, 2026, though the source describing that date is a secondary one.",
+      "finding": "Salesforce's Claudeforce plugin, the Salesforce data plugin the claim says is still in pilot, went to open beta on Sept 15, 2026, so the timing gap no longer holds. Salesforce also announced Slackforce at Dreamforce 2026, bringing Salesforce data and actions into Slack. Microsoft reported more than "
+    },
+    "c_323d4de70c58": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-07-01",
+      "note": "Searched the UK Slack suit and the July 1 2026 M365 price rise. Prices ($6→$7, $57→$60) are confirmed and I found no later pricing change or UK ruling; I did not check the $513k analysis or the EU unbundling figures."
+    },
+    "c_0efc0b08cc25": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-04-27",
+      "note": "Slack filed in London on 23 April 2026 and Microsoft called the claim meritless; I found no later court step. I did not re-verify the EU commitments, which are older than the evidence date."
+    },
+    "c_1b9f1442cbf4": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-11-27",
+      "note": "The January 2026 separate calling process is confirmed. Newer Microsoft performance data exists, but the snippets I saw did not give the post's exact date.",
+      "finding": "Microsoft's Teams performance post (around June 2026) and a November 2026 update add Efficiency Mode on by default for 8GB PCs and a 23% cut in blocking garbage-collection time. Coverage dated 1 Nov 2026 says Microsoft still keeps the WebView-based client and warns Teams needs enough RAM, and a June"
+    },
+    "c_88450716c06d": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-07-01",
+      "note": "The list prices and additions in the claim all match several sources. The only newer item is M365 E7 at $99, with no list-price change announced at Ignite in November 2026, so nothing changes the claim."
+    },
+    "c_337cc17b3790": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2024-04-03",
+      "note": "The claim rests on April 2024 evidence about the CSRB report. A July 2026 SFI report is fresher proof of Microsoft's response.",
+      "finding": "Microsoft published its fourth Secure Future Initiative progress report in July 2026. It says phishing-resistant MFA covers 99.97% of user/device pairs, public access is revoked on more than 732,000 resources, and three objectives have reached their target state."
+    }
   }
 }

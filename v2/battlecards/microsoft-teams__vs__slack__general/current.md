@@ -2,21 +2,21 @@
 
 ## Executive Summary
 
-**Slack's AI story got more unified, but its CRM integration is still in pilot.**
+**Slack's CRM integration has shipped, but team-wide AI inside channels is still a pilot.**
 
-Salesforce's August 26 Claudeforce deal makes Claude the default model across Slackbot, Claude Tag and Slack Code, which answers the old critique that Slack was a stack of separately sold vendor agents. The flagship piece, the Salesforce data plugin, is in pilot now with open beta not until September 2026, while Microsoft 365 Copilot has run at 20 million paid enterprise seats in daily use since April.
+At Dreamforce on September 15, Slackbot went live inside Salesforce Lightning and Slackforce Surfaces launched, which builds live CRM dashboards in a Slack channel, while Salesforce still lists Slackbot in channels as an early pilot. Claude is the default model behind Slackbot, which came out of the August 26 Claudeforce deal.
 
-**Soundbite:** "Slack's Salesforce data plugin is still in pilot until at least September. Copilot has been live in Teams at 20 million seats since spring."
+**Soundbite:** "Slack's CRM pieces are live, and I'll give them that. Copilot had 30 million paid seats by June and already runs inside Teams alongside your meetings, calling and files."
 
-**So what:** Concede Claudeforce gives Slack a cleaner AI story, then hold the timing gap: offer to expand the Copilot seats the buyer already runs in Teams today rather than wait on Slack's CRM plugin reaching open beta. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
+**So what:** Concede the CRM integration has shipped and stop calling it a pilot. Then offer to expand the Copilot seats the buyer already runs in Teams today, and point out that team-wide AI working inside Slack channels is still an early pilot. ([slack.com](https://slack.com/blog/news/ai-powered-interface-for-work))
 
 **The real fight is the AI agent layer, and Slack now has users in it.**
 
-Salesforce is repositioning Slack as an agentic work surface, and in its fiscal Q3 (ended October 31, 2026) Slack new logos grew 41% year over year while Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Microsoft answers with Copilot across Teams and the whole M365 suite, which had 20 million paid seats by April 2026.
+Salesforce is repositioning Slack as an agentic work surface, and in its fiscal Q3 (ended October 31, 2026) Slack new logos grew 41% year over year while Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Microsoft answers with Copilot across Teams and the whole M365 suite, which had 30 million paid seats by June 2026.
 
-**Soundbite:** "Slack is growing and Slackbot has 2 million monthly users, but Copilot had 20 million paid seats by April 2026, roughly ten times that, inside the tools your people use every day."
+**Soundbite:** "Slack is growing and Slackbot has 2 million monthly users, but Copilot had 30 million paid seats by June 2026, roughly fifteen times that, inside the tools your people use every day."
 
-**So what:** Stop describing Slack as stalled. Concede its growth, then turn every deal into Copilot vs Agentforce on scale: who covers more ground, and where the data already lives. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm))
+**So what:** Stop describing Slack as stalled. Concede its growth, then turn every deal into Copilot vs Agentforce on scale: who covers more ground, and where the data already lives. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm))
 
 **Regulation has handed buyers a pricing crowbar on Teams, and Microsoft's July 2026 hike lands right on top of it.**
 
@@ -46,6 +46,9 @@ Microsoft's redesigned meeting controls, with a separated Leave button and a two
 - Since December 2026, Slack customers in the EU can keep the prompts and responses of Slack's built-in AI inside the EU. This adds to the Japan option that launched in November. Requests run on endpoints in France, Germany, Ireland, Italy, Spain and Sweden. Slack does not fall back to another region, so a request fails if it cannot be processed in the EU. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. For EU buyers this means Slack AI can now meet an in-region processing requirement, so reps can no longer count EU AI residency as a Microsoft-only advantage. ([slack.com](https://slack.com/help/articles/56414332905363-Set-up-regional-AI-inference-for-Slack))
 - Slack is winning new customers faster and Slackbot usage is climbing. In Salesforce's fiscal Q3 (ended October 31, 2026), Slack new logos grew 41% year over year, and Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Salesforce reported both figures in its December 2, 2026 earnings release. Reps should stop describing Slack as a stalled product. Slack is adding customers, and its AI agent now has a real user base. Teams' counter is scale: Microsoft 365 Copilot had 20 million paid enterprise seats by April 2026, roughly ten times Slackbot's monthly users. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm))
 - On October 19, 2026 Slack launched Slack Frontline, a mobile-first workspace for deskless staff in retail, healthcare, manufacturing, hospitality and field service. Each frontline team gets up to 10 role-based channels, Huddles with headquarters, Agentforce agents with Salesforce data, and automated workflows. Workers can sign in with an employee ID or QR code, so they do not need a corporate email address. Slack sells it only as an add-on to its top Enterprise+ plan and has not published a price. Its one named proof point is Village Hotels, which says it cut customer issue resolution time from 48 hours to under 20 minutes. Futurum's analyst points out that the Enterprise+ requirement keeps most mid-market frontline operators out of reach. ([slack.com](https://slack.com/intl/en-gb/blog/news/slack-frontline))
+- **Slack's CRM integration has shipped, so stop calling it a pilot.**
+
+At Dreamforce on September 15, 2026, Salesforce made Slackbot available inside the Salesforce Lightning screen. It also launched Slackforce Surfaces: Slackbot builds live dashboards and reports from Sales Cloud, Service Cloud, Data 360 or Tableau data, and the team works on them inside a Slack channel. Salesforce in Claude is the plugin that puts CRM data and 37 sales skills into Claude, and it moved from pilot to open beta. Claude is already the default model behind Slackbot. A Salesforce shop can now buy AI, chat and live CRM data in one Slack contract, and reps should expect that pitch. Teams wins on breadth. It ships in every Microsoft 365 subscription with meetings, calling and files, and Microsoft 365 Copilot had over 30 million paid seats by June 2026. Salesforce lists Slackbot in channels as an early pilot, so team-wide AI working inside Slack channels has not shipped yet. ([slack.com](https://slack.com/blog/news/ai-powered-interface-for-work))
 - On September 3, 2026 Salesforce replaced its legacy editions with three new tiers (Core at \$195, Advanced at \$395 and Max at \$550 per user per month) that bundle Slack and Slackbot into every Agentforce Sales, Service and Industries edition, alongside Tableau Next analytics, data security and the Premier Success Plan. Slack is now a standard component of the Salesforce CRM purchase rather than a separate buy, with existing Agentforce 1 customers able to move to Max at no extra cost. ([salesforce.com](https://www.salesforce.com/news/stories/salesforce-simplifies-editions-2026/))
 - On August 26, 2026 Salesforce and Anthropic launched Claudeforce, an expanded partnership that makes Claude the default model across Slack and puts Salesforce data, workflows and governance inside Claude through a plugin with 37 prebuilt sales skills (meeting prep, deal health, pipeline review). Per the announcement Claude now powers Slackbot by default, Claude Tag and Slack Code across the Slack surface, and serves as a reasoning model inside Agentforce. Salesforce in Claude is in pilot now, with open beta expected September 2026 and more skills late 2026. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
 - On August 20, 2026 Slack launched Slack Code, giving teams dedicated Slack channels where AI coding agents write, review and ship software in the open, with code diffs, live previews and an archived audit trail. It is available on every Slack plan, though each partner agent (Anthropic's Claude Code, Cognition's Devin, GitHub Copilot, Vercel and OpenAI) is a separate purchase. Slack provides the collaboration layer and lets the agent vendors charge for the work done inside it. ([venturebeat.com](https://venturebeat.com/orchestration/slack-wants-to-drag-ai-coding-out-of-the-terminal-and-into-the-group-chat))
@@ -65,7 +68,10 @@ Microsoft's redesigned meeting controls, with a separated Leave button and a two
 ## Positioning and Differentiation
 
 - Microsoft Teams ships inside every Microsoft 365 business subscription (from Business Basic at \$7 per user per month as of July 1, 2026) as an included app, giving it near-frictionless distribution to hundreds of millions of M365 seats. Adopting Slack means standing up and paying for a second tool. ([microsoft.com](https://www.microsoft.com/en-us/microsoft-365/blog/2025/12/04/advancing-microsoft-365-new-capabilities-and-pricing-update/))
-- Salesforce positions Slack as 'the operating system for work', and since the August 26 Claudeforce launch that claim has real backing: Claude is the default model across Slackbot, Claude Tag and Slack Code, plus a Salesforce data plugin with 37 prebuilt sales skills in pilot now and open beta in September 2026. That is the frame a Teams rep will meet in Salesforce-centric accounts. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
+- Salesforce positions Slack as 'the operating system for work', and that claim now has shipped backing. Since the August 26 Claudeforce launch Claude is the default model across Slackbot, Claude Tag and Slack Code, and at Dreamforce on September 15 Slackbot arrived inside Salesforce Lightning, Slackforce Surfaces launched and the Salesforce in Claude plugin with 37 sales skills moved to open beta. That is the frame a Teams rep will meet in Salesforce-centric accounts. ([slack.com](https://slack.com/blog/news/ai-powered-interface-for-work))
+- **The AI customers want is already running inside Teams.**
+
+Per Microsoft's fiscal Q4 results, Microsoft 365 Copilot passed 30 million paid seats by June 30, 2026. That is up from more than 20 million in April and 15 million in January, so Copilot doubled its paid seats in six months. Microsoft gave no new seat count with its October quarter and reported usage growth instead. That leaves 30 million as the latest paid figure a rep can quote, so date it to June when citing it. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm))
 
 ## Pricing and Packaging
 
@@ -79,12 +85,6 @@ Microsoft's redesigned meeting controls, with a separated Leave button and a two
 
 ### Where Microsoft Teams wins
 
-**The AI customers want is already running inside Teams.**
-
-Microsoft 365 Copilot reached 20 million paid enterprise seats by April 2026, with engagement Microsoft compares to Outlook, meaning for most large customers, Teams-native AI is deployed and in daily use before Slack's Agentforce can even land.
-
-**Soundbite:** *"The AI is already in the Teams your people open every morning, with 20 million seats already paying for it. No new platform to adopt."* ([techcrunch.com](https://techcrunch.com/2026/04/29/microsoft-says-it-has-over-20m-paid-copilot-users-and-they-really-are-using-it/))
-
 **One suite for meetings, calling, chat and files, at enterprise meeting scale.**
 
 Teams carries full-scale video (300-participant meetings, webinars to 1,000) plus calling, files and compliance in the same Microsoft 365 license, where Slack is still primarily messaging and tops out at 50 on a huddle. For an org already on M365, that's capability they own versus a second tool to buy.
@@ -95,9 +95,9 @@ Teams carries full-scale video (300-participant meetings, webinars to 1,000) plu
 
 **The agent race is genuinely contested. Don't wave it away.**
 
-Slack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. The August 26 Claudeforce deal made Claude the default model across Slackbot, Claude Tag and Slack Code, so Slack leads with one integrated frontier model. Claude is built in, while Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, 20 million paid enterprise seats in daily use as of April 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.
+Slack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. The August 26 Claudeforce deal made Claude the default model across Slackbot, Claude Tag and Slack Code, so Slack leads with one integrated frontier model. Since Dreamforce on September 15, Slackbot also runs inside Salesforce Lightning. Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, with more than 30 million paid seats as of June 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.
 
-**Soundbite:** *"Slack now spans orchestration and coding with Claude as its default, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams at 20 million users, no connector wiring and no separate agent to buy per seat."* ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
+**Soundbite:** *"Slack now spans orchestration and coding with Claude as its default, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams with more than 30 million paid seats as of June, no connector wiring and no separate agent to buy per seat."* ([slack.com](https://slack.com/blog/news/ai-powered-interface-for-work))
 
 ### Where Slack wins
 
@@ -137,9 +137,9 @@ It's a fair point: the EU made Microsoft unbundle Teams and widen the price gap,
 
 **"Isn't Teams slow and a memory hog?"**
 
-Microsoft itself acknowledged the older client could use up to a gigabyte of RAM at idle and felt sluggish in calls, so the complaint has real history. Don't deny it. The fix shipped in early 2026, moving calling into its own process.
+Microsoft itself acknowledged the older client could use up to a gigabyte of RAM at idle and felt sluggish in calls, so the complaint has real history. Don't deny it. The fix shipped in early 2026, moving calling into its own process. In June 2026 Microsoft added Efficiency Mode, which turns on by default for Windows and Mac devices with slower or legacy CPUs and 8GB of RAM or less, and Microsoft says Teams launches up to 20% faster in it.
 
-**So what:** Offer a live demo on the current build and pivot to suite value; note Slack's desktop app is also web-tech with its own footprint, so 'lighter' isn't a clean win for them. ([windowslatest.com](https://www.windowslatest.com/2025/11/27/microsoft-admits-microsoft-teams-eats-ram-on-windows-doing-nothing-and-fix-is-just-another-exe/))
+**So what:** Offer a live demo on the current build, and on an older laptop show Efficiency Mode and the faster launch. Then pivot to suite value; note Slack's desktop app is also web-tech with its own footprint, so 'lighter' isn't a clean win for them. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoftteamsblog/making-microsoft-teams-more-responsive-reliable-and-ready-for-work/4564205))
 
 **"You're raising prices to push Copilot AI we didn't ask for."**
 
@@ -149,9 +149,9 @@ As of July 1, 2026 M365 list prices are up: Business Basic \$6 to \$7, Business 
 
 **"Can I trust Microsoft on security after Storm-0558 and Midnight Blizzard?"**
 
-Don't minimize it: the US Cyber Safety Review Board called Microsoft's security culture inadequate after the 2023 Exchange breach. Microsoft's answer is the Secure Future Initiative and shipping more security capability into E3/E5 by default.
+Don't minimize it: the US Cyber Safety Review Board called Microsoft's security culture inadequate after the 2023 Exchange breach. Microsoft's answer is the Secure Future Initiative, and its July 2026 progress report gives numbers: phishing-resistant multifactor authentication now protects 99.97% of user/device pairs at Microsoft, and more than 732,000 resources have had public access revoked. Microsoft is also shipping more security capability into E3/E5 by default.
 
-**So what:** Meet it head-on with the SFI changes and a CISO-track security briefing; for sovereign and government needs, Teams plus Azure Government is often the only qualifying option anyway. ([infosecurity-magazine.com](https://www.infosecurity-magazine.com/news/microsoft-security-failures/))
+**So what:** Meet it head-on with the July 2026 SFI figures and a CISO-track security briefing; for sovereign and government needs, Teams plus Azure Government is often the only qualifying option anyway. ([microsoft.com](https://www.microsoft.com/en-us/security/blog/2026/07/10/securing-our-future-july-2026-progress-report-on-microsofts-secure-future-initiative/))
 
 **"Our developers just prefer Slack. It's more usable."**
 
@@ -173,9 +173,9 @@ That was a real complaint, serious enough that Microsoft publicly acknowledged i
 
 **"Why can't we just run our coding agents inside Slack instead of Teams?"**
 
-Slack's August 26 Claudeforce deal made Claude the default model behind Slack Code, so that one agent now comes bundled with the plan. Devin, GitHub Copilot, Vercel and OpenAI's coding agent still plug into the same channels as separate purchases, each licensed on top of Slack itself. Teams already carries an AI agent in daily use: Microsoft 365 Copilot reached 20 million paid enterprise seats by April 2026, running on the identity and data the organization already governs, with no new per-agent purchase layered on top.
+Slack's August 26 Claudeforce deal made Claude the default model behind Slack Code, so that one agent now comes bundled with the plan. Devin, GitHub Copilot, Vercel and OpenAI's coding agent still plug into the same channels as separate purchases, each licensed on top of Slack itself. Teams already carries an AI agent in daily use: Microsoft 365 Copilot passed 30 million paid seats by June 2026, running on the identity and data the organization already governs, with no new per-agent purchase layered on top.
 
-**So what:** Point out that Claude now ships bundled with Slack Code, but Devin, GitHub Copilot, Vercel and OpenAI still cost extra, then offer to consolidate on the Copilot seats already licensed in Teams instead of buying additional agents piecemeal. ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
+**So what:** Point out that Claude now ships bundled with Slack Code, but Devin, GitHub Copilot, Vercel and OpenAI still cost extra, then offer to consolidate on the Copilot seats already licensed in Teams instead of buying additional agents piecemeal. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm))
 
 **"If Copilot's agent work is metered now, how do we know what we'll actually pay?"**
 
@@ -185,9 +185,9 @@ Concede the split: advanced agentic work (Cowork, Code, Autopilot, new SharePoin
 
 **"Slack AI can now keep our prompts and responses inside the EU, so residency is no longer a reason to pick Teams."**
 
-That is true since December 2026: Slack AI now runs on EU endpoints. The conditions are narrow. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. Meanwhile, Microsoft 365 Copilot reached 20 million paid enterprise seats by April 2026, so for most large M365 customers Teams-native AI is already in daily use.
+That is true since December 2026: Slack AI now runs on EU endpoints. The conditions are narrow. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. Meanwhile, Microsoft 365 Copilot passed 30 million paid seats by June 2026, so for most large M365 customers Teams-native AI is already in daily use.
 
-**So what:** Concede that Slack now offers EU AI residency. Ask which Slack plan they are on and who their primary owner is. Then position Teams as one Microsoft 365 license where Copilot is already running alongside meetings, calling, chat and files. ([slack.com](https://slack.com/help/articles/56414332905363-Set-up-regional-AI-inference-for-Slack))
+**So what:** Concede that Slack now offers EU AI residency. Ask which Slack plan they are on and who their primary owner is. Then position Teams as one Microsoft 365 license where Copilot is already running alongside meetings, calling, chat and files. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm))
 
 **"Slack just launched Frontline for our store and field staff, and Village Hotels cut issue resolution from 48 hours to under 20 minutes. Why wouldn't we go with that?"**
 
@@ -197,9 +197,9 @@ Slack Frontline launched October 19, 2026 as a mobile-first workspace for deskle
 
 **"Slack is already coming in with our Salesforce renewal, so why add another collaboration tool?"**
 
-Salesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, and in big Salesforce accounts Slack now arrives inside the CRM and agent contract. The buyer's Microsoft 365 license already includes Teams with meetings up to 300 participants, webinars to 1,000, calling, files and compliance. Slack is still primarily messaging and tops out at 50 on a huddle. Microsoft 365 Copilot also had 20 million paid enterprise seats by April 2026, so Teams-native AI is already in daily use at scale.
+Salesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, and in big Salesforce accounts Slack now arrives inside the CRM and agent contract. The buyer's Microsoft 365 license already includes Teams with meetings up to 300 participants, webinars to 1,000, calling, files and compliance. Slack is still primarily messaging and tops out at 50 on a huddle. Microsoft 365 Copilot also had more than 30 million paid seats by June 2026, so Teams-native AI is already in daily use at scale.
 
-**So what:** Offer to put the Slack seats in the Salesforce bundle next to what Microsoft 365 already includes (meetings, calling, files) and compare what each one would cover. Then ask which of those the buyer would be paying for twice. ([s205.q4cdn.com](https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf))
+**So what:** Offer to put the Slack seats in the Salesforce bundle next to what Microsoft 365 already includes (meetings, calling, files) and compare what each one would cover. Then ask which of those the buyer would be paying for twice. ([sec.gov](https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm))
 
 ## Cut Log
 
