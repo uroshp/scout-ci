@@ -51,12 +51,16 @@ def _recheck_for(slug: str) -> dict | None:
         return None
 
 
-def _confirmed(c: dict) -> str:
+def _confirmed(c: dict, today=None) -> str:
     """'confirmed Dec 9' for a claim the re-check found still current, else ''. Never raises."""
     try:
         m = (_RECHECK.get() or {}).get(c.get("id"))
         if isinstance(m, dict) and m.get("result") == "current" and m.get("on"):
-            return "confirmed " + datetime.strptime(str(m["on"])[:10], "%Y-%m-%d").strftime("%b %-d")
+            day = datetime.strptime(str(m["on"])[:10], "%Y-%m-%d").date()
+            # the run stamps its own (UTC) date; an evening run in Pacific time must not read as tomorrow
+            from zoneinfo import ZoneInfo
+            day = min(day, (today or datetime.now(ZoneInfo("America/Los_Angeles")).date()))
+            return "confirmed " + day.strftime("%b %-d")
     except Exception:
         pass
     return ""

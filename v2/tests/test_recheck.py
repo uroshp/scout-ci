@@ -433,3 +433,16 @@ class AFindingFiledAsThePlayItself(unittest.TestCase):
         self.assertEqual(keys, [])
         self.assertEqual(len(rejected), 1)
         self.assertIn("Soundbite", rejected[0])
+
+
+class TheStampNeverReadsAsTomorrow(unittest.TestCase):
+    def test_an_evening_run_stamped_with_the_next_utc_day_shows_today_in_pacific_time(self):
+        from datetime import date
+        from scout import page
+        t = page._RECHECK.set({"c1": {"on": "2026-12-10", "result": "current"}})
+        try:
+            self.assertEqual(page._confirmed({"id": "c1"}, today=date(2026, 12, 9)), "confirmed Dec 9")
+            self.assertEqual(page._confirmed({"id": "c1"}, today=date(2026, 12, 12)), "confirmed Dec 10")
+            self.assertTrue(page._confirmed({"id": "c1"}).startswith("confirmed Dec "))
+        finally:
+            page._RECHECK.reset(t)
