@@ -58,8 +58,7 @@ def _confirmed(c: dict, today=None) -> str:
         if isinstance(m, dict) and m.get("result") == "current" and m.get("on"):
             day = datetime.strptime(str(m["on"])[:10], "%Y-%m-%d").date()
             # the run stamps its own (UTC) date; an evening run in Pacific time must not read as tomorrow
-            from zoneinfo import ZoneInfo
-            day = min(day, (today or datetime.now(ZoneInfo("America/Los_Angeles")).date()))
+            day = min(day, today or _pt_today())
             return "confirmed " + day.strftime("%b %-d")
     except Exception:
         pass
@@ -285,12 +284,20 @@ def _domain(url: str) -> str:
     return m.group(1).replace("www.", "") if m else "source"
 
 
-def _fmt_asof(s: str | None) -> str:
+def _pt_today():
+    from zoneinfo import ZoneInfo
+    return datetime.now(ZoneInfo("America/Los_Angeles")).date()
+
+
+def _fmt_asof(s: str | None, today=None) -> str:
+    """'as of Dec 9'. A run in the Pacific evening stamps the next (UTC) day; a card never shows
+    tomorrow's date (2026-12-09). Never raises."""
     if not s:
         return ""
     try:
-        return "as of " + datetime.strptime(s[:10], "%Y-%m-%d").strftime("%b %-d")
-    except ValueError:
+        day = min(datetime.strptime(str(s)[:10], "%Y-%m-%d").date(), today or _pt_today())
+        return "as of " + day.strftime("%b %-d")
+    except Exception:
         return ""
 
 

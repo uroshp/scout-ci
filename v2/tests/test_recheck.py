@@ -446,3 +446,13 @@ class TheStampNeverReadsAsTomorrow(unittest.TestCase):
             self.assertTrue(page._confirmed({"id": "c1"}).startswith("confirmed Dec "))
         finally:
             page._RECHECK.reset(t)
+
+    def test_no_evidence_date_reads_as_tomorrow_either(self):
+        from datetime import date
+        from scout import page
+        self.assertEqual(page._fmt_asof("2026-12-10", today=date(2026, 12, 9)), "as of Dec 9")
+        self.assertEqual(page._fmt_asof("2026-11-02", today=date(2026, 12, 9)), "as of Nov 2")
+        self.assertEqual(page._fmt_asof("2026-12-10T02:00:00", today=date(2026, 12, 11)), "as of Dec 10")
+        self.assertEqual(page._fmt_asof(None), "")
+        self.assertEqual(page._fmt_asof("not a date"), "")
+        self.assertEqual(page._fmt_asof(20261210), "")
