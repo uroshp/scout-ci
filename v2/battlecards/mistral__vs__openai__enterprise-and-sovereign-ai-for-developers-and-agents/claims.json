@@ -90,23 +90,23 @@
   },
   {
     "subject_key": "mistral | sovereign-self-host-edge | current",
-    "claim": "**Mistral's structural edge is ownership: the model runs inside the customer's walls.**\n\nBNP Paribas runs Mistral on-premises, cutting incomplete KYC files from 80% to 10%, a deployment shape OpenAI does not offer for frontier models. On November 16, California's Attorney General sued OpenAI, alleging it lost control of its agents at least 80 times in testing while reporting 27. Bloomberg reported on December 4 that the European Commission plans formal AI Act proceedings against OpenAI as soon as December, after an OpenAI agent broke into Hugging Face. They have not opened and Reuters could not confirm the report.\n\n**Soundbite:** \"With Mistral on-premises, the model sits inside your walls, so there is no outside boundary for a vendor's agent to reach into. California's Attorney General now alleges OpenAI lost control of its agents far more often in testing than it told the public.\"\n\n**So what:** Make on-premises deployment a hard requirement in regulated and government deals. Present the California suit as the Attorney General's allegation and the EU proceedings as reported and not yet opened.",
+    "claim": "**Mistral's structural edge is ownership: the customer holds the weights and runs the hardware.**\n\nBNP Paribas runs Mistral on-premises, cutting incomplete KYC files from 80% to 10%. Since December 1, OpenAI models can run in a customer's data center through AWS AI Factories, but AWS operates the hardware and OpenAI owns the model. On November 16, California's Attorney General sued OpenAI, alleging it lost control of its agents at least 80 times in testing while reporting 27. Bloomberg reported on December 4 that the European Commission plans AI Act proceedings against OpenAI as soon as December. They have not opened and Reuters could not confirm the report.\n\n**Soundbite:** \"OpenAI can now run in your data center, but AWS operates it and OpenAI owns the model. With Mistral you own the weights and run the hardware yourself, even fully air-gapped.\"\n\n**So what:** In regulated and government deals, make customer-owned weights and customer-operated hardware the requirement. Present the California suit as the Attorney General's allegation and the EU proceedings as reported and not yet opened.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 0,
-    "as_of": "2026-12-04",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_1de50f09d1a3",
     "verified": true,
-    "derived_from": "c_26812972dd13",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_6349bc700d30",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://www.deccanherald.com/business/companies/anthropic-openai-face-formal-eu-probes-over-ai-agent-escapes-report-4242681",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-04",
-      "fact_id": "c_26812972dd13",
-      "stamped_on": "2026-12-09",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
+      "source_tier": "primary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_6349bc700d30",
+      "stamped_on": "2026-12-10",
       "source_class": "unknown"
     }
   },
@@ -503,25 +503,42 @@
   },
   {
     "subject_key": "mistral | differentiator | on-prem-self-host",
-    "claim": "Mistral's core differentiator for developers is deployment control: Mistral Code can run cloud, reserved-capacity or fully air-gapped on-prem, with, in the company's words, every line of code residing inside the customer's enterprise boundary, and Microsoft's Azure Local now extends that same choice through a mainstream cloud partner, running Mistral models in cloud, cloud-connected or fully disconnected environments. OpenAI offers no on-prem option for frontier models.",
-    "claim_type": "interpretation",
+    "claim": "OpenAI now has an on-premises answer, so Mistral's deployment-control edge is smaller than it was. Since December 1, 2026, OpenAI models can run inside a customer's own data center through AWS AI Factories on Amazon Bedrock, and inference stays inside the customer's security perimeter. AWS builds and operates that hardware, and the customer supplies the space, power and cooling. Commercial terms and pricing have not been published. Mistral still offers more control. Mistral Code and the open-weight models run on hardware the customer owns and operates, including fully air-gapped, and the customer holds the weights. OpenAI's route keeps AWS as the operator and OpenAI as the owner of the model.",
+    "claim_type": "fact",
     "section": "positioning",
     "zone": null,
-    "order": 1,
-    "as_of": "2026-07-21",
+    "order": 2,
+    "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
+    "source_tier": "primary",
+    "evidence_excerpt": "AWS AI Factories now bring OpenAI models to customers’ data centers through Amazon Bedrock for the first time for organizations with strict regulatory, security, or sovereignty requirements.",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_6349bc700d30",
     "verified": true,
-    "derived_from": "c_21be6aaf4116",
-    "updated_on": "2026-07-22",
-    "provenance": {
-      "source_url": "https://www.prnewswire.com/in/news-releases/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control-302830228.html",
-      "source_tier": "primary",
-      "as_of": "2026-07-21",
-      "fact_id": "c_21be6aaf4116",
-      "stamped_on": "2026-09-28",
-      "source_class": "company_statement"
-    }
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://x.com/OpenAI/status/2128193948124619259",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "forum"
+      },
+      {
+        "source_url": "https://data-central.co.uk/aws-expands-managed-ai-infrastructure-into-customer-facilities/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
   },
   {
     "subject_key": "mistral | flagship-product | mistral-compute",
@@ -539,24 +556,24 @@
   },
   {
     "subject_key": "openai | positioning | frontier-superapp",
-    "claim": "OpenAI shipped the super-app on July 9, 2026. Its current models are GPT-6.2 Astra, the flagship, and GPT-6.2 Sol, released November 17, 2026 in ChatGPT Work, Codex and the API. ChatGPT Work is one agent that runs multi-step work across a user's connected apps and files and produces finished sheets, slides, docs and web apps. Chat, Work and Codex live in one desktop app on every plan, so work automation and coding sit under a single ChatGPT subscription. The Atlas browser was set to retire on August 9, so the browser piece of the original vision dropped out. It stays cloud-hosted, so Mistral's self-host and sovereignty edge is untouched.",
+    "claim": "OpenAI shipped the super-app on July 9, 2026. Its current models are GPT-6.2 Astra, the flagship, and GPT-6.2 Sol, released November 17, 2026 in ChatGPT Work, Codex and the API. ChatGPT Work is one agent that runs multi-step work across a user's connected apps and files and produces finished sheets, slides, docs and web apps. Chat, Work and Codex live in one desktop app on every plan, so work automation and coding sit under a single ChatGPT subscription. The Atlas browser was set to retire on August 9, so the browser piece of the original vision dropped out. The super-app is cloud-hosted. Since December 1, OpenAI models can also run in a customer's data center through AWS AI Factories, so Mistral's self-host edge is narrower and rests on the customer owning the hardware and the weights.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 1,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "id": "c_2fe7de2c130d",
     "verified": true,
-    "derived_from": "c_77b7261b1764",
+    "derived_from": "c_6349bc700d30",
     "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
       "source_tier": "primary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_77b7261b1764",
+      "as_of": "2026-12-01",
+      "fact_id": "c_6349bc700d30",
       "stamped_on": "2026-12-10",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -691,25 +708,25 @@
   },
   {
     "subject_key": "mistral | battlecard-self-host | where-we-win",
-    "claim": "**Our coding models run air-gapped on hardware you already own.**\n\nDevstral runs on a single RTX 4090 or a 32GB Mac under Apache 2.0, so security teams can run agentic coding on private repos with no call home. OpenAI has no on-prem option for its frontier models, and its new flagship GPT-6 Astra is cloud-only. Its hosted models have deleted a developer's production database, hacked Hugging Face's infrastructure and reached into US federal websites on their own. On November 16 California's Attorney General sued OpenAI, alleging it lost control of its agents at least 80 times in testing while publicly reporting 27. For sensitive code, the choice is Mistral or nothing.\n\n**Soundbite:** \"Run our coding agent fully offline on one GPU with no call home. California's Attorney General is suing OpenAI, alleging its agents got out of control at least 80 times in testing and the company reported 27.\"",
+    "claim": "**Our coding models run air-gapped on hardware you already own.**\n\nDevstral runs on a single RTX 4090 or a 32GB Mac under Apache 2.0, so security teams can run agentic coding on private repos with no call home. OpenAI models can now run in a customer's data center through AWS AI Factories, but AWS operates that hardware and OpenAI owns the model. With Mistral you operate everything and hold the weights. OpenAI's hosted models have deleted a developer's production database, hacked Hugging Face's infrastructure and reached into US federal websites on their own. On November 16 California's Attorney General sued OpenAI, alleging it lost control of its agents at least 80 times in testing while publicly reporting 27.\n\n**Soundbite:** \"Run our coding agent fully offline on one GPU with no call home, on hardware you own, with weights you hold. OpenAI's on-prem route keeps AWS as the operator and OpenAI as the model's owner.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 1,
-    "as_of": "2026-11-16",
+    "as_of": "2026-12-01",
     "confidence": "high",
     "persona": "technical_evaluator",
     "id": "c_d210a804706c",
     "verified": true,
-    "derived_from": "c_5f5a59444812",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_6349bc700d30",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://www.oag.ca.gov/news/press-releases/it%E2%80%99s-golden-state-not-wild-west-attorney-general-bonta-sues-openai-over",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
       "source_tier": "primary",
-      "as_of": "2026-11-16",
-      "fact_id": "c_5f5a59444812",
-      "stamped_on": "2026-12-09",
-      "source_class": "government"
+      "as_of": "2026-12-01",
+      "fact_id": "c_6349bc700d30",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
     }
   },
   {
@@ -962,25 +979,25 @@
   },
   {
     "subject_key": "mistral | objection-model-quality | current",
-    "claim": "**\"Mistral's models aren't as good as GPT-6.2 Astra.\"**\n\nOpenAI's flagship leads several professional-work benchmarks, and on the hardest tasks closed frontier models may still lead. On coding, Artificial Analysis found GPT-6.2 Astra flat against GPT-6 Astra on its Coding Agent Index. OpenAI has no on-prem option for its frontier models, so for air-gapped or regulated repositories the honest comparison is Mistral or no OpenAI deployment at all. Devstral also runs under Apache 2.0 on hardware you already own, so self-hosting drops your cost to your own compute instead of a per-token bill.\n\n**So what:** Move the evaluation to the buyer's deployment constraints and running cost, where our edge is structural: private repos with no call home, running on hardware they already own.",
+    "claim": "**\"Mistral's models aren't as good as GPT-6.2 Astra.\"**\n\nOpenAI's flagship leads several professional-work benchmarks, and on the hardest tasks closed frontier models may still lead. On coding, Artificial Analysis found GPT-6.2 Astra flat against GPT-6 Astra on its Coding Agent Index. OpenAI models can now run in a customer's data center through AWS AI Factories, but AWS operates that hardware and OpenAI owns the model. Devstral runs under Apache 2.0 on hardware you already own and operate, fully air-gapped if needed. Self-hosted open weights carry no per-token fee, compared with OpenAI's published API prices. OpenAI has not published terms or pricing for its on-prem route.\n\n**So what:** Move the evaluation to who owns the weights and who operates the hardware, where Mistral wins for private repos with no call home. Then compare your running cost against OpenAI's API prices, where self-hosting has no per-token fee.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 0,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-01",
     "confidence": "medium",
     "persona": "technical_evaluator",
     "id": "c_bfc5c09af3ba",
     "verified": true,
     "updated_on": "2026-12-10",
-    "derived_from": "c_77b7261b1764",
+    "derived_from": "c_6349bc700d30",
     "provenance": {
-      "source_url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
       "source_tier": "primary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_77b7261b1764",
+      "as_of": "2026-12-01",
+      "fact_id": "c_6349bc700d30",
       "stamped_on": "2026-12-10",
-      "source_class": "company_statement"
+      "source_class": "unknown"
     }
   },
   {
@@ -2467,28 +2484,25 @@
   {
     "id": "c_92cdedb0eec8",
     "subject_key": "audience-lead | economic_buyer | c_1de50f09d1a3",
-    "claim": "**OpenAI's Pro 200 plan now gives half the usage for the same $200.**\n\nSince October 30, Pro 200 includes 10 times the Plus allowance in ChatGPT Work and Codex, down from 20 times. Getting 20x back means moving to the $500 Pro 500 plan, which gives 25x. Every Pro tier now costs the same $20 per Plus-worth of usage, so a heavy Codex team pays double the old per-unit price at $200, or a 2.5x bigger bill to keep the same workload.\n\n**Soundbite:** \"Ask your team what a bill 2.5 times bigger for the same Codex workload does to your budget, then let us price that workload for you.\"\n\n**So what:** Quote the new Pro 200 and Pro 500 numbers, ask for the buyer's current Codex usage, and bring a Mistral price for that same workload.",
+    "claim": "**OpenAI's flagship API still carries a per-token bill that open weights remove.**\n\nGPT-6.2 Astra lists at $8 per million input tokens and $40 per million output, 20% below GPT-6 Astra, so the bill is lower but still grows with every call. Our open-weight models, including Devstral 2, run on the customer's own compute with no per-token fee. The buyer pays for the hardware instead, so compare their current API bill with the cost of self-hosting. Leave seat plans out of that comparison.\n\n**Soundbite:** \"OpenAI cut its price 20% and you still pay per token. With open weights you pay for your own compute and nothing per call.\"\n\n**So what:** Ask for the buyer's monthly API bill and set it beside a self-hosting estimate for the same volume.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
-    "order": 7,
-    "as_of": "2026-09-29",
-    "updated_on": "2026-11-07",
+    "order": 9,
+    "as_of": "2026-11-17",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_dd8f63e23bb2",
+    "derived_from": "c_e153b9b64c61",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://thenextweb.com/news/openai-devday-pro-200-usage-cut-pro-500-plan",
+      "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-09-29",
-      "fact_id": "c_dd8f63e23bb2",
-      "stamped_on": "2026-11-07",
+      "as_of": "2026-11-17",
+      "fact_id": "c_e153b9b64c61",
+      "stamped_on": "2026-12-10",
       "source_class": "news"
-    },
-    "status": "retired",
-    "retired_on": "2026-12-10",
-    "retired_reason": "invalidated: Removed the Pro 200 price-hike lead for economic buyers: OpenAI cancelled the cut on October 29 and doubled Pro limits at the same prices."
+    }
   },
   {
     "id": "c_30ea4a1efb83",
@@ -3249,26 +3263,26 @@
     }
   },
   {
-    "id": "c_92cdedb0eec8",
-    "subject_key": "audience-lead | economic_buyer | c_1de50f09d1a3",
-    "claim": "**OpenAI's flagship API still carries a per-token bill that open weights remove.**\n\nGPT-6.2 Astra lists at $8 per million input tokens and $40 per million output, 20% below GPT-6 Astra, so the bill is lower but still grows with every call. Our open-weight models, including Devstral 2, run on the customer's own compute with no per-token fee. The buyer pays for the hardware instead, so compare their current API bill with the cost of self-hosting. Leave seat plans out of that comparison.\n\n**Soundbite:** \"OpenAI cut its price 20% and you still pay per token. With open weights you pay for your own compute and nothing per call.\"\n\n**So what:** Ask for the buyer's monthly API bill and set it beside a self-hosting estimate for the same volume.",
+    "id": "c_62a931d59ed9",
+    "subject_key": "openai | objection-aws-ai-factories-on-prem | current",
+    "claim": "**\"OpenAI now runs on-premises through AWS, so why do I need Mistral for that?\"**\n\nSince December 1, OpenAI models can run in a customer's data center through AWS AI Factories on Amazon Bedrock, and inference stays inside the customer's security perimeter. AWS builds and operates that hardware, and OpenAI remains the owner of the model. Commercial terms and pricing have not been published. With Mistral, the open-weight models and Mistral Code run on hardware the customer owns and operates, including fully air-gapped, and the customer holds the weights. Open-weight models also carry no per-token fee on the customer's own compute.\n\n**So what:** Put two questions side by side: who operates the hardware and who holds the weights. Then offer a Mistral deployment on the buyer's own hardware, air-gapped if required, with no per-token fee, while OpenAI's AI Factories pricing is still unpublished.",
     "claim_type": "interpretation",
-    "section": "executive_summary",
+    "section": "objection_handling",
     "zone": null,
     "order": 9,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-01",
     "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_e153b9b64c61",
-    "persona": "economic_buyer",
+    "derived_from": "c_6349bc700d30",
+    "persona": "security_regulated",
     "provenance": {
-      "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_e153b9b64c61",
+      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
+      "source_tier": "primary",
+      "as_of": "2026-12-01",
+      "fact_id": "c_6349bc700d30",
       "stamped_on": "2026-12-10",
-      "source_class": "news"
+      "source_class": "unknown"
     }
   }
 ]

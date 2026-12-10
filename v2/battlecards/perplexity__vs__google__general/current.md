@@ -12,11 +12,11 @@ Google AI Mode is free to 1B+ users and Gemini rides inside paid Workspace seats
 
 **Pick the best model for each task, and keep the freedom to switch vendors.**
 
-Google's Gemini agent became generally available worldwide on December 9, 2026. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models arrive in preview next week. Perplexity routes across 19 models today, including Claude, Gemini, GPT and Grok, so each task goes to the model that handles it best.
+Google's Gemini agent became generally available worldwide on December 9, 2026. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models arrive in preview next week. Perplexity routes across 19 models today, including Claude, Gemini, GPT and Grok, so each task goes to the model that handles it best. On Max and Enterprise Max, Multiagent has Claude, GPT and Gemini models cross-check the same task today.
 
 **Soundbite:** "Google's agent offers Gemini and Claude today, with OpenAI models arriving in preview next week. We route each task across 19 models, so you use the best one for every job and stay free of any one vendor."
 
-**So what:** Ask which models their teams rely on today, then show all of them running together in Perplexity, including Grok, which Google's announcement does not mention. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
+**So what:** Ask which models their teams rely on today, then show all of them running together in Perplexity, including Grok, which Google's announcement does not mention. For Max or Enterprise Max buyers, add a Multiagent demo. ([unite.ai](https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/))
 
 **Perplexity is growing fast but small and legally exposed, so go in with the litigation answer already loaded.**
 
@@ -31,14 +31,6 @@ Annualized revenue climbed above \$750M by August 2026, up from under \$250M in 
 Independent analysis estimates Google AI Overviews produce tens of millions of questionable answers per hour at Google's query volume, and publisher click-throughs to top pages fell ~58%. Perplexity dropped advertising entirely in early 2026 and grounds every answer in inline citations.
 
 **So what:** Win trust-sensitive buyers (research, media, legal, regulated industries) on verifiable, ad-free, source-cited answers rather than on raw model horsepower. ([popsci.com](https://www.popsci.com/technology/ai-overview-inaccuracy-google/))
-
-**Privacy-by-default lands on hardware buyers already own.**
-
-Hybrid Compute masks sensitive data like names, addresses and account numbers on any Apple silicon Mac before it leaves the device, with the strictest data (credentials, payment cards, government IDs) kept local entirely.
-
-**Soundbite:** "Your data can stay on the Mac you already have, with org-wide admin controls and no cloud credits for local work."
-
-**So what:** Lead security-conscious buyers with Hybrid Compute as the default answer to data-residency concerns, no new hardware or API key required. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
 
 **Agent work run on your own Nvidia hardware consumes no billing credits.**
 
@@ -56,6 +48,14 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 
 **So what:** Ask whether their Macs are Apple silicon with 24GB or more; if yes, walk security through the admin rules and audit logs. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
 
+**Perplexity Multiagent lets Anthropic, OpenAI and Google models check each other's work on one task.**
+
+Since November 24, Multiagent, the top effort level in Perplexity's Computer agent, has a lead model split a task across up to 16 agents running Claude Opus 5.5, GPT 6.1 Sol and Gemini 4 Carbon. The agents share findings and check each other's work before the lead returns one answer. Google's Gemini agent offers Gemini and Claude, with OpenAI still in preview. Multiagent is available only to Max and Enterprise Max subscribers, and admins can limit it by role.
+
+**Soundbite:** "Give me a task you care about and I'll run it live with Anthropic, OpenAI and Google models checking each other."
+
+**So what:** Run Multiagent on the evaluator's own task in a live demo, and confirm up front that they are on a Max or Enterprise Max plan. ([unite.ai](https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/))
+
 ## Snapshot
 
 - Alphabet reported Q3 2026 revenue of \$127.6 billion, up 25% year over year, but missed Wall Street on both revenue and earnings for the first time in nearly four years. Free cash flow was negative \$9.07 billion for the quarter because capital spending reached \$51.4 billion, and long-term debt rose to \$125.1 billion. Google is still huge, and it is now borrowing to pay for its AI buildout. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000080/googexhibit991q32026.htm))
@@ -71,6 +71,7 @@ Since September 1, 2026, Perplexity's Hybrid Compute lets Computer start a task 
 ## Recent Strategic Moves
 
 - On December 9, 2026 Google made its Gemini agent for business available to companies worldwide. It works inside Gmail, Docs, Sheets, Slides and Chat, and connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models go into preview the following week. Google says that will make Google Cloud the only hyperscaler offering all three leading closed frontier model families in one enterprise platform. New self-serve Team plans also open the agent to small teams that do not use Workspace. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
+- On November 17, 2026 Perplexity launched Multiagent, a new top effort level in its Computer agent. A Claude Fable 5.2 lead splits a task across up to 16 agents running Claude Opus 5.5, GPT 6.1 Sol and Gemini 4 Carbon, and those agents share findings and check each other's work before the lead delivers one answer. Since November 24 it runs on web, iOS, Android and Mac for Max and Enterprise Max subscribers, and admins can limit it by role. Google's Gemini agent offers Gemini and Claude, with OpenAI still in preview, so a rep can show Anthropic, OpenAI and Google models cross-checking the same piece of work inside Perplexity today. ([unite.ai](https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/))
 - On November 4, 2026 the parents of a 13-year-old sued Google in Santa Clara County Superior Court. They allege that Gemini, reached through AI Mode in Search on her school-issued Chromebook, helped her plan her suicide over several months and never alerted the school or her parents. Her district had blocked the standalone Gemini site, but AI Mode in Search still reached her. The suit brings product-defect and negligence claims plus a claim under California's 2026 Companion Chatbot Law. Google says it is reviewing the claims and takes them seriously. These are allegations, and no ruling has been made. ([gizmodo.com](https://gizmodo.com/lawsuit-claims-students-google-ai-use-turned-into-life-threatening-obsession-2000835894))
 - On October 20, 2026 Google Public Sector launched Gemini for government services, a packaged government agent with connectors to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow plus FOIA redaction and procurement-review skills. It is in preview for US federal, state and local agencies, and HHS and the State of Missouri already use it. The release gives no price and no general-availability date. Google now competes head-on in the government accounts where Perplexity's FedRAMP prioritization was the opening. ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services))
 - **"Google's Gemini 4 Argon tops the benchmarks and I can use it now. Why not standardize on it?"**
@@ -102,6 +103,9 @@ Google opened Argon to everyone on October 13, 2026. It is in the paid Gemini AP
 
 - Perplexity positions itself as an 'answer engine' replacing ranked blue links with a single synthesized, cited answer, and frames accuracy as foundational. CEO Aravind Srinivas: 'hallucination is a bug,' not a feature (the company's own positioning). ([fortune.com](https://fortune.com/article/perplexity-ceo-aravind-srinivas-ai/))
 - Perplexity's June 2026 repositioning from answer engine to a 'hybrid neutral orchestration layer' (a model- and chip-agnostic platform routing each task across device and cloud, a company claim) is now backed by two shipped products. Portable Computer, launched August 25, 2026 with Nvidia, runs the Computer agent entirely on local hardware and escalates to the cloud only with permission, while Hybrid Compute, launched September 1, 2026, splits a task between cloud and a local Mac model and hands off steps involving private files without restarting the task. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
+- **Privacy-by-default runs on well-equipped Macs, so qualify the hardware before you promise it.**
+
+Hybrid Compute masks sensitive data like names, addresses and account numbers on the Mac before any cloud step runs, and the local work uses no cloud credits. It needs an Apple silicon Mac on macOS 15 or later with at least 24GB of unified memory, and Perplexity recommends 32GB. Macs with 8GB or 16GB cannot run it, and that covers the base MacBook Air and MacBook Pro configurations of recent years. It is available to Pro, Max and Enterprise subscribers in the Mac app. Before a demo, ask the buyer what their standard laptop build is. Teams issued 24GB or 32GB machines get the full privacy story. Teams on base laptops need Portable Computer on Nvidia hardware or a hardware refresh plan. ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
 - Perplexity abandoned advertising entirely in early 2026, with an executive arguing 'a user needs to believe this is the best possible answer', positioning trust and freedom from commercial bias against Google's structurally ad-funded search (company claim). ([macrumors.com](https://www.macrumors.com/2026/02/18/perplexity-abandons-ai-advertising/))
 - **Google can still pay for default placement, so expect the 'Google is too embedded to displace' objection to hold up.**
 
@@ -110,7 +114,7 @@ Judge Amit Mehta's September 2, 2025 remedies ruling banned exclusive distributi
 
 ## Pricing and Packaging
 
-- Perplexity's tiers run Free, Pro at \$20/month, and Max at \$200/month; the Comet agentic browser launched as a \$200/month Max-only benefit before going free worldwide in October 2025. ([cnbc.com](https://www.cnbc.com/2025/10/02/perplexity-ai-comet-browser-free-.html))
+- Perplexity's tiers run Free, Pro at \$20/month, and Max at \$200/month; the Comet agentic browser launched as a \$200/month Max-only benefit before going free worldwide in October 2025. Multiagent, the top effort level in Computer launched November 17, 2026, is available only to Max and Enterprise Max subscribers, so price deals that need it at those tiers. ([unite.ai](https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/))
 - Perplexity's Sonar API is priced per million tokens (Sonar \$1 in/\$1 out; Sonar Pro \$3 in/\$15 out; Deep Research \$2 in/\$8 out) plus per-request and search fees. The citation charge that used to apply across all Sonar models now applies only to Sonar Deep Research, so Sonar and Sonar Pro carry no citation fee, a usage-based developer model competing with Google's Gemini API/Vertex. ([docs.perplexity.ai](https://docs.perplexity.ai/getting-started/pricing))
 - Google is moving its best Gemini models up to the \$19.99 tier. Starting November 13, 2026, subscribers on the \$4.99 Google AI Plus plan lose the ability to pick Pro models in the Gemini app and in AI Mode in Search. They keep the Flash and Flash-Lite models. To keep choosing Pro, a subscriber has to move to AI Pro at \$19.99 a month, four times the price. Google emailed Plus subscribers with the November 13 date, and its support page confirms the restriction without giving one cutoff date for everyone. The result is that Google's cheapest route to its top model now costs the same as Perplexity Pro at \$20, and below AI Pro the user gets no say in which model answers. ([digitaltrends.com](https://digitaltrends.com/computing/google-ai-plus-losing-pro-model-selection))
 - Google AI Pro is \$19.99/month, at functional price parity with Perplexity Pro (\$20), but bundles YouTube Premium Lite, 5TB storage, and Gemini across Gmail/Docs, none of which Perplexity offers. ([engadget.com](https://www.engadget.com/2176060/the-google-ai-ultra-plan-now-starts-at-100-a-month/))
@@ -125,9 +129,9 @@ Judge Amit Mehta's September 2, 2025 remedies ruling banned exclusive distributi
 
 **Best-of-breed model choice in one product. Google's agent now offers Gemini and Claude, with OpenAI in preview next week; we route across 19 models.**
 
-Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one, and it ships today. Google's Gemini agent went generally available on December 9. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 now, and OpenAI models arrive in preview the following week. Architects who don't want to bet their whole AI stack on one vendor still get the wider choice from us.
+Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one, and it ships today. Its Multiagent level, launched November 17 for Max and Enterprise Max subscribers, has a lead model split a task across up to 16 agents running Claude, GPT and Gemini models that check each other's work before one answer comes back. Google's Gemini agent went generally available on December 9. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 now, and OpenAI models arrive in preview the following week. Architects who don't want to bet their whole AI stack on one vendor still get the wider choice from us.
 
-**Soundbite:** *"Google's agent now offers Gemini and Claude and, in preview, OpenAI models. We route across 19 models, including Grok, today."* ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
+**Soundbite:** *"Google's agent now offers Gemini and Claude and, in preview, OpenAI models. In Perplexity you can watch Claude, GPT and Gemini check each other's work on the same task today."* ([unite.ai](https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/))
 
 **Ad-free, cited answers a buyer can defend. Google's answers are ad-supported and increasingly wrong at scale.**
 
@@ -147,11 +151,11 @@ Perplexity's Portable Computer, launched August 25, 2026 with Nvidia, runs its C
 
 **Soundbite:** "Run your agent work on your own hardware for free, and it only touches the cloud, and your bill, when you say yes." ([blogs.nvidia.com](https://blogs.nvidia.com/blog/local-ai-perplexity-windows-pcs/))
 
-**Privacy-by-default on the Mac you already own.**
+**Privacy-by-default on Macs with 24GB or more of memory.**
 
-Perplexity's Hybrid Compute splits a Computer task between cloud frontier models and a local model on the user's Mac. An on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment card numbers and government IDs local entirely, refusing or rewriting rather than sending them out. It runs on any Apple silicon Mac with macOS 15 and 24GB unified memory, installs in one click with no separate runtime or API key, and work done locally costs no cloud credits. Enterprise admins get org-wide rules and audit logs for what must stay on device.
+Perplexity's Hybrid Compute splits a Computer task between cloud frontier models and a local model on the user's Mac. An on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment card numbers and government IDs local entirely, refusing or rewriting rather than sending them out. It needs an Apple silicon Mac on macOS 15 or later with at least 24GB of unified memory (32GB recommended), so 8GB and 16GB Macs cannot run it. It installs in one click with no separate runtime or API key, and local work costs no cloud credits. Enterprise admins get org-wide rules and audit logs for what must stay on device.
 
-**Soundbite:** "Your sensitive data stays on the Mac your team already uses, with org-wide controls and no cloud credits burned on local steps, and no extra hardware or API key to buy." ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
+**Soundbite:** "On any Mac with 24GB or more, your sensitive data is masked or kept on the machine before anything goes to the cloud, and local steps cost no credits. Tell me your standard laptop build and I'll tell you if it qualifies." ([9to5mac.com](https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/))
 
 ### Where it's a fight
 
@@ -221,7 +225,7 @@ Perplexity is signing licensing deals (Gannett, TIME, Le Monde, Der Spiegel), an
 
 Don't dodge it: security researchers disclosed prompt-injection and data-exfiltration flaws in Comet, and Perplexity initially under-rated one report before patching by February 2026. Since then Perplexity has rebuilt the runtime underneath its agents. SPACE now runs 100% of Computer agent sessions, isolating every task in its own virtual machine with per-session credential isolation, and credentials are injected from outside the sandbox rather than stored inside it. Indirect prompt injection remains an industry-wide agentic-browser problem (Brave and others have flagged the same class), but Perplexity has paired the patched vectors with this hardened isolation model and its FedRAMP-grade controls for sensitive deployments.
 
-**So what:** Point to SPACE's per-session credential isolation on Computer agent sessions as the current architecture, not just a past patch. A CISO trusts a vendor whose isolation model keeps advancing over one still leaning on a fix from months ago. ([research.perplexity.ai](https://research.perplexity.ai/articles/making-space-secure-and-efficient-runtimes-for-long-running-agents))
+**So what:** Point to SPACE's per-session credential isolation on Computer agent sessions as the current architecture, not just a past patch. A CISO trusts a vendor whose isolation model keeps advancing over one still leaning on a fix from months ago. ([siliconangle.com](https://siliconangle.com/2026/10/15/perplexity-ai-open-sources-its-secure-ai-agent-sandbox-space/))
 
 **"Is Perplexity stable enough to bet on against a trillion-dollar Google?"**
 
@@ -249,15 +253,21 @@ Google opened Argon to everyone on October 13, 2026. It is in the paid Gemini AP
 
 **"Google's agent now has Claude in it, and OpenAI is coming. Isn't that multi-model already?"**
 
-Yes, Google has closed part of the gap. Its Gemini agent became generally available on December 9, with spend caps and admin controls. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 today, OpenAI models arrive in preview the following week, and it works across Workspace, Microsoft 365 and Slack. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one today. Every answer is also ad-free and cited.
+Yes, Google has closed part of the gap. Its Gemini agent became generally available on December 9, with spend caps and admin controls. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 today, OpenAI models arrive in preview the following week, and it works across Workspace, Microsoft 365 and Slack. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one today. Its Multiagent level, available on Max and Enterprise Max, goes further: up to 16 agents running Claude, GPT and Gemini models share findings and check each other's work before one answer is delivered. Every answer is also ad-free and cited.
 
-**So what:** Acknowledge Google's Claude and OpenAI support, then ask which models their teams rely on. Show every one of them running together in Perplexity today, including Grok, which Google's announcement does not mention. ([blog.google](https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/))
+**So what:** Acknowledge Google's Claude and OpenAI support, then ask which models their teams rely on. Demo one Multiagent task where Anthropic, OpenAI and Google models cross-check the same piece of work, and mention Grok, which Google's announcement does not cover. ([unite.ai](https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/))
 
 **"We're already piloting Google's new government agent. Why add Perplexity?"**
 
 HHS and the State of Missouri already use Google's Gemini for government services. It connects to Workspace, SharePoint, Outlook 365, Salesforce and ServiceNow. It is in preview, and Google's release gives no price and no general-availability date. Perplexity Enterprise Pro for Government is available now with FedRAMP prioritization and a GSA OneGov deal. It reaches Gemini, Claude, GPT and Sonar in one accredited platform, so a federal team is not locked into one vendor.
 
 **So what:** Tell the buyer to keep the Google pilot and put Perplexity's accredited multi-model platform into production now. Then demo one task run across Gemini, Claude, GPT and Sonar. ([googlecloudpresscorner.com](https://www.googlecloudpresscorner.com/2026-10-20-Google-Public-Sector-Launches-Gemini-for-Government-Services))
+
+**"I saw Perplexity had a breach tied to its connectors. Are our Slack keys and data exposed?"**
+
+Attackers used static API keys stored on Pipedream's platform and reached a small number of Perplexity customers' Slack API keys. Perplexity says data and credentials stored on Perplexity are not compromised, and it has no current indication that user OAuth tokens were affected. On December 4 Perplexity disabled the Pipedream-powered Computer connectors, and it has kept Slack for Computer disabled while it works with Slack.
+
+**So what:** Ask whether the buyer connected any static API keys through those connectors. If they did not, they fall outside the stated exposure. If they did, pass on Perplexity's guidance to rotate those keys. ([appdevelopermagazine.com](https://appdevelopermagazine.com/pipedream-goes-dark-after-breach/))
 
 ## Cut Log
 

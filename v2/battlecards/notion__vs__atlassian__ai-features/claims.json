@@ -213,26 +213,26 @@
   },
   {
     "subject_key": "atlassian | flagship-ai-product | current",
-    "claim": "Atlassian's AI flagship is Rovo, grounded in its proprietary \"Teamwork Graph,\" which Atlassian says holds over 150 billion connections across its tools, but that graph is built from Jira, Confluence, and Atlassian-ecosystem data.",
-    "claim_type": "fact",
+    "claim": "Atlassian's AI flagship is Rovo, grounded in its \"Teamwork Graph,\" which Atlassian says holds more than 250 billion connections, up from 150 billion in May. The graph pulls context from outside Jira and Confluence through 80+ connectors, including Zoom, Gong, Microsoft Entra ID and Google Identity, and it also reads data warehouses and source code.",
+    "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 4,
-    "source_url": "https://www.atlassian.com/blog/company-news/founder-update-team-26",
-    "source_tier": "primary",
-    "evidence_excerpt": "With over 150 billion connections, the Teamwork Graph gives humans and agents the context to search, reason, and act securely across tools and teams.",
-    "as_of": "2026-05-06",
+    "as_of": "2026-10-06",
     "confidence": "medium",
     "id": "c_0aca054c1fe2",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_c61ca171ef70",
+    "provenance": {
+      "source_url": "https://www.atlassian.com/blog/company-news/team26-europe-ai-platform",
+      "source_tier": "primary",
+      "as_of": "2026-10-06",
+      "fact_id": "c_c61ca171ef70",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "notion | flagship-ai-product | current",
@@ -419,49 +419,58 @@
   },
   {
     "subject_key": "notion-vs-atlassian | context-graph-contrast | current",
-    "claim": "The Teamwork Graph's 150B connections are impressive but Atlassian-ecosystem-only: Jira tickets, Confluence pages, incidents, code. For a marketing, HR, ops, or design team that never lives in Jira, that graph holds almost none of their actual work, where Notion's single workspace often holds more.",
-    "claim_type": "interpretation",
+    "claim": "Atlassian's Teamwork Graph now pulls in context from outside its own tools. At Team '26 Europe on October 6, 2026, Atlassian said the graph holds more than 250 billion connections, up from 150 billion in May. Its library of 80+ connectors now includes Zoom, Gong, Microsoft Entra ID and Google Identity, and the graph also reads data warehouses and source code. Reps should stop calling it a Jira and Confluence graph. Notion's case for marketing, HR and ops buyers is where their work gets written: those teams draft their docs, wikis and projects in Notion. Atlassian's graph sees them only through connectors into the other tools they use.",
+    "claim_type": "fact",
     "section": "positioning",
     "zone": null,
-    "order": 1,
-    "source_url": "https://www.atlassian.com/blog/company-news/founder-update-team-26",
+    "order": 0,
+    "source_url": "https://www.atlassian.com/blog/company-news/team26-europe-ai-platform",
     "source_tier": "primary",
-    "evidence_excerpt": "With over 150 billion connections, the Teamwork Graph gives humans and agents the context to search, reason, and act securely across tools and teams.",
-    "as_of": "2026-05-06",
-    "confidence": "medium",
+    "evidence_excerpt": "We’ve expanded our library of 80+ Connectors with additions like Zoom, Gong, Microsoft Entra ID, and Google Identity",
+    "as_of": "2026-10-06",
+    "confidence": "high",
     "id": "c_c61ca171ef70",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-05",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
+    "corroboration": [
+      {
+        "source_url": "https://diginomica.com/team-26-europe-atlassian-agentic-multiplayer-protocol-agents-join-team",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
     "source_class": "company_statement"
   },
   {
     "subject_key": "notion | ai-positioning | current",
-    "claim": "Notion positions its AI as a cross-functional \"AI team\" for the whole company and pitches model-agnosticism as an enterprise governance feature, letting buyers switch the underlying model or provider without losing context.",
-    "claim_type": "fact",
+    "claim": "Notion positions its AI as a cross-functional \"AI team\" for the whole company and pitches model choice as an enterprise governance feature: buyers can switch the underlying model or provider without losing context. Since September 9, 2026, workspace owners on Business and Enterprise plans can choose which models are available in Notion Agent and Custom Agents separately and set a default model for Custom Agents, which Notion says keeps costs predictable and supports compliance needs.",
+    "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 2,
-    "source_url": "https://www.notion.com/product/ai",
-    "source_tier": "primary",
-    "evidence_excerpt": "Switch any workflow to a different model or provider, without losing any context.",
-    "as_of": "2026-06-05",
+    "as_of": "2026-09-09",
     "confidence": "high",
     "id": "c_d37a534b7b25",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_15a2c20d7706",
+    "provenance": {
+      "source_url": "https://www.notion.com/releases/2026-09-09",
+      "source_tier": "primary",
+      "as_of": "2026-09-09",
+      "fact_id": "c_15a2c20d7706",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "notion | developer-platform-positioning | current",
@@ -581,27 +590,27 @@
   },
   {
     "subject_key": "battlecard | cross-functional-buyers | where-we-win",
-    "claim": "**Non-engineering and cross-functional buyers are Notion's home field.**\n\nAtlassian's AI roadmap centers on the software-development lifecycle: Rovo Dev and Cursor in Jira are aimed squarely at engineers. Marketing, HR, ops and finance teams get far less from a Jira-rooted AI, and they're exactly the teams already living in a single Notion workspace.\n\n**Soundbite:** *\"Atlassian's AI is brilliant if your whole company runs on Jira. If it doesn't, you're buying AI for one department and hoping everyone else catches up.\"*",
+    "claim": "**Marketing, HR and ops teams write their work in Notion; Atlassian's graph sees them only through connectors into their other tools.**\n\nAtlassian's Teamwork Graph now pulls from 80+ connectors, including Zoom, Gong and Google Identity, so do not call it a Jira and Confluence graph. Rovo Dev and Cursor in Jira are still aimed at engineers.\n\n**Soundbite:** *\"Atlassian's AI connects to your other tools. Notion is where your marketing, HR and ops teams actually write their work.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 0,
-    "source_url": "https://www.atlassian.com/blog/company-news/cursor-in-jira",
-    "source_tier": "primary",
-    "evidence_excerpt": "Starting today, Jira teams can assign work directly to Cursor, where a cloud agent will pick it up and begin working",
-    "as_of": "2026-05-20",
+    "as_of": "2026-10-06",
     "confidence": "high",
     "id": "c_627b6df0212e",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "exec_top_down",
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_c61ca171ef70",
+    "provenance": {
+      "source_url": "https://www.atlassian.com/blog/company-news/team26-europe-ai-platform",
+      "source_tier": "primary",
+      "as_of": "2026-10-06",
+      "fact_id": "c_c61ca171ef70",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "battlecard | data-governance | where-we-win",
@@ -620,25 +629,25 @@
   },
   {
     "subject_key": "battlecard | model-choice | where-we-win",
-    "claim": "**Model choice stays with the buyer in Notion, and that is the lock-in argument that holds.**\n\nNotion lets enterprises pick and switch the underlying model or provider without losing workspace context, and the 3.7 model picker covers Opus 5, GPT-5.6 Sol and Kimi K3. Atlassian now runs Rovo on OpenAI models alongside Gemini, so do not say Rovo is tied to one model. Say that Atlassian chooses the models and Notion's customers choose their own.\n\n**Soundbite:** *\"Atlassian now uses two model vendors, and Atlassian picks which one runs your work. In Notion you pick the model and switch it, and your context comes with you.\"*",
+    "claim": "**Model choice stays with the buyer in Notion, and that is the lock-in argument that holds.**\n\nNotion lets enterprises pick and switch the underlying model or provider without losing workspace context, and the 3.7 model picker covers Opus 5, GPT-5.6 Sol and Kimi K3. Since September 9, 2026, workspace owners on Business and Enterprise plans can also choose which models are available in Notion Agent and Custom Agents separately and set a default model for Custom Agents. Atlassian now runs Rovo on OpenAI models alongside Gemini, so do not say Rovo is tied to one model. Say that Atlassian chooses the models and Notion's customers choose their own.\n\n**Soundbite:** *\"Atlassian now uses two model vendors, and Atlassian picks which one runs your work. In Notion you pick the model and switch it, and your context comes with you.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 2,
-    "as_of": "2026-10-06",
+    "as_of": "2026-09-09",
     "confidence": "high",
     "id": "c_ddbdce56343f",
     "verified": true,
     "persona": "economic_buyer",
     "source_class": "company_statement",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_0740ba2933f8",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_15a2c20d7706",
     "provenance": {
-      "source_url": "https://www.atlassian.com/blog/company-news/atlassian-openai-strategic-partnership",
+      "source_url": "https://www.notion.com/releases/2026-09-09",
       "source_tier": "primary",
-      "as_of": "2026-10-06",
-      "fact_id": "c_0740ba2933f8",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-09-09",
+      "fact_id": "c_15a2c20d7706",
+      "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
   },
@@ -1813,6 +1822,29 @@
         "source_class": "unknown"
       }
     ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "notion | model-controls",
+    "claim": "On September 9, 2026 Notion released model controls. Workspace owners on Business and Enterprise plans can choose which AI models are available in Notion Agent and Custom Agents separately, and set a default model for Custom Agents. Notion says this keeps costs predictable and supports compliance needs.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.notion.com/releases/2026-09-09",
+    "source_tier": "primary",
+    "evidence_excerpt": "workspace owners can choose which AI models are available in Notion Agent and Custom Agents separately, and set a default model for Custom Agents.",
+    "as_of": "2026-09-09",
+    "confidence": "high",
+    "id": "c_15a2c20d7706",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
     "source_class": "company_statement"
   }
 ]

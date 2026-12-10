@@ -1,25 +1,25 @@
 [
   {
     "subject_key": "perplexity-vs-google | competitive-frame | 2026",
-    "claim": "**Pick the best model for each task, and keep the freedom to switch vendors.**\n\nGoogle's Gemini agent became generally available worldwide on December 9, 2026. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models arrive in preview next week. Perplexity routes across 19 models today, including Claude, Gemini, GPT and Grok, so each task goes to the model that handles it best.\n\n**Soundbite:** \"Google's agent offers Gemini and Claude today, with OpenAI models arriving in preview next week. We route each task across 19 models, so you use the best one for every job and stay free of any one vendor.\"\n\n**So what:** Ask which models their teams rely on today, then show all of them running together in Perplexity, including Grok, which Google's announcement does not mention.",
+    "claim": "**Pick the best model for each task, and keep the freedom to switch vendors.**\n\nGoogle's Gemini agent became generally available worldwide on December 9, 2026. Admins can switch on Anthropic's Claude Opus 5.5 and Sonnet 5.5 today, and OpenAI models arrive in preview next week. Perplexity routes across 19 models today, including Claude, Gemini, GPT and Grok, so each task goes to the model that handles it best. On Max and Enterprise Max, Multiagent has Claude, GPT and Gemini models cross-check the same task today.\n\n**Soundbite:** \"Google's agent offers Gemini and Claude today, with OpenAI models arriving in preview next week. We route each task across 19 models, so you use the best one for every job and stay free of any one vendor.\"\n\n**So what:** Ask which models their teams rely on today, then show all of them running together in Perplexity, including Grok, which Google's announcement does not mention. For Max or Enterprise Max buyers, add a Multiagent demo.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "as_of": "2026-12-09",
+    "as_of": "2026-11-17",
     "confidence": "high",
     "id": "c_008fe507dba8",
     "verified": true,
     "updated_on": "2026-12-10",
     "source_class": "news",
-    "derived_from": "c_8caf0c4e9078",
+    "derived_from": "c_ee4e1c9edcd6",
     "provenance": {
-      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-      "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_8caf0c4e9078",
+      "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-17",
+      "fact_id": "c_ee4e1c9edcd6",
       "stamped_on": "2026-12-10",
-      "source_class": "company_statement"
+      "source_class": "news"
     }
   },
   {
@@ -612,26 +612,26 @@
   },
   {
     "subject_key": "perplexity | list-price | max-tier",
-    "claim": "Perplexity's tiers run Free, Pro at $20/month, and Max at $200/month; the Comet agentic browser launched as a $200/month Max-only benefit before going free worldwide in October 2025.",
-    "claim_type": "fact",
+    "claim": "Perplexity's tiers run Free, Pro at $20/month, and Max at $200/month; the Comet agentic browser launched as a $200/month Max-only benefit before going free worldwide in October 2025. Multiagent, the top effort level in Computer launched November 17, 2026, is available only to Max and Enterprise Max subscribers, so price deals that need it at those tiers.",
+    "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 0,
-    "source_url": "https://www.cnbc.com/2025/10/02/perplexity-ai-comet-browser-free-.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Perplexity initially launched Comet in July to Perplexity Max subscribers for $200 a month, and the waitlist has ballooned to 'millions' of people, the company said.",
-    "as_of": "2025-10-02",
+    "as_of": "2026-11-17",
     "confidence": "high",
     "id": "c_0edb571df274",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-06",
-      "detail": "partial_ratio 0.946"
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_ee4e1c9edcd6",
+    "provenance": {
+      "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-17",
+      "fact_id": "c_ee4e1c9edcd6",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "perplexity | list-price | sonar-api",
@@ -737,26 +737,26 @@
   },
   {
     "subject_key": "perplexity | battlecard | multi-model-orchestration",
-    "claim": "**Best-of-breed model choice in one product. Google's agent now offers Gemini and Claude, with OpenAI in preview next week; we route across 19 models.**\n\nPerplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one, and it ships today. Google's Gemini agent went generally available on December 9. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 now, and OpenAI models arrive in preview the following week. Architects who don't want to bet their whole AI stack on one vendor still get the wider choice from us.\n\n**Soundbite:** *\"Google's agent now offers Gemini and Claude and, in preview, OpenAI models. We route across 19 models, including Grok, today.\"*",
+    "claim": "**Best-of-breed model choice in one product. Google's agent now offers Gemini and Claude, with OpenAI in preview next week; we route across 19 models.**\n\nPerplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one, and it ships today. Its Multiagent level, launched November 17 for Max and Enterprise Max subscribers, has a lead model split a task across up to 16 agents running Claude, GPT and Gemini models that check each other's work before one answer comes back. Google's Gemini agent went generally available on December 9. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 now, and OpenAI models arrive in preview the following week. Architects who don't want to bet their whole AI stack on one vendor still get the wider choice from us.\n\n**Soundbite:** *\"Google's agent now offers Gemini and Claude and, in preview, OpenAI models. In Perplexity you can watch Claude, GPT and Gemini check each other's work on the same task today.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 0,
-    "as_of": "2026-12-09",
+    "as_of": "2026-11-17",
     "confidence": "high",
     "persona": "technical_evaluator",
     "id": "c_54518b13c10f",
     "verified": true,
     "source_class": "news",
     "updated_on": "2026-12-10",
-    "derived_from": "c_8caf0c4e9078",
+    "derived_from": "c_ee4e1c9edcd6",
     "provenance": {
-      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-      "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_8caf0c4e9078",
+      "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-17",
+      "fact_id": "c_ee4e1c9edcd6",
       "stamped_on": "2026-12-10",
-      "source_class": "company_statement"
+      "source_class": "news"
     }
   },
   {
@@ -1385,15 +1385,15 @@
   },
   {
     "subject_key": "perplexity | product | space-sandbox",
-    "claim": "Perplexity launched SPACE (Sandboxed Platform for Agentic Code Execution), a secure sandbox runtime that as of July 15, 2026 powers 100% of Computer agent sessions, replacing its previous sandbox provider. Each task runs inside an isolated virtual machine (SiliconANGLE reports it uses AWS's Firecracker microVM technology) combining pause, resume, session forking and per-session credential isolation, with credentials injected from outside the sandbox rather than stored inside it so long-running agent work can survive restarts. Perplexity reported the switch cut median sandbox creation latency from 185 milliseconds to 60 milliseconds (a 3.1x improvement) and 90th-percentile latency from 447 milliseconds to 89 milliseconds (a 5.0x improvement), with SPACE having already supported millions of sandbox creations and tens of millions of reconnects in its first week live.",
+    "claim": "On October 15, 2026 Perplexity made SPACE, the sandbox that isolates its Computer agents, open source. SiliconANGLE reports partners CoreWeave, Akamai and Crusoe are already deploying it. Perplexity engineer Zibi Braniecki told Semafor his team ordered nine frontier models to break out of SPACE environments and none succeeded in 118 attempts. Some found ways around network restrictions, and Perplexity says it fixed those and none repeated them in follow-up testing.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 1,
-    "source_url": "https://research.perplexity.ai/articles/making-space-secure-and-efficient-runtimes-for-long-running-agents",
-    "source_tier": "primary",
-    "evidence_excerpt": "As of today, 100% of Computer sessions now run on SPACE.",
-    "as_of": "2026-07-15",
+    "order": 2,
+    "source_url": "https://siliconangle.com/2026/10/15/perplexity-ai-open-sources-its-secure-ai-agent-sandbox-space/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "being made open source from today, which means every developer can use the tool to secure their own systems",
+    "as_of": "2026-10-15",
     "confidence": "high",
     "id": "c_fbec766f782a",
     "verified": true,
@@ -1401,19 +1401,10 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-07-16",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
-    "corroboration": [
-      {
-        "source_url": "https://siliconangle.com/2026/07/15/perplexity-launches-secure-sandbox-make-ai-agents-secure-powerful/",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "source_class": "company_statement"
+    "source_class": "news"
   },
   {
     "subject_key": "google | legal-action | eu-dma-search-data-sharing",
@@ -1734,32 +1725,57 @@
   {
     "id": "c_14c372549426",
     "subject_key": "perplexity | battlecard | hybrid-compute-privacy-mac",
-    "claim": "**Privacy-by-default on the Mac you already own.**\n\nPerplexity's Hybrid Compute splits a Computer task between cloud frontier models and a local model on the user's Mac. An on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment card numbers and government IDs local entirely, refusing or rewriting rather than sending them out. It runs on any Apple silicon Mac with macOS 15 and 24GB unified memory, installs in one click with no separate runtime or API key, and work done locally costs no cloud credits. Enterprise admins get org-wide rules and audit logs for what must stay on device.\n\n**Soundbite:** \"Your sensitive data stays on the Mac your team already uses, with org-wide controls and no cloud credits burned on local steps, and no extra hardware or API key to buy.\"",
+    "claim": "**Privacy-by-default on Macs with 24GB or more of memory.**\n\nPerplexity's Hybrid Compute splits a Computer task between cloud frontier models and a local model on the user's Mac. An on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment card numbers and government IDs local entirely, refusing or rewriting rather than sending them out. It needs an Apple silicon Mac on macOS 15 or later with at least 24GB of unified memory (32GB recommended), so 8GB and 16GB Macs cannot run it. It installs in one click with no separate runtime or API key, and local work costs no cloud credits. Enterprise admins get org-wide rules and audit logs for what must stay on device.\n\n**Soundbite:** \"On any Mac with 24GB or more, your sensitive data is masked or kept on the machine before anything goes to the cloud, and local steps cost no credits. Tell me your standard laptop build and I'll tell you if it qualifies.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 4,
     "as_of": "2026-09-01",
-    "updated_on": "2026-09-02",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_b147a43c7c5b",
-    "persona": "security_regulated"
+    "derived_from": "c_5d2b32a8973f",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-01",
+      "fact_id": "c_5d2b32a8973f",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
+    }
   },
   {
-    "id": "c_5d2b32a8973f",
     "subject_key": "perplexity-vs-google | on-device-privacy-wedge | 2026",
-    "claim": "**Privacy-by-default lands on hardware buyers already own.**\n\nHybrid Compute masks sensitive data like names, addresses and account numbers on any Apple silicon Mac before it leaves the device, with the strictest data (credentials, payment cards, government IDs) kept local entirely.\n\n**Soundbite:** \"Your data can stay on the Mac you already have, with org-wide admin controls and no cloud credits for local work.\"\n\n**So what:** Lead security-conscious buyers with Hybrid Compute as the default answer to data-residency concerns, no new hardware or API key required.",
-    "claim_type": "interpretation",
-    "section": "executive_summary",
+    "claim": "**Privacy-by-default runs on well-equipped Macs, so qualify the hardware before you promise it.**\n\nHybrid Compute masks sensitive data like names, addresses and account numbers on the Mac before any cloud step runs, and the local work uses no cloud credits. It needs an Apple silicon Mac on macOS 15 or later with at least 24GB of unified memory, and Perplexity recommends 32GB. Macs with 8GB or 16GB cannot run it, and that covers the base MacBook Air and MacBook Pro configurations of recent years. It is available to Pro, Max and Enterprise subscribers in the Mac app. Before a demo, ask the buyer what their standard laptop build is. Teams issued 24GB or 32GB machines get the full privacy story. Teams on base laptops need Portable Computer on Nvidia hardware or a hardware refresh plan.",
+    "claim_type": "fact",
+    "section": "positioning",
     "zone": null,
-    "order": 5,
+    "order": 1,
+    "source_url": "https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Macs with 8GB and 16GB RAM won't be able to run hybrid compute, according to Perplexity.",
     "as_of": "2026-09-01",
-    "updated_on": "2026-09-02",
+    "confidence": "high",
+    "id": "c_5d2b32a8973f",
     "verified": true,
-    "confidence": "medium",
-    "derived_from": "c_b147a43c7c5b",
-    "persona": "security_regulated"
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://tech.yahoo.com/ai/perplexity-ai/articles/perplexity-hybrid-compute-splits-ai-131700928.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
   },
   {
     "subject_key": "google | legal-action | doj-ad-exchange-divestiture-rejection",
@@ -2000,24 +2016,24 @@
   {
     "id": "c_2686f99697c9",
     "subject_key": "objection | google-gemini-agent-routes-to-claude",
-    "claim": "**\"Google's agent now has Claude in it, and OpenAI is coming. Isn't that multi-model already?\"**\n\nYes, Google has closed part of the gap. Its Gemini agent became generally available on December 9, with spend caps and admin controls. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 today, OpenAI models arrive in preview the following week, and it works across Workspace, Microsoft 365 and Slack. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one today. Every answer is also ad-free and cited.\n\n**So what:** Acknowledge Google's Claude and OpenAI support, then ask which models their teams rely on. Show every one of them running together in Perplexity today, including Grok, which Google's announcement does not mention.",
+    "claim": "**\"Google's agent now has Claude in it, and OpenAI is coming. Isn't that multi-model already?\"**\n\nYes, Google has closed part of the gap. Its Gemini agent became generally available on December 9, with spend caps and admin controls. Admins can switch on Claude Opus 5.5 and Sonnet 5.5 today, OpenAI models arrive in preview the following week, and it works across Workspace, Microsoft 365 and Slack. Perplexity's Computer orchestrates 19 models (Claude, Gemini, GPT, Grok) and routes each subtask to the strongest one today. Its Multiagent level, available on Max and Enterprise Max, goes further: up to 16 agents running Claude, GPT and Gemini models share findings and check each other's work before one answer is delivered. Every answer is also ad-free and cited.\n\n**So what:** Acknowledge Google's Claude and OpenAI support, then ask which models their teams rely on. Demo one Multiagent task where Anthropic, OpenAI and Google models cross-check the same piece of work, and mention Grok, which Google's announcement does not cover.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 8,
-    "as_of": "2026-12-09",
+    "as_of": "2026-11-17",
     "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_8caf0c4e9078",
+    "derived_from": "c_ee4e1c9edcd6",
     "persona": "exec_top_down",
     "provenance": {
-      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
-      "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_8caf0c4e9078",
+      "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-17",
+      "fact_id": "c_ee4e1c9edcd6",
       "stamped_on": "2026-12-10",
-      "source_class": "company_statement"
+      "source_class": "news"
     }
   },
   {
@@ -2359,5 +2375,138 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "subject_key": "perplexity | product | computer-multiagent",
+    "claim": "On November 17, 2026 Perplexity launched Multiagent, a new top effort level in its Computer agent. A Claude Fable 5.2 lead splits a task across up to 16 agents running Claude Opus 5.5, GPT 6.1 Sol and Gemini 4 Carbon, and those agents share findings and check each other's work before the lead delivers one answer. Since November 24 it runs on web, iOS, Android and Mac for Max and Enterprise Max subscribers, and admins can limit it by role. Google's Gemini agent offers Gemini and Claude, with OpenAI still in preview, so a rep can show Anthropic, OpenAI and Google models cross-checking the same piece of work inside Perplexity today.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Claude Fable 5.2 serves as the lead, planning the work and dividing it among agents running Claude Opus 5.5, GPT 6.1 Sol and Gemini 4 Carbon.",
+    "as_of": "2026-11-17",
+    "confidence": "high",
+    "id": "c_ee4e1c9edcd6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.datastudios.org/post/perplexity-chrome-extension-five-new-models-multiagent-mobile-mac",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "perplexity | security-incident | pipedream-connectors",
+    "claim": "On December 4, 2026 Perplexity disabled its Pipedream-powered Computer connectors after detecting malicious activity from static API keys stored on Pipedream's platform. Perplexity says attackers accessed a small number of its customers' Slack API keys, and it kept Slack for Computer disabled while working with Slack. Perplexity told users who connected static API keys through those connectors to rotate them, and says data and credentials stored on Perplexity are not compromised and it has no current indication that user OAuth tokens were affected.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://appdevelopermagazine.com/pipedream-goes-dark-after-breach/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "attackers were able to access a small number of its customers' Slack API keys",
+    "as_of": "2026-12-04",
+    "confidence": "high",
+    "id": "c_30786b9516e5",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.hallattorneys.com/investigations/pipedream",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "perplexity | product | multiagent",
+    "claim": "Perplexity launched Multiagent on November 17, 2026, a new effort level above Ultra for its Computer agent, where up to 16 agents running on rival models check each other's work.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://i10x.ai/news/company/perplexity",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity Computer Adds Multiagent Mode, Where Up to 16 Agents on Rival Models Check Each Other",
+    "as_of": "2026-11-17",
+    "confidence": "high",
+    "id": "c_4a38ef6bc846",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_0a1e2cd42ebe",
+    "subject_key": "objection | perplexity-pipedream-connector-breach",
+    "claim": "**\"I saw Perplexity had a breach tied to its connectors. Are our Slack keys and data exposed?\"**\n\nAttackers used static API keys stored on Pipedream's platform and reached a small number of Perplexity customers' Slack API keys. Perplexity says data and credentials stored on Perplexity are not compromised, and it has no current indication that user OAuth tokens were affected. On December 4 Perplexity disabled the Pipedream-powered Computer connectors, and it has kept Slack for Computer disabled while it works with Slack.\n\n**So what:** Ask whether the buyer connected any static API keys through those connectors. If they did not, they fall outside the stated exposure. If they did, pass on Perplexity's guidance to rotate those keys.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 10,
+    "as_of": "2026-12-04",
+    "updated_on": "2026-12-10",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_30786b9516e5",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://appdevelopermagazine.com/pipedream-goes-dark-after-breach/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-04",
+      "fact_id": "c_30786b9516e5",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
+  },
+  {
+    "id": "c_c79dd058071e",
+    "subject_key": "audience-lead | technical_evaluator | c_b5664c37e73b",
+    "claim": "**Perplexity Multiagent lets Anthropic, OpenAI and Google models check each other's work on one task.**\n\nSince November 24, Multiagent, the top effort level in Perplexity's Computer agent, has a lead model split a task across up to 16 agents running Claude Opus 5.5, GPT 6.1 Sol and Gemini 4 Carbon. The agents share findings and check each other's work before the lead returns one answer. Google's Gemini agent offers Gemini and Claude, with OpenAI still in preview. Multiagent is available only to Max and Enterprise Max subscribers, and admins can limit it by role.\n\n**Soundbite:** \"Give me a task you care about and I'll run it live with Anthropic, OpenAI and Google models checking each other.\"\n\n**So what:** Run Multiagent on the evaluator's own task in a live demo, and confirm up front that they are on a Max or Enterprise Max plan.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 8,
+    "as_of": "2026-11-17",
+    "updated_on": "2026-12-10",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_ee4e1c9edcd6",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-17",
+      "fact_id": "c_ee4e1c9edcd6",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
+    }
   }
 ]

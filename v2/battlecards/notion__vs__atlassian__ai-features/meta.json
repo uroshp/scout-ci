@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-10T01:14:33",
+  "last_checked": "2026-12-10T02:12:24",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -48,7 +48,9 @@
     "f_960c0a97f866",
     "f_fa7f5eaf4aec",
     "f_b820018505d2",
-    "f_b54419f7fb99"
+    "f_b54419f7fb99",
+    "f_4b569f5234d3",
+    "f_966c4aee70ff"
   ],
   "monitored": true,
   "lead_election": {
@@ -84,6 +86,12 @@
       "last": "2026-12-09",
       "persona": "economic_buyer",
       "reason": "Rejected for three reasons. (1) Wrong anchor and valence. derived_from is c_0740ba2933f8, the expanded Atlassian–OpenAI partnership. That fact is back-foot for Notion: Rovo now runs on two frontier model vendors, so the 'Atlassian is locked to one model' argument no longer holds. Rule (3) for audien"
+    },
+    "audience-lead | economic_buyer | c_d1e661fe3778 <- c_15a2c20d7706": {
+      "n": 1,
+      "last": "2026-12-10",
+      "persona": "economic_buyer",
+      "reason": "What passes: the routing is right. This is a front-foot audience lead for the economic buyer, anchored on c_15a2c20d7706 (Notion ships model controls), which is a real change and not a standing-strength fact. Every factual statement traces to an admissible fact: model controls and 'keeps costs predi"
     }
   },
   "search_mode": "extended",
@@ -108,15 +116,15 @@
       "battlecard | cross-functional-buyers | where-we-win"
     ],
     "ranked_on": "2026-12-10",
-    "basis": "7fedd23845365685",
+    "basis": "0fc03aa5752414ca",
     "seen": {
-      "battlecard | cross-functional-buyers | where-we-win": "383ec5c371",
+      "battlecard | cross-functional-buyers | where-we-win": "2f25d969dd",
       "battlecard | agent-orchestration | contested": "d310e29c41",
       "battlecard | engineering-sdlc | where-they-win": "577da71675",
       "battlecard | data-governance | where-we-win": "748e22a11e",
       "battlecard | ai-pricing-credits | contested": "0c53d6b50e",
       "battlecard | vendor-scale | where-they-win": "4861ab23e2",
-      "battlecard | model-choice | where-we-win": "74775cdb64",
+      "battlecard | model-choice | where-we-win": "103355f23b",
       "notion-vs-atlassian | ai-pricing-verdict | current": "b3ffcb89ff",
       "notion-vs-atlassian | data-governance-verdict | current": "8a49b89577",
       "notion-vs-atlassian | ai-buyer-split | current": "fc28d305cf",
@@ -124,11 +132,11 @@
       "notion | adverse-readiness-verdict | current": "a89d799d78"
     },
     "reasons": {
-      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian raised list prices 3% to 10% on October 13, 2026, and on December 3, 2026 started billing chats, automation steps and code reviews from one shared credit pool, while Notion Business stays at $20 a seat with a fixed allowance; a finance buyer can't wave that away, and it hits their budget t",
-      "battlecard | engineering-sdlc | where-they-win": "Atlassian shipped Bitbucket Code Reviewer and Agentic Pipelines on December 8, 2026 and says its own median pull request cycle time fell 31%, so its rep will lead with it this week, and our rep needs the ready answer: concede the build pipeline and win the specs, docs and cross-team work around the ",
-      "notion | adverse-readiness-verdict | current": "Notion disclosed the Fireworks AI vendor breach in November and moved Business AI to credits on November 2, 2026, and the competitor will raise both, so the rep needs to lead with how Notion responded: it cut the vendor's traffic and deleted the data."
+      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian raised Cloud list prices 3% to 10% on October 13, then began metering Rovo chat, every automation step and each code review from one shared credit pool on December 3, a week ago, while Notion Business stays at $20 a seat with a set monthly allowance, so the rep can show the money gap now.",
+      "battlecard | engineering-sdlc | where-they-win": "Bitbucket added Code Reviewer and Agentic Pipelines on December 8, two days ago, and Atlassian says its own median pull request cycle time fell 31%, so the competitor's rep will lead with it and our rep needs the soundbite that moves the deal to specs, docs and cross-team work.",
+      "notion | adverse-readiness-verdict | current": "The Fireworks AI vendor breach Notion disclosed in November and the November 2 move to monthly AI credit allowances are recent enough for the Atlassian rep to raise, and this item gives honest, ready answers to both."
     },
-    "rationale": "The engineering warning was rewritten around Atlassian's December 8 Bitbucket launch, which its rep will push in deals this week, so it moves into second place. It replaces the data-governance play, whose evidence is from July and which most buyers have probably heard. That play is still strong and should come up if the buyer is security-sensitive. The pricing verdict keeps first place because the December 3 metering is a week old.",
+    "rationale": "The first screen stays as it is: the two rewritten plays (cross-functional buyers and model choice) rest on evidence from September and October and don't outweigh the December pricing and Bitbucket news or the readiness answers for November's disclosures.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -207,6 +215,34 @@
       "evidence_as_of": "2026-01-01",
       "note": "Searched Database Sync and Notion limits and found documented row and rate limits; I did not find a newer source for the 5,000-record slowdown figure.",
       "finding": "Notion's documentation now gives a hard capacity of up to 250,000 rows per database. Database Sync, which runs on Workers, has stated rate limits: 600 sync runs per hour and 1,000,000 database operations per hour per workspace. The API is capped at about 3 requests per second. Large imports are slow"
+    },
+    "c_d0dceb3d11be": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-06-25",
+      "note": "Searched the Notion Mail shutdown and Notion model choice; the shutdown date has passed and the Notion release page confirms the September 9 model controls, while the shutdown date itself rests on search summaries and the heise headline.",
+      "finding": "The Notion Mail shutdown the claim describes as upcoming took effect on September 22, 2026, and Notion's own wind-down notice said it announced the closure on June 25, 2026. Data stored only in Mail was deleted after that date. The Gmail connector, mail blocks and agents that read, draft or send ema"
+    },
+    "c_01369c23e490": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-06",
+      "note": "Searched Atlassian's model-layer and proprietary-context positioning; I found later nuance from the CEO but only in secondary sources with unclear dates, so this is a weak 'newer'.",
+      "finding": "After May 2026, coverage of Atlassian's strategy still describes it as betting on proprietary organizational data rather than the models themselves. Coverage of Cannon-Brookes says Atlassian does 'model blending', and that he pushes back on the 'commoditization' label. He also says most large organi"
+    },
+    "c_c61ca171ef70": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-06",
+      "note": "Searched the Teamwork Graph connection count; the 250B+ figure comes from Atlassian's Team '26 Europe blog as shown in search results, and I did not fetch the page.",
+      "finding": "Atlassian's Team '26 Europe material (October 2026) puts the Teamwork Graph at '250B+ connections', up from 150B in May 2026. It also lists 80+ connectors, including new ones for Zoom, Gong, Microsoft Entra ID and Google Identity, so the graph is no longer only Jira, Confluence and code. The graph i"
+    },
+    "c_d37a534b7b25": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-06-05",
+      "note": "Fetched Notion's release page and confirmed the September 9, 2026 model controls release, which is a stronger governance proof than the June evidence.",
+      "finding": "On September 9, 2026 Notion released model controls: workspace owners on Business and Enterprise plans choose which AI models Notion Agent and Custom Agents can use, and set a default for Custom Agents. The release page says this keeps costs predictable and supports compliance, which gives governanc"
     }
   }
 }
