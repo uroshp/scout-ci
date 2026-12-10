@@ -1154,7 +1154,7 @@
   },
   {
     "subject_key": "objection | perplexity-privacy-data-sharing",
-    "claim": "**\"I heard a lawsuit says Perplexity sends user chats to Google and Meta, even in Incognito.\"**\n\nA March 2026 class action alleges embedded trackers forwarded chat data to Google and Meta without consent. Reps will get asked, so don't bury it: these are unproven allegations Perplexity is contesting, paid Pro/Max subscribers are excluded from the proposed class, and Perplexity's enterprise and FedRAMP-cleared government offerings run under separate, accredited data controls from the consumer web product. For buyers who want data to stay local, Portable Computer keeps agent work on Nvidia hardware (Linux, or Windows RTX PCs with 24GB+ VRAM) and asks permission before anything leaves the device. Hybrid Compute does the same on any Mac: an on-device classifier masks names, addresses and account numbers before anything leaves the machine, and keeps credentials, payment details and government IDs local entirely.\n\n**So what:** Acknowledge the suit, separate consumer-tier allegations from the enterprise data posture, and point security buyers to Portable Computer or Hybrid Compute, whichever matches their hardware, where sensitive data is masked, held for permission or never leaves the machine.",
+    "claim": "**\"I heard a lawsuit says Perplexity sends user chats to Google and Meta, even in Incognito.\"**\n\nA March 2026 class action alleges embedded trackers forwarded chat data to Google and Meta without consent. These are unproven allegations Perplexity is contesting, paid Pro/Max subscribers are excluded from the proposed class, and Perplexity's enterprise and FedRAMP-cleared government offerings run under separate, accredited data controls from the consumer web product. For buyers who want data to stay local, Portable Computer keeps agent work on Nvidia hardware (Linux, or Windows RTX PCs with 24GB+ VRAM) and asks permission before anything leaves the device. Hybrid Compute runs on Apple silicon Macs with macOS 15 or later and at least 24GB of memory (8GB and 16GB Macs cannot run it). It masks names, addresses and account numbers on-device and keeps credentials, payment details and government IDs local.\n\n**So what:** Acknowledge the suit, separate consumer-tier allegations from the enterprise data posture, and ask what laptops the team uses. Qualifying Macs get Hybrid Compute and Nvidia hardware gets Portable Computer.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
@@ -1164,15 +1164,15 @@
     "persona": "security_regulated",
     "id": "c_420247f08232",
     "verified": true,
-    "derived_from": "c_5b4d22545ca0",
+    "derived_from": "c_5d2b32a8973f",
     "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://blogs.nvidia.com/blog/local-ai-perplexity-windows-pcs/",
-      "source_tier": "primary",
-      "as_of": "2026-09-14",
-      "fact_id": "c_5b4d22545ca0",
+      "source_url": "https://9to5mac.com/2026/09/01/perplexity-launches-privacy-minded-hybrid-compute-ai-feature-for-mac/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-09-01",
+      "fact_id": "c_5d2b32a8973f",
       "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "source_class": "news"
     }
   },
   {

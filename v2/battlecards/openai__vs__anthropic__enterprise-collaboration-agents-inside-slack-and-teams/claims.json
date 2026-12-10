@@ -490,7 +490,11 @@
       "fetched_at": "2026-09-15",
       "detail": null
     },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "status": "retired",
+    "retired_on": "2026-12-10",
+    "retired_reason": "invalidated: Removed the play calling GPT the model a Microsoft stack already runs. Since September 22, Copilot has offered Claude Opus 5.5 next to GPT-6 Sol on every surface, and Claude can power Copilot Studio agents in Teams.",
+    "derived_from": "c_4f26abc85b15"
   },
   {
     "subject_key": "openai | differentiator | multi-surface",
@@ -542,27 +546,27 @@
   },
   {
     "subject_key": "anthropic | differentiator | slack-default",
-    "claim": "**Inside Slack, Claude is now the default by contract, and that is hard to argue around.**\n\nUnder Claudeforce, Slackbot on Business+ and Enterprise+ plans already runs on Claude with no action required from the customer, and Salesforce cites 8.1 million hours of annualized productivity gains from its own use. For a Slack-first buyer this is Claude's home turf.\n\n**Soundbite:** *\"If they are all-in on Slack, do not fight Claude on that turf. Concede it, then ask where the rest of their work happens, because that is Teams and Office, and that is ours.\"*",
-    "claim_type": "fact",
+    "claim": "**Inside Slack, Claude is now the default by contract, and that is hard to argue around.**\n\nUnder Claudeforce, Slackbot on Business+ and Enterprise+ plans already runs on Claude with no action required from the customer, and Salesforce cites 8.1 million hours of annualized productivity gains from its own use. For a Slack-first buyer this is Claude's home turf.\n\n**Soundbite:** *\"Slackbot runs on Claude, and I'll give you that. Our Dots agents work in Slack today, including shared channels, and in Teams too, so the same agents cover both places your team works.\"*",
+    "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 0,
-    "source_url": "https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/",
-    "source_tier": "primary",
-    "evidence_excerpt": "Slackbot driving 8.1M hours of annualized productivity gains, up over 2x quarter-over-quarter",
-    "as_of": "2026-08-26",
+    "as_of": "2026-09-22",
     "persona": "eng_led",
     "confidence": "medium",
     "id": "c_ca9a865aa806",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-09-15",
-      "detail": null
-    },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_4f26abc85b15",
+    "provenance": {
+      "source_url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035",
+      "source_tier": "primary",
+      "as_of": "2026-09-22",
+      "fact_id": "c_4f26abc85b15",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "anthropic | market-share | coding",

@@ -73,12 +73,6 @@ Ramp's November 2026 index puts Anthropic at 44.8% of US businesses, up 1.1 poin
 
 ### Where OpenAI wins
 
-**GPT is the model your buyer's Microsoft stack already runs.**
-
-Microsoft made GPT-5.6 the preferred model across Word, Excel, PowerPoint and Copilot, so in a Microsoft 365 shop OpenAI reaches every employee with no new procurement. Claude's Slack win covers one surface; the Microsoft suite is a much wider one, and Anthropic has no shipping Teams agent.
-
-**Soundbite:** *"Your people are already in Teams and Office every day. GPT is the preferred model right there, no new tool to roll out, while Claude's teammate only lives in Slack."* ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft365copilotblog/available-today-openai%E2%80%99s-gpt-5-6-in-microsoft-365-copilot/4533152))
-
 **OpenAI's agents work across Slack and Teams today; Claude Tag is Slack-only.**
 
 Claude Tag left beta on December 8, and Anthropic says more than 20,000 organizations in over 100 countries use it each week. The release covers Slack only. Since September 29, Dots, OpenAI's always-on ChatGPT agents with their own cloud computer, talk to users in ChatGPT, Slack and Teams. Salesforce confirmed on December 2 that teams can assign Dots work in Slack shared channels and that Dots can use Salesforce customer information. GPT is also available in Teams through Copilot, where Claude is now offered too. For Enterprise, Dots is a beta that an administrator enables. Anthropic's goal of bringing Claude Tag to other places teams work is a roadmap statement.
@@ -103,7 +97,7 @@ Both labs publish their own coding scores and the numbers disagree by source; An
 
 Under Claudeforce, Slackbot on Business+ and Enterprise+ plans already runs on Claude with no action required from the customer, and Salesforce cites 8.1 million hours of annualized productivity gains from its own use. For a Slack-first buyer this is Claude's home turf.
 
-**Soundbite:** *"If they are all-in on Slack, do not fight Claude on that turf. Concede it, then ask where the rest of their work happens, because that is Teams and Office, and that is ours."* ([salesforce.com](https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/))
+**Soundbite:** *"Slackbot runs on Claude, and I'll give you that. Our Dots agents work in Slack today, including shared channels, and in Teams too, so the same agents cover both places your team works."* ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
 **Coding is now a two-vendor market, and engineering teams lean Claude Code.**
 

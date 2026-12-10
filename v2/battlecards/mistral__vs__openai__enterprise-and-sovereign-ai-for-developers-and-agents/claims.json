@@ -2470,24 +2470,24 @@
   {
     "id": "c_f20aa0fcf758",
     "subject_key": "mistral | battlecard-agent-builder-rebuild | where-we-win",
-    "claim": "**OpenAI's November 30 Agent Builder shutdown means every customer is rebuilding.**\n\nOpenAI scheduled Agent Builder to shut down November 30, along with its Evals dashboard and API and its reusable prompt objects, and points customers to its Agents SDK or ChatGPT Workspace Agents. Mistral Studio gives that rebuild a destination: agents with approval hooks, tracing and evaluations against your own data, with Workflows generally available. The Studio platform runs in customers' own infrastructure (BNP Paribas, ABANCA, CMA CGM). The November 5 agent releases launched on Mistral Cloud, with private-cloud and on-prem versions promised for the end of November.\n\n**Soundbite:** \"Whichever vendor you pick you are rebuilding those agents, so rebuild them on a platform you can run in your own cloud or on your own hardware.\"\n\n**So what:** Offer to scope the rebuild on Studio.",
+    "claim": "**OpenAI's Agent Builder shutdown and custom GPT retirement mean every customer is rebuilding.**\n\nOpenAI scheduled Agent Builder to shut down November 30, along with its Evals dashboard and API and reusable prompt objects. On December 11 it retires custom GPTs on every ChatGPT plan and moves creators to plugins. Instructions and knowledge files carry over, but custom actions do not, so any GPT that called an outside system has to be rebuilt. Mistral Studio gives that rebuild a destination: agents with approval hooks, tracing and evaluations against your own data, with Workflows generally available. The Studio platform runs in customers' own infrastructure (BNP Paribas, ABANCA, CMA CGM). The November 5 agent releases launched on Mistral Cloud, with private-cloud and on-prem versions promised for the end of November.\n\n**Soundbite:** \"Whichever vendor you pick you are rebuilding those agents, so rebuild them on a platform you can run in your own cloud or on your own hardware.\"\n\n**So what:** Offer to scope the rebuild on Studio, starting with any custom GPT that calls an internal system.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 6,
-    "as_of": "2026-11-05",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-12-10",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_9e3f8c5e7088",
+    "derived_from": "c_f068e80dfe76",
     "persona": "eng_led",
     "provenance": {
-      "source_url": "https://alphasignal.ai/news/mistral-rebuilds-studio-into-a-full-enterprise-ai-agent-platform",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-05",
-      "fact_id": "c_9e3f8c5e7088",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "source_tier": "primary",
+      "as_of": "2026-12-10",
+      "fact_id": "c_f068e80dfe76",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
     }
   },
   {
@@ -3304,7 +3304,7 @@
     "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
     "source_tier": "primary",
     "evidence_excerpt": "Custom GPTs are scheduled to retire on Dec 11, 2026.",
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-10",
     "confidence": "high",
     "id": "c_f068e80dfe76",
     "verified": true,
