@@ -20,6 +20,7 @@ development, a fact folded into an existing claim, a partial or full invalidatio
 neutralized to a wash, the next beat of a fast-moving story, or a lead superseded — maps to exactly
 one op, and a genuinely-new scenario extends this one enum rather than a scatter of special cases.
 """
+import contextvars
 import asyncio
 import json
 
@@ -56,6 +57,25 @@ ROUTABLE_SECTIONS = [
 ]
 
 _ROUTE_SYSTEM = judgment.get("route._ROUTE_SYSTEM")
+
+
+# THE RE-CHECK NOTE (2026-12-09). On a re-check run the facts being routed were found while looking
+# for newer data behind specific claims on the card. The first rehearsal showed what happens when the
+# router is not told: of eight claims with newer or contradicting data, one was rewritten. The run
+# sets the claims here for its routing call; the private pack's note says what to do with them.
+RECHECK = contextvars.ContextVar("scout_route_recheck", default=None)
+
+
+def _recheck_note() -> str:
+    """The user-message block naming the re-checked claims, or '' outside a re-check run or when the
+    pack has no note for it."""
+    rows = RECHECK.get()
+    if not rows:
+        return ""
+    block = judgment.optional("route._RECHECK_NOTE")
+    if not block:
+        return ""
+    return "\n\n" + block + "\n" + json.dumps(rows, ensure_ascii=False, indent=2)
 
 
 def _facts_digest(facts_with_alerts: list[dict]) -> list[dict]:
@@ -111,7 +131,8 @@ async def _run_route(meta: dict, facts_with_alerts: list[dict], claims: list[dic
             "GROUNDED ACT-GRADE FACTS + their materiality verdicts (route what these license):\n"
             + json.dumps(_facts_digest(facts_with_alerts), ensure_ascii=False, indent=2)
             + "\n\nCURRENT CARD CLAIMS across every section (target revise/retire by EXACT subject_key):\n"
-            + json.dumps(_card_digest(claims), ensure_ascii=False, indent=2))
+            + json.dumps(_card_digest(claims), ensure_ascii=False, indent=2)
+            + _recheck_note())
     options = ClaudeAgentOptions(
         model=config.ORCHESTRATOR_MODEL,                  # routing is judgment -> Opus (absorbs strategic_lead)
         # Plain-string system: tools are OFF, so the claude_code preset was pure input overhead

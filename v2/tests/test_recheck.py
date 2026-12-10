@@ -272,3 +272,104 @@ class Plumbing(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class ClosingTheLoop(unittest.TestCase):
+    """12/9, the first rehearsal: the re-check found newer or contradicting data behind eight claims and
+    one of them was rewritten. Two facts were graded "watch" and never reached card writing, the router
+    was not told which claims were behind the data, and a contradicted claim stayed on the card."""
+
+    MARKS = {"win1": {"result": "newer", "finding": "Projects went multiplayer on November 10, 2026."},
+             "win2": {"result": "contradicted", "finding": "At-work use fell from 18% to 12%."},
+             "they1": {"result": "current"}, "ver1": {"result": "unverified"}}
+
+    def test_the_router_is_told_which_claims_are_behind_the_data(self):
+        rows = monitor._recheck_rows(ITEMS, self.MARKS)
+        self.assertEqual([(r["subject_key"], r["verdict"]) for r in rows],
+                         [("battlecard | win1", "newer"), ("battlecard | win2", "contradicted")])
+        self.assertIn("multiplayer", rows[0]["finding"])
+        from scout import route
+        self.assertEqual(route._recheck_note(), "", "no re-check, no note")
+        t = route.RECHECK.set(rows)
+        try:
+            with mock.patch.object(route.judgment, "optional", return_value=None):
+                self.assertEqual(route._recheck_note(), "", "no block in the pack, no note")
+            with mock.patch.object(route.judgment, "optional", return_value="NOTE BLOCK"):
+                note = route._recheck_note()
+        finally:
+            route.RECHECK.reset(t)
+        self.assertIn("NOTE BLOCK", note)
+        self.assertIn('"subject_key": "battlecard | win2"', note)
+        self.assertIn('"verdict": "contradicted"', note)
+
+    def test_the_note_rides_the_routing_request(self):
+        from scout import route
+        seen = {}
+
+        async def _drive(user, options, role):
+            seen["user"] = user
+            return {"text": "{}", "cost_usd": 0.0}
+        t = route.RECHECK.set(monitor._recheck_rows(ITEMS, self.MARKS))
+        try:
+            with mock.patch.object(route, "_drive", _drive), mock.patch.object(route.judgment, "optional", return_value="NOTE BLOCK"):
+                asyncio.run(route._run_route(META, [], []))
+            self.assertIn("NOTE BLOCK", seen["user"])
+        finally:
+            route.RECHECK.reset(t)
+        with mock.patch.object(route, "_drive", _drive):
+            asyncio.run(route._run_route(META, [], []))
+        self.assertNotIn("NOTE BLOCK", seen["user"])
+
+    def test_a_contradicted_claim_the_card_still_shows_is_a_needs_you_item(self):
+        unchanged = [dict(c) for c in CLAIMS]
+        out = monitor._recheck_unresolved(ITEMS, self.MARKS, unchanged)
+        self.assertEqual([u["subject_key"] for u in out], ["battlecard | win2"], "only the contradicted one; newer is not listed")
+        u = out[0]
+        self.assertEqual((u["operation"], u["section"], u["zone"], u["recheck"]), ("revise", "battlecard", "where_we_win", True))
+        self.assertIn("still shows it unchanged", u["held_reason"])
+        self.assertIn("18% to 12%", u["judge_reason"])
+
+    def test_a_contradicted_claim_that_was_rewritten_or_retired_is_resolved(self):
+        rewritten = [dict(c, claim="**New text.**\n\nBody.") if c["id"] == "win2" else dict(c) for c in CLAIMS]
+        retired = [dict(c, status="retired") if c["id"] == "win2" else dict(c) for c in CLAIMS]
+        gone = [dict(c) for c in CLAIMS if c["id"] != "win2"]
+        for now in (rewritten, retired, gone):
+            self.assertEqual(monitor._recheck_unresolved(ITEMS, self.MARKS, now), [])
+
+
+class ClosingTheLoopOnTheWritePath(OnTheWritePath):
+    def test_every_grounded_fact_of_a_re_check_goes_to_card_writing_with_the_claims_named(self):
+        from scout import route
+        a, b, c = self.first3
+        fact, alert = self.fact(severity="watch")              # the judge graded it background
+        seen = {}
+
+        def comp_arm(slug, meta, since, substantial, claims, result, sig_block=""):
+            result["cost"]["materiality"] = 0.3
+            return [(fact, alert)], {"kept": [fact], "cut": [], "results": []}, []
+
+        def prop(meta, facts_with_alerts, strength_facts, claims, **k):
+            seen["severities"] = [p["alert"].get("severity") for p in facts_with_alerts]
+            seen["rows"] = route.RECHECK.get()
+            return {"ops": [], "surface_ops": [], "no_surface": [], "no_change": [], "run_verdict": {"verdict": "routine"},
+                    "floor_results": [], "verdicts": {}, "confirmed": [], "decisions": [], "cost_usd": {"route": 0.1}, "election": None}
+        verdicts = {a: {"verdict": "contradicted", "finding": "Cognition says the figure no longer holds as of December 2026."},
+                    b: {"verdict": "current"}, c: {"verdict": "current"}}
+        with mock.patch.object(config, "RECHECK", True), mock.patch.object(config, "RECHECK_MAX_PER_RUN", 3), \
+             mock.patch.object(monitor.judgment, "optional", side_effect=lambda name, subs=None: "BLOCK" if name == "monitor._RECHECK_SYSTEM" else None), \
+             mock.patch.object(monitor, "_run_recheck", self._answer(verdicts)), \
+             mock.patch.object(monitor, "_sensor_screen", side_effect=AssertionError("no sensors screen on a re-check")), \
+             mock.patch.object(monitor, "_run_triage", side_effect=AssertionError("no window search on a re-check")), \
+             mock.patch.object(monitor, "_competitor_arm", comp_arm), \
+             mock.patch.object(monitor, "_my_company_facts", side_effect=AssertionError("no own-side finding here")), \
+             mock.patch.object(monitor, "propagate", prop), \
+             mock.patch("scout.audience.refresh", self.audience_fake([])):
+            res = monitor.check(SLUG, write=True)
+        self.assert_no_failed(res)
+        self.assertEqual(seen["severities"], ["act"], "a watch-graded fact of a re-check still reaches card writing")
+        self.assertEqual([(r["verdict"]) for r in seen["rows"]], ["contradicted"])
+        self.assertIsNone(route.RECHECK.get(), "the note is set for the routing call only")
+        self.assertEqual(self.alerts_on_disk()[-1]["severity"], "watch", "the feed keeps the judge's own grade")
+        # nothing rewrote the contradicted claim, so it is put in front of the owner
+        self.assertEqual([u["subject_key"] for u in res["recheck_unresolved"]],
+                         [next(x["subject_key"] for x in self.claims0 if x["id"] == a)])

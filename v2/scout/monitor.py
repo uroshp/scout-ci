@@ -1758,6 +1758,41 @@ def _recheck_read(items: list, data, meta: dict, today: str) -> tuple[list[dict]
     return cands, marks
 
 
+def _recheck_rows(items: list, marks: dict) -> list[dict]:
+    """The re-checked claims that have newer or contradicting data, for the router's note."""
+    out = []
+    for c in items:
+        m = marks.get(str(c.get("id"))) or {}
+        if m.get("result") in ("newer", "contradicted"):
+            out.append({"subject_key": c.get("subject_key"), "section": c.get("section"), "zone": c.get("zone"),
+                        "evidence_as_of": c.get("as_of"), "verdict": m["result"], "finding": m.get("finding")})
+    return out
+
+
+def _recheck_unresolved(items: list, marks: dict, claims_now: list) -> list[dict]:
+    """The claims the re-check found CONTRADICTED that the card still shows unchanged after this run:
+    their contradicting finding did not pass the fact check, or the rewrite was not accepted. Each is
+    shaped as a needs-you item, so a contradicted claim is never left standing in silence. A claim
+    that was rewritten or retired is resolved. `newer` is not listed: an unrefreshed claim is still
+    the best verified data the card has."""
+    now = {str(c.get("id")): c for c in claims_now or []}
+    out = []
+    for c in items:
+        cid = str(c.get("id"))
+        m = marks.get(cid) or {}
+        if m.get("result") != "contradicted":
+            continue
+        cur = now.get(cid)
+        if cur is None or str(cur.get("status", "active")) != "active" or str(cur.get("claim") or "") != str(c.get("claim") or ""):
+            continue
+        out.append({"operation": "revise", "section": c.get("section"), "zone": c.get("zone"), "change_kind": "re-check",
+                    "subject_key": c.get("subject_key"), "attempts": [], "trigger_source_url": None, "recheck": True,
+                    "held_reason": ("the re-check found this claim contradicted by newer data, and the card still shows it unchanged "
+                                    "(the finding did not pass the fact check, or its rewrite was not accepted)"),
+                    "judge_reason": f"What the re-check found: {m.get('finding') or ''}"})
+    return out
+
+
 def _recheck_run(meta: dict, items: list, today: str) -> dict:
     """The re-check for one card this run, in batches. Returns {"candidates", "marks", "cost", "counts",
     "failed", "skipped"}. A batch that dies marks nothing: its claims are looked at again next run."""
@@ -2237,6 +2272,12 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # card). off -> skip; shadow -> log only; review -> log + email proposals; live -> also apply.
     act_pairs = ([{"fact": c, "alert": a} for c, a in material_grounded if _is_act(a)]
                  + [{"fact": f, "alert": a} for f, a in my_grounded if _is_act(a)])
+    if recheck_out:
+        # A fact found while re-checking a claim a rep reads goes to card writing whatever its grade:
+        # the claim it was checked against is behind the data (2026-12-09 rehearsal: two such facts
+        # were graded "watch" and their claims were never touched). The feed keeps the judge's grade.
+        act_pairs += [{"fact": c, "alert": dict(a or {}, severity="act")}
+                      for c, a in list(material_grounded) + list(my_grounded) if not _is_act(a)]
     if catchup_pairs:
         have = {p["fact"].get("id") for p in act_pairs}
         now_by_id = {c.get("id"): c for c in new_claims if c.get("id")}
@@ -2257,8 +2298,13 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
             # footing for its pivot (the catch-22 fix; decision-log §12). Deterministic re-grounding, no
             # spend. Passed separately from the change facts: pivot evidence, never a routing trigger.
             strength_facts = strengths.get(slug, meta, new_claims)
-            prop = propagate(meta, act_pairs, strength_facts, new_claims, slug=slug,
-                             source="monitor", persist=write)
+            from scout import route as _route
+            _rtoken = _route.RECHECK.set(_recheck_rows(recheck, recheck_out["marks"]) if recheck_out else None)
+            try:
+                prop = propagate(meta, act_pairs, strength_facts, new_claims, slug=slug,
+                                 source="monitor", persist=write)
+            finally:
+                _route.RECHECK.reset(_rtoken)
             result["propagation"] = {
                 "mode": config.PROPAGATE_MODE, "act_facts": len(act_pairs),
                 "strengths": len(strength_facts),
@@ -2484,6 +2530,11 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         _step(steps, "signals_consume", "ran", f"{len(sig_open)} consumed")
     if write:
         _sensor_consume(slug, sens, checked_at)
+    if recheck_out:
+        try:
+            result["recheck_unresolved"] = _recheck_unresolved(recheck, recheck_out["marks"], store.load_claims(slug) if write else claims)
+        except Exception as e:
+            print(f"[monitor] re-check follow-up skipped for {slug} ({type(e).__name__}: {e})", file=sys.stderr)
     if sens:
         # BOTH arms' landed facts are compared (2026-10-05: own-side alerts were never checked against
         # the sensors, so a Level A miss on our own news could not be counted)
@@ -2852,6 +2903,10 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             for d in decisions:
                 if d.get("material_uncured") and d not in undrafted:
                     undrafted.append(dict(d, held_reason="the judge found no grounded correct expression in the facts"))
+            # a claim the re-check found contradicted that the card still shows is never left silently
+            for u in res.get("recheck_unresolved") or []:
+                if not any(d.get("subject_key") == u.get("subject_key") for d in undrafted):
+                    undrafted.append(u)
             issue = {"slug": slug, "meta": meta, "held": held + [dict(d, held_reason="confirmed by the fallback judge only; not applied unattended") for d in confirmed_not_applied],
                      "unjudged": [d for d in decisions if d.get("judge_verdict") == "judge_unavailable"],
                      "exhausted": undrafted,
