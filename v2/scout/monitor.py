@@ -1131,6 +1131,11 @@ def _competitor_arm_one(slug, meta, since, substantial, claims, result, sig_bloc
             c.update(source_url=cand[0]["source_url"], source_tier=cand[0]["source_tier"],
                      evidence_excerpt=cand[0]["evidence_excerpt"])
         errs = pregrounding_errors({k: v for k, v in c.items() if k != "candidate_sources"})
+        if errs and config.RECHECK and c.get("section") in _BLOCK_SECTIONS:
+            # a re-check finding that came back filed as the claim it was checked against is kept as a fact
+            _refile_as_fact(c, claims)
+            c["id"] = claim_id(slug, str(c["subject_key"]))
+            errs = pregrounding_errors({k: v for k, v in c.items() if k != "candidate_sources"})
         if errs:
             rejected.append(f"{c.get('subject_key')}: {errs[0]}")
             continue
@@ -1391,6 +1396,21 @@ def _adopt_home(c: dict, claims: list) -> dict:
 
 
 _BLOCK_SECTIONS = ("battlecard", "executive_summary", "objection_handling")
+
+
+def _refile_as_fact(c: dict, claims: list) -> dict:
+    """File an emitted claim as a fact about a development (recent_moves), under its own key when it
+    named a stored claim. On a re-check the fact check is asked about a play, a summary verdict or an
+    objection, and sometimes answers with that claim's own key and none of its render blocks: what it
+    holds is a fact about the claim, and the schema dropped it (12/9, the first live card: two of
+    five). Filing is code's job; whether the fact is true is still the source check's."""
+    existing = {str(x.get("subject_key")) for x in (claims or []) if x.get("subject_key")}
+    key = str(c.get("subject_key") or "")
+    c["claim_type"] = "fact"
+    c["section"], c["zone"], c["persona"] = "recent_moves", None, None
+    if key in existing and not key.endswith(" | fact"):
+        c["subject_key"] = f"{key} | fact"
+    return c
 
 
 def _screen_sample(slug: str, meta: dict, since: str, claims: list, sens: dict, row: dict, steps: list,

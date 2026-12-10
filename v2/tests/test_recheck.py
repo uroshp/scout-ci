@@ -378,3 +378,58 @@ class ClosingTheLoopOnTheWritePath(OnTheWritePath):
         # nothing rewrote the contradicted claim, so it is put in front of the owner
         self.assertEqual([u["subject_key"] for u in res["recheck_unresolved"]],
                          [next(x["subject_key"] for x in self.claims0 if x["id"] == a)])
+
+
+class AFindingFiledAsThePlayItself(unittest.TestCase):
+    """12/9, the first live card: asked about two plays, the fact check answered with the plays' own
+    keys and no soundbite. The schema dropped both, so the newer data behind them never reached a
+    source check. On a re-check run such an answer is filed as a fact about the play."""
+
+    STORED = [{"id": "p1", "subject_key": "battlecard | win | tpu-silicon-scale", "section": "battlecard", "zone": "where_we_win",
+               "claim_type": "interpretation", "status": "active", "claim": "**We win on silicon.**\n\n**Soundbite:** x"}]
+
+    def emitted(self):
+        return {"subject_key": "battlecard | win | tpu-silicon-scale", "section": "battlecard", "zone": "where_we_win",
+                "claim_type": "interpretation", "confidence": "high", "order": 0, "persona": "eng_led",
+                "claim": "On October 28, 2026 the CEO said capacity is constrained daily and stays tight into 2027.",
+                "as_of": "2026-10-28", "source_url": "https://example.com/q3", "source_tier": "primary",
+                "evidence_excerpt": "We are capacity constrained on a daily basis, and we expect compute to stay tight into 2027 as demand keeps outrunning supply.",
+                "status": "active"}
+
+    def test_it_is_filed_as_a_fact_under_its_own_key(self):
+        c = monitor._refile_as_fact(self.emitted(), self.STORED)
+        self.assertEqual((c["section"], c["zone"], c["persona"], c["claim_type"]), ("recent_moves", None, None, "fact"))
+        self.assertEqual(c["subject_key"], "battlecard | win | tpu-silicon-scale | fact", "never the play's own key")
+        again = monitor._refile_as_fact(dict(c), self.STORED)
+        self.assertEqual(again["subject_key"], c["subject_key"], "filing twice changes nothing")
+        new = monitor._refile_as_fact(dict(self.emitted(), subject_key="aws | trainium | new"), self.STORED)
+        self.assertEqual(new["subject_key"], "aws | trainium | new", "a key the card does not hold is kept")
+
+    def _arm(self, recheck_on):
+        async def mat(meta, since, substantial, claims, extra=""):
+            return {"text": json.dumps({"material": [{"claim": self.emitted(), "alert": {"severity": "act", "headline": "h"}}], "immaterial": []}),
+                    "cost_usd": 0.1}
+        sent = {}
+
+        def ground(to_ground):
+            sent["keys"] = [(c["subject_key"], c["section"]) for c in to_ground]
+            return {"kept": list(to_ground), "cut": [], "results": [], "failed": []}
+        result = {"cost": {}}
+        with mock.patch.object(config, "RECHECK", recheck_on), mock.patch.object(monitor, "_run_materiality", mat), \
+             mock.patch.object(monitor, "_ground_best", ground):
+            try:
+                monitor._competitor_arm_one(SLUG, META, "2026-10-01", [{"signal": "s"}], self.STORED, result)
+            except Exception:
+                pass                                            # what follows the source check is not under test
+        return sent.get("keys"), result.get("materiality_schema_rejected")
+
+    def test_on_a_re_check_the_finding_reaches_the_source_check(self):
+        keys, rejected = self._arm(True)
+        self.assertEqual(keys, [("battlecard | win | tpu-silicon-scale | fact", "recent_moves")])
+        self.assertEqual(rejected, [])
+
+    def test_an_ordinary_morning_is_unchanged(self):
+        keys, rejected = self._arm(False)
+        self.assertEqual(keys, [])
+        self.assertEqual(len(rejected), 1)
+        self.assertIn("Soundbite", rejected[0])
