@@ -126,14 +126,30 @@ everything else.
   After any SDK bump, read one triage capture's tool inputs for a new argument before trusting the
   run: a tool can change under a pinned prompt. Ask Scout and card generation still search in the
   model's chosen mode.
-- **The first screen follows the play ranking** (v2, 2026-12-09, `scout/plays.py`). The judge ranks a
-  card's plays by how much each moves a deal today, on the morning a play is added, rewritten or
-  retired (and at least every 14 days). The ranking lives in `meta["play_rank"]`; the page reads it:
-  the three strongest are the top plays, the strongest leads the briefing, and a warning the judge
-  names can lead instead. A card with no ranking renders the stored order and the executive-summary
-  lead, as before. The step (`monitor._rank_step`) runs after a written check, writes `meta.json`
-  alone and never fails the run. Lever: repo variable `SCOUT_PLAY_RANK` (off until set to 1). The
-  older lead election still runs on the executive summary; retiring it is a separate change.
+- **The first screen is the judge's answer to one question** (v2, 2026-12-09, `scout/plays.py`). For each
+  card the judge picks the three things that most move a deal for a rep this morning, the most impactful
+  first, from every active play of every zone and the summary verdicts (`plays.movers_pool`). There is no
+  day rule anywhere in it: age never promotes or demotes an item, the judge's reading of the evidence does.
+  It runs on the morning something a rep can open with is added, rewritten or retired (and at least every
+  `PLAY_RANK_MAX_AGE_DAYS`). The answer lives in `meta["play_rank"]`; the page reads it and tags an item
+  the judge calls a warning as a heads-up. A card with no answer renders the stored order and the
+  executive-summary lead. The step (`monitor._rank_step`) runs after a written check, writes `meta.json`
+  alone and never fails the run. Lever: repo variable `SCOUT_PLAY_RANK` (set to 1). While it is on, the
+  older lead election stands down (`propagate._election_on`).
+- **A claim is superseded by better data, never by age** (v2, 2026-12-09, the re-check). A re-check run
+  (`monitor.yml` input `recheck`, env `SCOUT_MONITOR_RECHECK`) gives every claim a rep reads (plays,
+  summary verdicts, objections, positioning) that nothing has touched since `config.RECHECK_UNTOUCHED_SINCE`
+  one look for newer data, `RECHECK_MAX_PER_RUN` per card per run, first-screen material first, quiet. Each
+  claim gets a mark in `meta["recheck"]`: current, newer, contradicted or unverified. What the look finds
+  goes through the ordinary fact check and card writing, with four rules that hold only on such a run:
+  every grounded fact goes to card writing whatever its grade, the router is told which claims were
+  re-checked (`route.RECHECK`), the consequentiality gate records its verdict and defers nothing, and a
+  finding the fact check files under the claim's own key is kept as a fact (`_refile_as_fact`). A
+  contradicted claim the card still shows unchanged after the run is a needs-you item
+  (`_recheck_unresolved`). The page shows "confirmed <date>" beside a claim marked current. It never
+  searches a window, and a run that reaches its ceiling stops. It runs on Uroš's word only: a real bill,
+  about $0.27 a claim on 12/9. Card names in `slugs` must match the folder names exactly; a wrong one is
+  silently not selected.
 - **Model is pinned** to `MODEL = "claude-sonnet-4-6"` in `v1/research.py` — a pinned ID, not an evergreen alias, for reproducibility. Don't swap it for an alias. (Note: `v1/test.py` independently hardcodes an older model for its smoke test.)
 - Every saved brief begins with the exact line `# Competitive Intelligence Brief` — multiple functions key off this string to trim preamble. Don't change that title phrasing without updating `_from_title`, `clean_output`, and `format_report`.
 - The Cut Log is a **user-facing feature**, not an internal note. Its `## Cut Log` header and the `**CUT — …:**` / `**REVISED — …:**` entry format are load-bearing (CUT = removed from body, REVISED = corrected but still present). Preserve that distinction in prompt edits.
