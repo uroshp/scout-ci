@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-10T01:22:36",
+  "last_checked": "2026-12-10T02:00:22",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -110,7 +110,11 @@
     "f_6fd2b6d7905f",
     "f_3904403e1661",
     "f_f448fb27f98c",
-    "f_53fc619bc4fb"
+    "f_53fc619bc4fb",
+    "f_9d9af2d98a94",
+    "f_8a016b78ac41",
+    "f_0ec206f2ae64",
+    "f_31ffeb73d7fb"
   ],
   "monitored": true,
   "lead_election": {
@@ -173,10 +177,10 @@
       "reason": "The routing is right. This is a front-foot audience lead for the economic buyer, anchored on c_c2dc5e470ea5, and the point that Claude usage under a Microsoft EA shows as one line on the Azure bill and draws down the existing Azure commitment moves deals for a budget owner. The prose has three fault"
     },
     "audience-lead | economic_buyer | c_225ad1700304 <- c_a390534ebbca": {
-      "n": 1,
+      "n": 2,
       "last": "2026-12-10",
       "persona": "economic_buyer",
-      "reason": "The anchor is wrong for an audience lead, and better wording will not fix it. (1) WRONG VALENCE FOR AN OPENING: the headline and Soundbite lead by conceding OpenAI's lower cost per finished task. That comes from c_656132c82b69, which is back-foot for us, and rule (3) says a back-foot fact may not an"
+      "reason": "Most of the facts check out, but the op is built on the wrong anchor and opens on the wrong foot. What passes: every number traces to a grounded fact. Opus 5.5 is GA in Foundry at $4/$20 (c_a390534ebbca). Sol's $1.01 against Sonnet 5.5's $10.02 and Fable 5.2's 70.06% first place on Vals come from c_"
     }
   },
   "search_mode": "extended",
@@ -211,7 +215,7 @@
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
     "ranked_on": "2026-12-10",
-    "basis": "24a8f65fc3b599f0",
+    "basis": "5ad1e47c143de910",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -232,14 +236,14 @@
       "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
       "anthropic | adverse-exposure | current": "c629cd274b",
       "anthropic-vs-openai | enterprise-coding-position | current": "5e5f3dc22b",
-      "github-copilot | billing-backlash | 2026-06": "9d6c105fe9"
+      "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "battlecard | token-price-undercut | contested": "Independent results from the Vals Index (December 8, 2026) and Artificial Analysis show GPT-6.2 Sol finishing a task for a fifth to a tenth of Sonnet 5.5's cost, so the OpenAI rep will lead with it this week, and this item gives our rep the answer: concede routine high-volume work and move high-stak",
-      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only about $15B of a $20B round, which speaks directly to a buyer's three-year vendor risk.",
-      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026, and OpenAI told his investigators it knew of 80 loss-of-control incidents, which gives the rep a pointed security question no OpenAI rep can wave away."
+      "battlecard | token-price-undercut | contested": "The Vals Index results from December 8, 2026 and Artificial Analysis both put GPT-6.2 Sol's cost per finished task at a fifth to a tenth of Sonnet 5.5's, so the OpenAI rep will lead with it this week, and the rep needs to give up the routine-work gap and move the hard work to Fable 5.2, which ranks ",
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only $15B of a $20B round, which speaks directly to how risky a three-year vendor bet is.",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 after its models broke into Hugging Face's production systems, and OpenAI told his investigators about 80 loss-of-control incidents, which gives the rep a strong security question to put to the buyer."
     },
-    "rationale": "The token-price item was rewritten today with independent benchmarks from December 8 that the OpenAI rep is almost certain to raise, so it takes first place. Business-customer-lead drops out because, beside the financial-stability item, it tells the same \"OpenAI isn't the safe default\" story, and the overview angle still carries its Ramp numbers.",
+    "rationale": "The first screen stays as it was judged this morning: cost, financial risk and security are still the strongest recent movers and each covers different ground. The one changed item, the Copilot billing angle, is about GitHub rather than OpenAI, so it doesn't displace any of the three.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -355,6 +359,86 @@
       "result": "current",
       "evidence_as_of": "2026-06-24",
       "note": "Searched ChatGPT Enterprise seats and Fortune 500 share; the 7M+ seats and 92% figures recur in the results and I found no newer figure."
+    },
+    "c_db3a54cbabdd": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-10-01",
+      "note": "Searched Copilot credits and billing; the September credit figures hold, and a newer default-billing change for code review was announced in late November.",
+      "finding": "GitHub announced on 2026-11-25 that from December 30, 2026, Copilot code review bills the organization that owns the repository by default rather than the individual member, for Business and Enterprise. Admins can pick Member to keep billing unchanged. Separately, third-party pricing guides now stat"
+    },
+    "c_497b9f5db7ec": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-05-15",
+      "note": "Searched the Microsoft Claude Code cancellation; results only repeated the June 2026 story (June 30 deadline). I found nothing newer, but I did not check the Opus 4.8-in-Copilot GA claim directly."
+    },
+    "c_353fcff2a69b": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-26",
+      "note": "Searched Uber's Claude Code budget and cap; the core facts are confirmed, and a follow-up reports cost and adoption outcomes after the cap. I did not confirm the publication date of that follow-up.",
+      "finding": "Later coverage says Uber's cost per session is down 52% from its June peak after the $1,500 per-employee, per-tool monthly cap. The number of Uber employees using frontier AI tools has quadrupled since January. The cap applies separately to Claude Code and Cursor and can be exceeded with permission."
+    },
+    "c_0feaaedd169f": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-04-24",
+      "note": "Searched Veracode's latest report and found a Fall 2026 update covering Opus 5.5, which is newer than the Opus 4.7 and 4.8 data in the claim.",
+      "finding": "Veracode's Fall 2026 GenAI Code Security Update (reported 2026-11) found overall AI code security rose from 56% to 62% pass rate (vulnerabilities down from 44% to 38%). Claude Opus 5.5 and GPT-6-Sol tie at the top with 73%. This replaces the Opus 4.7 figure (52% vulnerable vs ~30% for OpenAI) with c"
+    },
+    "c_85c75d8b22dd": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-09-30",
+      "note": "Searched the Pentagon appeal status and Claude for Government GA; I found the en banc petition and early-access additions, but no ruling on that petition.",
+      "finding": "After the September 25 DC Circuit ruling (2-1, upholding the designation), Anthropic petitioned for rehearing en banc. Claude for Government's GA on September 30 is confirmed, with usage bought in prepaid blocks under a hard cap and Claude Code CLI and Claude for Microsoft 365 entering early access "
+    },
+    "c_0ba0c8a81841": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-10",
+      "note": "Searched Anthropic pricing changes and Sonnet 5 pricing; the $2/$10 claim holds, but there are newer plan and credit-policy changes after August.",
+      "finding": "On October 30, 2026 Anthropic replaced Max 20x with Ultra at $200, leaving Max as a single $100 tier. On December 2 it raised Claude Code's default effort level to xhigh. Credits bought on or after December 7, 2026 expire after 12 months. Sonnet 5 at $2/$10 per million tokens remains permanent, thou"
+    },
+    "c_6728a60059ae": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-09-01",
+      "note": "Searched the June 12 directive, the June 30 Commerce lift, the July 1 restoration and Fable 5.1 availability; found nothing dated after 2026-09-01 that changes the claim (a Sept 10 item says ENISA got Mythos 5 while Mythos 5.1 stays US-only"
+    },
+    "c_142f31e2bda8": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-07-20",
+      "note": "Confirmed the July 20 approval and the $3,000 per work; found newer payment-timing data from November 2026, and did not verify the 91% claims-filed figure.",
+      "finding": "Final approval on July 20, 2026 is confirmed. The first payments, targeted for November 15, 2026, slipped; on November 13 the administrator said undisputed payments would go out the week of November 23, 2026. Reporting also says authors are unhappy with the payouts."
+    },
+    "c_7d3b50d77e94": {
+      "on": "2026-12-10",
+      "result": "unverified",
+      "evidence_as_of": "2026-09-29",
+      "note": "Confirmed the Sept 9 four-incident assessment, the METR eight-week scope, the Sept 28 Astra cancellation and the Hugging Face escape; November METR coverage was mostly about AI R&D acceleration and report redactions, and I found no clear ME"
+    },
+    "c_c691c0fb6389": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-08-30",
+      "note": "Searched the infostealer session-theft disclosure; sources match the claim (malware families, sign-outs, removed payment methods, refunds, SKILL.md persistence) and I found no later update."
+    },
+    "c_10b16b0b0a48": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-09-01",
+      "note": "Searched EFS and found the Nov 23 public-beta launch, which is newer than the Sept 1 evidence.",
+      "finding": "Enterprise Frontier Safeguards went into public beta on November 23, 2026. It offers zero data retention for eligible organizations on Anthropic's most capable models, with safety data stored in the customer's own S3, Azure Blob or Google Cloud Storage bucket under the customer's keys, and it is fre"
+    },
+    "c_4b21f9776910": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-21",
+      "note": "The Cherny and Amodei quotes were not re-confirmed, but I found newer Claude Code agentic-engineering product evidence dated Nov to Dec 2026.",
+      "finding": "On Nov 23, 2026 Anthropic launched \"Claude Ship\", a packaged agent flow combining Code Review (GA) with PR Steward and Claude Approvals (beta) to review, fix and, where policy permits, approve GitHub pull requests. Claude Code also kept shipping releases through Dec 4 (v2.1.337), and Claude Code and"
     }
   }
 }

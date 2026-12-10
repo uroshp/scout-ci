@@ -23,23 +23,23 @@
   },
   {
     "subject_key": "github-copilot | billing-backlash | 2026-06",
-    "claim": "**Copilot's metered billing now has documented numbers to quote, not only developer projections.**\n\nSince the June 1, 2026 switch to token billing (GitHub warned intense agentic users would likely pay more), GitHub cut included credits per seat on September 1: Business from $30 to $19 and Enterprise from $70 to $39, with seat prices unchanged at $19 and $39, and usage beyond the shared pool bills at per-credit rates by default unless an admin disables it.\n\n**Soundbite:** \"Your Copilot seat price didn't change, but the credits inside it dropped and overage bills automatically. Let's size a flat Claude Code plan against that.\"\n\n**So what:** Lead the TCO play with the credit cuts and default overage as documented facts, and the developer projections (about $29 to nearly $750 a month, $50 to some $3,000) as projections. No invoice totals are published, so let the buyer do the arithmetic against a flat Claude Code plan.",
+    "claim": "**Copilot's bill keeps moving toward the company, and now code review is next.**\n\nSince the June 1, 2026 switch to token billing, GitHub cut included credits per seat on September 1 (Business from $30 to $19, Enterprise from $70 to $39, seat prices unchanged at $19 and $39), and overage bills by default unless an admin disables it. From December 30, 2026, Copilot code reviews on Business and Enterprise bill to the organization unless an admin selects Member, and GitHub says that can increase the organization's spending. Developer projections run from about $29 to nearly $750 a month and from $50 to some $3,000.\n\n**Soundbite:** \"Your Copilot seat price didn't change, but the credits inside it dropped and the company now pays for code review by default. Let's size a flat Claude Code plan against that.\"\n\n**So what:** Quote the credit cuts, default overage and December 30 code review billing as documented facts, treat the developer figures as projections, and have the buyer do the arithmetic against a flat Claude Code plan.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "as_of": "2026-10-01",
+    "as_of": "2026-11-25",
     "confidence": "high",
     "id": "c_db3a54cbabdd",
     "verified": true,
-    "updated_on": "2026-10-04",
-    "derived_from": "c_9d14fac58d7e",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_9ee127fcf189",
     "provenance": {
-      "source_url": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/",
+      "source_url": "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
       "source_tier": "primary",
-      "as_of": "2026-10-01",
-      "fact_id": "c_9d14fac58d7e",
-      "stamped_on": "2026-10-04",
+      "as_of": "2026-11-25",
+      "fact_id": "c_9ee127fcf189",
+      "stamped_on": "2026-12-10",
       "source_class": "unknown"
     }
   },
@@ -501,24 +501,24 @@
   },
   {
     "subject_key": "openai-codex | positioning | current",
-    "claim": "OpenAI positions Codex as a general-purpose enterprise \"work computer\" and leans on Microsoft Foundry/Azure for enterprise-grade deployment, letting customers keep tokens inside their Azure tenancy with existing identity, RBAC and compliance controls. Since October 21 it also reaches Google Cloud: developers can route the Codex CLI and desktop app through a Google Cloud project, and OpenAI models in private preview bill against a customer's Google Cloud commitment. Anthropic now offers a comparable customer-controlled data story: Enterprise Frontier Safeguards stores monitoring data in the customer's own cloud account under the customer's own encryption keys at no charge, narrowing OpenAI's data-residency pull for regulated buyers.",
+    "claim": "OpenAI positions Codex as a general-purpose enterprise \"work computer\" and leans on Microsoft Foundry/Azure for enterprise-grade deployment, letting customers keep tokens inside their Azure tenancy with existing identity, RBAC and compliance controls. Since October 21 it also reaches Google Cloud: developers can route the Codex CLI and desktop app through a Google Cloud project, and OpenAI models in private preview bill against a customer's Google Cloud commitment. Anthropic now has a customer-controlled data option in public beta: Enterprise Frontier Safeguards stores conversations in the customer's own cloud storage, encrypted with the customer's own keys, and the customer pays storage and usage costs. It is available through the Claude Platform, Claude Platform on AWS, Amazon Bedrock and Claude on Google Cloud, and Microsoft Foundry support is listed as coming soon. Claude models themselves are already generally available in Foundry, drawing down a customer's existing Azure commitment.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 2,
-    "as_of": "2026-10-21",
+    "as_of": "2026-11-25",
     "confidence": "medium",
     "id": "c_e9c7683865cb",
     "verified": true,
-    "derived_from": "c_ccbeeb325fb8",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_3bdb3cac599a",
+    "updated_on": "2026-12-10",
     "provenance": {
-      "source_url": "https://openai.com/index/openai-models-google-cloud/",
-      "source_tier": "primary",
-      "as_of": "2026-10-21",
-      "fact_id": "c_ccbeeb325fb8",
-      "stamped_on": "2026-12-09",
-      "source_class": "company_statement"
+      "source_url": "https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-25",
+      "fact_id": "c_3bdb3cac599a",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
     }
   },
   {
@@ -827,27 +827,27 @@
   },
   {
     "subject_key": "objection | uber-cost-roi-cap | current",
-    "claim": "**\"Uber blew through its AI budget on Claude Code and capped spend. How do we avoid that?\"**\n\nReal story: Uber's COO said it couldn't yet tie Claude Code spend to shipped features, exhausted its 2026 budget by April, and capped engineers at $1,500/month. The root cause was a procurement failure: ungoverned, leaderboard-driven adoption with no spend controls. Anthropic's new per-user credit model and task budgets in Opus 4.7/4.8 give admins the hard ceilings Uber lacked.\n\n**So what:** Set seat-level budgets and a clear ROI metric before rollout, and you get the productivity without Uber's bill shock.",
-    "claim_type": "fact",
+    "claim": "**\"Uber blew through its AI budget on Claude Code and capped spend. How do we avoid that?\"**\n\nUber's COO said it couldn't yet tie Claude Code spend to shipped features, and Uber exhausted its 2026 budget by April and capped engineers at $1,500/month. The root cause was a procurement failure: ungoverned, leaderboard-driven adoption with no spend controls. With the $1,500 cap across Claude Code and Cursor plus defaults (compaction at 400,000 tokens, medium reasoning effort, no tool definitions loaded at startup), Uber's AI coding cost per session fell 52% from its June peak and cost per 1,000 requests almost 34%. Uber reports those savings in sessions and requests and has given no dollar or financial return figure. Anthropic's per-user credit model and task budgets in Opus 4.7/4.8 give admins the hard ceilings Uber lacked.\n\n**So what:** Set seat-level budgets, sensible defaults and a clear ROI metric before rollout, and you get the productivity without Uber's bill shock.",
+    "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 1,
-    "source_url": "https://fortune.com/2026/05/26/uber-coo-ai-spending-tokens-claude-code/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "it's very hard to draw a line between one of those stats and \"Okay now we're actually producing like 25% more useful consumer features.\"",
-    "as_of": "2026-05-26",
+    "as_of": "2026-11-23",
     "confidence": "high",
     "id": "c_353fcff2a69b",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-04",
-      "detail": "partial_ratio 0.985"
-    },
     "persona": "economic_buyer",
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_c02c111ea6f0",
+    "provenance": {
+      "source_url": "https://theinference.org/article/uber-caps-engineers-ai-coding-at-1-500-a-month-as-r-d-grows-nearly-five-times-faster-than-revenue",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-23",
+      "fact_id": "c_c02c111ea6f0",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "objection | claude-outage-capacity | current",
@@ -874,27 +874,36 @@
   },
   {
     "subject_key": "objection | claude-code-quality-decline-veracode | current",
-    "claim": "**\"Didn't Claude Code get worse, and doesn't Veracode say it writes insecure code?\"**\n\nBoth have a real basis. Anthropic acknowledged three engineering missteps degraded Claude Code from March to April 2026, and Veracode found Opus 4.7 introduced a vulnerability in 52% of tested tasks vs ~30% for OpenAI's models. The honest answer: all three regressions were fixed by April 20, the figure was for 4.7 during the degraded window, and Opus 4.8 (May 28) is specifically ~4x less likely to ship unflagged flawed code. Ask for current 4.8 data.\n\n**So what:** Concede the 4.7 period, then move to 4.8 and a security eval on the prospect's own code, where the self-verification improvements show up.",
+    "claim": "**\"Didn't Claude Code get worse, and doesn't Veracode say it writes insecure code?\"**\n\nSecurity reviewers bring this up because Veracode's spring report did show Claude Opus 4.7 behind OpenAI. Veracode's Fall 2026 update, published October 29, 2026, replaces those numbers. Claude Opus 5.5 and OpenAI's GPT-6-Sol tie for first at a 73% security pass rate, and Claude Sonnet 5.5 is third at 72%. Anthropic and OpenAI each have three models in the top seven. Anthropic also acknowledged the engineering missteps that degraded Claude Code earlier this year and fixed them. Veracode's own point applies to every vendor: the best model still fails more than one in four security tasks, so buyers should scan AI-written code whichever model writes it. Tell the buyer that Claude now ties for the top security score and that a scanner in the pipeline should be part of the plan with any model.",
     "claim_type": "fact",
-    "section": "objection_handling",
+    "section": "recent_moves",
     "zone": null,
-    "order": 3,
-    "source_url": "https://fortune.com/2026/04/24/anthropic-engineering-missteps-claude-code-performance-decline-user-backlash/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "introduced a vulnerability in 52% of coding tasks tested",
-    "as_of": "2026-04-24",
+    "order": 4,
+    "source_url": "https://www.veracode.com/blog/fall-2026-genai-code-security",
+    "source_tier": "primary",
+    "evidence_excerpt": "Claude Opus 5.5 and GPT-6-Sol are tied at 73%, dethroning GPT-5.5, which led the Summer 2026 snapshot at 68%.",
+    "as_of": "2026-10-29",
     "confidence": "high",
+    "persona": null,
     "id": "c_0feaaedd169f",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-04",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
-    "persona": "security_regulated",
-    "source_class": "news"
+    "corroboration": [
+      {
+        "source_url": "https://www.cybrsecmedia.com/ai-generated-code-still-fails-38-of-security-tests-despite-gains-veracode-finds/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
   },
   {
     "subject_key": "objection | federal-blacklisting | current",
@@ -2469,15 +2478,15 @@
   },
   {
     "subject_key": "anthropic | enterprise-safeguards",
-    "claim": "On September 1, 2026, Anthropic replaced its 30-day mandatory data retention policy for enterprise customers on Fable 5 and Mythos 5 with a new system called Enterprise Frontier Safeguards (EFS). EFS combines zero data retention with automated misuse detection: activity data used for monitoring is stored in the customer's own cloud account (Amazon S3, Azure Blob Storage or Google Cloud Storage) under the customer's own encryption keys, and automated systems route suspected-misuse flags directly to the customer's own security team, with no human review by Anthropic employees required. Anthropic will not charge for EFS. It rolls out in phases, with broader availability targeted later this fall; in the interim, eligible customers get zero data retention on Fable 5 and Fable 5.1. Anthropic's original June 30-day retention policy still applies to non-enterprise subscribers on Mythos-class models.",
+    "claim": "Anthropic put Enterprise Frontier Safeguards (EFS) into public beta, reported November 25, 2026. It lets organizations detect harmful AI activity across multiple requests while keeping zero data retention. Conversations are stored in the customer's own cloud storage and encrypted with the customer's own keys. Neither Anthropic nor cloud provider staff can review that content, and it is not used to train models. EFS is available through the Claude Platform, Claude Platform on AWS, Amazon Bedrock and Claude on Google Cloud. Microsoft Foundry support is listed as coming soon. Customers pay the storage and usage costs.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
     "order": 1,
-    "source_url": "https://www.anthropic.com/news/enterprise-frontier-safeguards",
-    "source_tier": "primary",
-    "evidence_excerpt": "EFS works by storing data in cloud infrastructure controlled by the customer, not Anthropic.",
-    "as_of": "2026-09-01",
+    "source_url": "https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic has launched a public beta of Enterprise Frontier Safeguards (EFS)",
+    "as_of": "2026-11-25",
     "confidence": "high",
     "id": "c_3bdb3cac599a",
     "verified": true,
@@ -2485,34 +2494,33 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-09-03",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
-    "corroboration": [
-      {
-        "source_url": "https://www.cnbc.com/2026/09/01/anthropic-data-retention.html",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "source_class": "company_statement"
+    "source_class": "news"
   },
   {
     "id": "c_10b16b0b0a48",
     "subject_key": "objection | enterprise-data-retention-efs | current",
-    "claim": "**\"You mandate 30-day data retention. Why should our security team trust Claude with sensitive workloads?\"**\n\nThat retention policy is gone for enterprise. On September 1, 2026 Anthropic replaced the 30-day mandatory retention on Fable 5 and Mythos 5 with Enterprise Frontier Safeguards: zero data retention, with monitoring data stored in the customer's own S3, Azure Blob or Google Cloud Storage bucket under the customer's own encryption keys. Misuse flags route straight to the customer's security team, with no Anthropic employee reviewing the data. It's free. Rollout is phased, with broader availability this fall; in the interim, eligible customers get zero data retention on Fable 5 and Fable 5.1.\n\n**So what:** Tell security and compliance buyers to enroll in EFS now: their activity data stays in a bucket and under keys they control, not Anthropic's, and it costs nothing.",
+    "claim": "**\"You mandate 30-day data retention. Why should our security team trust Claude with sensitive workloads?\"**\n\nThat retention policy is gone for enterprise. On September 1, 2026 Anthropic replaced the 30-day mandatory retention on Fable 5 and Mythos 5 with Enterprise Frontier Safeguards (EFS), now in public beta (reported November 25). EFS keeps zero data retention while detecting harmful AI activity across multiple requests. Conversations are stored in the customer's own cloud storage under the customer's own encryption keys. Neither Anthropic nor cloud provider staff can review them, and they are not used to train models. EFS runs on the Claude Platform, Claude Platform on AWS, Amazon Bedrock and Claude on Google Cloud. Customers pay storage and usage costs.\n\n**So what:** Tell security and compliance buyers to enroll in the EFS public beta now on one of those platforms: their data stays in storage and under keys they control. For a Foundry buyer, say Foundry support is coming soon and offer an available platform today.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 11,
-    "as_of": "2026-09-01",
-    "updated_on": "2026-09-03",
+    "as_of": "2026-11-25",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
     "derived_from": "c_3bdb3cac599a",
-    "persona": "security_regulated"
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-11-25",
+      "fact_id": "c_3bdb3cac599a",
+      "stamped_on": "2026-12-10",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "openai | flagship-model",
@@ -3248,42 +3256,26 @@
   },
   {
     "subject_key": "github-copilot | fall-billing-tightening",
-    "claim": "GitHub cut the AI credits included with Copilot Business and Enterprise seats when its launch promotion ended on September 1, 2026. Business fell from $30 to $19 of credits per user per month and Enterprise from $70 to $39, while seat prices stayed at $19 and $39. Usage beyond the shared pool is billed at per-credit rates by default unless an admin disables it. Since October 1, existing Business and Enterprise customers paying by card or PayPal must pay for seats upfront. On September 28 Copilot code review's default effort moved from Lite to Balanced, which runs deeper reviews and consumes more credits unless an admin explicitly selects Lite.",
-    "claim_type": "fact",
+    "claim": "GitHub cut the AI credits included with Copilot Business and Enterprise seats when its launch promotion ended on September 1, 2026. Business fell from $30 to $19 of credits per user per month and Enterprise from $70 to $39, while seat prices stayed at $19 and $39. Usage beyond the shared pool is billed at per-credit rates by default unless an admin disables it. Since October 1, existing Business and Enterprise customers paying by card or PayPal must pay for seats upfront. On September 28 Copilot code review's default effort moved from Lite to Balanced, which runs deeper reviews and consumes more credits unless an admin explicitly selects Lite. Starting December 30, 2026, code reviews by licensed members are billed to the organization that owns the repository instead of the member's own allowance. This requires AI Credits paid usage and can increase organization spending, and admins who want to keep member billing must select Member before that date.",
+    "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 1,
-    "source_url": "https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/",
-    "source_tier": "primary",
-    "evidence_excerpt": "existing Copilot Business and Copilot Enterprise customers will automatically receive promotional included usage for June, July, and August",
-    "as_of": "2026-10-01",
+    "as_of": "2026-11-25",
     "confidence": "high",
     "id": "c_9d14fac58d7e",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-10-04",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://docs.github.com/copilot/concepts/billing/usage-based-billing-for-organizations-and-enterprises",
-        "source_tier": "primary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "unknown"
-      },
-      {
-        "source_url": "https://github.blog/changelog/2026-08-28-upcoming-changes-to-github-copilot-policies-and-billing/",
-        "source_tier": "primary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "unknown"
-      }
-    ],
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_9ee127fcf189",
+    "provenance": {
+      "source_url": "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+      "source_tier": "primary",
+      "as_of": "2026-11-25",
+      "fact_id": "c_9ee127fcf189",
+      "stamped_on": "2026-12-10",
+      "source_class": "unknown"
+    }
   },
   {
     "subject_key": "anthropic | barclays-enterprise-scale-expansion",
@@ -4379,6 +4371,52 @@
     "as_of": "2026-09-22",
     "confidence": "high",
     "id": "c_a390534ebbca",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "github-copilot | code-review-org-billing | 2026-12",
+    "claim": "GitHub is moving the default bill for Copilot code review from the developer to the company. Starting December 30, 2026, on Copilot Business and Enterprise, code reviews by licensed members are billed to the organization that owns the repository unless an admin has already picked a setting. Today those reviews come out of each member's own Copilot allowance. GitHub's notice says organization billing requires AI Credits paid usage and can increase the organization's spending. Admins who want to keep the current billing have to select Member before the date.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://blog.github.com/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Starting December 30, 2026, those reviews will be billed to the organization that owns the repository.",
+    "as_of": "2026-11-25",
+    "confidence": "high",
+    "id": "c_9ee127fcf189",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "anthropic | uber-cost-per-session-down",
+    "claim": "Uber reports its AI coding cost per session is down 52% from its June peak, and cost per 1,000 requests is down almost 34%. Uber got there with a $1,500 monthly cap per engineer on Claude Code and Cursor, plus defaults that apply compaction at 400,000 tokens, medium reasoning effort and no tool definitions loaded at startup. The savings are reported in requests and sessions, not dollars, and Uber has given no financial return figure. Uber's R&D spending rose 47.7% year over year in Q3 2026, against revenue growth of 9.6%.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://theinference.org/article/uber-caps-engineers-ai-coding-at-1-500-a-month-as-r-d-grows-nearly-five-times-faster-than-revenue",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "cost per session down 52% from its June peak",
+    "as_of": "2026-11-23",
+    "confidence": "high",
+    "id": "c_c02c111ea6f0",
     "verified": true,
     "grounding": {
       "checked": true,

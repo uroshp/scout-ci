@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-10T01:08:28",
+  "last_checked": "2026-12-10T02:06:53",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -194,6 +194,18 @@
       "evidence_as_of": "2024-04-03",
       "note": "The claim rests on April 2024 evidence about the CSRB report. A July 2026 SFI report is fresher proof of Microsoft's response.",
       "finding": "Microsoft published its fourth Secure Future Initiative progress report in July 2026. It says phishing-resistant MFA covers 99.97% of user/device pairs, public access is revoked on more than 732,000 resources, and three objectives have reached their target state."
+    },
+    "c_3bac9e6c4de1": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-04-27",
+      "note": "Searched for 2026 developer-preference and rating data on Slack vs Teams; found only aggregator blogs and secondary G2/Gartner ratings (Slack 4.5 vs Teams 4.4 on G2, cited as of Aug 2026) that match the claim's point, with no primary source"
+    },
+    "c_7596f21f1d8a": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-07-01",
+      "note": "Fetched Microsoft's business pricing page today (2026-12-10): Business Basic with Teams is still $7.00 user/month paid yearly after the July 1, 2026 update, so nothing newer changes the claim."
     }
   }
 }

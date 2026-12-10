@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-10T01:51:11",
+  "last_checked": "2026-12-10T02:17:11",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -52,7 +52,13 @@
     "f_db04fea63934",
     "f_7991dd3441d7",
     "f_12208334b72a",
-    "f_7b5ab047998d"
+    "f_7b5ab047998d",
+    "f_990431272b25",
+    "f_29ec4e5eceba",
+    "f_85243159636d",
+    "f_46308beaf984",
+    "f_a570b9cdd262",
+    "f_59c10dbd786e"
   ],
   "monitored": true,
   "lead_election": {
@@ -102,7 +108,7 @@
     "lead": "perplexity | battlecard | multi-model-orchestration",
     "lead_kind": "play",
     "lead_since": "2026-12-09",
-    "lead_as_of": "2026-12-09",
+    "lead_as_of": "2026-11-17",
     "order": [
       "perplexity | battlecard | multi-model-orchestration",
       "perplexity | battlecard | fedramp-gov-neutrality",
@@ -111,9 +117,9 @@
       "perplexity | battlecard | portable-computer-on-device"
     ],
     "ranked_on": "2026-12-10",
-    "basis": "87be9da322be0f43",
+    "basis": "400b0a3095627e8b",
     "seen": {
-      "perplexity | battlecard | multi-model-orchestration": "fcd162d836",
+      "perplexity | battlecard | multi-model-orchestration": "7e01c379c7",
       "perplexity-vs-google | battlecard | agentic-race": "dedb205105",
       "google | battlecard | distribution-moat": "4aadd52d42",
       "perplexity | battlecard | ad-free-cited": "b0bc5789f3",
@@ -122,18 +128,18 @@
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
       "google | battlecard | workspace-lockin": "6fa37887f9",
       "perplexity | battlecard | portable-computer-on-device": "166aa8f2da",
-      "perplexity | battlecard | hybrid-compute-privacy-mac": "ed3b54147a",
+      "perplexity | battlecard | hybrid-compute-privacy-mac": "112f95b335",
       "perplexity-vs-google | price-vs-value | 2026": "44ce02eef7",
-      "perplexity-vs-google | competitive-frame | 2026": "64c1f6d959",
+      "perplexity-vs-google | competitive-frame | 2026": "6f0072b03e",
       "perplexity | legal-exposure | 2026": "2250a6b9ac",
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-orchestration": "Google's Gemini agent became generally available on December 9 with Claude and, from next week, OpenAI in preview, so the buyer has just heard the model-choice pitch; the rep can answer it today by pointing to 19 models already routing in Computer, including Grok.",
-      "google | battlecard | workspace-lockin": "Since the December 9 launch, Google's agent works inside the Gmail, Docs and Chat its 3B Workspace users already have, and new Team plans reach small teams that don't use Workspace, so a rep without the 'additive layer, not a replacement' answer loses ground this week.",
-      "perplexity | battlecard | fedramp-gov-neutrality": "Google's government agent is still a preview with no price or ship date (October 20 launch), while Perplexity has FedRAMP prioritization and the GSA OneGov multi-model deal today, which settles the high-risk, career-sized question of whether a regulated buyer can use it now."
+      "perplexity | battlecard | multi-model-orchestration": "Google's Gemini agent went generally available on December 9 with Claude now and OpenAI only in preview next week, so the rep can show that Perplexity already routes across 19 models and runs Claude, GPT and Gemini cross-checks in Multiagent (shipped November 17), and the buyer has just seen Google'",
+      "google | battlecard | workspace-lockin": "The Gemini agent went GA inside Gmail, Docs, Sheets, Slides and Chat on December 9, and new Team plans now reach small teams too, so a rep who hasn't prepared the answer that Perplexity sits alongside Workspace and doesn't replace it will lose ground this week.",
+      "perplexity | battlecard | fedramp-gov-neutrality": "Google's agency agent, launched October 20, is still in preview with no price or general-availability date, while Perplexity is FedRAMP-prioritized and has a GSA OneGov multi-model deal today, which settles a security and lock-in decision on proof a buyer can check."
     },
-    "rationale": "Google's agent went generally available on December 9 and puts Gemini inside Workspace, which makes the newly rewritten lock-in warning a point the rep must defuse this week. It replaces the September Mac hybrid-compute play, whose evidence is older and narrower. Multi-model orchestration stays first: it is the direct answer to Google's new model-choice claim. The agentic-race and competitive-frame angles tell the same story, so they stay off the first screen.",
+    "rationale": "The first screen stands. The rewritten multi-model play still leads because it answers Google's December 9 agent launch directly. The rewritten competitive-frame angle and the agentic-race angle tell the same story, so they don't add a separate mover, and the Hybrid Compute rewrite doesn't change its September evidence enough to push out the government play.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -204,6 +210,68 @@
       "result": "current",
       "evidence_as_of": "2026-04-08",
       "note": "Searched the AI Overviews accuracy analysis and Perplexity's ad status. Found the April 2026 coverage of the ~91% SimpleQA accuracy study (about 57M wrong answers per hour in one estimate), and Perplexity's February 2026 confirmation that i"
+    },
+    "c_5d2b32a8973f": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-09-01",
+      "note": "Searched Hybrid Compute; found third-party write-ups giving the 24GB/macOS 15 requirement, but I could not fetch Perplexity's own blog (403), so the requirement is unconfirmed from the primary source and its date is about the same as the cl",
+      "finding": "Coverage of the Hybrid Compute launch (9/1/2026 onward) says it needs an Apple silicon Mac on macOS 15 or later with at least 24GB of unified memory (32GB recommended). It is live for Pro, Max and Enterprise subscribers. The claim's 'any Apple silicon Mac' therefore needs the memory and plan qualifi"
+    },
+    "c_411c4521cedc": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-05-19",
+      "note": "Searched Google AI Overviews error analysis and Perplexity Pro pricing; the Oumi study dates from April, before the claim's evidence date, so the stronger newer data is the Pro plan changes. The '19 models' figure was not rechecked for late",
+      "finding": "Oumi's study, reported in April 2026, found AI Overviews accurate about 91% of the time with Gemini 3 (85% with Gemini 2). At Google's roughly 5 trillion annual searches, that works out to tens of millions of wrong answers per hour. Separately, Perplexity's Pro plan has been cut since May 2026 and n"
+    },
+    "c_b9a601ed5e45": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-02-27",
+      "note": "Searched the model count and orchestration. The Nov 19 Multiagent mode comes from a search summary, not a fetched page. Another source says the proprietary index covers hundreds of billions of pages.",
+      "finding": "On 11/19/2026 Perplexity launched a Multiagent mode in Computer. One task can use up to 16 auxiliary agents running on frontier models, with Claude Fable 5.2 as lead planner. Models named include Claude Opus 5.5, GPT-6.1 Sol and Gemini 4 Carbon. This is a fresher proof of the multi-model orchestrati"
+    },
+    "c_4cff9f581189": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-07-15",
+      "note": "Searched Comet and SPACE security and found the Sept 23 red-team result and the Oct 15 open-sourcing, both after the 7/15 evidence date.",
+      "finding": "On 9/23/2026 Perplexity published a red-team report. Nine models had root access inside a SPACE VM and tried to break out, and 0 of 108 escape runs succeeded. On 10/15/2026 Perplexity open-sourced SPACE under Apache 2.0, where each task gets its own Firecracker microVM and credentials and outbound t"
+    },
+    "c_949c69727c83": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-08-24",
+      "note": "Searched valuation, funding and revenue and found round reports at $30B+ (unconfirmed by the company). I found no newer revenue figure. The BigGo source_hint link is copied from a search result with its last character cut off and may not re",
+      "finding": "Since August 2026, reports (not confirmed by Perplexity as of 11/11/2026) say a new round would value Perplexity at $30B or more, with Nvidia in talks. Revenue is still reported at more than $750M annualized. Funding to date is reported as more than $1.7B, against about $1.5B in the claim."
+    },
+    "c_a1048e86ac5c": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-02-27",
+      "note": "Searched Pro limits and pricing and found specific cuts and a Nov 25 update. These are from secondary sources, and the claim's attribution to promo-code fraud was not rechecked.",
+      "finding": "The limit cuts are documented in detail: on 5/13/2026 Pro search limits fell from 600 to 300 per day, file uploads were capped at five per day, and the 500 monthly API credits were removed. Pro limits are now weekly ranges that Perplexity does not publish. As of 11/25/2026 Pro includes weekly Comput"
+    },
+    "c_e900c3dff508": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2025-07-24",
+      "note": "Searched Perplexity's current positioning and found a June 2026 repositioning plus later Computer-led growth, which is newer than the July 2025 evidence; I did not find a source for the 'hallucination is a bug' quote or check it.",
+      "finding": "In June 2026 (Computex, June 2) Perplexity moved off the 'answer engine' framing. Srinivas now describes it as a neutral AI orchestration layer or 'AI operating system' that routes tasks across 20 frontier models, chips and local or cloud devices. Perplexity also crossed a $1B revenue run rate on No"
+    },
+    "c_563ad9e3c3dc": {
+      "on": "2026-12-10",
+      "result": "newer",
+      "evidence_as_of": "2026-09-01",
+      "note": "Confirmed the Portable Computer (Aug 25) and Hybrid Compute (Sept 1) launches and found later Nov 2026 launches on an aggregator page, not a primary source.",
+      "finding": "Since Sept 1, 2026 Perplexity shipped more on the same direction. A Nov 6 release added a fully local Computer on supported Macs, and Multiagent launched Nov 17 (up to 16 agents on rival models checking each other). Brain began writing agent skills on its own on Nov 19, and a weekly Computer allowan"
+    },
+    "c_d0405de1dd30": {
+      "on": "2026-12-10",
+      "result": "current",
+      "evidence_as_of": "2026-02-18",
+      "note": "Searched for the Feb 2026 ads exit and any reversal: reports confirm the Feb 18 exit and the executive quote, and I found no announced plan to bring ads back."
     }
   }
 }
