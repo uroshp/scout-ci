@@ -102,6 +102,48 @@ class ApplyRevise(unittest.TestCase):
         self.assertEqual(len(res["skipped"]), 1)
 
 
+class ReviseNeverMovesTheEvidenceDateBackward(unittest.TestCase):
+    """12/9: a lead about a December 8 launch read "as of Sep 22" after a rewrite that folded in an
+    older fact. 18 selling claims had their evidence date moved backward in one day."""
+
+    def _revise(self, claim):
+        op = {"operation": "revise", "section": claim["section"], "zone": claim.get("zone"),
+              "target_subject_key": claim["subject_key"], "subject_key": claim["subject_key"],
+              "claim": "**We win on uptime**\n\nOpenAI down 3 days June 2026.\n\n**Soundbite:** *\"x\"*",
+              "claim_type": "interpretation", "derived_from": FACT_ID}
+        res = apply_ops([claim], [op], FACTS, SLUG, TODAY)
+        self.assertEqual(res["skipped"], [])
+        return res["claims"][0]
+
+    def test_a_play_resting_on_newer_evidence_keeps_its_date(self):
+        play = _play("anthropic|reliability|current")
+        play["as_of"] = "2026-06-13"                       # newer than the fact the rewrite derives from
+        c = self._revise(play)
+        self.assertEqual(c["as_of"], "2026-06-13")
+        self.assertEqual(c["updated_on"], TODAY)
+        self.assertEqual(c["derived_from"], FACT_ID)
+
+    def test_a_play_resting_on_older_evidence_moves_forward_as_before(self):
+        c = self._revise(_play("anthropic|reliability|current"))          # as_of 2026-01-01
+        self.assertEqual(c["as_of"], "2026-06-11")
+
+    def test_a_play_with_no_date_takes_the_fact_date(self):
+        play = _play("anthropic|reliability|current")
+        play.pop("as_of")
+        self.assertEqual(self._revise(play)["as_of"], "2026-06-11")
+
+    def test_a_fact_still_follows_the_fact_that_replaces_it(self):
+        fact = _play("mistral|valuation|current"); fact["section"], fact["zone"] = "snapshot", None
+        fact["claim_type"] = "fact"; fact["claim"] = "Old valuation."; fact["as_of"] = "2026-09-20"
+        fresh = {**fact, "claim": "New valuation.", "source_url": "https://fresh.test/d",
+                 "evidence_excerpt": "y" * 45, "as_of": "2026-09-08"}
+        op = {"operation": "revise", "section": "snapshot", "zone": None,
+              "subject_key": fact["subject_key"], "target_subject_key": fact["subject_key"],
+              "claim": "New valuation.", "claim_type": "fact", "derived_from": fact["id"]}
+        out = apply_ops([fact], [op], [fresh], SLUG, TODAY)["claims"][0]
+        self.assertEqual(out["as_of"], "2026-09-08", "a fact's date is its source's date, older or not")
+
+
 class ApplyRetire(unittest.TestCase):
     def test_retire_flips_status_keeps_claim(self):
         claims = [_play("anthropic|open-access|current")]

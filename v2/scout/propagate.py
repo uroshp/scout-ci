@@ -1338,7 +1338,15 @@ def apply_ops(claims: list[dict], confirmed_ops: list[dict], facts: list[dict],
                                                  "as_of": before.get("as_of"),
                                                  "fact_id": tgt.get("id"), "stamped_on": today}
                 tgt["claim"] = op.get("claim")
-                tgt["as_of"] = as_of
+                # A rewrite never moves an interpretation's evidence date BACKWARD (2026-12-09). The op
+                # carries the date of the ONE fact it was derived from; a rewrite that folds an older
+                # fact into a play already resting on newer evidence stamped the play with the older
+                # date (a lead about a December 8 launch read "as of Sep 22"; 18 claims in one day). A
+                # FACT follows its source, so its date still moves with the fact that replaces it.
+                if before.get("claim_type") != "fact" and str(before.get("as_of") or "")[:10] > str(as_of or "")[:10]:
+                    tgt["as_of"] = before.get("as_of")
+                else:
+                    tgt["as_of"] = as_of
                 tgt["updated_on"] = today                   # when this change landed (changelog + badge)
                 if df == tgt.get("id") and parent.get("source_url"):
                     # SELF RE-GROUND (2026-09-28 sweep found 24 uncited claims): a rendered FACT
