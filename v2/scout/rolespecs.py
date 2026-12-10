@@ -68,6 +68,13 @@ def _play_rank_schema():
         "rationale": {"type": "string"}}, "required": ["top", "rationale"]}
 
 
+def _recheck_schema():
+    return {"type": "object", "properties": {"results": {"type": "array", "items": {"type": "object", "properties": {
+        "id": {"type": "string"}, "verdict": {"type": "string", "enum": ["current", "newer", "contradicted", "unverified"]},
+        "finding": {"type": ["string", "null"]}, "source_hint": {"type": ["string", "null"]},
+        "note": {"type": "string"}}, "required": ["id", "verdict"]}}}, "required": ["results"]}
+
+
 def _persona_schema():
     return {"type": "object", "properties": {"persona": {"type": "string", "enum": list(schema.PERSONAS)}},
             "required": ["persona"]}
@@ -224,6 +231,27 @@ def parse_play_rank(text):
     return {"items": items, "abstain": abstain, "extra": {}}
 
 
+def parse_recheck(text):
+    """The re-check (2026-12-09): one verdict per claim looked at."""
+    d = _extract(text)
+    if not isinstance(d, dict):
+        return None
+    rows = d.get("results")
+    if not isinstance(rows, list):
+        return {"items": {}, "abstain": {"*": "missing_key"}, "extra": {}}
+    items, abstain = {}, {}
+    for r in rows:
+        if not isinstance(r, dict) or not r.get("id"):
+            abstain[f"row{len(items) + len(abstain)}"] = "missing_key"
+            continue
+        v = str(r.get("verdict") or "").strip().lower()
+        if v in ("current", "newer", "contradicted", "unverified"):
+            items[str(r["id"])] = v
+        else:
+            abstain[str(r["id"])] = "off_vocab"
+    return {"items": items, "abstain": abstain, "extra": {}}
+
+
 def parse_authored(text):
     d = _extract(text)
     if not isinstance(d, dict):
@@ -368,6 +396,9 @@ ROLE_SPECS = {
     "play_rank": {"family": CLASSIFICATION, "unit": "call", "label_set": ("lead", "top"),
                   "costly": "wrong lead", "parse": parse_play_rank, "schema": _play_rank_schema,
                   "primary_model": lambda: config.PLAY_RANK_MODEL, "output_reserve": 512},
+    "recheck": {"family": CLASSIFICATION, "unit": "item", "label_set": ("current", "newer", "contradicted", "unverified"),
+                "costly": "a claim with newer data marked current", "parse": parse_recheck, "schema": _recheck_schema,
+                "primary_model": lambda: config.RECHECK_MODEL, "output_reserve": 1536},
     "challenger": {"family": CLASSIFICATION, "unit": "item", "label_set": ("keep", "cut"),
                    "costly": "slop", "parse": parse_challenger, "schema": _challenger_schema,
                    "primary_model": lambda: config.CHALLENGER_MODEL, "output_reserve": 768},

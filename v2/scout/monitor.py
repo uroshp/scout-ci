@@ -1664,6 +1664,128 @@ def _backfill_candidates(items: list[dict], meta: dict) -> list[dict]:
     return out
 
 
+# --- The re-check (2026-12-09) ------------------------------------------------
+# Uroš: "old plays need to be re-checked. nothing can be stale, but it should be superseded by better
+# data, not time limits." A re-check run gives each claim a rep reads that has not been touched since
+# the search went blind ONE look for newer data on its subject. What that look finds decides:
+#   newer / contradicted -> the finding is a candidate for the normal fact check and card writing
+#   current              -> the claim stays and is marked confirmed, with the date
+#   unverified           -> nothing is claimed about it
+# Nothing is dropped or demoted for its age, here or anywhere.
+RECHECK_SECTIONS = ("battlecard", "executive_summary", "objection_handling", "positioning")
+RECHECK_VERDICTS = ("current", "newer", "contradicted", "unverified")
+
+
+def _last_touched(c: dict) -> str:
+    return max(str(c.get("updated_on") or ""), str(c.get("as_of") or ""))[:10]
+
+
+def _recheck_items(meta: dict, claims: list, room: int | None = None) -> tuple[list[dict], int]:
+    """(the claims this run re-checks, at most `room`; how many are left after them). The backlog is
+    every active claim a rep reads that was last touched before config.RECHECK_UNTOUCHED_SINCE and has
+    no entry in meta["recheck"]. What can be on a first screen goes first: winning plays, the other
+    plays, the summary verdicts, then objections and positioning. ([], 0) outside a re-check run."""
+    if not config.RECHECK:
+        return [], 0
+    done = (meta or {}).get("recheck") or {}
+    rank = {"battlecard": 1, "executive_summary": 2, "objection_handling": 3, "positioning": 4}
+    todo = [c for c in claims or []
+            if str(c.get("status", "active")) == "active" and c.get("section") in RECHECK_SECTIONS and c.get("id")
+            and c["id"] not in done and str(c.get("claim") or "").strip()
+            and _last_touched(c) < config.RECHECK_UNTOUCHED_SINCE]
+    todo.sort(key=lambda c: (0 if (c.get("section") == "battlecard" and c.get("zone") == "where_we_win") else rank[c["section"]],
+                             c.get("order", 0)))
+    cap = config.RECHECK_MAX_PER_RUN if room is None else max(0, min(room, config.RECHECK_MAX_PER_RUN))
+    return todo[:cap], max(0, len(todo) - cap)
+
+
+async def _run_recheck(meta: dict, items: list, today: str, system: str) -> dict:
+    """One call for a batch of claims: for each, look for data newer than its evidence and say what
+    was found. Searches go out in the run's search mode, like every search of the morning run."""
+    comp, me = meta.get("competitor"), meta.get("my_company")
+    rows = [{"id": c.get("id"), "section": c.get("section"), "zone": c.get("zone"), "evidence_as_of": c.get("as_of"),
+             "last_rewritten": c.get("updated_on"), "text": c.get("claim")} for c in items]
+    user = (f"Competitor: {comp}" + (f"   We are: {me}" if me else "") + f"\nTODAY: {today}\n\n"
+            f"CLAIMS TO RE-CHECK ({len(rows)}):\n" + json.dumps(rows, ensure_ascii=False, indent=1) + _search_mode_note())
+    rewrites: list = []
+    options = ClaudeAgentOptions(
+        model=config.RECHECK_MODEL,
+        system_prompt={"type": "preset", "preset": "claude_code", "append": system + sources_tool.note()},
+        mcp_servers={"scoutfetch": FETCH_SERVER, **sources_tool.servers()},
+        allowed_tools=["WebSearch", FETCH_TOOL_NAME, *sources_tool.names()],
+        disallowed_tools=config.MODEL_DISALLOWED_TOOLS,
+        permission_mode="bypassPermissions",
+        max_turns=config.RECHECK_MAX_TURNS,
+        max_budget_usd=config.RECHECK_MAX_BUDGET_USD,
+        hooks=_search_mode_hooks(rewrites),
+    )
+    out = await _drive(user, options, "recheck")
+    if isinstance(out, dict) and config.SEARCH_MODE:
+        out["search"] = _search_report(out, rewrites)
+    return out
+
+
+def _recheck_read(items: list, data, meta: dict, today: str) -> tuple[list[dict], dict]:
+    """(candidates for the fact checks, {claim id: mark}) from one batch's answer. A claim the answer
+    does not name, or names with an unknown verdict, is `unverified`: nothing is claimed about it.
+    A `newer` or `contradicted` verdict with no finding is `unverified` too."""
+    by = {str(c.get("id")): c for c in items}
+    seen = {}
+    for r in (data or {}).get("results") or [] if isinstance(data, dict) else []:
+        if isinstance(r, dict) and str(r.get("id")) in by and str(r.get("id")) not in seen:
+            seen[str(r.get("id"))] = r
+    comp, me = meta.get("competitor"), meta.get("my_company")
+    cands, marks = [], {}
+    for cid, c in by.items():
+        r = seen.get(cid) or {}
+        verdict = str(r.get("verdict") or "").strip().lower()
+        finding = " ".join(str(r.get("finding") or "").split())
+        if verdict not in RECHECK_VERDICTS or (verdict in ("newer", "contradicted") and not finding):
+            verdict = "unverified"
+        mark = {"on": today[:10], "result": verdict, "evidence_as_of": str(c.get("as_of") or "")[:10] or None}
+        note = " ".join(str(r.get("note") or "").split())[:240]
+        if note:
+            mark["note"] = note
+        if verdict in ("newer", "contradicted"):
+            mark["finding"] = finding[:300]
+            mine = _mentions(finding, me) and not _mentions(finding, comp)
+            cands.append({"signal": finding[:400], "subject_key": "NEW", "about": "my_company" if mine else "competitor",
+                          "substantial": True, "source_hint": str(r.get("source_hint") or "")[:300],
+                          "why_new": (f"re-check: {verdict} data against the card's claim "
+                                      f"'{plays.title_of([c], str(c.get('subject_key') or ''))[:90]}' (evidence {mark['evidence_as_of']})"),
+                          "recheck_id": cid})
+        marks[cid] = mark
+    return cands, marks
+
+
+def _recheck_run(meta: dict, items: list, today: str) -> dict:
+    """The re-check for one card this run, in batches. Returns {"candidates", "marks", "cost", "counts",
+    "failed", "skipped"}. A batch that dies marks nothing: its claims are looked at again next run."""
+    out = {"candidates": [], "marks": {}, "cost": 0.0, "counts": {v: 0 for v in RECHECK_VERDICTS}, "failed": [], "skipped": None,
+           "search": None}
+    system = judgment.optional("monitor._RECHECK_SYSTEM")
+    if not system:
+        out["skipped"] = "the pack has no re-check block"
+        return out
+    n = max(1, config.RECHECK_BATCH)
+    for i in range(0, len(items), n):
+        group = items[i:i + n]
+        try:
+            call = asyncio.run(_run_recheck(meta, group, today, system))
+            out["cost"] = round(out["cost"] + (call.get("cost_usd") or 0.0), 6)
+            out["search"] = _search_merge(out["search"], call.get("search"))
+            cands, marks = _recheck_read(group, _extract_json(call.get("text") or ""), meta, today)
+        except Exception as e:
+            out["cost"] = round(out["cost"] + (getattr(e, "scout_cost_usd", None) or 0.0), 6)
+            out["failed"].append(f"{type(e).__name__}: {e}"[:160])
+            continue
+        out["candidates"] += cands
+        out["marks"].update(marks)
+        for m in marks.values():
+            out["counts"][m["result"]] += 1
+    return out
+
+
 # --- The play ranking (2026-12-09) -------------------------------------------
 def _mover_digest(c: dict, changed: set) -> dict:
     return {"subject_key": c.get("subject_key"), "kind": plays.kind_of(c), "zone": c.get("zone"), "persona": c.get("persona"),
@@ -1815,7 +1937,11 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
     # THE RECORD BACKFILL: on a backfill run the sorted record's items stand in for detection
     room = config.BACKFILL_MAX_PER_RUN - len(carried_comp) - len(carried_my)
     backfill, backfill_left = (_backfill_items(slug, meta, room) if (write and escalate and config.BACKFILL_RECORD) else ([], 0))
-    sens = None if backfill else _sensor_screen(slug, meta, claims, since, sig_block, steps, check_reason)
+    # THE RE-CHECK: on a re-check run the claims nothing has looked at stand in for detection
+    recheck, recheck_left = (_recheck_items(meta, claims, config.RECHECK_MAX_PER_RUN - len(carried_comp) - len(carried_my))
+                             if (write and escalate and config.RECHECK and not backfill) else ([], 0))
+    recheck_out = None
+    sens = None if (backfill or recheck) else _sensor_screen(slug, meta, claims, since, sig_block, steps, check_reason)
     triage_ran = True
     if sens and sens.get("sweep"):
         last_sweep = _since_date(meta.get("last_sweep")) or (datetime.fromisoformat(checked_at) - timedelta(days=config.SENSOR_SWEEP_DAYS)).date().isoformat()
@@ -1834,6 +1960,32 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
               f"{sum(1 for c in candidates if c['about'] == 'my_company')} own-side; no search; {backfill_left} left after this run")
         # sent once: any path that saves the card's meta records them, a failed fact check carries them
         meta.setdefault("backfill_done", {}).setdefault(config.BACKFILL_RECORD, []).extend(r.get("id") for r in backfill)
+    elif recheck:
+        triage_ran = False
+        triage = {"cost_usd": 0.0, "text": ""}
+        recheck_out = _recheck_run(meta, recheck, checked_at[:10])
+        candidates = list(recheck_out["candidates"])
+        # what the look found is newer than the claims it was checked against: the fact checks' window
+        # reaches back to the oldest of those claims' evidence
+        first = min((str(c.get("as_of") or since or "")[:10] for c in recheck), default=since) or since
+        since = min(since or first, first)
+        my_since = min(my_since or first, first)
+        k = recheck_out["counts"]
+        _step(steps, "sensors", "skipped", "re-check run: the card's own claims stand in for detection")
+        _step(steps, "triage", "skipped", f"re-check: {len(candidates)} finding(s) from {len(recheck)} claim(s) stand in; no window search")
+        if recheck_out["skipped"]:
+            _step(steps, "recheck", "skipped", recheck_out["skipped"])
+        else:
+            _step(steps, "recheck", "failed" if (recheck_out["failed"] and not recheck_out["marks"]) else "ran",
+                  f"{len(recheck_out['marks'])} of {len(recheck)} claim(s) looked at: {k['current']} still the best data, "
+                  f"{k['newer']} with newer data, {k['contradicted']} contradicted, {k['unverified']} not settled; "
+                  f"{recheck_left} left after this run"
+                  + (f"; {len(recheck_out['failed'])} batch(es) did not finish ({recheck_out['failed'][0]})" if recheck_out["failed"] else "")
+                  + (f"; {_search_line(recheck_out['search'])}" if _search_line(recheck_out["search"]) else ""),
+                  recheck_out["cost"])
+        # marked once: any path that saves the card's meta records them; a finding whose fact check
+        # dies is carried like any candidate
+        meta.setdefault("recheck", {}).update(recheck_out["marks"])
     elif sens and not sens["use_triage"]:
         triage_ran = False
         triage = {"cost_usd": 0.0, "text": ""}
@@ -1918,12 +2070,16 @@ def _check(slug: str, write: bool, since_override: str | None, escalate: bool, s
         "cost": {"triage": triage.get("cost_usd"), "materiality": 0.0},
         "search": {"triage": triage.get("search")} if triage.get("search") else {},
         "backfill": {"record": config.BACKFILL_RECORD, "sent": len(backfill), "left": backfill_left} if backfill else None,
+        "recheck": (dict(recheck_out["counts"], looked_at=len(recheck_out["marks"]), left=recheck_left, failed=len(recheck_out["failed"]))
+                    if recheck_out else None),
         "last_checked": checked_at,
         "last_check_reason": check_reason,
         "steps": steps,
     }
     if sens and sens.get("cost_usd"):
         result["cost"]["screen"] = sens["cost_usd"]
+    if recheck_out and recheck_out["cost"]:
+        result["cost"]["recheck"] = recheck_out["cost"]
     if sens and sens.get("sweep") and write:
         meta["last_sweep"] = checked_at[:10]
 
@@ -2529,7 +2685,7 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
     run_spend = 0.0                          # the running total the run ceiling is measured against
     wanted = set(slugs) if slugs else None
     today = run_started.date().isoformat()
-    if config.SENSORS_MODE != "off" and not config.BACKFILL_RECORD:
+    if config.SENSORS_MODE != "off" and not config.BACKFILL_RECORD and not config.RECHECK:
         # SENSORS: one pass for every entity on a card this run will check, before the loop
         due_slugs = []
         for slug in list_battlecards():
@@ -2556,6 +2712,12 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             # turn into an ordinary wide-window check
             summary.append({"slug": slug, "skipped": "backfill: nothing left for this card"})
             health_rows.append({"slug": slug, "meta": meta, "skipped": "backfill: nothing left for this card"})
+            continue
+        if config.RECHECK and not config.BACKFILL_RECORD and not meta.get("pending_candidates") \
+                and not _recheck_items(meta, store.load_claims(slug))[0]:
+            # likewise a re-check run touches only cards with claims still to look at
+            summary.append({"slug": slug, "skipped": "re-check: nothing left for this card"})
+            health_rows.append({"slug": slug, "meta": meta, "skipped": "re-check: nothing left for this card"})
             continue
         if not force and not _is_due(meta):
             summary.append({"slug": slug, "skipped": "not due",
@@ -2998,8 +3160,11 @@ if __name__ == "__main__":
         _date.fromisoformat(config.BACKFILL_RECORD)       # YYYY-MM-DD or refuse before any spend
         print(f"[monitor] BACKFILL run from the {config.BACKFILL_RECORD} record: priority <= {config.BACKFILL_MAX_PRIORITY}, "
               f"at most {config.BACKFILL_MAX_PER_RUN} item(s) per card; quiet (what lands rides the next morning's report)")
+    if config.RECHECK:
+        print(f"[monitor] RE-CHECK run: claims a rep reads that were last touched before {config.RECHECK_UNTOUCHED_SINCE}, "
+              f"at most {config.RECHECK_MAX_PER_RUN} per card; quiet (what lands rides the next morning's report)")
     out = run_all(write=live, send=True, email_dry_run=not live, force=force, slugs=slugs,
-                  quiet=bool(reason) or bool(config.BACKFILL_RECORD), since_override=since_override)
+                  quiet=bool(reason) or bool(config.BACKFILL_RECORD) or config.RECHECK, since_override=since_override)
     print(_json.dumps(out, indent=2, default=str))
     # Partial failure still exits 1 (after the full summary prints) so the Actions run
     # notifies — but only after every card had its chance to check and write.

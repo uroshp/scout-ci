@@ -127,6 +127,21 @@ SEARCH_EXTENDED_BUDGET_FACTOR = float(os.environ.get("SCOUT_SEARCH_EXTENDED_BUDG
 BACKFILL_RECORD = os.environ.get("SCOUT_MONITOR_BACKFILL", "").strip()
 BACKFILL_MAX_PRIORITY = int(os.environ.get("SCOUT_BACKFILL_MAX_PRIORITY", "1"))
 BACKFILL_MAX_PER_RUN = int(os.environ.get("SCOUT_BACKFILL_MAX_PER_RUN", "12"))
+# THE RE-CHECK (2026-12-09). Uroš: "old plays need to be re-checked. nothing can be stale, but it
+# should be superseded by better data, not time limits." No claim is dropped or demoted for its age.
+# On a re-check run (SCOUT_MONITOR_RECHECK=1) each claim a rep reads that has not been touched since
+# RECHECK_UNTOUCHED_SINCE gets one look for newer data on its subject. Newer or contradicting data
+# goes to the normal fact check and card writing; a claim that is still the best data there is gets
+# marked confirmed, with the date, in meta["recheck"]. Each claim once, a bounded number per card per
+# run. RECHECK_UNTOUCHED_SINCE is not a staleness rule: it names the one-time backlog, the claims
+# nothing looked at while the search was blind (10/7 to 12/9). After that a claim is re-checked when
+# a new fact on its subject lands, which is what card writing already does.
+RECHECK = os.environ.get("SCOUT_MONITOR_RECHECK", "").strip().lower() not in ("0", "", "false", "off", "no")
+RECHECK_UNTOUCHED_SINCE = os.environ.get("SCOUT_RECHECK_UNTOUCHED_SINCE", "2026-10-07").strip()
+RECHECK_MAX_PER_RUN = int(os.environ.get("SCOUT_RECHECK_MAX_PER_RUN", "12"))
+RECHECK_BATCH = int(os.environ.get("SCOUT_RECHECK_BATCH", "6"))
+RECHECK_MAX_TURNS = int(os.environ.get("SCOUT_RECHECK_MAX_TURNS", "24"))
+RECHECK_MAX_BUDGET_USD = float(os.environ.get("SCOUT_RECHECK_MAX_BUDGET_USD", "1.50"))
 # A LONG WINDOW (2026-12-09, the backfill from October 5): past this many days the reserved searches
 # name the window's months, one search per company per month, at most the latest
 # TRIAGE_MONTH_SEARCHES_MAX; and a fact check handed more candidates than MATERIALITY_BATCH runs in
@@ -238,6 +253,8 @@ LEAD_RECENCY_DAYS = int(os.environ.get("SCOUT_LEAD_RECENCY_DAYS", "14"))
 LEAD_ELECTION_MODEL = os.environ.get("SCOUT_LEAD_ELECTION_MODEL", SUBAGENT_MODEL)
 # the play ranking decides the first screen, so it runs on the judge's model (about 4 cents a card)
 PLAY_RANK_MODEL = os.environ.get("SCOUT_PLAY_RANK_MODEL", ORCHESTRATOR_MODEL)
+# the re-check's "still the best data" verdict is shown to visitors, so it does not run on the cheapest model
+RECHECK_MODEL = os.environ.get("SCOUT_RECHECK_MODEL", SUBAGENT_MODEL)
 # my_company fact-sourcing budget (2026-07-02 cost pass): the own-side arm runs on SUBAGENT_MODEL
 # (sourcing work — search/fetch/excerpts; judgment stays with the Opus router/judge downstream and
 # grounding verification is deterministic), with its own cap instead of riding the $3 materiality one.

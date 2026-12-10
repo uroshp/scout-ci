@@ -37,6 +37,31 @@ _PERSONA = contextvars.ContextVar("scout_persona", default=None)
 _RANK = contextvars.ContextVar("scout_rank", default=None)
 
 
+# the re-check's marks (2026-12-09): {claim id: {"on": date, "result": ...}} for the card being rendered.
+# A claim the re-check found to be still the best data shows "confirmed <date>" beside its evidence date.
+_RECHECK = contextvars.ContextVar("scout_recheck", default=None)
+
+
+def _recheck_for(slug: str) -> dict | None:
+    """The card's re-check marks by slug; a card that cannot be read has none."""
+    try:
+        m = (store.load_meta(slug) or {}).get("recheck")
+        return m if isinstance(m, dict) else None
+    except Exception:
+        return None
+
+
+def _confirmed(c: dict) -> str:
+    """'confirmed Dec 9' for a claim the re-check found still current, else ''. Never raises."""
+    try:
+        m = (_RECHECK.get() or {}).get(c.get("id"))
+        if isinstance(m, dict) and m.get("result") == "current" and m.get("on"):
+            return "confirmed " + datetime.strptime(str(m["on"])[:10], "%Y-%m-%d").strftime("%b %-d")
+    except Exception:
+        pass
+    return ""
+
+
 def _rank_of(meta: dict | None) -> dict | None:
     """The stored ranking for a render, never raising (the page must render without one)."""
     try:
@@ -486,6 +511,9 @@ def _verified(url: str, asof: str = "", cls=None, tier=None) -> str:
 def _vsrc(c: dict, asof: str = "") -> str:
     """_verified from a display claim (source_url + class + tier already resolved by
     _prepare_display)."""
+    conf = _confirmed(c)
+    if conf:
+        asof = f"{asof} · {conf}" if asof else conf
     return _verified(c.get("source_url", ""), asof, cls=c.get("source_class"), tier=c.get("source_tier"))
 
 
@@ -2115,9 +2143,11 @@ def content_html(slug: str, persona: str | None = None) -> str:
     `persona` (2026-09-28): the reader's chosen buyer persona; its plays and objections lead."""
     token = _PERSONA.set(persona_or_none(persona))
     rtoken = _RANK.set(_rank_for(slug))
+    ctoken = _RECHECK.set(_recheck_for(slug))
     try:
         return _content_html(slug)
     finally:
+        _RECHECK.reset(ctoken)
         _RANK.reset(rtoken)
         _PERSONA.reset(token)
 
