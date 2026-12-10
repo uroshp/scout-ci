@@ -1,17 +1,25 @@
 [
   {
     "subject_key": "microsoft-teams vs slack | overall-position | current",
-    "claim": "**Slack's AI story got more unified, but its CRM integration is still in pilot.**\n\nSalesforce's August 26 Claudeforce deal makes Claude the default model across Slackbot, Claude Tag and Slack Code, which answers the old critique that Slack was a stack of separately sold vendor agents. The flagship piece, the Salesforce data plugin, is in pilot now with open beta not until September 2026, while Microsoft 365 Copilot has run at 20 million paid enterprise seats in daily use since April.\n\n**Soundbite:** \"Slack's Salesforce data plugin is still in pilot until at least September. Copilot has been live in Teams at 20 million seats since spring.\"\n\n**So what:** Concede Claudeforce gives Slack a cleaner AI story, then hold the timing gap: offer to expand the Copilot seats the buyer already runs in Teams today rather than wait on Slack's CRM plugin reaching open beta.",
+    "claim": "**Slack's CRM integration has shipped, but team-wide AI inside channels is still a pilot.**\n\nAt Dreamforce on September 15, Slackbot went live inside Salesforce Lightning and Slackforce Surfaces launched, which builds live CRM dashboards in a Slack channel, while Salesforce still lists Slackbot in channels as an early pilot. Claude is the default model behind Slackbot, which came out of the August 26 Claudeforce deal.\n\n**Soundbite:** \"Slack's CRM pieces are live, and I'll give them that. Copilot had 30 million paid seats by June and already runs inside Teams alongside your meetings, calling and files.\"\n\n**So what:** Concede the CRM integration has shipped and stop calling it a pilot. Then offer to expand the Copilot seats the buyer already runs in Teams today, and point out that team-wide AI working inside Slack channels is still an early pilot.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 0,
-    "as_of": "2026-08-26",
+    "as_of": "2026-09-15",
     "confidence": "medium",
     "id": "c_edfe64d0cee3",
     "verified": true,
-    "updated_on": "2026-08-28",
-    "derived_from": "c_0b8be73ad7a2"
+    "updated_on": "2026-12-10",
+    "derived_from": "c_50a404b8c1c6",
+    "provenance": {
+      "source_url": "https://slack.com/blog/news/ai-powered-interface-for-work",
+      "source_tier": "primary",
+      "as_of": "2026-09-15",
+      "fact_id": "c_50a404b8c1c6",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "salesforce-slack | parent-stability-risk | current",
@@ -42,24 +50,24 @@
   },
   {
     "subject_key": "microsoft-teams vs slack | ai-agent-battleground | current",
-    "claim": "**The real fight is the AI agent layer, and Slack now has users in it.**\n\nSalesforce is repositioning Slack as an agentic work surface, and in its fiscal Q3 (ended October 31, 2026) Slack new logos grew 41% year over year while Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Microsoft answers with Copilot across Teams and the whole M365 suite, which had 20 million paid seats by April 2026.\n\n**Soundbite:** \"Slack is growing and Slackbot has 2 million monthly users, but Copilot had 20 million paid seats by April 2026, roughly ten times that, inside the tools your people use every day.\"\n\n**So what:** Stop describing Slack as stalled. Concede its growth, then turn every deal into Copilot vs Agentforce on scale: who covers more ground, and where the data already lives.",
+    "claim": "**The real fight is the AI agent layer, and Slack now has users in it.**\n\nSalesforce is repositioning Slack as an agentic work surface, and in its fiscal Q3 (ended October 31, 2026) Slack new logos grew 41% year over year while Slackbot passed 2 million monthly active users, up 75% from the prior quarter. Microsoft answers with Copilot across Teams and the whole M365 suite, which had 30 million paid seats by June 2026.\n\n**Soundbite:** \"Slack is growing and Slackbot has 2 million monthly users, but Copilot had 30 million paid seats by June 2026, roughly fifteen times that, inside the tools your people use every day.\"\n\n**So what:** Stop describing Slack as stalled. Concede its growth, then turn every deal into Copilot vs Agentforce on scale: who covers more ground, and where the data already lives.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 2,
-    "as_of": "2026-12-02",
+    "as_of": "2026-07-29",
     "confidence": "high",
     "id": "c_feb296613598",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_1c0acc651d0b",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_93fb573e1657",
     "provenance": {
-      "source_url": "https://www.sec.gov/Archives/edgar/data/1108524/000110852426000258/crm-q3fy27xexhibit991.htm",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm",
       "source_tier": "primary",
-      "as_of": "2026-12-02",
-      "fact_id": "c_1c0acc651d0b",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-07-29",
+      "fact_id": "c_93fb573e1657",
+      "stamped_on": "2026-12-10",
       "source_class": "filing"
     }
   },
@@ -338,17 +346,25 @@
   },
   {
     "subject_key": "slack | positioning | agentic-os",
-    "claim": "Salesforce positions Slack as 'the operating system for work', and since the August 26 Claudeforce launch that claim has real backing: Claude is the default model across Slackbot, Claude Tag and Slack Code, plus a Salesforce data plugin with 37 prebuilt sales skills in pilot now and open beta in September 2026. That is the frame a Teams rep will meet in Salesforce-centric accounts.",
+    "claim": "Salesforce positions Slack as 'the operating system for work', and that claim now has shipped backing. Since the August 26 Claudeforce launch Claude is the default model across Slackbot, Claude Tag and Slack Code, and at Dreamforce on September 15 Slackbot arrived inside Salesforce Lightning, Slackforce Surfaces launched and the Salesforce in Claude plugin with 37 sales skills moved to open beta. That is the frame a Teams rep will meet in Salesforce-centric accounts.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 1,
-    "as_of": "2026-08-26",
+    "as_of": "2026-09-15",
     "confidence": "high",
     "id": "c_91c8b56039db",
     "verified": true,
-    "derived_from": "c_0b8be73ad7a2",
-    "updated_on": "2026-08-28"
+    "derived_from": "c_50a404b8c1c6",
+    "updated_on": "2026-12-10",
+    "provenance": {
+      "source_url": "https://slack.com/blog/news/ai-powered-interface-for-work",
+      "source_tier": "primary",
+      "as_of": "2026-09-15",
+      "fact_id": "c_50a404b8c1c6",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "microsoft-teams | list-price | current",
@@ -438,15 +454,15 @@
   },
   {
     "subject_key": "microsoft-teams | copilot-adoption | current",
-    "claim": "**The AI customers want is already running inside Teams.**\n\nMicrosoft 365 Copilot reached 20 million paid enterprise seats by April 2026, with engagement Microsoft compares to Outlook, meaning for most large customers, Teams-native AI is deployed and in daily use before Slack's Agentforce can even land.\n\n**Soundbite:** *\"The AI is already in the Teams your people open every morning, with 20 million seats already paying for it. No new platform to adopt.\"*",
-    "claim_type": "interpretation",
-    "section": "battlecard",
-    "zone": "where_we_win",
-    "order": 0,
-    "source_url": "https://techcrunch.com/2026/04/29/microsoft-says-it-has-over-20m-paid-copilot-users-and-they-really-are-using-it/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "M365 Copilot now has 20 million paid enterprise Copilot seats, Microsoft CEO Satya Nadella said during the company's quarterly earnings call.",
-    "as_of": "2026-04-29",
+    "claim": "**The AI customers want is already running inside Teams.**\n\nPer Microsoft's fiscal Q4 results, Microsoft 365 Copilot passed 30 million paid seats by June 30, 2026. That is up from more than 20 million in April and 15 million in January, so Copilot doubled its paid seats in six months. Microsoft gave no new seat count with its October quarter and reported usage growth instead. That leaves 30 million as the latest paid figure a rep can quote, so date it to June when citing it.",
+    "claim_type": "fact",
+    "section": "positioning",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "Microsoft 365 Copilot reached over 30 million paid seats, reflecting the confidence customers are placing in us to power their AI transformation.",
+    "as_of": "2026-07-29",
     "confidence": "high",
     "id": "c_93fb573e1657",
     "verified": true,
@@ -454,11 +470,26 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-06-05",
+      "fetched_at": "2026-12-10",
       "detail": null
     },
-    "persona": "exec_top_down",
-    "source_class": "news"
+    "corroboration": [
+      {
+        "source_url": "https://www.cnbc.com/2026/07/29/microsoft-msft-q4-earnings-report-2026.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://uctoday.com/microsoft-q1-copilot-usage-jumps-seat-count-goes-missing",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "filing"
   },
   {
     "subject_key": "microsoft-teams | differentiator | all-in-one-video",
@@ -486,18 +517,26 @@
   },
   {
     "subject_key": "microsoft-teams vs slack | ai-agents | contested",
-    "claim": "**The agent race is genuinely contested. Don't wave it away.**\n\nSlack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. The August 26 Claudeforce deal made Claude the default model across Slackbot, Claude Tag and Slack Code, so Slack leads with one integrated frontier model. Claude is built in, while Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, 20 million paid enterprise seats in daily use as of April 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.\n\n**Soundbite:** *\"Slack now spans orchestration and coding with Claude as its default, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams at 20 million users, no connector wiring and no separate agent to buy per seat.\"*",
+    "claim": "**The agent race is genuinely contested. Don't wave it away.**\n\nSlack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. The August 26 Claudeforce deal made Claude the default model across Slackbot, Claude Tag and Slack Code, so Slack leads with one integrated frontier model. Since Dreamforce on September 15, Slackbot also runs inside Salesforce Lightning. Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, with more than 30 million paid seats as of June 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.\n\n**Soundbite:** *\"Slack now spans orchestration and coding with Claude as its default, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams with more than 30 million paid seats as of June, no connector wiring and no separate agent to buy per seat.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "as_of": "2026-08-26",
+    "as_of": "2026-09-15",
     "confidence": "medium",
     "id": "c_b2350bd04b5d",
     "verified": true,
     "persona": "technical_evaluator",
-    "derived_from": "c_0b8be73ad7a2",
-    "updated_on": "2026-08-28"
+    "derived_from": "c_50a404b8c1c6",
+    "updated_on": "2026-12-10",
+    "provenance": {
+      "source_url": "https://slack.com/blog/news/ai-powered-interface-for-work",
+      "source_tier": "primary",
+      "as_of": "2026-09-15",
+      "fact_id": "c_50a404b8c1c6",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "slack | differentiator | slack-connect",
@@ -687,27 +726,27 @@
   },
   {
     "subject_key": "microsoft-teams | objection | performance",
-    "claim": "**\"Isn't Teams slow and a memory hog?\"**\n\nMicrosoft itself acknowledged the older client could use up to a gigabyte of RAM at idle and felt sluggish in calls, so the complaint has real history. Don't deny it. The fix shipped in early 2026, moving calling into its own process.\n\n**So what:** Offer a live demo on the current build and pivot to suite value; note Slack's desktop app is also web-tech with its own footprint, so 'lighter' isn't a clean win for them.",
+    "claim": "**\"Isn't Teams slow and a memory hog?\"**\n\nMicrosoft itself acknowledged the older client could use up to a gigabyte of RAM at idle and felt sluggish in calls, so the complaint has real history. Don't deny it. The fix shipped in early 2026, moving calling into its own process. In June 2026 Microsoft added Efficiency Mode, which turns on by default for Windows and Mac devices with slower or legacy CPUs and 8GB of RAM or less, and Microsoft says Teams launches up to 20% faster in it.\n\n**So what:** Offer a live demo on the current build, and on an older laptop show Efficiency Mode and the faster launch. Then pivot to suite value; note Slack's desktop app is also web-tech with its own footprint, so 'lighter' isn't a clean win for them.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 1,
-    "source_url": "https://www.windowslatest.com/2025/11/27/microsoft-admits-microsoft-teams-eats-ram-on-windows-doing-nothing-and-fix-is-just-another-exe/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Teams consistently uses up to 1 GB of RAM even when it's idle, and it shoots up when you join a meeting.",
-    "as_of": "2025-11-27",
+    "as_of": "2026-11-01",
     "confidence": "high",
     "id": "c_1b9f1442cbf4",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "technical_evaluator",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_8b678bb85039",
+    "provenance": {
+      "source_url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/making-microsoft-teams-more-responsive-reliable-and-ready-for-work/4564205",
+      "source_tier": "primary",
+      "as_of": "2026-11-01",
+      "fact_id": "c_8b678bb85039",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "microsoft-365 | objection | price-increase",
@@ -734,27 +773,27 @@
   },
   {
     "subject_key": "microsoft | objection | security-breach",
-    "claim": "**\"Can I trust Microsoft on security after Storm-0558 and Midnight Blizzard?\"**\n\nDon't minimize it: the US Cyber Safety Review Board called Microsoft's security culture inadequate after the 2023 Exchange breach. Microsoft's answer is the Secure Future Initiative and shipping more security capability into E3/E5 by default.\n\n**So what:** Meet it head-on with the SFI changes and a CISO-track security briefing; for sovereign and government needs, Teams plus Azure Government is often the only qualifying option anyway.",
+    "claim": "**\"Can I trust Microsoft on security after Storm-0558 and Midnight Blizzard?\"**\n\nDon't minimize it: the US Cyber Safety Review Board called Microsoft's security culture inadequate after the 2023 Exchange breach. Microsoft's answer is the Secure Future Initiative, and its July 2026 progress report gives numbers: phishing-resistant multifactor authentication now protects 99.97% of user/device pairs at Microsoft, and more than 732,000 resources have had public access revoked. Microsoft is also shipping more security capability into E3/E5 by default.\n\n**So what:** Meet it head-on with the July 2026 SFI figures and a CISO-track security briefing; for sovereign and government needs, Teams plus Azure Government is often the only qualifying option anyway.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 3,
-    "source_url": "https://www.infosecurity-magazine.com/news/microsoft-security-failures/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "The CSRB found that Microsoft's security culture was inadequate, based on a range of operational and strategic failings before and after the incident.",
-    "as_of": "2024-04-03",
+    "as_of": "2026-07-10",
     "confidence": "high",
     "id": "c_337cc17b3790",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
     "persona": "security_regulated",
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-10",
+    "derived_from": "c_4356abc3494c",
+    "provenance": {
+      "source_url": "https://www.microsoft.com/en-us/security/blog/2026/07/10/securing-our-future-july-2026-progress-report-on-microsofts-secure-future-initiative/",
+      "source_tier": "primary",
+      "as_of": "2026-07-10",
+      "fact_id": "c_4356abc3494c",
+      "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "slack | objection | user-preference",
@@ -1060,17 +1099,25 @@
   {
     "id": "c_224ae3b81756",
     "subject_key": "microsoft-teams | objection | slack-code-ai-coding",
-    "claim": "**\"Why can't we just run our coding agents inside Slack instead of Teams?\"**\n\nSlack's August 26 Claudeforce deal made Claude the default model behind Slack Code, so that one agent now comes bundled with the plan. Devin, GitHub Copilot, Vercel and OpenAI's coding agent still plug into the same channels as separate purchases, each licensed on top of Slack itself. Teams already carries an AI agent in daily use: Microsoft 365 Copilot reached 20 million paid enterprise seats by April 2026, running on the identity and data the organization already governs, with no new per-agent purchase layered on top.\n\n**So what:** Point out that Claude now ships bundled with Slack Code, but Devin, GitHub Copilot, Vercel and OpenAI still cost extra, then offer to consolidate on the Copilot seats already licensed in Teams instead of buying additional agents piecemeal.",
+    "claim": "**\"Why can't we just run our coding agents inside Slack instead of Teams?\"**\n\nSlack's August 26 Claudeforce deal made Claude the default model behind Slack Code, so that one agent now comes bundled with the plan. Devin, GitHub Copilot, Vercel and OpenAI's coding agent still plug into the same channels as separate purchases, each licensed on top of Slack itself. Teams already carries an AI agent in daily use: Microsoft 365 Copilot passed 30 million paid seats by June 2026, running on the identity and data the organization already governs, with no new per-agent purchase layered on top.\n\n**So what:** Point out that Claude now ships bundled with Slack Code, but Devin, GitHub Copilot, Vercel and OpenAI still cost extra, then offer to consolidate on the Copilot seats already licensed in Teams instead of buying additional agents piecemeal.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 7,
-    "as_of": "2026-08-26",
-    "updated_on": "2026-08-28",
+    "as_of": "2026-07-29",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_0b8be73ad7a2",
-    "persona": "eng_led"
+    "derived_from": "c_93fb573e1657",
+    "persona": "eng_led",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm",
+      "source_tier": "primary",
+      "as_of": "2026-07-29",
+      "fact_id": "c_93fb573e1657",
+      "stamped_on": "2026-12-10",
+      "source_class": "filing"
+    }
   },
   {
     "subject_key": "salesforce-anthropic | claudeforce-partnership",
@@ -1476,24 +1523,24 @@
   {
     "id": "c_2eacd1992aad",
     "subject_key": "slack | objection | eu-ai-residency",
-    "claim": "**\"Slack AI can now keep our prompts and responses inside the EU, so residency is no longer a reason to pick Teams.\"**\n\nThat is true since December 2026: Slack AI now runs on EU endpoints. The conditions are narrow. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. Meanwhile, Microsoft 365 Copilot reached 20 million paid enterprise seats by April 2026, so for most large M365 customers Teams-native AI is already in daily use.\n\n**So what:** Concede that Slack now offers EU AI residency. Ask which Slack plan they are on and who their primary owner is. Then position Teams as one Microsoft 365 license where Copilot is already running alongside meetings, calling, chat and files.",
+    "claim": "**\"Slack AI can now keep our prompts and responses inside the EU, so residency is no longer a reason to pick Teams.\"**\n\nThat is true since December 2026: Slack AI now runs on EU endpoints. The conditions are narrow. Only the primary owner on the new Business+ or Enterprise+ plans can turn it on, and the customer has to ask Slack support to enable it. Meanwhile, Microsoft 365 Copilot passed 30 million paid seats by June 2026, so for most large M365 customers Teams-native AI is already in daily use.\n\n**So what:** Concede that Slack now offers EU AI residency. Ask which Slack plan they are on and who their primary owner is. Then position Teams as one Microsoft 365 license where Copilot is already running alongside meetings, calling, chat and files.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 9,
-    "as_of": "2026-12-04",
-    "updated_on": "2026-12-04",
+    "as_of": "2026-07-29",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_2f0e45c69287",
+    "derived_from": "c_93fb573e1657",
     "persona": "security_regulated",
     "provenance": {
-      "source_url": "https://slack.com/help/articles/56414332905363-Set-up-regional-AI-inference-for-Slack",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm",
       "source_tier": "primary",
-      "as_of": "2026-12-04",
-      "fact_id": "c_2f0e45c69287",
-      "stamped_on": "2026-12-04",
-      "source_class": "company_statement"
+      "as_of": "2026-07-29",
+      "fact_id": "c_93fb573e1657",
+      "stamped_on": "2026-12-10",
+      "source_class": "filing"
     }
   },
   {
@@ -1701,24 +1748,24 @@
   {
     "id": "c_58107ed559d2",
     "subject_key": "salesforce-slack | objection | crm-bundle-attach",
-    "claim": "**\"Slack is already coming in with our Salesforce renewal, so why add another collaboration tool?\"**\n\nSalesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, and in big Salesforce accounts Slack now arrives inside the CRM and agent contract. The buyer's Microsoft 365 license already includes Teams with meetings up to 300 participants, webinars to 1,000, calling, files and compliance. Slack is still primarily messaging and tops out at 50 on a huddle. Microsoft 365 Copilot also had 20 million paid enterprise seats by April 2026, so Teams-native AI is already in daily use at scale.\n\n**So what:** Offer to put the Slack seats in the Salesforce bundle next to what Microsoft 365 already includes (meetings, calling, files) and compare what each one would cover. Then ask which of those the buyer would be paying for twice.",
+    "claim": "**\"Slack is already coming in with our Salesforce renewal, so why add another collaboration tool?\"**\n\nSalesforce says Slack was part of every one of its 10 largest fiscal Q3 deals, and in big Salesforce accounts Slack now arrives inside the CRM and agent contract. The buyer's Microsoft 365 license already includes Teams with meetings up to 300 participants, webinars to 1,000, calling, files and compliance. Slack is still primarily messaging and tops out at 50 on a huddle. Microsoft 365 Copilot also had more than 30 million paid seats by June 2026, so Teams-native AI is already in daily use at scale.\n\n**So what:** Offer to put the Slack seats in the Salesforce bundle next to what Microsoft 365 already includes (meetings, calling, files) and compare what each one would cover. Then ask which of those the buyer would be paying for twice.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 11,
-    "as_of": "2026-12-07",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-07-29",
+    "updated_on": "2026-12-10",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_1a7085cbb895",
+    "derived_from": "c_93fb573e1657",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://s205.q4cdn.com/626266368/files/content_files/Transcript-Salesforce-Inc-Q3-FY27-Earnings-Conference-Call.pdf",
+      "source_url": "https://www.sec.gov/Archives/edgar/data/0000789019/000119312526323632/msft-ex99_1.htm",
       "source_tier": "primary",
-      "as_of": "2026-12-07",
-      "fact_id": "c_1a7085cbb895",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "as_of": "2026-07-29",
+      "fact_id": "c_93fb573e1657",
+      "stamped_on": "2026-12-10",
+      "source_class": "filing"
     }
   },
   {
@@ -1743,5 +1790,107 @@
       "stamped_on": "2026-12-09",
       "source_class": "unknown"
     }
+  },
+  {
+    "subject_key": "microsoft-teams vs slack | overall-position | current | fact",
+    "claim": "**Slack's CRM integration has shipped, so stop calling it a pilot.**\n\nAt Dreamforce on September 15, 2026, Salesforce made Slackbot available inside the Salesforce Lightning screen. It also launched Slackforce Surfaces: Slackbot builds live dashboards and reports from Sales Cloud, Service Cloud, Data 360 or Tableau data, and the team works on them inside a Slack channel. Salesforce in Claude is the plugin that puts CRM data and 37 sales skills into Claude, and it moved from pilot to open beta. Claude is already the default model behind Slackbot. A Salesforce shop can now buy AI, chat and live CRM data in one Slack contract, and reps should expect that pitch. Teams wins on breadth. It ships in every Microsoft 365 subscription with meetings, calling and files, and Microsoft 365 Copilot had over 30 million paid seats by June 2026. Salesforce lists Slackbot in channels as an early pilot, so team-wide AI working inside Slack channels has not shipped yet.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://slack.com/blog/news/ai-powered-interface-for-work",
+    "source_tier": "primary",
+    "evidence_excerpt": "Slackbot in Lightning Experience, Slackforce Surfaces, Big Mode and Slack Code are available now.",
+    "as_of": "2026-09-15",
+    "confidence": "high",
+    "persona": null,
+    "id": "c_50a404b8c1c6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.salesforceben.com/top-sales-cloud-announcements-at-dreamforce-26/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "microsoft-teams | performance-efficiency-mode",
+    "claim": "Microsoft launched Teams Efficiency Mode in June 2026. It turns on by default for Windows and Mac devices with slower or legacy CPUs and 8GB of RAM or less, and users can switch it on manually on any device. Microsoft says Teams launches up to 20% faster in this mode. In the same post, Microsoft says targeted memory work cut total blocking garbage-collection time by 23% in the Android app.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://techcommunity.microsoft.com/blog/microsoftteamsblog/making-microsoft-teams-more-responsive-reliable-and-ready-for-work/4564205",
+    "source_tier": "primary",
+    "evidence_excerpt": "Teams Efficiency Mode gets enabled by default on devices with slower / legacy CPUs and limited amount of RAM (8GB or less).",
+    "as_of": "2026-11-01",
+    "confidence": "high",
+    "id": "c_8b678bb85039",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "microsoft | secure-future-initiative-2026-07",
+    "claim": "Microsoft published its fourth Secure Future Initiative progress report in July 2026. It says phishing-resistant multifactor authentication now protects 99.97% of user/device pairs at Microsoft, and more than 732,000 resources have had public access revoked.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.microsoft.com/en-us/security/blog/2026/07/10/securing-our-future-july-2026-progress-report-on-microsofts-secure-future-initiative/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Phishing-resistant multifactor authentication now protects 99.97% of user/device pairs at Microsoft.",
+    "as_of": "2026-07-10",
+    "confidence": "high",
+    "id": "c_4356abc3494c",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "microsoft-teams | security-incident | cve-2026-122783",
+    "claim": "On December 8, 2026 Microsoft published CVE-2026-122783, an elevation of privilege vulnerability in Teams for Android caused by incorrect authorization (CWE-863). It carries a CVSS 3.1 score of 8.0 (High) and affects Teams for Android builds before 1416/1.0.0.2026202302. CISA's SSVC entry lists exploitation as none.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 4,
+    "source_url": "https://app.opencve.io/cve/CVE-2026-122783",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Incorrect authorization in Microsoft Teams for Android allows an authorized attacker to elevate privileges over a network.",
+    "as_of": "2026-12-08",
+    "confidence": "high",
+    "id": "c_620864befa25",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-10",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]
