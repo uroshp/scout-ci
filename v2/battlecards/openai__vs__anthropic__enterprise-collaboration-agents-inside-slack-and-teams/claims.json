@@ -70,25 +70,25 @@
   },
   {
     "subject_key": "anthropic | capacity-ceiling | current",
-    "claim": "**Anthropic keeps hitting a compute ceiling, which is exactly wrong for an always-on Slack teammate.**\n\nAnthropic's S-1 states that it asked its cloud providers for more compute than they were willing to supply, and it still tightens Claude Code limits each quarter while selling Claude Tag as a persistent agent in every channel.\n\n**Soundbite:** \"Anthropic's own SEC filing says its cloud providers would not give it all the compute it asked for, and an always-on agent needs that compute every day.\"\n\n**So what:** For reliability-sensitive buyers, cite the filing and press the persistence-versus-throttling gap. Frame OpenAI's capacity around Enterprise commitments backed by Microsoft. If the buyer raises the September 10 pause on new Pro sign-ups, say it ended: $200 Pro sign-ups reopened September 29, and on October 29 OpenAI canceled the lower allowance and raised those subscribers to the higher limit.",
+    "claim": "**Anthropic keeps hitting a compute ceiling, which is exactly wrong for an always-on Slack teammate.**\n\nAnthropic's S-1 states that it asked its cloud providers for more compute than they were willing to supply, and it still tightens Claude Code limits each quarter while selling Claude Tag as a persistent agent in every channel. On December 9 Nscale paused construction of the 460-megawatt West Virginia site meant for Anthropic until financing closes, which Nscale expects in Q1 2027; the site had been due online at the end of 2027.\n\n**Soundbite:** \"Anthropic's own SEC filing says its cloud providers would not give it all the compute it asked for, and an always-on agent needs that compute every day.\"\n\n**So what:** For reliability-sensitive buyers, cite the filing for capacity today and the paused Nscale site as a risk to the capacity Anthropic planned to add, then press the persistence-versus-throttling gap. Frame OpenAI's capacity around Enterprise commitments backed by Microsoft. If the buyer raises the September 10 Pro sign-up pause, say it ended September 29.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "as_of": "2026-10-29",
+    "as_of": "2026-12-09",
     "confidence": "high",
     "id": "c_99c3a1fe240a",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-10",
-    "derived_from": "c_ea86f9e27003",
+    "updated_on": "2026-12-11",
+    "derived_from": "c_ae969b583c8c",
     "provenance": {
-      "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
-      "source_tier": "primary",
-      "as_of": "2026-10-29",
-      "fact_id": "c_ea86f9e27003",
-      "stamped_on": "2026-12-10",
-      "source_class": "company_statement"
+      "source_url": "https://thenextweb.com/news/nscale-monarch-campus-pause-anthropic-anyscale-deal-ends",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-09",
+      "fact_id": "c_ae969b583c8c",
+      "stamped_on": "2026-12-11",
+      "source_class": "news"
     }
   },
   {
@@ -332,25 +332,41 @@
   },
   {
     "subject_key": "anthropic | compute-strain | 2026",
-    "claim": "Anthropic signed another large compute deal (a reported $45 billion arrangement with Nscale) in August 2026, part of an eight-month run of capacity buys aimed at keeping pace with OpenAI, underscoring that its supply cannot yet meet Claude demand.",
+    "claim": "Anthropic's biggest new compute site has stopped being built. On December 9, 2026 Nscale began a managed ramp-down at its Monarch campus in West Virginia, which was meant to supply 460 megawatts to Anthropic under its roughly $45 billion deal, because Nscale has not secured full financing. Nscale expects the financing to close in the first quarter of 2027 and only then will work resume. The site had been due online at the end of 2027. Bloomberg reports Anthropic can walk away if Nscale misses delivery, so Anthropic carries little contract risk. The risk it does carry is less Claude capacity arriving on the date it planned for.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
-    "order": 4,
-    "source_url": "https://techcrunch.com/2026/08/26/anthropic-continues-compute-gobbling-streak-in-45-billion-deal-with-nscale/",
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/nscale-monarch-campus-pause-anthropic-anyscale-deal-ends",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Over the past eight months, Anthropic has aggressively scaled up its compute capacity in an effort to better compete with rivals, most notably OpenAI",
-    "as_of": "2026-08-26",
-    "confidence": "medium",
+    "evidence_excerpt": "Nscale is pausing construction at the West Virginia campus it is building for Anthropic.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
     "id": "c_ae969b583c8c",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-09-15",
+      "fetched_at": "2026-12-11",
       "detail": null
     },
+    "corroboration": [
+      {
+        "source_url": "https://www.techtimes.com/articles/332498/20261211/nscale-pauses-anthropic-data-center-build-reported-exit-clause-hinges-financing-close.htm",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://qz.com/nscale-from-startup-to-45-billion-anthropic-deal-to-construction-pause",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
     "source_class": "news"
   },
   {
@@ -1299,5 +1315,105 @@
       "detail": null
     },
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | flagship-product | proactive-agent",
+    "claim": "Anthropic now has a generally available proactive agent that competes with Dots. On December 10, 2026 Claude Duet left research preview for Pro, Max, Ultra and Team plans in 153 countries, at no extra cost. It checks email, calendar, Slack and other connected apps every few hours and starts work without being asked. It is switched on by default for Team organizations on December 17. Its gaps matter in enterprise deals. Enterprise plans can only request a private beta. The EEA, UK and Switzerland are excluded. Anthropic's help center says the Slack connector has limited features in Duet. Duet's background work also uses the same weekly usage limits as Claude and Claude Code.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+    "source_tier": "primary",
+    "evidence_excerpt": "Claude Duet is available on Pro, Max, Ultra, and Team plans in supported countries.",
+    "as_of": "2026-12-10",
+    "confidence": "high",
+    "id": "c_88e9df6a5939",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-11",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://testingcatalog.com/anthropic-takes-claude-duet-out-of-research-preview",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | risk-assessment | 2026",
+    "claim": "On December 10, 2026 Anthropic raised its own estimate of catastrophic AI risk. Citing an unreleased internal model it calls Model 7, it now rates the risk from automated AI research as uncertain, up from low, and misalignment risk as low, up from very low. In response it delayed training its next frontier model by at least six weeks and moved more than 100 staff to alignment and security work.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic has raised its assessment of the catastrophic risks posed by AI, citing advances in unreleased models.",
+    "as_of": "2026-12-10",
+    "confidence": "high",
+    "id": "c_4807457a1473",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-11",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "id": "c_1961f5fc1711",
+    "subject_key": "openai | objection | claude-duet-vs-dots",
+    "claim": "**\"Anthropic just made Duet generally available, with no extra charge. Doesn't that match Dots?\"**\n\nDuet is real: since December 10 it checks email, calendar, Slack and other connected apps every few hours and starts work unprompted, on Pro, Max, Ultra and Team plans. Its limits matter in enterprise deals. Enterprise plans can only request a private beta, the EEA, UK and Switzerland are excluded, and Anthropic's help center says the Slack connector has limited features in Duet. Duet's background work also draws on the same weekly usage limits as Claude and Claude Code. Dots works with users in ChatGPT, Slack and Teams, and Salesforce confirmed teams can assign Dots work in Slack shared channels, with access to Salesforce customer information. For Enterprise, Dots is a beta that an administrator enables.\n\n**So what:** Offer to show Dots running in the buyer's own Slack channels and in Teams, with their administrator enabling it. Ask which surfaces and regions their team needs covered.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 9,
+    "as_of": "2026-12-10",
+    "updated_on": "2026-12-11",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_88e9df6a5939",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "source_tier": "primary",
+      "as_of": "2026-12-10",
+      "fact_id": "c_88e9df6a5939",
+      "stamped_on": "2026-12-11",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_88e9df6a5939",
+    "subject_key": "anthropic | flagship-product | proactive-agent",
+    "claim": "Claude Duet, Anthropic's proactive agent, became generally available on December 10 for Pro, Max, Ultra and Team plans in 153 countries at no extra cost. Enterprise plans can only request a private beta, and the EEA, UK and Switzerland are excluded.",
+    "claim_type": "interpretation",
+    "section": "snapshot",
+    "zone": null,
+    "order": 3,
+    "as_of": "2026-12-10",
+    "updated_on": "2026-12-11",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_88e9df6a5939",
+    "provenance": {
+      "source_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "source_tier": "primary",
+      "as_of": "2026-12-10",
+      "fact_id": "c_88e9df6a5939",
+      "stamped_on": "2026-12-11",
+      "source_class": "company_statement"
+    }
   }
 ]

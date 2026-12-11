@@ -4481,5 +4481,37 @@
       "detail": null
     },
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | claude-duet-launch",
+    "claim": "Anthropic took Claude Duet out of research preview on December 10, 2026 and dropped the waitlist. Duet is a standalone proactive work agent that runs on Claude Opus 5.5 by default. It watches connected email, calendars and chats, starts tasks on its own and works in its own cloud browser. It is open to Pro, Max, Ultra and Team subscribers in more than 150 countries on iOS, Android, Mac and the web, and is not yet available in the EEA, the UK or Switzerland. Enterprise plans can only request private beta access through their account team or sales. Users can start Claude Code projects and sessions from the Duet app, and it shares usage limits with Claude and Claude Code.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://claude.com/resources/articles/claude-duet-waitlist-lifted",
+    "source_tier": "primary",
+    "evidence_excerpt": "Claude Duet is now out of research preview and available in more than 150 countries for Pro, Max, Ultra, and Team plans, with no waitlist.",
+    "as_of": "2026-12-10",
+    "confidence": "high",
+    "id": "c_ba61e68031ef",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-11",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://the-decoder.com/anthropic-officially-launches-claude-duet-in-more-than-150-countries-without-a-waitlist/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

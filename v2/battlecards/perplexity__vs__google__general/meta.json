@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-10T12:31:24",
+  "last_checked": "2026-12-11T12:23:32",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -60,7 +60,8 @@
     "f_a570b9cdd262",
     "f_59c10dbd786e",
     "f_88e39c60a084",
-    "f_216a77c774eb"
+    "f_216a77c774eb",
+    "f_1311d7b0c24d"
   ],
   "monitored": true,
   "lead_election": {
@@ -118,8 +119,8 @@
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "ranked_on": "2026-12-10",
-    "basis": "400b0a3095627e8b",
+    "ranked_on": "2026-12-11",
+    "basis": "11e3a6ae0f5fa7bc",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "7e01c379c7",
       "perplexity-vs-google | battlecard | agentic-race": "dedb205105",
@@ -128,7 +129,7 @@
       "perplexity-vs-google | battlecard | price-parity": "72f16b5dc0",
       "google | battlecard | gemini-benchmark-strength": "72c09e7d87",
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
-      "google | battlecard | workspace-lockin": "6fa37887f9",
+      "google | battlecard | workspace-lockin": "eb54cebb66",
       "perplexity | battlecard | portable-computer-on-device": "166aa8f2da",
       "perplexity | battlecard | hybrid-compute-privacy-mac": "112f95b335",
       "perplexity-vs-google | price-vs-value | 2026": "44ce02eef7",
@@ -137,11 +138,11 @@
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-orchestration": "Google's Gemini agent went generally available on December 9 with Claude now and OpenAI only in preview next week, so the rep can show that Perplexity already routes across 19 models and runs Claude, GPT and Gemini cross-checks in Multiagent (shipped November 17), and the buyer has just seen Google'",
-      "google | battlecard | workspace-lockin": "The Gemini agent went GA inside Gmail, Docs, Sheets, Slides and Chat on December 9, and new Team plans now reach small teams too, so a rep who hasn't prepared the answer that Perplexity sits alongside Workspace and doesn't replace it will lose ground this week.",
-      "perplexity | battlecard | fedramp-gov-neutrality": "Google's agency agent, launched October 20, is still in preview with no price or general-availability date, while Perplexity is FedRAMP-prioritized and has a GSA OneGov multi-model deal today, which settles a security and lock-in decision on proof a buyer can check."
+      "perplexity | battlecard | multi-model-orchestration": "Google's Gemini agent went generally available on December 9 with Gemini and Claude now and OpenAI only in preview next week, while Perplexity already routes across 19 models and since November 17 has run Claude, GPT and Gemini cross-checking each other in Multiagent, which the rep can demo in the c",
+      "google | battlecard | workspace-lockin": "The buyer has just seen the Gemini agent go GA inside Gmail and Docs on December 9, and the same day Google previewed minis that get their own Workspace accounts, so a rep needs the additive, neutral-layer answer ready or loses ground on switching cost this week.",
+      "perplexity | battlecard | fedramp-gov-neutrality": "Google's government agent, launched October 20, is still in preview with no price and no GA date, while Perplexity is FedRAMP-prioritized under a GSA OneGov deal as the first multi-model platform, a lock-in and risk argument on proof the buyer can check."
     },
-    "rationale": "The first screen stands. The rewritten multi-model play still leads because it answers Google's December 9 agent launch directly. The rewritten competitive-frame angle and the agentic-race angle tell the same story, so they don't add a separate mover, and the Hybrid Compute rewrite doesn't change its September evidence enough to push out the government play.",
+    "rationale": "The first screen stands: today's rewrite of workspace-lockin adds the December 9 minis preview, which makes it a stronger second-place warning but doesn't change its spot, and the agentic-race angle repeats the December 9 GA story the multi-model play already uses. FedRAMP stays third because it covers different ground (security and vendor lock-in) with proof the buyer can't wave away, and no newer item on the card beats it.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

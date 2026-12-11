@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-10T12:23:38",
+  "last_checked": "2026-12-11T12:12:41",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -87,6 +87,12 @@
       "last": "2026-12-09",
       "persona": "economic_buyer",
       "reason": "Rejected for three reasons. (1) Wrong anchor and valence. derived_from is c_0740ba2933f8, the expanded Atlassian–OpenAI partnership. That fact is back-foot for Notion: Rovo now runs on two frontier model vendors, so the 'Atlassian is locked to one model' argument no longer holds. Rule (3) for audien"
+    },
+    "audience-lead | exec_top_down | c_d1e661fe3778 <- c_c61ca171ef70": {
+      "n": 1,
+      "last": "2026-12-11",
+      "persona": "exec_top_down",
+      "reason": "Wrong anchor for an audience lead. The trigger c_c61ca171ef70 is a back-foot fact: Atlassian's Teamwork Graph grew to more than 250 billion connections and 80+ connectors, and now reads data warehouses and source code. The headline and the first paragraph open on that competitor strength, and the So"
     }
   },
   "search_mode": "extended",

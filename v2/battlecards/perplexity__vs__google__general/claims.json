@@ -905,7 +905,7 @@
   },
   {
     "subject_key": "google | battlecard | workspace-lockin",
-    "claim": "**Workspace lock-in is real: Gemini lives inside the Gmail, Docs and Meet that 3B people already use.**\n\nGoogle embeds AI into the daily apps of over 3 billion Workspace users, and its Gemini agent became generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9. New self-serve Team plans also open the agent to small teams that don't use Workspace. For an org already standardized on Google, switching cost is organizational, not technical. Don't fight replacement. Sell Perplexity as the additive, neutral research layer alongside Workspace, with 19 models and cited answers.\n\n**Soundbite:** *\"We're not asking you to leave Workspace. We're the trusted research and multi-model layer that sits on top of it.\"*",
+    "claim": "**Workspace lock-in is real: Gemini lives inside the Gmail, Docs and Meet that 3B people already use.**\n\nGoogle embeds AI into the daily apps of over 3 billion Workspace users, and its Gemini agent became generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9. The same day Google began a preview of minis, agents that each get their own Workspace account, an email address on the customer's domain, Drive storage and a Calendar. That ties Google's AI closer to Workspace. Minis are still in preview and enterprise organizations have team mini creation off by default. New self-serve Team plans also open the agent to small teams that don't use Workspace. For an org already standardized on Google, the barrier to switching is organizational. Don't fight replacement. Sell Perplexity as the additive, neutral research layer alongside Workspace, with 19 models and cited answers.\n\n**Soundbite:** *\"We're not asking you to leave Workspace. We're the trusted research and multi-model layer that sits on top of it.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
@@ -916,14 +916,14 @@
     "id": "c_0188e8fc232e",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-10",
-    "derived_from": "c_8caf0c4e9078",
+    "updated_on": "2026-12-11",
+    "derived_from": "c_465401cf5723",
     "provenance": {
-      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source_url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
       "source_tier": "primary",
       "as_of": "2026-12-09",
-      "fact_id": "c_8caf0c4e9078",
-      "stamped_on": "2026-12-10",
+      "fact_id": "c_465401cf5723",
+      "stamped_on": "2026-12-11",
       "source_class": "company_statement"
     }
   },
@@ -2554,5 +2554,67 @@
       "detail": null
     },
     "source_class": "news"
+  },
+  {
+    "subject_key": "google | product-launch | gemini-minis",
+    "claim": "On December 9, 2026 Google began a preview of minis, specialized agents inside Google Workspace. Each team mini gets its own verified Workspace account, an email address on the customer's domain, Drive storage, a Calendar and a cloud computer. It starts with no access to private data until colleagues share folders, threads or Chat spaces with it. Team minis come first. Personal minis and multi-user collaboration across Chat, Docs and email follow in waves over the coming weeks. Enterprise organizations have team mini creation turned off by default, and Google's residency and compliance controls for regulated organizations arrive progressively in early 2027.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+    "source_tier": "primary",
+    "evidence_excerpt": "We are starting to roll out minis in preview, starting with team minis.",
+    "as_of": "2026-12-09",
+    "confidence": "high",
+    "id": "c_465401cf5723",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-11",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://venturebeat.com/orchestration/google-launches-its-gemini-agent-for-workspace-with-support-for-anthropic-openai-and-new-minis-for-individual-employees",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.therundown.ai/news/google-gemini-work-agent-minis-workspace-expansion",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_1b283d5e3a18",
+    "subject_key": "objection | google-workspace-minis-ai-coworkers",
+    "claim": "**\"Google just launched AI teammates inside Workspace. Why would I look at anything else?\"**\n\nMinis are in preview, which began December 9. Team minis come first, and enterprise organizations have team mini creation turned off by default. Google's residency and compliance controls for regulated organizations arrive progressively in early 2027. Perplexity's Computer ships today and routes each subtask across 19 models (Claude, Gemini, GPT and Grok). Its Multiagent level has Claude, GPT and Gemini agents check each other's work before one answer comes back.\n\n**So what:** Offer to run the buyer's own research workflow on Perplexity this week, so they see multi-model answers on their real work while minis are still in preview.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 11,
+    "as_of": "2026-12-09",
+    "updated_on": "2026-12-11",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_465401cf5723",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://workspace.google.com/blog/product-announcements/introducing-the-gemini-agent-and-minis-in-google-workspace",
+      "source_tier": "primary",
+      "as_of": "2026-12-09",
+      "fact_id": "c_465401cf5723",
+      "stamped_on": "2026-12-11",
+      "source_class": "company_statement"
+    }
   }
 ]

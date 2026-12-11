@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-10T12:26:40",
+  "last_checked": "2026-12-11T12:16:20",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -39,7 +39,10 @@
     "f_e2acadd5ac47",
     "f_30373471ad1b",
     "f_b77aa7d23050",
-    "f_c84ee807c03b"
+    "f_c84ee807c03b",
+    "f_bdde38434829",
+    "f_590bdc2782a7",
+    "f_72836674da4b"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -56,13 +59,13 @@
   "play_rank": {
     "movers": [
       "openai | differentiator | multi-surface",
-      "anthropic | trust-brand-erosion | current",
-      "anthropic | capacity-ceiling | current"
+      "anthropic | capacity-ceiling | current",
+      "anthropic | trust-brand-erosion | current"
     ],
     "kinds": {
       "openai | differentiator | multi-surface": "play",
-      "anthropic | trust-brand-erosion | current": "angle",
-      "anthropic | capacity-ceiling | current": "angle"
+      "anthropic | capacity-ceiling | current": "angle",
+      "anthropic | trust-brand-erosion | current": "angle"
     },
     "lead": "openai | differentiator | multi-surface",
     "lead_kind": "play",
@@ -70,29 +73,27 @@
     "lead_as_of": "2026-12-08",
     "order": [
       "openai | differentiator | multi-surface",
-      "openai | differentiator | microsoft-distribution",
       "openai | differentiator | federal-defense-procurement"
     ],
-    "ranked_on": "2026-12-10",
-    "basis": "95355bc5c2f08478",
+    "ranked_on": "2026-12-11",
+    "basis": "efb503606df1205b",
     "seen": {
-      "openai | differentiator | microsoft-distribution": "ae9babccb5",
       "coding-benchmarks | comparison | current": "fe038f28bc",
-      "anthropic | differentiator | slack-default": "a0d60a9aee",
+      "anthropic | differentiator | slack-default": "8231d4f5ae",
       "anthropic | market-share | coding": "00cff919e2",
       "openai | differentiator | multi-surface": "34eb05e7d3",
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
       "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
       "anthropic | trust-brand-erosion | current": "0b114a8837",
-      "anthropic | capacity-ceiling | current": "9721a13a1b",
+      "anthropic | capacity-ceiling | current": "5504cd4076",
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, while OpenAI's Dots already works in Slack and Teams, as Salesforce confirmed on December 2; the buyer has just seen this launch, so the rep can answer it head-on.",
-      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers their contact and spend data may have been exposed, which is a disclosure the buyer cannot wave away and goes straight to the security and career risk of the decision.",
-      "anthropic | capacity-ceiling | current": "Anthropic's S-1 says its cloud providers would not supply all the compute it asked for, and that undercuts the always-on Claude Tag agent it launched on December 8 with a reliability question the rep can ask in the call."
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, so buyers are hearing about it right now; the rep can answer that Dots already works in Slack and Teams, and Salesforce confirmed Slack shared-channel support on December 2.",
+      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 says its cloud providers would not supply all the compute it asked for, and on December 9 Nscale paused the 460-megawatt site meant for Anthropic, which gives the rep a reliability risk to raise against an always-on agent.",
+      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers that their contact and spend data may have been exposed, which gives the rep a security point to use when a prospect cites Anthropic's safety brand."
     },
-    "rationale": "The first screen stands: the only item rewritten today, multi-surface, already holds first place with the freshest proof (December 8). The other two are recent, cover different ground and come from Anthropic's own documents. The Menlo coding-share warning is strong, but its November 3 evidence is not new since the last judgment, and it is no stronger than the items already on the screen.",
+    "rationale": "The card was rewritten today with the December 9 Nscale pause, which adds fresh public evidence to the S-1 disclosure, so capacity-ceiling moves above the month-old trust notice. Multi-surface stays first because it answers this week's Claude Tag launch, and the rewritten Slack-default warning stays off the first screen because its evidence is from September and multi-surface already covers the Slack story.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -182,10 +183,10 @@
       "reason": "WRONG VALENCE ANCHOR and a muddled argument. The op rests on c_4f26abc85b15, which is a back-foot fact for OpenAI: 'Microsoft no longer gives GPT a Copilot seat to itself', and GPT is now 'one of two choices on the same surfaces.' An audience lead must not be anchored on a back-foot fact. The prose "
     },
     "audience-lead | technical_evaluator | c_5d892feadbdc <- c_65dc662f33f9": {
-      "n": 1,
-      "last": "2026-12-10",
+      "n": 2,
+      "last": "2026-12-11",
       "persona": "technical_evaluator",
-      "reason": "What holds up: the routing is right. This is a front-foot audience-lead for the technical evaluator, anchored on c_65dc662f33f9 (OpenAI ships). Every sentence about dots is grounded: since Dec 2 teams can assign work from ChatGPT or Slack, including shared channels, and dots can use Salesforce custo"
+      "reason": "The routing is right. This is a front-foot audience lead for the technical evaluator, anchored on c_65dc662f33f9 (the Dec 2 OpenAI–Salesforce expansion). It is not a duplicate of the general lead. Contrasting it with Claude Tag's literal constraints from c_cf5b27af867b is fair. The prose has three d"
     }
   }
 }

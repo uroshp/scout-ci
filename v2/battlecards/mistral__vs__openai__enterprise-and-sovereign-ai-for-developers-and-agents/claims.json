@@ -3380,5 +3380,28 @@
       "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "mistral | political-endorsement | macron-frontier-2026",
+    "claim": "On December 10, 2026 French President Emmanuel Macron said Mistral AI is the only European company on the path to a frontier AI model. Speaking at the 150th anniversary of the École de guerre, he called it \"a European public good\" and asked France and other European countries to guarantee its funding and its outlets. He named no amount, fund or timetable, and no money has been committed yet.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 0,
+    "source_url": "https://maccus.fr/en/macron-mistral-frontier-ai/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "There is no plethora of players in this category in Europe, there is only one. It is Mistral AI",
+    "as_of": "2026-12-10",
+    "confidence": "high",
+    "id": "c_cc3b49f99972",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-11",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]
