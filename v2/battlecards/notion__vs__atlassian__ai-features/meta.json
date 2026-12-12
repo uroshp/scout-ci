@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-11T12:12:41",
+  "last_checked": "2026-12-12T12:22:44",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -89,10 +89,10 @@
       "reason": "Rejected for three reasons. (1) Wrong anchor and valence. derived_from is c_0740ba2933f8, the expanded Atlassian–OpenAI partnership. That fact is back-foot for Notion: Rovo now runs on two frontier model vendors, so the 'Atlassian is locked to one model' argument no longer holds. Rule (3) for audien"
     },
     "audience-lead | exec_top_down | c_d1e661fe3778 <- c_c61ca171ef70": {
-      "n": 1,
-      "last": "2026-12-11",
+      "n": 2,
+      "last": "2026-12-12",
       "persona": "exec_top_down",
-      "reason": "Wrong anchor for an audience lead. The trigger c_c61ca171ef70 is a back-foot fact: Atlassian's Teamwork Graph grew to more than 250 billion connections and 80+ connectors, and now reads data warehouses and source code. The headline and the first paragraph open on that competitor strength, and the So"
+      "reason": "The routing to an exec_top_down audience lead is allowed in principle. A lead built on the same fact as the where-we-win play 'battlecard | cross-functional-buyers' is not a duplicate, and the prose stays within c_c61ca171ef70: 250B connections up from 150B, 80+ connectors including Zoom, Gong, Entr"
     }
   },
   "search_mode": "extended",
@@ -245,5 +245,22 @@
       "note": "Fetched Notion's release page and confirmed the September 9, 2026 model controls release, which is a stronger governance proof than the June evidence.",
       "finding": "On September 9, 2026 Notion released model controls: workspace owners on Business and Enterprise plans choose which AI models Notion Agent and Custom Agents can use, and set a default for Custom Agents. The release page says this keeps costs predictable and supports compliance, which gives governanc"
     }
+  },
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "December 11, 2026: Notion opens waitlist for Grok Bot (xAI) early-alpha integration into workspace, allowing Grok, Claude, and custom agents to run side-by-side with shared context",
+        "subject_key": "NEW",
+        "about": "my_company",
+        "valence": "front_foot = good for us / bad for them",
+        "substantial": true,
+        "why_new": "Partnership and model-integration development dated Dec 11 not currently tracked in any subject. Expands Notion's AI model ecosystem beyond Claude/OpenAI and strengthens agent orchestration position in direct contrast to Atlassian's narrower model partnerships (Google Gemini, OpenAI). Materially shifts Notion's model-choice positioning from defensive (we let you pick) to offensive (we ship you multiple options).",
+        "source_hint": "X/Twitter posts from Notion PM (Matt Bond) early December 2026, AGI Hunt reporting Dec 11, 2026"
+      }
+    ],
+    "since": "2026-12-11",
+    "my_since": "2026-12-11",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
   }
 }

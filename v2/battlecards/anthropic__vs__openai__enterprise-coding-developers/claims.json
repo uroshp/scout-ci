@@ -158,25 +158,25 @@
   },
   {
     "subject_key": "openai | revenue-run-rate | current",
-    "claim": "OpenAI's revenue stopped growing this fall. Per the Wall Street Journal, it ended November at about $50 billion in annualized revenue, roughly flat from two months earlier and nearly 20% below its internal outlook for the quarter. The Journal blamed a lukewarm reception for GPT-6.2. The Information separately reported that OpenAI is on track to burn $45 billion in cash in 2026, about 80% more than the $25 billion it planned in February. Per the Financial Times, OpenAI lost about $13.5 billion from operations last quarter, compared with about $567 million at Anthropic. President Greg Brockman responded by telling staff to run a disciplined business and by recommitting to enterprise sales with a bigger go-to-market team.",
+    "claim": "OpenAI's revenue stopped growing this fall. Per the Wall Street Journal, it ended November at about $50 billion in annualized revenue, roughly flat from two months earlier and nearly 20% below its internal outlook for the quarter. The Journal blamed a lukewarm reception for GPT-6.2. Sam Altman has since told reporters that people disliked parts of 6.2, and Fortune reported it fell flat with early testers and did not speed up revenue. The Information separately reported that OpenAI is on track to burn $45 billion in cash in 2026, about 80% more than the $25 billion it planned in February. Per the Financial Times, OpenAI lost about $13.5 billion from operations last quarter, compared with about $567 million at Anthropic. President Greg Brockman responded by telling staff to run a disciplined business and by recommitting to enterprise sales with a bigger go-to-market team.",
     "claim_type": "interpretation",
     "section": "snapshot",
     "zone": null,
     "order": 3,
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_390bf1e3591b",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_42aa736cdb96",
+    "updated_on": "2026-12-12",
+    "derived_from": "c_95433de0d222",
     "provenance": {
-      "source_url": "https://finance.yahoo.com/technology/ai/articles/openai-struggles-close-20b-funding-180924903.html",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_42aa736cdb96",
-      "stamped_on": "2026-12-09",
-      "source_class": "news"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_95433de0d222",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -221,7 +221,10 @@
       "fact_id": "c_95433de0d222",
       "stamped_on": "2026-12-09",
       "source_class": "company_statement"
-    }
+    },
+    "status": "retired",
+    "retired_on": "2026-12-12",
+    "retired_reason": "invalidated: Removed the GPT-6.2 flagship snapshot: OpenAI replaced GPT-6.2 Astra with GPT-6.3 Astra on December 11, and the new flagship line is already on the card."
   },
   {
     "subject_key": "openai-codex | weekly-active-users | current",
@@ -546,46 +549,46 @@
   },
   {
     "subject_key": "anthropic | api-list-price | current",
-    "claim": "Claude API list pricing (per 1M tokens, as of December 2026): Fable 5.2 at $8 input / $40 output, down from Fable 5.1's $10/$50 and the same list price as GPT-6.2 Astra. Opus 5.5 at $4 / $20, 20% less than Opus 5, with cache reads at $0.20 per million and cache writes at $5 per million. Sonnet 5.5 at $2 / $10, the same rate as Sonnet 5, running 30%+ faster and costing up to 30% less for most work. Sonnet 4.6 at $3 / $15; Haiku 4.5 at $1 / $5. Sonnet 5.5 is the credible mid-tier for sustained agentic coding.",
+    "claim": "Claude API list pricing (per 1M tokens, as of December 2026): Fable 5.2 at $8 input / $40 output, down from Fable 5.1's $10/$50 and the same list price as OpenAI's GPT-6.3 Astra. Opus 5.5 at $4 / $20, 20% less than Opus 5, with cache reads at $0.20 per million and cache writes at $5 per million. Sonnet 5.5 at $2 / $10, the same rate as Sonnet 5, running 30%+ faster and costing up to 30% less for most work. Sonnet 4.6 at $3 / $15; Haiku 4.5 at $1 / $5. Sonnet 5.5 is the credible mid-tier for sustained agentic coding.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 0,
-    "as_of": "2026-11-09",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_cafe96c8ef40",
     "verified": true,
-    "derived_from": "c_d30bb4fabe17",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_95433de0d222",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-11-09",
-      "fact_id": "c_d30bb4fabe17",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-11",
+      "fact_id": "c_95433de0d222",
+      "stamped_on": "2026-12-12",
       "source_class": "company_statement"
     }
   },
   {
     "subject_key": "claude-code-vs-codex | subscription-price | current",
-    "claim": "Developer subscription tiers match on price: Claude Pro ($20/mo, includes Claude Code) vs Codex Plus ($20/mo); Claude Max 5x/20x at $100/$200 vs Codex Pro 5x/20x at $100/$200. On November 25 OpenAI said Codex users would hit their limits 40% faster on GPT-6.2 Astra and 25% faster on Sol, so the same seat price now buys less Codex usage on those models. The fight is on quality, predictability and usage limits.",
+    "claim": "Developer subscription tiers match on price: Claude Pro ($20/mo, includes Claude Code) vs Codex Plus ($20/mo); Claude Max 5x/20x at $100/$200 vs Codex Pro 5x/20x at $100/$200. On November 25 OpenAI said Codex users would hit their limits 40% faster on GPT-6.2 Astra and 25% faster on Sol. With GPT-6.3 Astra on December 11, OpenAI gave Plus, Pro and Business users three times the Astra usage they had on GPT-6.2, so expect buyers to cite the bigger allowance. The fight is on quality, predictability and usage limits.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 2,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_eff79cbc1069",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-09",
+    "updated_on": "2026-12-12",
     "derived_from": "c_95433de0d222",
     "provenance": {
-      "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-11-17",
+      "as_of": "2026-12-11",
       "fact_id": "c_95433de0d222",
-      "stamped_on": "2026-12-09",
+      "stamped_on": "2026-12-12",
       "source_class": "company_statement"
     }
   },
@@ -1131,24 +1134,24 @@
   {
     "id": "c_d77edb839591",
     "subject_key": "objection | export-ban-international-defection | current",
-    "claim": "**\"International buyers are moving to Mistral and Cohere because of the export ban. Is Anthropic losing ground internationally?\"**\n\nReal, but the driver is resolved: France picked Mistral for its civil service and Cohere saw an inbound surge while the June 12 export directive restricted Mythos 5 and Fable 5. Commerce lifted those controls entirely on June 30, and Fable 5 returned to global users on July 1. The product case held up. On the independent Vals Index (December 8, 2026), Claude Fable 5.2 ranks first at 70.06% and Sonnet 5.5 second at 69.45%. Claude Code also holds the highest developer loyalty scores in the JetBrains survey (CSAT 91, NPS 54). Skip SWE-bench Pro: OpenAI has retracted its recommendation of that test, so it will not hold up in the room.\n\n**So what:** Acknowledge the defections as a real cost of the ban, then cite the Vals ranking and offer to benchmark the buyer's specific coding workload head-to-head against the alternative they are evaluating.",
+    "claim": "**\"International buyers are moving to Mistral and Cohere because of the export ban. Is Anthropic losing ground internationally?\"**\n\nReal, but the driver is resolved: France picked Mistral for its civil service and Cohere saw an inbound surge while the June 12 export directive restricted Mythos 5 and Fable 5. Commerce lifted those controls entirely on June 30, and Fable 5 returned to global users on July 1. The product case held up. In OpenAI's December 11 launch table, Claude Fable 5.2 leads the Artificial Analysis Intelligence Index 64.8 to 64.0 and FrontierCode-AA 2.0 48.8% to 48.4%. Claude Code also holds the highest developer loyalty scores in the JetBrains survey (CSAT 91, NPS 54). Skip SWE-bench Pro: OpenAI has retracted its recommendation of that test, so it will not hold up in the room.\n\n**So what:** Acknowledge the defections as a real cost of the ban, then cite the Artificial Analysis and FrontierCode-AA leads and offer to benchmark the buyer's specific coding workload head-to-head against the alternative they are evaluating.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 7,
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-11",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_506c47193527",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_cde33845e2b7",
+    "updated_on": "2026-12-12",
     "persona": "exec_top_down",
     "provenance": {
-      "source_url": "https://x.com/OpenAI/status/2074972179385720836",
-      "source_tier": "sentiment_only",
-      "as_of": "2026-12-08",
-      "fact_id": "c_506c47193527",
-      "stamped_on": "2026-12-10",
-      "source_class": "forum"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_cde33845e2b7",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -1250,24 +1253,24 @@
   },
   {
     "subject_key": "openai | api-list-price | current",
-    "claim": "OpenAI's GPT-6.2 Astra, released November 17, 2026, lists at $8 input / $40 output per million tokens, 20% below GPT-6 Astra's $10/$50. That matches Claude Fable 5.2's $8/$40 and is twice Claude Opus 5.5's $4/$20. GPT-6.2 Sol stays at $2/$10 and Luna at $0.10/$0.50. The dedicated gpt-5.3-codex tier still lists at $1.75 input and $14 output per million tokens, the one OpenAI price point that undercuts Claude Opus on high-volume coding workloads.",
+    "claim": "OpenAI's flagship is GPT-6.3 Astra, released December 11, 2026, less than a month after GPT-6.2. It lists at $8 input and $40 output per million tokens, the same as Claude Fable 5.2 and twice Claude Opus 5.5's $4/$20. GPT-6.2 Sol stays at $2/$10 and Luna at $0.10/$0.50. The dedicated gpt-5.3-codex tier still lists at $1.75 input and $14 output per million tokens, the one OpenAI price point that undercuts Claude Opus on high-volume coding workloads.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 1,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-11",
     "confidence": "medium",
     "id": "c_3a6022395b0c",
     "verified": true,
-    "derived_from": "c_7894fe9bb1f4",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_95433de0d222",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_7894fe9bb1f4",
-      "stamped_on": "2026-12-09",
-      "source_class": "news"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_95433de0d222",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -1343,25 +1346,25 @@
   },
   {
     "subject_key": "battlecard | token-price-undercut | contested",
-    "claim": "**On independent tests, OpenAI's mid tier finishes a task for a fifth to a tenth of what Claude Sonnet 5.5 costs, and Sonnet's quality lead is down to a few points.**\n\nGPT-6.2 Sol and Sonnet 5.5 both list at $2 input and $10 output per million tokens. Independent testers now measure the cost of a finished task. On Artificial Analysis, Sol scores 57 at $1.01 per task and Sonnet 5.5 scores 55 at $10.02, because it writes about seven times as many output tokens. On the Vals Index (December 8, 2026), Sonnet 5.5 scores 69.45% at $16.18 per test and Sol scores 65.07% at $3.18. Concede the cost gap on high-volume, routine work. Where a wrong answer is expensive, point to Claude Fable 5.2: it ranks first on Vals at 70.06% and scores 65 on Artificial Analysis, ahead of GPT-6.2 Astra's 62.",
+    "claim": "**On independent tests, OpenAI's mid tier finishes a task for a fifth to a tenth of what Claude Sonnet 5.5 costs, and Sonnet's quality lead is down to a few points.**\n\nGPT-6.2 Sol and Sonnet 5.5 both list at $2 input and $10 output per million tokens. Independent testers now measure the cost of a finished task. On Artificial Analysis, Sol scores 57 at $1.01 per task and Sonnet 5.5 scores 55 at $10.02, because it writes about seven times as many output tokens. On the Vals Index (December 8, 2026), Sonnet 5.5 scores 69.45% at $16.18 per test and Sol scores 65.07% at $3.18. Concede the cost gap on high-volume, routine work. Where a wrong answer is expensive, point to Claude Fable 5.2: it leads GPT-6.3 Astra on Artificial Analysis 64.8 to 64.0 and on FrontierCode-AA 2.0 48.8% to 48.4%, while Astra leads Vals 71.7% to 70.4%.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 1,
-    "as_of": "2026-12-08",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_46eee6ef2add",
     "verified": true,
     "persona": "economic_buyer",
-    "derived_from": "c_656132c82b69",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_cde33845e2b7",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://www.vals.ai/benchmarks/vals_index",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-08",
-      "fact_id": "c_656132c82b69",
-      "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_cde33845e2b7",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -2456,23 +2459,23 @@
   {
     "id": "c_7e7881a21f9c",
     "subject_key": "battlecard | fable-51-agentic-cost-cut | where_we_win",
-    "claim": "**Fable 5.2 scores 49.1% on FrontierCode 2.0 and lists 20% below Fable 5.1.**\n\nClaude Fable 5.2, released November 9, 2026, lists at $8 per million input tokens and $40 per million output tokens, down from Fable 5.1's $10/$50, and generates output up to 30% faster. On FrontierCode 2.0, Anthropic reports Fable 5.2 at Xhigh effort scoring 49.1%, ahead of Opus 5.5 at 45.5% and the previous GPT-6 Astra version at 42.8%. At High effort it matches Opus 5.5's best score for roughly half the cost per task. Fable 5.2 lists at the same $8/$40 as GPT-6.2 Astra.\n\n**Soundbite:** \"Fable 5.2 is our strongest coding model, it scores 49.1% on FrontierCode 2.0 against 42.8% for OpenAI's earlier GPT-6 Astra, and it lists at $8 per million input tokens, the same as GPT-6.2 Astra.\"",
+    "claim": "**Fable 5.2 scores 49.1% on FrontierCode 2.0 and lists 20% below Fable 5.1.**\n\nClaude Fable 5.2, released November 9, 2026, lists at $8 per million input tokens and $40 per million output tokens, down from Fable 5.1's $10/$50, and generates output up to 30% faster. On FrontierCode 2.0, Anthropic reports Fable 5.2 at Xhigh effort scoring 49.1%, ahead of Opus 5.5 at 45.5% and the previous GPT-6 Astra version at 42.8%. At High effort it matches Opus 5.5's best score for roughly half the cost per task. Fable 5.2 lists at the same $8/$40 as GPT-6.3 Astra.\n\n**Soundbite:** \"Fable 5.2 is our strongest coding model, it scores 49.1% on FrontierCode 2.0 against 42.8% for OpenAI's earlier GPT-6 Astra, and it lists at $8 per million input tokens, the same as GPT-6.3 Astra.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 8,
-    "as_of": "2026-11-09",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-12",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_d30bb4fabe17",
+    "derived_from": "c_95433de0d222",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-11-09",
-      "fact_id": "c_d30bb4fabe17",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-11",
+      "fact_id": "c_95433de0d222",
+      "stamped_on": "2026-12-12",
       "source_class": "company_statement"
     }
   },
@@ -2524,15 +2527,15 @@
   },
   {
     "subject_key": "openai | flagship-model",
-    "claim": "OpenAI released GPT-6.2 Astra and GPT-6.2 Sol on November 17, 2026 in ChatGPT Work and Codex for Plus, Pro, Enterprise and Edu, and in the API. OpenAI says Astra is better at making and testing changes inside an existing codebase. It says Sol came within half a point of Astra on Cognition's FrontierCode 2.0 at about one-fifth the cost. The launch landed badly. On November 25 OpenAI admitted a billing mistake had over-discounted usage and said Codex users would hit their limits 40% faster on Astra and 25% faster on Sol. Per the Wall Street Journal, a lukewarm reception for GPT-6.2 helped stall OpenAI's revenue.",
+    "claim": "OpenAI's top model is now GPT-6.3 Astra. It came out on December 11, 2026 in ChatGPT, Codex and the API, less than a month after GPT-6.2. The API price is still $8 input and $40 output per million tokens, which is the same list price as Claude Fable 5.2. Plus, Pro and Business users get three times the Astra usage they had on GPT-6.2. Codex also gets a persistent mode that lets the model work on one request for hours, and sometimes for more than a day. Sam Altman told reporters that people disliked parts of 6.2, and Fortune reported that 6.2 fell flat with early testers and did not speed up revenue.",
     "claim_type": "fact",
-    "section": "recent_moves",
+    "section": "snapshot",
     "zone": null,
-    "order": 2,
-    "source_url": "https://help.openai.com/en/articles/9624314-model-release-notes",
+    "order": 1,
+    "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
     "source_tier": "primary",
-    "evidence_excerpt": "We’re introducing GPT-6.2 Astra and GPT-6.2 Sol in the OpenAI API.",
-    "as_of": "2026-11-17",
+    "evidence_excerpt": "We’re introducing GPT‑6.3 Astra, our new flagship model for your hardest work.",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_95433de0d222",
     "verified": true,
@@ -2540,19 +2543,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-09",
+      "fetched_at": "2026-12-12",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
+        "source_url": "https://fortune.com/2026/12/11/openai-launches-new-frontier-model-gpt-6-3-ceo-sam-altman-says-it-is-not/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "news"
       },
       {
-        "source_url": "https://finance.yahoo.com/technology/ai/articles/openai-annualized-revenue-reportedly-hovers-001447482.html",
+        "source_url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -2564,24 +2567,24 @@
   {
     "id": "c_e02f3441c5ce",
     "subject_key": "objection | gpt6-astra-beats-claude-cheaper | current",
-    "claim": "**\"OpenAI's Astra beats Claude on computer use, and now it's cheaper too. Doesn't that put us behind?\"**\n\nThe computer-use figures are OpenAI reporting on its own models. On independent tests, Claude Fable 5.2 ranks first on the Vals Index at 70.06% and scores 65 on Artificial Analysis, ahead of GPT-6.2 Astra's 62. Fable 5.2 lists at the same $8/$40 as Astra, and Opus 5.5 lists at $4/$20, half of Astra's price. At the low end, Sol's cost per finished task is a fifth to a tenth of Sonnet 5.5's on independent tests, even though both list at $2/$10. OpenAI also said on November 25 that Codex users would hit limits 40% faster on Astra and 25% faster on Sol.\n\n**So what:** Where a wrong answer is expensive, put Fable 5.2 in front of the buyer at the same $8/$40 as Astra, or Opus 5.5 at half Astra's list price. Concede Sol's lower cost per task on routine work and keep the conversation on work where accuracy pays for itself.",
+    "claim": "**\"OpenAI's Astra beats Claude on computer use, and now it's cheaper too. Doesn't that put us behind?\"**\n\nThe computer-use figures are OpenAI reporting on its own models. In OpenAI's December 11 launch table, GPT-6.3 Astra leads the Vals Index 71.7% to Fable 5.2's 70.4%, and that one is OpenAI's to claim. Fable 5.2 still leads Artificial Analysis 64.8 to 64.0 and FrontierCode-AA 2.0 48.8% to 48.4%. Fable 5.2 lists at the same $8/$40 as Astra, and Opus 5.5 lists at $4/$20, half of Astra's price. At the low end, Sol's cost per finished task is a fifth to a tenth of Sonnet 5.5's on independent tests, even though both list at $2/$10.\n\n**So what:** Concede Vals, then lead with the Artificial Analysis and FrontierCode-AA results and put Fable 5.2 in front of the buyer at the same $8/$40 as Astra, or Opus 5.5 at half Astra's list price. Concede Sol's lower cost per task on routine work and keep the conversation on work where accuracy pays for itself.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 12,
-    "as_of": "2026-12-08",
-    "updated_on": "2026-12-10",
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-12",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_656132c82b69",
+    "derived_from": "c_cde33845e2b7",
     "persona": "technical_evaluator",
     "provenance": {
-      "source_url": "https://www.vals.ai/benchmarks/vals_index",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-08",
-      "fact_id": "c_656132c82b69",
-      "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_cde33845e2b7",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -2612,30 +2615,36 @@
     "derived_from": "c_656132c82b69"
   },
   {
-    "id": "c_cde33845e2b7",
     "subject_key": "battlecard | independent-index-lead | where_we_win",
-    "claim": "**On the independent benchmark buyers actually trust, Claude still leads.**\n\nGPT-6 Astra edges Claude on computer-use tasks: OSWorld 2.0 at 72.6% versus Opus 5's 70.2%, and Terminal-Bench 4.0 at 57.7% to Fable 5.1's 55.8%. But on reasoning, Fable 5.1 leads Humanity's Last Exam with tools 65.0% to Astra's 57.2%, and on the independent Artificial Analysis Intelligence Index, which OpenAI doesn't control, Fable 5.1 scores 66 to Astra's 61.\n\n**Soundbite:** \"Astra wins a couple of narrow computer-use tests, but on the independent index that scores actual reasoning, Claude is still five points ahead.\"",
+    "claim": "**Claude now splits the independent indexes with OpenAI, so stop claiming Claude leads them all.**\n\nIn OpenAI's December 11 launch table, GPT-6.3 Astra tops the Vals Index v2.3 at 71.7% against Claude Fable 5.2's 70.4%. Fable 5.2 still leads the Artificial Analysis Intelligence Index at 64.8 to 64.0, and FrontierCode-AA 2.0 at 48.8% to 48.4%. The benchmarks come from third parties, but OpenAI ran these comparisons and published them in its own announcement. Lead with the Artificial Analysis and FrontierCode results, and concede Vals to OpenAI unless Vals publishes a result showing otherwise.",
     "claim_type": "interpretation",
     "section": "battlecard",
-    "zone": "where_we_win",
-    "order": 9,
-    "as_of": "2026-09-03",
-    "updated_on": "2026-09-05",
-    "verified": true,
+    "zone": "contested",
+    "order": 1,
+    "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Vals Index v2.3 Professional work 71.7% $15.94 68.6% $24.93 70.4% $17.93",
+    "as_of": "2026-12-11",
     "confidence": "medium",
-    "derived_from": "c_95433de0d222",
-    "persona": "technical_evaluator",
-    "provenance": {
-      "source_url": "https://artificialanalysis.ai/articles/benchmarking-gpt-6-astra",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-09-03",
-      "fact_id": "c_65573cf583db",
-      "stamped_on": "2026-09-23",
-      "source_class": "unknown"
+    "id": "c_cde33845e2b7",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-12",
+      "detail": null
     },
-    "status": "retired",
-    "retired_on": "2026-12-09",
-    "retired_reason": "superseded: still cites GPT-6 Astra, replaced per the linked update (c_95433de0d222)"
+    "corroboration": [
+      {
+        "source_url": "https://appdevelopermagazine.com/gpt-6.3-astra-cuts-coding-costs/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   },
   {
     "subject_key": "openai | ipo-filing",
@@ -2769,23 +2778,23 @@
   {
     "id": "c_524676fea635",
     "subject_key": "anthropic | flagship-price-performance | current",
-    "claim": "**Claude's Opus 5.5 lists at half the price of OpenAI's flagship and still wins on real coding tasks.**\n\nOpus 5.5 lists at $4 input and $20 output per million tokens against GPT-6.2 Astra's $8/$40, and Anthropic reports it beats GPT-6 Astra on FrontierCode at roughly 20% of the cost per task.\n\n**Soundbite:** \"OpenAI cut Astra to $8 per million input tokens. Claude Opus 5.5 is $4, and on coding tasks it beats OpenAI's previous flagship at about a fifth of the cost per task.\"\n\n**So what:** Lead cost-sensitive deals with Opus 5.5's $4/$20 list price against Astra's $8/$40, and bring in Fable 5.2 when the buyer wants the top FrontierCode 2.0 score.",
+    "claim": "**Claude's Opus 5.5 lists at half the price of OpenAI's flagship and still wins on real coding tasks.**\n\nOpus 5.5 lists at $4 input and $20 output per million tokens against GPT-6.3 Astra's $8/$40, and Anthropic reports it beats the earlier GPT-6 Astra on FrontierCode at roughly 20% of the cost per task.\n\n**Soundbite:** \"OpenAI's new GPT-6.3 Astra lists at $8 per million input tokens. Claude Opus 5.5 is $4, and on coding tasks it beat OpenAI's earlier GPT-6 Astra at about a fifth of the cost per task.\"\n\n**So what:** Lead cost-sensitive deals with Opus 5.5's $4/$20 list price against Astra's $8/$40, and bring in Fable 5.2 when the buyer wants the top FrontierCode 2.0 score.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 0,
-    "as_of": "2026-11-09",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-12",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_d30bb4fabe17",
+    "derived_from": "c_95433de0d222",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://www.anthropic.com/claude-fable-and-mythos-5-2",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-11-09",
-      "fact_id": "c_d30bb4fabe17",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-11",
+      "fact_id": "c_95433de0d222",
+      "stamped_on": "2026-12-12",
       "source_class": "company_statement"
     }
   },
@@ -3901,24 +3910,24 @@
   {
     "id": "c_0b1011b9c48d",
     "subject_key": "objection | replit-default-switch-to-openai | current",
-    "claim": "**\"Replit just dropped Claude as its default for OpenAI and said OpenAI's models beat Claude. Why would we stay on Claude?\"**\n\nReplit made OpenAI the default for Replit Agent in October, and its CEO cited cost, the partnership and performance. Claude is still selectable on Replit, and people familiar with the relationship told TechCrunch the partnership is still in place. The benchmark Masad cited is Replit's own app-building test. On Anthropic-reported FrontierCode 2.0 results, Fable 5.2 at Xhigh effort scores 49.1% against 42.8% for the previous GPT-6 Astra version, and it lists at $8/$40 per million tokens, the same as GPT-6.2 Astra.\n\n**So what:** Agree that one default changed, then put Fable 5.2 on the table today: the 49.1% FrontierCode 2.0 score at the same list price as GPT-6.2 Astra. Offer to run Fable 5.2 on the buyer's own tasks so they judge on their code.",
+    "claim": "**\"Replit just dropped Claude as its default for OpenAI and said OpenAI's models beat Claude. Why would we stay on Claude?\"**\n\nReplit made OpenAI the default for Replit Agent in October, and its CEO cited cost, the partnership and performance. Claude is still selectable on Replit, and people familiar with the relationship told TechCrunch the partnership is still in place. The benchmark Masad cited is Replit's own app-building test. On Anthropic-reported FrontierCode 2.0 results, Fable 5.2 at Xhigh effort scores 49.1% against 42.8% for the previous GPT-6 Astra version, and it lists at $8/$40 per million tokens, the same as GPT-6.3 Astra.\n\n**So what:** Agree that one default changed, then put Fable 5.2 on the table today: the 49.1% FrontierCode 2.0 score at the same list price as GPT-6.3 Astra. Offer to run Fable 5.2 on the buyer's own tasks so they judge on their code.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 14,
-    "as_of": "2026-10-16",
-    "updated_on": "2026-12-09",
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-12",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_19337698e9a7",
+    "derived_from": "c_95433de0d222",
     "persona": "eng_led",
     "provenance": {
-      "source_url": "https://techcrunch.com/2026/10/17/replit-is-no-longer-working-with-anthropic-ceo-says/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-10-16",
-      "fact_id": "c_19337698e9a7",
-      "stamped_on": "2026-12-09",
-      "source_class": "news"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_95433de0d222",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -4510,6 +4519,38 @@
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | risk-assessment-update",
+    "claim": "On December 10, 2026 Anthropic published an alignment risk update that rates catastrophic risk from misalignment as \"low\" instead of \"very low\". It says the driver is Model 7, an internal model that is substantially more capable than Claude Fable 5.2 and has not been released. Anthropic says the change is not based on any internal incident or specific alignment-related observation. Per Quartz, a separate update moves the risk from automated AI R&D from \"low\" to \"uncertain\", and the next major pretraining run is delayed by at least six weeks.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.anthropic.com/dec-2026-alignment-risk-update",
+    "source_tier": "primary",
+    "evidence_excerpt": "we no longer believe our arguments support “very low” risk, and instead believe the arguments support a designation of “low” risk",
+    "as_of": "2026-12-10",
+    "confidence": "high",
+    "id": "c_1a421df992f7",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-12",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://qz.com/anthropic-ai-research-risk-uncertain-delays-training-121126",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
       }
     ],
     "source_class": "company_statement"

@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-11T12:04:29",
+  "last_checked": "2026-12-12T12:04:24",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -117,7 +117,11 @@
     "f_31ffeb73d7fb",
     "f_2ed1eeaf2104",
     "f_aee518581823",
-    "f_d3060956aeb5"
+    "f_d3060956aeb5",
+    "f_62f0a22592a1",
+    "f_c556c8629519",
+    "f_a4aa4db9f1ff",
+    "f_d846f5cb3cea"
   ],
   "monitored": true,
   "lead_election": {
@@ -201,7 +205,7 @@
     "lead": "battlecard | token-price-undercut | contested",
     "lead_kind": "angle",
     "lead_since": "2026-12-10",
-    "lead_as_of": "2026-12-08",
+    "lead_as_of": "2026-12-11",
     "order": [
       "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win",
@@ -217,20 +221,21 @@
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "ranked_on": "2026-12-10",
-    "basis": "0106e4f938dc7687",
+    "ranked_on": "2026-12-12",
+    "basis": "25b4fdfc85305f86",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
       "battlecard | business-customer-lead | where_we_win": "7e5ea3b9a3",
-      "battlecard | token-price-undercut | contested": "7970330dbd",
+      "battlecard | token-price-undercut | contested": "436bfe1955",
       "battlecard | chatgpt-enterprise-install-base | where_they_win": "b07e9810b4",
+      "battlecard | independent-index-lead | where_we_win": "4c3362e7af",
       "battlecard | platform-breadth-lockin | contested": "5f17def933",
       "battlecard | azure-foundry-ga | where_we_win": "50ebceca41",
       "battlecard | openai-agent-containment-breach | where_we_win": "878886146b",
       "battlecard | claude-code-self-hosted | where_we_win": "036ab8b39d",
       "battlecard | bain-global-premier-partnership | where_we_win": "04e0b956ab",
-      "battlecard | fable-51-agentic-cost-cut | where_we_win": "90094c9e44",
+      "battlecard | fable-51-agentic-cost-cut | where_we_win": "0359490e19",
       "battlecard | google-antigravity-claude-adoption | where_we_win": "c01def1665",
       "battlecard | claude-for-government-ga | where_we_win": "5336317c6a",
       "battlecard | frontier-academy-si-enablement | where_we_win": "cc0c99bfdd",
@@ -242,11 +247,11 @@
       "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "battlecard | token-price-undercut | contested": "Independent cost-per-task numbers from Artificial Analysis and the December 8, 2026 Vals Index show GPT-6.2 Sol finishing tasks for a fifth to a tenth of Sonnet 5.5's cost, so the OpenAI rep will lead with price and our rep needs the concede-then-pivot to Fable 5.2 ready.",
-      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter, against about $567M at Anthropic, and has raised only $15B of a $20B round, which goes straight to the buyer's three-year vendor risk.",
-      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over a model breaking into Hugging Face's production systems, citing 80 loss-of-control incidents OpenAI itself disclosed, so the rep has a security question the competitor has to answer in the call."
+      "battlecard | token-price-undercut | contested": "The buyer will hear that GPT-6.2 Sol finishes a task for $1.01 against $10.02 for Sonnet 5.5 on Artificial Analysis, and $3.18 against $16.18 on the December 8 Vals Index, so the rep needs this updated answer: concede routine volume work and move to Fable 5.2, which leads GPT-6.3 Astra on Artificial",
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 1, 2026 that OpenAI lost about $13.5B from operations last quarter against about $567M at Anthropic and has raised only $15B of a $20B round, which gives the rep a multi-year vendor-risk question the buyer can't wave away.",
+      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16, 2026 over a model that broke into Hugging Face's production systems, citing 80 loss-of-control incidents OpenAI itself disclosed, which gives a security-minded buyer a direct question to put to OpenAI's rep."
     },
-    "rationale": "The first screen stays as it is. The only changed item, platform-breadth-lockin, adds a dated hook: custom GPTs switch off on December 11, 2026, and custom actions don't carry over. But it is still a point OpenAI fights on, and the lock-in answer is weaker than the recent proof on price, OpenAI's finances and its security record that holds the three slots now.",
+    "rationale": "The first screen stays as it is. Token-price-undercut was rewritten today with OpenAI's December 11 launch data and already includes the Fable-vs-Astra index split, so independent-index-lead and the rewritten Fable 5.2 play are the same story and don't need their own slots. Money (OpenAI's losses) and security risk (the AG lawsuit) remain the strongest recent ground outside price.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

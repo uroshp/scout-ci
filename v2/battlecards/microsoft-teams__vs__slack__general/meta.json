@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-11T12:08:49",
+  "last_checked": "2026-12-12T12:14:19",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -208,5 +208,22 @@
       "evidence_as_of": "2026-07-01",
       "note": "Fetched Microsoft's business pricing page today (2026-12-10): Business Basic with Teams is still $7.00 user/month paid yearly after the July 1, 2026 update, so nothing newer changes the claim."
     }
+  },
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "Microsoft 365 massive outage (Dec 12, 2026): Outlook, Teams, Copilot and other services down globally affecting thousands of users; Teams connectivity and loading issues reported",
+        "subject_key": "microsoft-teams | reliability-incident | outage-2026-12-12",
+        "about": "my_company",
+        "valence": "back_foot",
+        "substantial": true,
+        "why_new": "Dated Dec 12, 2026 (on cutoff). Distinct from tracked 'microsoft-teams | reliability-incident | meeting-join-failure-2026-12-09' (a specific Dec 3-9 meeting-join bug in Teams clients). This Dec 12 incident is a broader global outage affecting multiple Microsoft 365 services, confirmed by major outlets; it is a material reliability incident impacting Teams reputation.",
+        "source_hint": "https://www.bleepingcomputer.com/news/microsoft/massive-microsoft-365-outage-disrupts-outlook-teams-copilot-worldwide/ / https://www.tomsguide.com/news/live/microsoft-outlook-down-live-updates-outage-11-12-26"
+      }
+    ],
+    "since": "2026-12-11",
+    "my_since": "2026-12-11",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
   }
 }

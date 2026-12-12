@@ -1317,36 +1317,26 @@
     "source_class": "company_statement"
   },
   {
-    "subject_key": "anthropic | flagship-product | proactive-agent",
-    "claim": "Anthropic now has a generally available proactive agent that competes with Dots. On December 10, 2026 Claude Duet left research preview for Pro, Max, Ultra and Team plans in 153 countries, at no extra cost. It checks email, calendar, Slack and other connected apps every few hours and starts work without being asked. It is switched on by default for Team organizations on December 17. Its gaps matter in enterprise deals. Enterprise plans can only request a private beta. The EEA, UK and Switzerland are excluded. Anthropic's help center says the Slack connector has limited features in Duet. Duet's background work also uses the same weekly usage limits as Claude and Claude Code.",
-    "claim_type": "fact",
-    "section": "recent_moves",
-    "zone": null,
-    "order": 2,
-    "source_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
-    "source_tier": "primary",
-    "evidence_excerpt": "Claude Duet is available on Pro, Max, Ultra, and Team plans in supported countries.",
-    "as_of": "2026-12-10",
-    "confidence": "high",
     "id": "c_88e9df6a5939",
+    "subject_key": "anthropic | flagship-product | proactive-agent",
+    "claim": "Claude Duet, Anthropic's proactive agent, became generally available on December 10 for Pro, Max, Ultra and Team plans in 153 countries at no extra cost. Enterprise plans can only request a private beta, and the EEA, UK and Switzerland are excluded.",
+    "claim_type": "interpretation",
+    "section": "snapshot",
+    "zone": null,
+    "order": 3,
+    "as_of": "2026-12-10",
+    "updated_on": "2026-12-11",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-11",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://testingcatalog.com/anthropic-takes-claude-duet-out-of-research-preview",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "unknown"
-      }
-    ],
-    "source_class": "company_statement"
+    "confidence": "medium",
+    "derived_from": "c_88e9df6a5939",
+    "provenance": {
+      "source_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
+      "source_tier": "primary",
+      "as_of": "2026-12-10",
+      "fact_id": "c_88e9df6a5939",
+      "stamped_on": "2026-12-11",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "anthropic | risk-assessment | 2026",
@@ -1395,25 +1385,49 @@
     }
   },
   {
-    "id": "c_88e9df6a5939",
-    "subject_key": "anthropic | flagship-product | proactive-agent",
-    "claim": "Claude Duet, Anthropic's proactive agent, became generally available on December 10 for Pro, Max, Ultra and Team plans in 153 countries at no extra cost. Enterprise plans can only request a private beta, and the EEA, UK and Switzerland are excluded.",
-    "claim_type": "interpretation",
-    "section": "snapshot",
+    "subject_key": "openai | flagship-product | gpt-6-3-astra",
+    "claim": "On December 11, 2026 OpenAI released GPT-6.3 Astra as the new flagship model for ChatGPT and Codex. It is rolling out to Plus, Pro, Business, Edu and Enterprise users and is also available through the API. The model can perceive sound and video directly for the first time. OpenAI gives Plus, Pro and Business users 3x more GPT-6.3 Astra usage than GPT-6.2 Astra. API pricing is unchanged at $8 input and $40 output per million tokens. OpenAI says it beats Claude Fable 5.2 and Gemini 4 Neon on most coding and professional work benchmarks at the lowest cost per task at medium effort.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 3,
-    "as_of": "2026-12-10",
-    "updated_on": "2026-12-11",
+    "order": 1,
+    "source_url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The model can perceive sound and video directly for the first time",
+    "as_of": "2026-12-11",
+    "confidence": "high",
+    "id": "c_38bbc0994066",
     "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-12",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai | exec | cmo",
+    "claim": "OpenAI hired Georgie Jeffreys, Uber's global chief marketing officer, to lead its marketing, reported on December 11, 2026. Jeffreys reports to chief corporate affairs officer Jill Hazelbaker, another Uber veteran who joined OpenAI in early December. The role had been vacant since previous marketing chief Kate Rouch stepped down. OpenAI is also building investor-relations capacity ahead of a planned public listing.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://dealroom.co/news/181024-openai-names-uber-s-georgie-jeffreys-as-cmo-ahead-of-ipo/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "OpenAI has hired Georgie Jeffreys, Uber 's global chief marketing officer, to lead its marketing.",
+    "as_of": "2026-12-11",
     "confidence": "medium",
-    "derived_from": "c_88e9df6a5939",
-    "provenance": {
-      "source_url": "https://support.claude.com/en/articles/17631495-get-started-with-claude-duet",
-      "source_tier": "primary",
-      "as_of": "2026-12-10",
-      "fact_id": "c_88e9df6a5939",
-      "stamped_on": "2026-12-11",
-      "source_class": "company_statement"
-    }
+    "id": "c_2a562e788ff6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-12",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

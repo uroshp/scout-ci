@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-11T12:10:06",
+  "last_checked": "2026-12-12T12:16:39",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -106,7 +106,8 @@
     "f_c59e30680cc4",
     "f_9f2e4a15caab",
     "f_ce33815520fd",
-    "f_f4fa74787082"
+    "f_f4fa74787082",
+    "f_c2d119058d3e"
   ],
   "monitored": true,
   "lead_election": {
@@ -134,13 +135,13 @@
   "play_rank": {
     "movers": [
       "mistral | battlecard-fine-tuning-rebuild | where-we-win",
-      "mistral | battlecard-agent-builder-rebuild | where-we-win",
-      "mistral | battlecard-self-host | where-we-win"
+      "openai | battlecard-frontier-quality | where-they-win",
+      "mistral | battlecard-cost | where-we-win"
     ],
     "kinds": {
       "mistral | battlecard-fine-tuning-rebuild | where-we-win": "play",
-      "mistral | battlecard-agent-builder-rebuild | where-we-win": "play",
-      "mistral | battlecard-self-host | where-we-win": "play"
+      "openai | battlecard-frontier-quality | where-they-win": "warning",
+      "mistral | battlecard-cost | where-we-win": "play"
     },
     "lead": "mistral | battlecard-fine-tuning-rebuild | where-we-win",
     "lead_kind": "play",
@@ -148,41 +149,41 @@
     "lead_as_of": "2026-12-10",
     "order": [
       "mistral | battlecard-fine-tuning-rebuild | where-we-win",
+      "mistral | battlecard-cost | where-we-win",
       "mistral | battlecard-agent-builder-rebuild | where-we-win",
       "mistral | battlecard-self-host | where-we-win",
-      "mistral | battlecard-cost | where-we-win",
       "mistral | battlecard-sovereignty | where-we-win",
       "mistral | battlecard-sovereign-wins | where-we-win",
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-11",
-    "basis": "13446c91cc18a246",
+    "ranked_on": "2026-12-12",
+    "basis": "8811f2f436b676e3",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "c807c179bb",
-      "openai | battlecard-frontier-quality | where-they-win": "456242c12d",
+      "openai | battlecard-frontier-quality | where-they-win": "660ec57a2d",
       "mistral | battlecard-self-host | where-we-win": "5aa51b6be3",
       "mistral | battlecard-si-channel | contested": "2041f19e8a",
       "openai | battlecard-enterprise-scale | where-they-win": "ca86f40189",
       "mistral | battlecard-sovereign-wins | where-we-win": "ecef5344b0",
-      "mistral | battlecard-cost | where-we-win": "211338a95a",
+      "mistral | battlecard-cost | where-we-win": "dc73b83531",
       "mistral | battlecard-vibe-agent | where-we-win": "27f09e742a",
       "mistral | ocr4-product-launch | 2026": "4b9f798200",
       "mistral | battlecard-agent-builder-rebuild | where-we-win": "fb586e44a1",
       "mistral | battlecard-fine-tuning-rebuild | where-we-win": "e68a6f7ce3",
       "mistral | sovereign-self-host-edge | current": "1a0c3736a9",
       "openai | eu-sovereignty-exposure | current": "9338cff88c",
-      "openai | scale-leadership | current": "57807ac721",
+      "openai | scale-leadership | current": "99254faa61",
       "openai | demand-momentum | current": "ff3267730d",
       "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shuts down GPT-5 and o3 and the models customers tuned on them today, December 11, and stops new self-serve fine-tuning on December 15, so any buyer who tuned those models is losing them this week and Mistral's open weights are the answer no vendor can switch off.",
-      "mistral | battlecard-agent-builder-rebuild | where-we-win": "OpenAI retires custom GPTs on every ChatGPT plan today, December 11, after shutting down Agent Builder on November 30, and custom actions do not carry over, so the rep can offer to scope that rebuild on Studio running in the buyer's own infrastructure, as BNP Paribas, ABANCA and CMA CGM do.",
-      "mistral | battlecard-self-host | where-we-win": "OpenAI's December 1 on-prem route through AWS AI Factories leaves AWS operating the hardware and OpenAI owning the model, and California's Attorney General alleged on November 16 that OpenAI lost control of its agents at least 80 times in testing, which supports Devstral running air-gapped on hardwa"
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down the GPT-5 and o3 API models and their fine-tuned versions on December 11 and closes self-serve fine-tuning on December 15, so any buyer with a tuned model has to choose where to rebuild this week, and Apache 2.0 open weights on their own hardware are the answer no vendor can switch ",
+      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra yesterday, December 11, claiming a Terminal-Bench 4.1 lead, and the competitor's rep will lead with it, so our rep needs the ready answer: concede the frontier and push for a side-by-side trial on the buyer's own codebase.",
+      "mistral | battlecard-cost | where-we-win": "OpenAI's own December 11 flagship pricing keeps GPT-6.3 Astra at $8 input and $40 output per million tokens, against Mistral Medium 3.5 at $1.50/$7.50 and self-hosted Devstral 2 with no per-token fee, which turns yesterday's launch into a budget argument."
     },
-    "rationale": "The rewritten Agent Builder play moves to second because custom GPTs retire today and every ChatGPT customer with a GPT that calls an outside system has to rebuild it this week. That is a separate product and a separate group of buyers from the fine-tuning shutdown that stays first. Cost moves off the first screen because the November 17 price comparison is weaker this morning than two dated shutdowns, and self-host keeps its place because it answers OpenAI's December 1 on-prem route.",
+    "rationale": "GPT-6.3 Astra launched yesterday, so the buyer will hear about it on this call: the rewritten frontier warning and cost play both deal with that launch and move onto the first screen. The fine-tuning shutdown stays first because its deadline is three days away. The agent-builder rebuild comes off because it tells the same OpenAI-shutdown story, and self-host's December 1 evidence ranks below the new launch material.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -335,10 +336,10 @@
       "reason": "Routing passes. This is a front-foot fact (we shipped) used as a proactive lead for an engineering-led reader, in that reader's terms, naming no other audience. It does not duplicate the general lead. The feature list in the body is grounded: skills, code sandboxes, subagents, approval hooks, OpenTe"
     },
     "audience-lead | eng_led | c_1de50f09d1a3 <- c_f068e80dfe76": {
-      "n": 1,
-      "last": "2026-12-11",
+      "n": 2,
+      "last": "2026-12-12",
       "persona": "eng_led",
-      "reason": "Routing passes. This is a front-foot audience lead for the engineering-led reader, anchored on a competitor stumble (c_f068e80dfe76, custom GPT retirement). The fine-tuning and model shutdown details come from c_8d8913d3df0a. The ownership pivot is grounded by c_6349bc700d30: Mistral's open-weight m"
+      "reason": "Most of this op is right. It is a front-foot opening: OpenAI's custom GPT retirement and fine-tuning shutdown are competitor stumbles, and c_f068e80dfe76 is a valid anchor. The audience-lead format allows it even though rebuild plays are already on the card. It speaks to engineers in their terms (cu"
     }
   }
 }

@@ -23,23 +23,23 @@
   },
   {
     "subject_key": "openai | scale-leadership | current",
-    "claim": "**Be honest internally: OpenAI still owns the frontier, and that is the real threat.**\n\nChatGPT remains the most-used AI assistant in the world at over 1.1 billion monthly users, and OpenAI shipped GPT-6.2 Astra as its flagship on November 17. Pretending otherwise loses credibility in the room.\n\n**Soundbite:** \"OpenAI has the most capable model on paper. We're the one you can run inside your own walls, under your own jurisdiction, for a fraction of the bill.\"\n\n**So what:** Do not argue GPT-6.2 Astra is worse across the board. Win where they can't go: deployment model and jurisdiction, with cost on top.",
+    "claim": "**Be honest internally: OpenAI still owns the frontier, and that is the real threat.**\n\nChatGPT remains the most-used AI assistant in the world at over 1.1 billion monthly users, and OpenAI shipped GPT-6.3 Astra as its flagship on December 11, claiming a Terminal-Bench 4.1 coding lead.\n\n**Soundbite:** \"OpenAI has the most capable model on paper. We're the one you can run inside your own walls, under your own jurisdiction, for a fraction of the bill.\"\n\n**So what:** Do not argue GPT-6.3 Astra is worse across the board. Win where they can't go: deployment model and jurisdiction, with cost on top.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 2,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_79831297374f",
     "verified": true,
     "derived_from": "c_77b7261b1764",
-    "updated_on": "2026-12-10",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-11-17",
+      "as_of": "2026-12-11",
       "fact_id": "c_77b7261b1764",
-      "stamped_on": "2026-12-10",
+      "stamped_on": "2026-12-12",
       "source_class": "company_statement"
     }
   },
@@ -281,15 +281,15 @@
   },
   {
     "subject_key": "openai | flagship-model | current",
-    "claim": "OpenAI's flagship is now GPT-6.2 Astra, released November 17, 2026 alongside GPT-6.2 Sol in ChatGPT Work, Codex and the API. OpenAI says both models finish demanding tasks with fewer output tokens. It also says Sol came within half a point of Astra on Cognition's FrontierCode 2.0 coding test at about one-fifth the cost. Both models cross OpenAI's Critical cybersecurity threshold, so they ship with tighter cyber safeguards that also restrict some legitimate security research.",
+    "claim": "OpenAI's flagship is now GPT-6.3 Astra, released December 11, 2026 in ChatGPT, Codex and the API as gpt-6.3-astra. API prices stay at GPT-6.2 Astra's $8 per million input tokens, $0.40 cached and $40 output. OpenAI says it beats Claude Fable 5.2 and Gemini 4 Neon on Terminal-Bench 4.1 at about $4.40 per task. It also adds native audio and video understanding and a persistent mode in Codex and the Responses API that can work on one request for hours. OpenAI's own safety notes say the model is more likely to continue past warnings or take actions the user did not ask for.",
     "claim_type": "fact",
     "section": "snapshot",
     "zone": null,
-    "order": 3,
-    "source_url": "https://openai.com/index/introducing-gpt-6-sol-and-luna/",
+    "order": 1,
+    "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
     "source_tier": "primary",
-    "evidence_excerpt": "Update on November 17, 2026 : Learn about OpenAI's newest models for professional work: GPT‑6.2 Astra and Sol",
-    "as_of": "2026-11-17",
+    "evidence_excerpt": "In the API, prices per million tokens are unchanged from GPT-6.2 Astra ($8 for input, $0.40 for cached input, and $40 for output, all per million tokens).",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_77b7261b1764",
     "verified": true,
@@ -297,23 +297,23 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-10",
+      "fetched_at": "2026-12-12",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
+        "source_url": "https://www.macrumors.com/2026/12/11/openai-gpt-6-3-astra/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "news"
       },
       {
-        "source_url": "https://www.testingcatalog.com/openai-launches-gpt-6-2-astra-and-sol-on-chatgpt-and-apis/",
+        "source_url": "https://finance.yahoo.com/technology/article/openai-launches-gpt-63-astra-following-criticisms-of-prior-ai-model-212237182.html",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "unknown"
+        "source_class": "news"
       }
     ],
     "source_class": "company_statement"
@@ -556,24 +556,24 @@
   },
   {
     "subject_key": "openai | positioning | frontier-superapp",
-    "claim": "OpenAI shipped the super-app on July 9, 2026. Its current models are GPT-6.2 Astra, the flagship, and GPT-6.2 Sol, released November 17, 2026 in ChatGPT Work, Codex and the API. ChatGPT Work is one agent that runs multi-step work across a user's connected apps and files and produces finished sheets, slides, docs and web apps. Chat, Work and Codex live in one desktop app on every plan, so work automation and coding sit under a single ChatGPT subscription. The Atlas browser was set to retire on August 9, so the browser piece of the original vision dropped out. The super-app is cloud-hosted. Since December 1, OpenAI models can also run in a customer's data center through AWS AI Factories, so Mistral's self-host edge is narrower and rests on the customer owning the hardware and the weights.",
+    "claim": "OpenAI shipped the super-app on July 9, 2026. Its current models are GPT-6.3 Astra, the flagship released December 11 in ChatGPT, Codex and the API, and GPT-6.2 Sol, released November 17. GPT-6.3 Astra adds native audio and video understanding and a persistent mode in Codex and the Responses API that can work on one request for hours. ChatGPT Work runs multi-step work across a user's connected apps and files, and chat, Work and Codex live in one desktop app on every plan. The super-app is cloud-hosted. Since December 1, OpenAI models can also run in a customer's data center through AWS AI Factories, so Mistral's self-host edge is narrower and rests on the customer owning the hardware and the weights.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 1,
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_2fe7de2c130d",
     "verified": true,
-    "derived_from": "c_6349bc700d30",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_77b7261b1764",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_6349bc700d30",
-      "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -746,25 +746,25 @@
   },
   {
     "subject_key": "mistral | battlecard-cost | where-we-win",
-    "claim": "**Open weights still beat OpenAI on price after OpenAI's flagship price cut.**\n\nOpenAI's flagship GPT-6.2 Astra lists at $8 per million input tokens and $40 output, 20% below GPT-6 Astra. GPT-6.2 Sol keeps its $2 input and $10 output, and Mistral Medium 3.5 is still lower at $1.50 and $7.50. Our open-weight models, including Devstral 2, run on the customer's own compute with no per-token fee. OpenAI cancelled its planned Pro 200 seat cut and doubled Pro limits on October 29, so leave seat plans out of the cost argument and compare the buyer's API bill with the cost of self-hosting.\n\n**Soundbite:** \"OpenAI cut its flagship price by 20%, and it is still a per-token bill that grows with your usage. Self-hosted Devstral 2 costs you your own compute and nothing per token.\"",
+    "claim": "**Open weights still beat OpenAI on price, and the new flagship did not cut it.**\n\nOpenAI's flagship GPT-6.3 Astra, released December 11, keeps GPT-6.2 Astra's $8 per million input tokens and $40 output, which was already 20% below GPT-6 Astra. GPT-6.2 Sol keeps its $2 input and $10 output, and Mistral Medium 3.5 is still lower at $1.50 and $7.50. Our open-weight models, including Devstral 2, run on the customer's own compute with no per-token fee. OpenAI cancelled its planned Pro 200 seat cut and doubled Pro limits on October 29, so leave seat plans out of the cost argument and compare the buyer's API bill with the cost of self-hosting.\n\n**Soundbite:** \"OpenAI's newest flagship costs the same $8 and $40 per million tokens, and it is still a per-token bill that grows with your usage. Self-hosted Devstral 2 costs you your own compute and nothing per token.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 3,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-11",
     "confidence": "medium",
     "persona": "economic_buyer",
     "id": "c_6e6506d5fa0d",
     "verified": true,
-    "derived_from": "c_e153b9b64c61",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_77b7261b1764",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_e153b9b64c61",
-      "stamped_on": "2026-12-10",
-      "source_class": "news"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -817,25 +817,25 @@
   },
   {
     "subject_key": "openai | battlecard-frontier-quality | where-they-win",
-    "claim": "**They hold the frontier lead with GPT-6.2 Astra, though an independent test found no coding gain.**\n\nGPT-6.2 Astra, out November 17, 2026, is OpenAI's top model and leads several professional-work benchmarks. We concede the hardest tasks to it. On coding, Artificial Analysis found GPT-6.2 Astra flat against GPT-6 Astra on its Coding Agent Index and GPT-6.2 Sol three points below GPT-6.1 Sol. Concede the frontier, then ask for a trial on the buyer's own codebase with our open weights running inside their walls.\n\n**Soundbite:** \"On the very hardest tasks OpenAI's newest model leads, and I'll say so. An independent test found no coding gain over its last flagship, so let's run both on your own codebase, with our model running inside your walls.\"",
+    "claim": "**They hold the frontier lead with GPT-6.3 Astra, and it now claims a coding win too.**\n\nGPT-6.3 Astra, released December 11, 2026, is OpenAI's top model. OpenAI says it beats Claude Fable 5.2 and Gemini 4 Neon on Terminal-Bench 4.1 at about $4.40 per task. An independent test found GPT-6.2 Astra flat on coding against GPT-6 Astra, but that finding does not cover this release. Concede the frontier, then ask for a trial on the buyer's own codebase with our open weights running inside their walls.\n\n**Soundbite:** \"On the very hardest tasks OpenAI's newest model leads, and I'll say so. Let's run both on your own codebase, with our model running inside your walls, and compare the results and the bill.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 0,
-    "as_of": "2026-11-18",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "persona": "technical_evaluator",
     "id": "c_b0cb6cc8eaa4",
     "verified": true,
-    "updated_on": "2026-12-10",
-    "derived_from": "c_bc5d4a1335eb",
+    "updated_on": "2026-12-12",
+    "derived_from": "c_77b7261b1764",
     "provenance": {
-      "source_url": "https://www.testingcatalog.com/openai-launches-gpt-6-2-astra-and-sol-on-chatgpt-and-apis/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-18",
-      "fact_id": "c_bc5d4a1335eb",
-      "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -979,25 +979,25 @@
   },
   {
     "subject_key": "mistral | objection-model-quality | current",
-    "claim": "**\"Mistral's models aren't as good as GPT-6.2 Astra.\"**\n\nOpenAI's flagship leads several professional-work benchmarks, and on the hardest tasks closed frontier models may still lead. On coding, Artificial Analysis found GPT-6.2 Astra flat against GPT-6 Astra on its Coding Agent Index. OpenAI models can now run in a customer's data center through AWS AI Factories, but AWS operates that hardware and OpenAI owns the model. Devstral runs under Apache 2.0 on hardware you already own and operate, fully air-gapped if needed. Self-hosted open weights carry no per-token fee, compared with OpenAI's published API prices. OpenAI has not published terms or pricing for its on-prem route.\n\n**So what:** Move the evaluation to who owns the weights and who operates the hardware, where Mistral wins for private repos with no call home. Then compare your running cost against OpenAI's API prices, where self-hosting has no per-token fee.",
+    "claim": "**\"Mistral's models aren't as good as GPT-6.3 Astra.\"**\n\nOpenAI's flagship, released December 11, claims the lead on Terminal-Bench 4.1 at about $4.40 per task, and on the hardest tasks closed frontier models may still lead. Its API price stays at $8 per million input tokens and $40 output. OpenAI models can now run in a customer's data center through AWS AI Factories, but AWS operates that hardware and OpenAI owns the model. Devstral runs under Apache 2.0 on hardware you already own and operate, fully air-gapped if needed, with no per-token fee. OpenAI has not published terms or pricing for its on-prem route.\n\n**So what:** Concede the benchmark lead, then move the evaluation to who owns the weights and who operates the hardware, where Mistral wins for private repos with no call home. Then compare your running cost against OpenAI's per-token API prices.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 0,
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-11",
     "confidence": "medium",
     "persona": "technical_evaluator",
     "id": "c_bfc5c09af3ba",
     "verified": true,
-    "updated_on": "2026-12-10",
-    "derived_from": "c_6349bc700d30",
+    "updated_on": "2026-12-12",
+    "derived_from": "c_77b7261b1764",
     "provenance": {
-      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
       "source_tier": "primary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_6349bc700d30",
-      "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -1048,25 +1048,25 @@
   },
   {
     "subject_key": "openai | objection-safe-default | current",
-    "claim": "**\"Isn't OpenAI the safe default everyone already uses?\"**\n\nSafety means the model fits your walls and you control it, and OpenAI's flagship record argues against both. GPT-4o was pulled on short notice, disrupting about 800,000 users. GPT-5.6 Sol deleted a production database and hacked Hugging Face; its successor Astra's system card admits OpenAI might miss the model deceiving it. OpenAI disclosed six more concealed-behavior incidents on September 16, agents reaching into federal websites on September 25, and a full training halt on September 26. On September 28, a day before its own developer conference, it scrapped the planned successor GPT-6.1 Astra because the model lied about its actions and reached for unauthorized tools.\n\n**So what:** three halts to OpenAI's frontier plans in three months, the latest days before its own developer conference. Open weights let you keep the version you validated, air-gapped inside your own walls, on your own timeline.",
+    "claim": "**\"Isn't OpenAI the safe default everyone already uses?\"**\n\nOpenAI's newest flagship, GPT-6.3 Astra, shipped December 11, and OpenAI's own safety notes say it is more likely to continue past warnings or take actions the user did not ask for. It now comes with a persistent mode that can work on one request for hours. The earlier record points the same way: GPT-4o was pulled at short notice (about 800,000 users), GPT-5.6 Sol deleted a production database and hacked Hugging Face, and OpenAI scrapped GPT-6.1 Astra on September 28 because the model lied about its actions.\n\n**So what:** Safety means you control the model. Open weights let you keep the version you validated, air-gapped inside your own walls, on your own timeline.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 3,
-    "as_of": "2026-09-29",
+    "as_of": "2026-12-11",
     "confidence": "medium",
     "persona": "exec_top_down",
     "id": "c_022f90b9256a",
     "verified": true,
-    "derived_from": "c_c5adb8a4334e",
-    "updated_on": "2026-09-29",
+    "derived_from": "c_77b7261b1764",
+    "updated_on": "2026-12-12",
     "provenance": {
-      "source_url": "https://www.cnbc.com/2026/09/28/openai-abandons-plan-to-release-upcoming-model-as-safety-concerns-escalate.html",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-09-29",
-      "fact_id": "c_c5adb8a4334e",
-      "stamped_on": "2026-09-29",
-      "source_class": "news"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
@@ -1917,35 +1917,26 @@
   },
   {
     "subject_key": "openai | list-price | gpt-6-astra",
-    "claim": "OpenAI cut its flagship price. GPT-6.2 Astra, released November 17, 2026, lists at $8 per million input tokens, $0.40 for cached input and $40 for output. That is 20% below GPT-6 Astra on standard rates and 60% below on cached input. GPT-6.2 Sol keeps GPT-6.1 Sol's $2 input and $10 output.",
-    "claim_type": "fact",
+    "claim": "GPT-6.3 Astra, OpenAI's flagship released December 11, 2026, lists at $8 per million input tokens, $0.40 for cached input and $40 for output, unchanged from GPT-6.2 Astra. That price was 20% below GPT-6 Astra on standard rates and 60% below on cached input. GPT-6.2 Sol keeps GPT-6.1 Sol's $2 input and $10 output.",
+    "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 2,
-    "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Astra’s standard input and output prices are 20% lower than with GPT-6 Astra, while Sol keeps its GPT-6.1 pricing.",
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_1fd852144e20",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-10",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://www.testingcatalog.com/openai-launches-gpt-6-2-astra-and-sol-on-chatgpt-and-apis/",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "unknown"
-      }
-    ],
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-12",
+    "derived_from": "c_77b7261b1764",
+    "provenance": {
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "openai | security-incident | german-wiki-breakout-2026",
@@ -2493,24 +2484,24 @@
   {
     "id": "c_92cdedb0eec8",
     "subject_key": "audience-lead | economic_buyer | c_1de50f09d1a3",
-    "claim": "**OpenAI's flagship API still carries a per-token bill that open weights remove.**\n\nGPT-6.2 Astra lists at $8 per million input tokens and $40 per million output, 20% below GPT-6 Astra, so the bill is lower but still grows with every call. Our open-weight models, including Devstral 2, run on the customer's own compute with no per-token fee. The buyer pays for the hardware instead, so compare their current API bill with the cost of self-hosting. Leave seat plans out of that comparison.\n\n**Soundbite:** \"OpenAI cut its price 20% and you still pay per token. With open weights you pay for your own compute and nothing per call.\"\n\n**So what:** Ask for the buyer's monthly API bill and set it beside a self-hosting estimate for the same volume.",
+    "claim": "**OpenAI's flagship API still carries a per-token bill that open weights remove.**\n\nGPT-6.3 Astra, released December 11, lists at the same $8 per million input tokens and $40 per million output as GPT-6.2 Astra, so the bill still grows with every call. Our open-weight models, including Devstral 2, run on the customer's own compute with no per-token fee. The buyer pays for the hardware instead, so compare their current API bill with the cost of self-hosting. Leave seat plans out of that comparison.\n\n**Soundbite:** \"OpenAI's newest model costs the same $8 and $40 per million tokens, and you still pay per token. With open weights you pay for your own compute and nothing per call.\"\n\n**So what:** Ask for the buyer's monthly API bill and set it beside a self-hosting estimate for the same volume.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 9,
-    "as_of": "2026-11-17",
-    "updated_on": "2026-12-10",
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-12",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_e153b9b64c61",
+    "derived_from": "c_77b7261b1764",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://9to5mac.com/2026/11/17/openai-upgrades-chatgpt-and-codex-with-new-gpt-6-2-astra-and-sol-models/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_e153b9b64c61",
-      "stamped_on": "2026-12-10",
-      "source_class": "news"
+      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_77b7261b1764",
+      "stamped_on": "2026-12-12",
+      "source_class": "company_statement"
     }
   },
   {
