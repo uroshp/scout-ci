@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-12T12:16:39",
+  "last_checked": "2026-12-14T12:19:33",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -107,7 +107,8 @@
     "f_9f2e4a15caab",
     "f_ce33815520fd",
     "f_f4fa74787082",
-    "f_c2d119058d3e"
+    "f_c2d119058d3e",
+    "f_4bb78fc75039"
   ],
   "monitored": true,
   "lead_election": {
@@ -157,8 +158,8 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-12",
-    "basis": "8811f2f436b676e3",
+    "ranked_on": "2026-12-14",
+    "basis": "2c07eadcc48518d8",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "c807c179bb",
@@ -175,15 +176,15 @@
       "mistral | sovereign-self-host-edge | current": "1a0c3736a9",
       "openai | eu-sovereignty-exposure | current": "9338cff88c",
       "openai | scale-leadership | current": "99254faa61",
-      "openai | demand-momentum | current": "ff3267730d",
+      "openai | demand-momentum | current": "507aed62b6",
       "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down the GPT-5 and o3 API models and their fine-tuned versions on December 11 and closes self-serve fine-tuning on December 15, so any buyer with a tuned model has to choose where to rebuild this week, and Apache 2.0 open weights on their own hardware are the answer no vendor can switch ",
-      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra yesterday, December 11, claiming a Terminal-Bench 4.1 lead, and the competitor's rep will lead with it, so our rep needs the ready answer: concede the frontier and push for a side-by-side trial on the buyer's own codebase.",
-      "mistral | battlecard-cost | where-we-win": "OpenAI's own December 11 flagship pricing keeps GPT-6.3 Astra at $8 input and $40 output per million tokens, against Mistral Medium 3.5 at $1.50/$7.50 and self-hosted Devstral 2 with no per-token fee, which turns yesterday's launch into a budget argument."
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down its GPT-5 and o3 API models, and the fine-tuned versions with them, on December 11, and closes self-serve fine-tuning tomorrow, December 15; any buyer with tuned models has lost them and needs a replacement OpenAI won't let them train, while our open weights on their own hardware ca",
+      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and claims it beats rivals on Terminal-Bench 4.1, so the buyer will hear about it this week; the rep must admit OpenAI leads on the hardest tasks and turn that into a trial on the buyer's own codebase.",
+      "mistral | battlecard-cost | where-we-win": "GPT-6.3 Astra launched on December 11 at the same $8 input and $40 output per million tokens, Mistral Medium 3.5 costs $1.50 and $7.50, and self-hosted Devstral 2 has no per-token fee, which gives the economic buyer a direct comparison against their API bill."
     },
-    "rationale": "GPT-6.3 Astra launched yesterday, so the buyer will hear about it on this call: the rewritten frontier warning and cost play both deal with that launch and move onto the first screen. The fine-tuning shutdown stays first because its deadline is three days away. The agent-builder rebuild comes off because it tells the same OpenAI-shutdown story, and self-host's December 1 evidence ranks below the new launch material.",
+    "rationale": "The first screen stays as it is. The only change is the demand-momentum angle, rewritten today with a Wall Street Journal report (dated December 11) that OpenAI's business product missed its internal target by 42%. That is a useful answer to the 'safe default' argument, but it is a report about OpenAI's internal sales, not the buyer's money or risk. It also repeats the retired-agent story that the rebuild plays already cover, so it does not beat tomorrow's fine-tuning deadline, the new flagship ",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

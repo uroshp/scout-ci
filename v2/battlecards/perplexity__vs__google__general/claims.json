@@ -2616,5 +2616,38 @@
       "stamped_on": "2026-12-11",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "perplexity | product | gpt-6-3-astra",
+    "claim": "On December 12, 2026 Perplexity made OpenAI's GPT-6.3 Astra available in Perplexity and in Computer, its agent that works across many models. It is open to Max and Enterprise Max subscribers on web, mobile and desktop. Perplexity says the model scored 84.6% on its own WANDR benchmark at $3.13 per task, up 6.7 points from GPT-6.2 Astra at less than half the cost.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://x.com/perplexity_ai/status/2131846009944994275",
+    "source_tier": "primary",
+    "evidence_excerpt": "GPT-6.3 Astra is now available in Perplexity and Computer. On our WANDR benchmark, it scored 84.6% at $3.13 per task",
+    "as_of": "2026-12-12",
+    "confidence": "high",
+    "id": "c_0c8134bb577a",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-14",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://news.sulat.com/2026/12/13/perplexity-gpt-6-3-astra/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "forum",
+    "source_class_conflict": "forum"
   }
 ]

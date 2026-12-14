@@ -340,24 +340,24 @@
   },
   {
     "subject_key": "aws | positioning | bedrock-model-marketplace",
-    "claim": "AWS positions Bedrock as the broadest frontier-model marketplace, now spanning OpenAI's whole GPT-6 family (Astra generally available since September 8, 2026, Sol and Luna from September 22, plus Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning. AWS's own Ergo coding and agent model launched December 1, 2026, but Amazon says it trails the newest OpenAI and Anthropic models, so AWS's frontier tier still comes from other labs.",
+    "claim": "AWS positions Bedrock as the broadest frontier-model marketplace, spanning OpenAI's GPT-6 family (GPT-6.3 Astra generally available since December 11, 2026, replacing GPT-6.2 Astra, plus Sol and Luna from September 22 and Codex), Anthropic Claude, Meta Llama, Mistral and its own Amazon Nova through one API. This is AWS's own positioning. AWS's own Ergo coding and agent model launched December 1, 2026, but Amazon says it trails the newest OpenAI and Anthropic models, so AWS's frontier tier still comes from other labs.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 0,
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_ead53381d112",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_64ea8cf7eff0",
+    "updated_on": "2026-12-14",
+    "derived_from": "c_834bc3f723cf",
     "provenance": {
-      "source_url": "https://www.aboutamazon.com/news/aws/aws-re-invent-2026-ai-news-updates",
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
       "source_tier": "primary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_64ea8cf7eff0",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-11",
+      "fact_id": "c_834bc3f723cf",
+      "stamped_on": "2026-12-14",
       "source_class": "company_statement"
     }
   },
@@ -2473,5 +2473,90 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "aws | launch | bedrock-gpt-6-3-astra-2026-12",
+    "claim": "On December 11, 2026, AWS made OpenAI's GPT-6.3 Astra generally available on Amazon Bedrock on the day it launched. OpenAI calls it its new flagship model. It replaces GPT-6.2 Astra, which reached Bedrock less than a month earlier, and costs the same: $8 per million input tokens and $40 per million output tokens on Bedrock's global profile, or $8.80 and $44 in a single region. It reads up to 1,050,000 tokens and writes up to 130,000. One gap: OpenAI's new persistent mode, where the model works on a problem for up to a day, was rejected on Bedrock in Classmethod's December 13 test.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Today, AWS announces the general availability of OpenAI GPT-6.3 Astra, the new flagship model for complex coding, visual design, and professional work, on Amazon Bedrock.",
+    "as_of": "2026-12-11",
+    "confidence": "high",
+    "id": "c_834bc3f723cf",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-14",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-openai-gpt-6-3-astra.html",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://dev.classmethod.jp/en/articles/bedrock-openai-gpt-6-3-astra-runtime-mantle/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "google-cloud | supplier | mercor-pause-2026-12",
+    "claim": "Google has reportedly paused its work with Mercor, the AI data-labeling startup, per a Forbes report carried by TechCrunch on December 12, 2026. Google is one of Mercor's biggest customers. The pause came days after Mercor was accused of helping Chinese AI labs distill U.S. models, which Mercor's CEO denies. Sources told Forbes the decision was not related to Mercor's business in China. Google declined to comment, and neither company has said how long the pause lasts.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 0,
+    "source_url": "https://techcrunch.com/2026/12/12/google-may-have-paused-its-work-with-data-labeling-startup-mercor/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Google has reportedly suspended its work with Mercor, an AI data labeling startup",
+    "as_of": "2026-12-12",
+    "confidence": "medium",
+    "id": "c_915e83010f82",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-14",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "id": "c_03f83a1da736",
+    "subject_key": "aws | list-price | bedrock-gpt-6-3-astra-2026-12",
+    "claim": "OpenAI's GPT-6.3 Astra on Amazon Bedrock costs $8 per million input tokens and $40 per million output tokens on the global profile, or $8.80 and $44 in a single region. That matches GPT-6.2 Astra, which it replaced. It reads up to 1,050,000 tokens and writes up to 130,000.",
+    "claim_type": "interpretation",
+    "section": "pricing",
+    "zone": null,
+    "order": 8,
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-14",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_834bc3f723cf",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_834bc3f723cf",
+      "stamped_on": "2026-12-14",
+      "source_class": "company_statement"
+    }
   }
 ]

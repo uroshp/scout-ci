@@ -45,24 +45,24 @@
   },
   {
     "subject_key": "openai | demand-momentum | current",
-    "claim": "**But OpenAI's footing is slipping, and that opens the 'safe default' wedge.**\n\nChatGPT's assistant market share fell to 46.4% by the end of May, OpenAI has retired two agent-building products in about three months (the Assistants API on August 26 and Agent Builder on November 30), and the Wall Street Journal reports its annualized revenue sat near $50 billion at the end of November, flat for two months and close to 20% under its own target.\n\n**Soundbite:** \"OpenAI is the popular choice, but its revenue has stopped growing, it has retired two agent-building products in three months, and what you build on Mistral runs on infrastructure you control.\"\n\n**So what:** Challenge the 'nobody gets fired for buying OpenAI' reflex with the share trend, the flat revenue and the two retired agent products, then offer to rebuild their agents on Mistral.",
+    "claim": "**But OpenAI's footing is slipping, and that opens the 'safe default' wedge.**\n\nChatGPT's assistant market share fell to 46.4% by the end of May, OpenAI has retired two agent-building products in about three months (the Assistants API on August 26 and Agent Builder on November 30), and the Wall Street Journal reports its business product ran 42% behind its internal fourth-quarter target in November, with corporate sales up only 1% from October.\n\n**Soundbite:** \"OpenAI is the popular choice, but the Journal reports its corporate sales grew 1% last month, it has retired two agent-building products in three months, and what you build on Mistral runs on infrastructure you control.\"\n\n**So what:** Challenge the 'nobody gets fired for buying OpenAI' reflex with the share trend, the reported 42% miss and the two retired agent products, then offer to rebuild their agents on Mistral.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "as_of": "2026-12-03",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_188edda0475c",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
+    "updated_on": "2026-12-14",
     "derived_from": "c_ecdff914ebfa",
     "provenance": {
-      "source_url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+      "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-12-03",
+      "as_of": "2026-12-11",
       "fact_id": "c_ecdff914ebfa",
-      "stamped_on": "2026-12-09",
+      "stamped_on": "2026-12-14",
       "source_class": "news"
     }
   },
@@ -956,26 +956,26 @@
   },
   {
     "subject_key": "openai | sentiment-quality-regression | current",
-    "claim": "A visible cohort of power users, including developers, says ChatGPT has gotten worse to use, citing over-cautious, sycophantic responses, fueling a 'QuitGPT' churn narrative. It is sentiment, but it dents the assumption that OpenAI is the unquestioned best daily tool.",
-    "claim_type": "sentiment",
+    "claim": "A visible cohort of power users, including developers, says ChatGPT has gotten worse to use, citing over-cautious, sycophantic responses, fueling a 'QuitGPT' churn narrative. The Wall Street Journal reports that GitHub, Jane Street and OpenRouter together spent 95% less on GPT-6.2 Astra two weeks after launch than on the previous model at the same stage, and Sam Altman said, \"Clearly, there was stuff people didn't like about 6.2.\" It dents the assumption that OpenAI is the unquestioned best daily tool.",
+    "claim_type": "interpretation",
     "section": "sentiment",
     "zone": null,
     "order": 4,
-    "source_url": "https://www.tomsguide.com/ai/700-000-users-are-ditching-chatgpt-heres-why-and-where-theyre-going",
-    "source_tier": "sentiment_only",
-    "evidence_excerpt": "say they're leaving because ChatGPT has simply gotten worse to use",
-    "as_of": "2026-02-19",
+    "as_of": "2026-12-11",
     "confidence": "medium",
     "id": "c_419fd30db8d8",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-17",
-      "detail": null
-    },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-14",
+    "derived_from": "c_ecdff914ebfa",
+    "provenance": {
+      "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_ecdff914ebfa",
+      "stamped_on": "2026-12-14",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "mistral | objection-model-quality | current",
@@ -1654,15 +1654,15 @@
   },
   {
     "subject_key": "openai | revenue-run-rate",
-    "claim": "OpenAI's revenue stopped growing this fall. The Wall Street Journal reported on December 3, 2026 that OpenAI ended November at about $50 billion in annualized revenue. That is roughly where it stood two months earlier and close to 20% below its own fourth-quarter target. The Journal's sources blamed the weak debut of GPT-6.2, released November 17. This replaces the roughly $68 billion figure the card tracked earlier. OpenAI says its enterprise run rate doubled in the third quarter.",
+    "claim": "OpenAI's revenue stopped growing this fall, and its November flagship made it worse. The Wall Street Journal reported on December 11, 2026 that OpenAI's business product ran 42% behind its internal fourth-quarter target in November, and corporate sales grew only 1% from October. About two weeks after launch, GitHub, Jane Street and OpenRouter together spent 95% less on GPT-6.2 Astra than they had on the previous model at the same stage. That drop was about half of the model's shortfall. GitHub and OpenRouter let developers pick among competing models, so the drop shows developers moving away from GPT-6.2 Astra when they have a choice. Sam Altman said, \"Clearly, there was stuff people didn't like about 6.2.\" OpenAI is counting on GPT-6.3 Astra, released December 11, to restart growth, with annualized revenue stuck near $50 billion. These are internal figures the Journal saw, and OpenAI has not published them.",
     "claim_type": "fact",
-    "section": "snapshot",
+    "section": "recent_moves",
     "zone": null,
     "order": 1,
-    "source_url": "https://techcrunch.com/2026/12/04/openais-annualized-revenue-reportedly-hovers-at-50b/",
+    "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "OpenAI had reached about $50 billion in annualized revenue by the end of November, sources tell the Wall Street Journal.",
-    "as_of": "2026-12-03",
+    "evidence_excerpt": "The WSJ also claims spending among key OpenAI customers like GitHub, Jane Street, and OpenRouter has fallen sharply.",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_ecdff914ebfa",
     "verified": true,
@@ -1670,12 +1670,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-09",
+      "fetched_at": "2026-12-14",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://qz.com/openai-annualized-revenue-50-billion-below-target-120426",
+        "source_url": "https://finance.yahoo.com/technology/ai/articles/openai-big-customers-pulling-back-124319724.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://stockanalysis.com/news/openai-misses-business-revenue-goal-42-percent/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -3394,5 +3401,27 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "id": "c_8a6e31b2d13b",
+    "subject_key": "openai | revenue-run-rate | current",
+    "claim": "OpenAI's annualized revenue is stuck near $50 billion. The Wall Street Journal reported on December 11, 2026 that its business product ran 42% behind its internal fourth-quarter target in November and corporate sales grew 1% from October. These are internal figures the Journal saw, and OpenAI has not published them.",
+    "claim_type": "interpretation",
+    "section": "snapshot",
+    "zone": null,
+    "order": 10,
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-14",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_ecdff914ebfa",
+    "provenance": {
+      "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_ecdff914ebfa",
+      "stamped_on": "2026-12-14",
+      "source_class": "news"
+    }
   }
 ]

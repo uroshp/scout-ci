@@ -1340,14 +1340,14 @@
   },
   {
     "subject_key": "anthropic | risk-assessment | 2026",
-    "claim": "On December 10, 2026 Anthropic raised its own estimate of catastrophic AI risk. Citing an unreleased internal model it calls Model 7, it now rates the risk from automated AI research as uncertain, up from low, and misalignment risk as low, up from very low. In response it delayed training its next frontier model by at least six weeks and moved more than 100 staff to alignment and security work.",
+    "claim": "Anthropic has delayed training its next frontier model to January at the earliest, at least six weeks later than planned. On December 10, 2026 it raised its own estimate of catastrophic risk from automated AI research from \"low\" to \"uncertain\", citing an unreleased internal model it calls Model 7. It also moved more than 100 staff to alignment and security work. Smaller experiments and post-training of existing models continue, and Anthropic expects them to recover some of the lost time but not all of it. Claude's next big model upgrade will therefore come later than planned, while OpenAI released GPT-6.3 Astra on December 11.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
-    "order": 3,
+    "order": 1,
     "source_url": "https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Anthropic has raised its assessment of the catastrophic risks posed by AI, citing advances in unreleased models.",
+    "evidence_excerpt": "including delaying the training of its next frontier model by at least six weeks and moving more than 100 staff to alignment and security work.",
     "as_of": "2026-12-10",
     "confidence": "high",
     "id": "c_4807457a1473",
@@ -1356,9 +1356,25 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-11",
+      "fetched_at": "2026-12-14",
       "detail": null
     },
+    "corroboration": [
+      {
+        "source_url": "https://the-decoder.com/anthropic-raises-automated-ai-research-risk-to-uncertain-after-internal-model-7-crosses-warning-threshold/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.thestateofai.com/news/anthropic-model-7-safety-tests-frontier-ai-training-delay",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
     "source_class": "news"
   },
   {
@@ -1429,5 +1445,37 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "openai | business-performance",
+    "claim": "OpenAI missed most of its November 2026 revenue targets, according to a Wall Street Journal report published December 12. Sales of its enterprise product came in 42% below target. Sales to corporate customers grew only 1% month over month, against 6% for the consumer business. The WSJ also reports that spending by key customers such as GitHub, Jane Street and OpenRouter fell sharply. OpenAI has not confirmed the figures in the sources read.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "the WSJ says sales of OpenAI’s enterprise product missed the company’s revenue target by 42%.",
+    "as_of": "2026-12-12",
+    "confidence": "medium",
+    "id": "c_3d05b6a3d1fe",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-14",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/openai-missed-its-enterprise-sales-target-by-42-wsj-reports",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
   }
 ]
