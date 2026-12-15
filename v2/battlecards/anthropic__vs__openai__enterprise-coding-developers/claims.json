@@ -4642,5 +4642,136 @@
       "detail": null
     },
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai | fine-tuning-shutdown",
+    "claim": "OpenAI shut down its self-serve fine-tuning API and the Fine-tuning tab in its Platform dashboard on December 15, 2026. The original cutoff was January 6, 2027, so this came three weeks early. Developers can no longer create training jobs or look up past ones. Fine-tuned models already built keep serving only until their base model shuts down. For GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini, that date is January 14, 2027.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://developers.openai.com/api/docs/deprecations",
+    "source_tier": "primary",
+    "evidence_excerpt": "OpenAI will stop accepting new self-serve fine-tuning jobs and remove the Fine-tuning tab from the Platform dashboard.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_83fda5141ea8",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai-skydive-mac-launch",
+    "claim": "OpenAI launched Skydive on December 14, 2026. It is a mode in the ChatGPT desktop app for macOS that operates the computer from spoken or typed instructions. OpenAI says it responds 17 to 26 times faster than ChatGPT's existing computer use. On OSWorld 2.1 it takes about 2 minutes per task instead of 11, with similar accuracy. It runs on GPT-6.1 Terra and is open to Pro users outside the EEA, UK and Switzerland and to Business Premium users. It draws on the same allowance as Codex, and a Business Premium seat gets about 5 hours a week if it spends everything on Skydive. A Windows version has been announced but has not shipped.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://openai.com/index/meet-skydive/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Skydive takes around 2 minutes per task compared to 11 minutes before",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_eb49d9fc6d1e",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic-plugins-api-ga",
+    "claim": "Anthropic made the Plugins API generally available on December 14, 2026 for eligible Claude Enterprise organizations. Admins can list their plugins, publish new plugins and versions, choose which version members get and set who can use each plugin from their own tools and release pipelines. Anthropic's example: a release pipeline uploads a new plugin version and, if something breaks, switches members back to the prior version. Access needs an Enterprise Admin API key created by the primary owner, with read:plugins or write:plugins scope.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://claude.com/changelog/plugins-api-is-generally-available",
+    "source_tier": "primary",
+    "evidence_excerpt": "The Plugins API is available to eligible Claude Enterprise organizations.",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_a5be9799194f",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_0420c062bbe3",
+    "subject_key": "battlecard | openai-fine-tuning-shutdown-migration | where_we_win",
+    "claim": "**OpenAI closed fine-tuning three weeks early, so every fine-tuned GPT-4o or GPT-4.1 customer must pick a replacement by January 14.**\n\nOpenAI shut down its self-serve fine-tuning API on December 15, 2026, ahead of the January 6, 2027 cutoff. Developers can no longer create training jobs or look up past ones. Fine-tuned models already built keep serving only until their base model shuts down, which is January 14, 2027 for GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini. Any account running one of those has to test a replacement model now. Ask to put Claude in that same test.\n\n**Soundbite:** *\"OpenAI closed fine-tuning early, and your fine-tuned models stop serving on January 14. You have to test a replacement anyway, so put Claude in the same test and compare the results on your own workload.\"*",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 17,
+    "as_of": "2026-12-15",
+    "updated_on": "2026-12-15",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_83fda5141ea8",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://developers.openai.com/api/docs/deprecations",
+      "source_tier": "primary",
+      "as_of": "2026-12-15",
+      "fact_id": "c_83fda5141ea8",
+      "stamped_on": "2026-12-15",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_2684c9d5a1f4",
+    "subject_key": "objection | openai-skydive-fast-computer-use | current",
+    "claim": "**\"OpenAI's Skydive does computer tasks in 2 minutes instead of 11. Doesn't that leave Claude behind?\"**\n\nThe speed gain is real. OpenAI says Skydive responds 17 to 26 times faster than ChatGPT's existing computer use, and on OSWorld 2.1 it takes about 2 minutes per task instead of 11, at similar accuracy to ChatGPT's previous computer use. The reach is narrow. It runs only in the macOS ChatGPT app (a Windows version is announced, not shipped), for Pro users outside the EEA, UK and Switzerland and for Business Premium users. It also draws on the same allowance as Codex, so a Business Premium seat's roughly 5 hours a week of Skydive leaves nothing for Codex. On the coding tool itself, JetBrains' 2026 survey has about 39% of developers using Claude Code at work versus 16% for Codex.\n\n**So what:** Agree Skydive is fast, then offer to run the buyer's own coding tasks on Claude Code so their developers judge the tool they will use every day.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 17,
+    "as_of": "2026-12-14",
+    "updated_on": "2026-12-15",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_eb49d9fc6d1e",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://openai.com/index/meet-skydive/",
+      "source_tier": "primary",
+      "as_of": "2026-12-14",
+      "fact_id": "c_eb49d9fc6d1e",
+      "stamped_on": "2026-12-15",
+      "source_class": "company_statement"
+    }
   }
 ]

@@ -2558,5 +2558,37 @@
       "stamped_on": "2026-12-14",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "google-cloud | capacity-third-party-compute",
+    "claim": "On December 14, 2026, Oracle co-CEO Clay Magouyrk said Google plans to rent GPU clusters from Oracle Cloud Infrastructure to handle rising demand for its Gemini models. Google will also deploy large-scale TPU clusters on OCI. Google and Oracle already resell each other's products, including Gemini through OCI. This follows Google's October 28 statement that it had begun using third-party compute capacity.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.techradar.com/pro/the-next-generation-of-ai-will-require-a-diverse-range-of-compute-oracle-deal-means-google-tpus-are-coming-to-a-rival-cloud-for-the-first-time",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Both were launched by Google Cloud earlier this year , and will become available via OCI in 2027.",
+    "as_of": "2026-12-14",
+    "confidence": "medium",
+    "id": "c_48344f4d12c6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://cryptobriefing.com/google-to-rent-oracle-cloud-gpu-clusters-deploy-tpu-clusters-for-gemini-models/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
   }
 ]

@@ -1477,5 +1477,69 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "subject_key": "openai | flagship-product | skydive",
+    "claim": "On December 14, 2026 OpenAI launched Skydive, a ChatGPT for Mac interface that operates a user's computer in real time by voice or text. It is rolling out to Pro users outside the EEA, UK and Switzerland and to all Business Premium users worldwide. OpenAI says it is 17 times faster than ChatGPT's existing computer use on the Default tier and 26 times faster on the Fastest tier, and a Windows version is coming soon.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://9to5mac.com/2026/12/14/openai-launches-skydive-a-new-way-to-control-your-mac-by-voice-with-chatgpt/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Skydive is rolling out today to ChatGPT Pro subscribers outside the European Economic Area, UK, and Switzerland, and to Business Premium users worldwide.",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_0ca21af45e6d",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai | product-retirement | fine-tuning",
+    "claim": "On December 15, 2026 OpenAI stopped accepting new self-serve fine-tuning jobs and removed the Fine-tuning tab from the Platform dashboard, moving the cutoff up from January 6, 2027. Existing fine-tuned models keep serving requests through Chat Completions and Responses until their base models retire. OpenAI names no replacement fine-tuning service on its deprecations page.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://opentools.ai/news/openai-fine-tuning-api-shutdown-december-15-export-jobs-checkpoints-guide",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "OpenAI will stop accepting new self-serve fine-tuning jobs on December 15, 2026, four days from now.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_3ef797bcb555",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://tessl.io/blog/openai-shutting-fine-tuning-signals-for-enterprise-ai",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
   }
 ]

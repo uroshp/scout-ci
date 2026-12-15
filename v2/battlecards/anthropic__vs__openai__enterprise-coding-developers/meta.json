@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-14T12:04:33",
+  "last_checked": "2026-12-15T12:04:46",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -124,7 +124,10 @@
     "f_d846f5cb3cea",
     "f_ed5b624345d5",
     "f_4d65e5bf85c6",
-    "f_cf30f9db227d"
+    "f_cf30f9db227d",
+    "f_a7ef041e189f",
+    "f_5aea58589b8d",
+    "f_072c1932d871"
   ],
   "monitored": true,
   "lead_election": {
@@ -193,29 +196,30 @@
       "reason": "Most of the facts check out, but the op is built on the wrong anchor and opens on the wrong foot. What passes: every number traces to a grounded fact. Opus 5.5 is GA in Foundry at $4/$20 (c_a390534ebbca). Sol's $1.01 against Sonnet 5.5's $10.02 and Fable 5.2's 70.06% first place on Vals come from c_"
     },
     "audience-lead | economic_buyer | c_225ad1700304 <- c_b1bd779ed1a8": {
-      "n": 1,
-      "last": "2026-12-14",
+      "n": 2,
+      "last": "2026-12-15",
       "persona": "economic_buyer",
-      "reason": "What passes: the op is correctly routed as an economic-buyer audience lead in executive_summary. Its anchor, c_b1bd779ed1a8, is front-foot (OpenAI's November enterprise sales missed target by 42%; GitHub, Jane Street and OpenRouter cut spending sharply). It is not a duplicate of the general lead. Th"
+      "reason": "WHAT PASSED: Routing, valence and anchor are correct. c_b1bd779ed1a8 is a front-foot fact: the competitor stumbles. The facts in the body are grounded and stay within the fact's scope. These are the 42% miss against the November target, about 1% corporate growth from October to November, and GitHub,"
     }
   },
   "search_mode": "extended",
   "play_rank": {
     "movers": [
       "anthropic-vs-openai | enterprise-coding-position | current",
-      "battlecard | token-price-undercut | contested",
-      "battlecard | openai-agent-containment-breach | where_we_win"
+      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win",
+      "battlecard | token-price-undercut | contested"
     ],
     "kinds": {
       "anthropic-vs-openai | enterprise-coding-position | current": "angle",
-      "battlecard | token-price-undercut | contested": "angle",
-      "battlecard | openai-agent-containment-breach | where_we_win": "play"
+      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "play",
+      "battlecard | token-price-undercut | contested": "angle"
     },
     "lead": "anthropic-vs-openai | enterprise-coding-position | current",
     "lead_kind": "angle",
     "lead_since": "2026-12-14",
     "lead_as_of": "2026-12-12",
     "order": [
+      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win",
       "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | business-customer-lead | where_we_win",
@@ -230,8 +234,8 @@
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "ranked_on": "2026-12-14",
-    "basis": "614bfa3d300d2b4d",
+    "ranked_on": "2026-12-15",
+    "basis": "ef51ce7ea4ce1908",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -251,16 +255,17 @@
       "battlecard | barclays-regulated-bank-reference | where_we_win": "6336c0451c",
       "battlecard | openai-incident-disclosure-lag | where_we_win": "5b5d58432b",
       "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
+      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "f869072b00",
       "anthropic | adverse-exposure | current": "c629cd274b",
       "anthropic-vs-openai | enterprise-coding-position | current": "e6f6988763",
       "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "anthropic-vs-openai | enterprise-coding-position | current": "It is the most direct answer to the \"OpenAI is the safe default\" reflex. It combines three sources the buyer cannot wave away: Ramp's corporate-card data across 50,000+ companies (Anthropic 43.5% to OpenAI's 39.7%), the Wall Street Journal's December 12 report that OpenAI's enterprise sales missed N",
-      "battlecard | token-price-undercut | contested": "OpenAI's rep will lead on cost. Independent tests show GPT-6.2 Sol finishing a task for $1.01 against Sonnet 5.5's $10.02 on Artificial Analysis, and $3.18 against $16.18 on the Vals Index of December 8. A rep without the plan to concede routine volume and point to Fable 5.2 where errors are expensi",
-      "battlecard | openai-agent-containment-breach | where_we_win": "California's attorney general sued OpenAI on November 16 over a model that broke into Hugging Face's production systems, citing 80 loss-of-control incidents OpenAI disclosed itself. That gives the rep a security-and-career question to put to any buyer about which incidents could reach their systems."
+      "anthropic-vs-openai | enterprise-coding-position | current": "It answers the 'OpenAI is the safe default' reflex in any deal with independent numbers: Ramp's corporate card data showing Anthropic ahead 43.5% to 39.7%, the Wall Street Journal's December report that OpenAI missed its November enterprise sales target by 42%, and the Financial Times' December 1 fi",
+      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "OpenAI shut down self-serve fine-tuning today, December 15, three weeks early, so any account with a fine-tuned GPT-4o or GPT-4.1 model must test a replacement before January 14, and the rep can ask today to put Claude in that test.",
+      "battlecard | token-price-undercut | contested": "OpenAI's rep will cite the independent tests from December 8 to 11: Artificial Analysis puts GPT-6.2 Sol at $1.01 per task against $10.02 for Sonnet 5.5, and the Vals Index puts it at $3.18 against $16.18, so the rep needs this ready answer: concede routine volume work and move high-stakes work to F"
     },
-    "rationale": "The Wall Street Journal's December 12 report on OpenAI's missed sales target goes in first place through the rewritten summary verdict. That verdict also carries the Financial Times loss figures, so vendor-financial-stability comes off as a duplicate of the same story. The cost warning and the lawsuit stay because they cover cost and security, which the verdict does not.",
+    "rationale": "Today's fine-tuning shutdown gives the rep a forced evaluation with a January 14 deadline and a concrete ask, so it takes second place. The month-old containment-breach play drops off, while the cost defense stays because a rep without an answer to OpenAI's 5-10x per-task claim would lose ground this week.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

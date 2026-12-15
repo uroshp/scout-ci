@@ -556,23 +556,23 @@
   },
   {
     "subject_key": "openai | positioning | frontier-superapp",
-    "claim": "OpenAI shipped the super-app on July 9, 2026. Its current models are GPT-6.3 Astra, the flagship released December 11 in ChatGPT, Codex and the API, and GPT-6.2 Sol, released November 17. GPT-6.3 Astra adds native audio and video understanding and a persistent mode in Codex and the Responses API that can work on one request for hours. ChatGPT Work runs multi-step work across a user's connected apps and files, and chat, Work and Codex live in one desktop app on every plan. The super-app is cloud-hosted. Since December 1, OpenAI models can also run in a customer's data center through AWS AI Factories, so Mistral's self-host edge is narrower and rests on the customer owning the hardware and the weights.",
+    "claim": "OpenAI shipped the super-app on July 9, 2026. Its current models are GPT-6.3 Astra, the flagship released December 11 in ChatGPT, Codex and the API, and GPT-6.2 Sol, released November 17. GPT-6.3 Astra adds native audio and video understanding and a persistent mode in Codex and the Responses API that can work on one request for hours. ChatGPT Work runs multi-step work across a user's connected apps and files, and chat, Work and Codex live in one desktop app on every plan. On December 14 OpenAI added Skydive to the ChatGPT Mac app, which lets the agent operate the user's whole computer by streaming a live video feed of the desktop to OpenAI's model. The super-app is cloud-hosted. Since December 1, OpenAI models can also run in a customer's data center through AWS AI Factories, so Mistral's self-host edge is narrower and rests on the customer owning the hardware and the weights.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 1,
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-14",
     "confidence": "high",
     "id": "c_2fe7de2c130d",
     "verified": true,
-    "derived_from": "c_77b7261b1764",
-    "updated_on": "2026-12-12",
+    "derived_from": "c_a0db09a0a952",
+    "updated_on": "2026-12-15",
     "provenance": {
-      "source_url": "https://openai.com/index/introducing-gpt-6-3-astra/",
+      "source_url": "https://openai.com/index/meet-skydive/",
       "source_tier": "primary",
-      "as_of": "2026-12-11",
-      "fact_id": "c_77b7261b1764",
-      "stamped_on": "2026-12-12",
+      "as_of": "2026-12-14",
+      "fact_id": "c_a0db09a0a952",
+      "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
   },
@@ -3423,5 +3423,44 @@
       "stamped_on": "2026-12-14",
       "source_class": "news"
     }
+  },
+  {
+    "subject_key": "openai | product-launch | skydive-2026",
+    "claim": "On December 14, 2026 OpenAI launched Skydive, a mode in the ChatGPT Mac app that lets the agent see and operate the user's computer in real time, by voice or text. OpenAI says it finished OSWorld 2.1 tasks in about 2 minutes instead of 11, at similar accuracy. To get that speed, Skydive streams a live video feed of the entire desktop to OpenAI's model. OpenAI says it does not store the images, video or audio, but it may keep a transcript, a text summary of the screen and a record of actions when its safety checks flag a concern. It runs on GPT-6.1 Terra and is available to all Business Premium users worldwide, including in the EU, and to Pro users outside the EEA, the UK and Switzerland. Windows support is promised but has not shipped.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://openai.com/index/meet-skydive/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running.",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_a0db09a0a952",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://siliconangle.com/2026/12/14/openai-launches-skydive-a-faster-real-time-way-for-chatgpt-to-operate-a-mac/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.macrumors.com/2026/12/14/openai-skydive-real-time-mac-control/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

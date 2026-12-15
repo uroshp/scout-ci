@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-14T12:23:57",
+  "last_checked": "2026-12-15T12:22:42",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -245,5 +245,22 @@
       "note": "Fetched Notion's release page and confirmed the September 9, 2026 model controls release, which is a stronger governance proof than the June evidence.",
       "finding": "On September 9, 2026 Notion released model controls: workspace owners on Business and Enterprise plans choose which AI models Notion Agent and Custom Agents can use, and set a default for Custom Agents. The release page says this keeps costs predictable and supports compliance, which gives governanc"
     }
+  },
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "December 14, 2026: Notion released Agent API updates enabling programmatic access to Notion Agent (chat, model selection, session management) and deployed AI search routing across connected sources via filters.",
+        "subject_key": "notion | flagship-ai-product",
+        "about": "my_company",
+        "valence": "front_foot = good for us / bad for them",
+        "substantial": true,
+        "why_new": "October 19 tracked claim announced Agent rebuild and infrastructure; December 14 adds NEW developer-facing API access patterns (programmatic agent control, model selection via API, cross-source search routing). This is incremental platform expansion that opens new developer/integrator adoption paths not previously tracked.",
+        "source_hint": "https://developers.notion.com/page/changelog (Dec 14, 2026 update)"
+      }
+    ],
+    "since": "2026-12-14",
+    "my_since": "2026-12-14",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
   }
 }

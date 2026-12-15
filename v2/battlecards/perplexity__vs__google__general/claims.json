@@ -101,17 +101,25 @@
   },
   {
     "subject_key": "perplexity-vs-google | price-vs-value | 2026",
-    "claim": "**Google still wins on sticker price for chat. Portable Computer neutralizes that for agent work.**\n\nGoogle AI Mode is free to 1B+ users and Gemini rides inside paid Workspace seats, so a straight subscription-price fight still favors Google. But Perplexity's Portable Computer, launched August 25, 2026 with Nvidia, runs agent tasks locally at zero marginal cost, on top of routing to Claude, Gemini or GPT in one product and being cleared for government use.\n\n**Soundbite:** \"You don't pay us anything extra to run agent tasks on your own machine, and you're not locked into one model to do it.\"\n\n**So what:** Keep reframing subscription-price objections to value and trust. For agent workloads specifically, lead with the on-device tier costing nothing beyond the subscription, a real cost win a cloud-only Gemini can't match.",
+    "claim": "**Google wins on sticker price for chat and now offers a free consumer agent. Portable Computer is our cost answer for agent work.**\n\nGoogle AI Mode is free to 1B+ users, Gemini rides inside paid Workspace seats, and since December 14 its consumer agent is free with usage limits in the U.S., Canada, Australia and South Korea. Portable Computer, launched August 25, 2026 with Nvidia, runs agent tasks on local hardware with zero billing credits, and Computer also routes to Claude, Gemini or GPT in one product.\n\n**Soundbite:** \"Google's agent is free with usage limits. Ours runs on your own machine and costs no extra credits for that work, and you can pick Claude, Gemini or GPT when you want the cloud.\"\n\n**So what:** Reframe subscription-price objections to value and trust. For agent workloads, lead with on-device runs costing no billing credits, on a PC with a GeForce RTX or RTX PRO GPU (24GB+ VRAM), a DGX Spark or an RTX Linux PC.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 0,
-    "as_of": "2026-08-25",
+    "as_of": "2026-12-14",
     "confidence": "high",
     "id": "c_b5664c37e73b",
     "verified": true,
-    "derived_from": "c_b3aefc0588f0",
-    "updated_on": "2026-08-26"
+    "derived_from": "c_0b5499a8f040",
+    "updated_on": "2026-12-15",
+    "provenance": {
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "source_tier": "primary",
+      "as_of": "2026-12-14",
+      "fact_id": "c_0b5499a8f040",
+      "stamped_on": "2026-12-15",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "alphabet | q-revenue | q1-2026",
@@ -589,24 +597,24 @@
   },
   {
     "subject_key": "google | positioning | full-stack-agentic",
-    "claim": "Google positions itself as a full-stack, billion-user AI company (custom silicon to models to products touching billions) and now openly adopts the 'answer' and 'agent' framing Perplexity pioneered, backed by distribution Perplexity cannot match (company claim). Its Gemini agent became generally available worldwide on December 9, 2026. It works inside Gmail, Docs, Sheets, Slides and Chat, connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow, and lets admins switch on Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview the following week. New self-serve Team plans also open it to small teams that do not use Workspace.",
+    "claim": "Google positions itself as a full-stack, billion-user AI company (custom silicon to models to products touching billions) and now openly adopts the 'answer' and 'agent' framing Perplexity pioneered, backed by distribution Perplexity cannot match (company claim). Its Gemini agent became generally available worldwide on December 9, 2026. It works inside Gmail, Docs, Sheets, Slides and Chat, connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow, and lets admins switch on Claude Opus 5.5 and Sonnet 5.5, with OpenAI models in preview the following week. New self-serve Team plans also open it to small teams that do not use Workspace. On December 14 Google launched a consumer version in the Gemini app, free with usage limits and available in the U.S., Canada, Australia and South Korea, with more countries due early next year. It signs in through Google Password Manager, buys through Google Pay and draws on Gmail and Calendar.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 3,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-14",
     "confidence": "high",
     "id": "c_e674534c9d93",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-10",
-    "derived_from": "c_8caf0c4e9078",
+    "updated_on": "2026-12-15",
+    "derived_from": "c_0b5499a8f040",
     "provenance": {
-      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
       "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_8caf0c4e9078",
-      "stamped_on": "2026-12-10",
+      "as_of": "2026-12-14",
+      "fact_id": "c_0b5499a8f040",
+      "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
   },
@@ -809,25 +817,25 @@
   },
   {
     "subject_key": "perplexity-vs-google | battlecard | agentic-race",
-    "claim": "**The agentic race is contested: Google's Gemini agent is now generally available, and Perplexity has Computer for Enterprise shipping.**\n\nGoogle launched 24/7 background Search Agents at I/O. Its Gemini agent, announced October 8, 2026, became generally available worldwide on December 9. It works inside Gmail, Docs, Sheets, Slides and Chat and connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow. Perplexity shipped Computer for Enterprise with 100+ connectors. Deals turn on integration fit and trust, so the useful question is whose agent plugs into the buyer's actual stack and shows its sources.\n\n**Soundbite:** *\"Everyone's demoing agents. Ours plug into your actual stack and cite their sources on every answer.\"*",
+    "claim": "**The agentic race is contested: Google's Gemini agent is now generally available and free for consumers in four countries, and Perplexity has Computer for Enterprise shipping.**\n\nGoogle launched 24/7 background Search Agents at I/O. Its Gemini agent, announced October 8, 2026, became generally available worldwide on December 9. It works inside Gmail, Docs, Sheets, Slides and Chat and connects to Microsoft 365, Slack, Salesforce, Jira and ServiceNow. On December 14 Google launched a free consumer version in the Gemini app's Agent tab (U.S., Canada, Australia and South Korea, with usage limits). Perplexity shipped Computer for Enterprise with 100+ connectors. Deals turn on integration fit and trust, so the useful question is whose agent plugs into the buyer's actual stack and shows its sources.\n\n**Soundbite:** *\"Everyone's demoing agents. Ours plug into your actual stack and cite their sources on every answer.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "as_of": "2026-12-09",
+    "as_of": "2026-12-14",
     "confidence": "high",
     "persona": "eng_led",
     "id": "c_6f8b218921ad",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-10",
-    "derived_from": "c_8caf0c4e9078",
+    "updated_on": "2026-12-15",
+    "derived_from": "c_0b5499a8f040",
     "provenance": {
-      "source_url": "https://blog.google/company-news/inside-google/message-ceo/gemini-agent-expansion/",
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
       "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_8caf0c4e9078",
-      "stamped_on": "2026-12-10",
+      "as_of": "2026-12-14",
+      "fact_id": "c_0b5499a8f040",
+      "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
   },
@@ -2649,5 +2657,106 @@
     ],
     "source_class": "forum",
     "source_class_conflict": "forum"
+  },
+  {
+    "subject_key": "google | product-launch | gemini-agent-consumer",
+    "claim": "On December 14, 2026 Google launched a free consumer Gemini agent in a new \"Agent\" tab of the Gemini app, available in the U.S., Canada, Australia and South Korea on Android, iOS, web, macOS and Windows, with more countries due early next year. It runs errands in the background inside isolated virtual machines: it signs in through Google Password Manager, buys through Google Pay, calls businesses for quotes and sends a morning rundown drawn from Gmail and Calendar. Thurrott reports the free use comes with usage limits. Gemini Live moved to the new Gemini 4 Live model the same day, also free, in 70+ languages. This is the consumer version of the business agent Google made available on December 9.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Rolling out today and ramping up over the coming days at no cost to eligible users in the U.S., Canada, Australia, and South Korea",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_0b5499a8f040",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://siliconangle.com/2026/12/14/google-releases-new-gemini-agent-major-gemini-live-upgrade/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.thurrott.com/a-i/344868/google-launches-consumer-focused-gemini-agent-in-select-markets",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "perplexity | valuation",
+    "claim": "Perplexity closed a funding round at a $35 billion valuation, with \"substantial backing from NVIDIA\", CEO Aravind Srinivas said on December 14, 2026. The round size and other investors were not disclosed. The prior reported valuation was $20 billion, from a $200 million raise in September 2025. Srinivas also said revenue is up 4.5x year over year, burn is down 47%, gross margin is up 19 points and more than half of revenue is usage-based. Enterprise is 48% of revenue, including 52 of the Fortune 100.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity recently closed a funding round at a $35 billion valuation, with “substantial backing from Nvidia.”",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_03ffad694da0",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://siliconangle.com/2026/12/14/perplexity-ai-reveals-nvidia-backed-it-with-fresh-funding-at-a-cool-35b-valuation/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.pymnts.com/news/artificial-intelligence/2026/perplexity-secures-35-billion-dollar-valuation-pivots-enterprise-work-agents/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_2e5abc5d6d3c",
+    "subject_key": "objection | google-free-consumer-agent",
+    "claim": "**\"Google just launched a free agent that shops, signs in and calls businesses for quotes. Why would I pay for yours?\"**\n\nThe Gemini agent that launched December 14 is free and does run errands in the background. Its free use comes with usage limits. Perplexity's Computer routes each subtask across 19 models (Claude, Gemini, GPT and Grok), every answer carries inline sources, and we run no advertising. On a PC with a GeForce RTX or RTX PRO GPU (24GB+ VRAM), a DGX Spark or an RTX Linux PC, Portable Computer runs agent work on-device with zero billing credits.\n\n**So what:** Offer to run the buyer's own task in Computer on the call, then walk through the inline sources behind the answer.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 12,
+    "as_of": "2026-12-14",
+    "updated_on": "2026-12-15",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_0b5499a8f040",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "source_tier": "primary",
+      "as_of": "2026-12-14",
+      "fact_id": "c_0b5499a8f040",
+      "stamped_on": "2026-12-15",
+      "source_class": "company_statement"
+    }
   }
 ]

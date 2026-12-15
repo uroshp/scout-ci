@@ -63,6 +63,8 @@ Bain announced the partnership on August 25, naming itself to the program's top 
 
 ## Recent Strategic Moves
 
+- OpenAI shut down its self-serve fine-tuning API and the Fine-tuning tab in its Platform dashboard on December 15, 2026. The original cutoff was January 6, 2027, so this came three weeks early. Developers can no longer create training jobs or look up past ones. Fine-tuned models already built keep serving only until their base model shuts down. For GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini, that date is January 14, 2027. ([developers.openai.com](https://developers.openai.com/api/docs/deprecations))
+- OpenAI launched Skydive on December 14, 2026. It is a mode in the ChatGPT desktop app for macOS that operates the computer from spoken or typed instructions. OpenAI says it responds 17 to 26 times faster than ChatGPT's existing computer use. On OSWorld 2.1 it takes about 2 minutes per task instead of 11, with similar accuracy. It runs on GPT-6.1 Terra and is open to Pro users outside the EEA, UK and Switzerland and to Business Premium users. It draws on the same allowance as Codex, and a Business Premium seat gets about 5 hours a week if it spends everything on Skydive. A Windows version has been announced but has not shipped. ([openai.com](https://openai.com/index/meet-skydive/))
 - **OpenAI's enterprise sales missed its own November target by 42%, and GitHub sharply cut what it spends with OpenAI.**
 
 Per the Wall Street Journal, as reported by TechCrunch on December 12, 2026, OpenAI's sales to corporate customers grew about 1% from October to November, while its consumer business grew 6%. Spending by key customers including GitHub, Jane Street and OpenRouter fell sharply. People familiar with the matter blamed price cuts earlier in the year and a weak reception for GPT-6.2. Sam Altman said, "Clearly, there was stuff people didn't like about 6.2." OpenAI is counting on GPT-6.3 Astra to restart growth. ([techcrunch.com](https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/))
@@ -233,6 +235,12 @@ Per the Financial Times on December 1, 2026, OpenAI has raised about \$15 billio
 
 **Soundbite:** "OpenAI lost about \$13.5 billion from operations last quarter, Anthropic about \$567 million, and OpenAI has raised \$15 billion of a \$20 billion round after asking for \$30 billion in September. Which vendor do you want to depend on for the next three years?" ([finance.yahoo.com](https://finance.yahoo.com/technology/ai/articles/openai-struggles-close-20b-funding-180924903.html))
 
+**OpenAI closed fine-tuning three weeks early, so every fine-tuned GPT-4o or GPT-4.1 customer must pick a replacement by January 14.**
+
+OpenAI shut down its self-serve fine-tuning API on December 15, 2026, ahead of the January 6, 2027 cutoff. Developers can no longer create training jobs or look up past ones. Fine-tuned models already built keep serving only until their base model shuts down, which is January 14, 2027 for GPT-4o, GPT-4o mini, GPT-4.1 and GPT-4.1 mini. Any account running one of those has to test a replacement model now. Ask to put Claude in that same test.
+
+**Soundbite:** *"OpenAI closed fine-tuning early, and your fine-tuned models stop serving on January 14. You have to test a replacement anyway, so put Claude in the same test and compare the results on your own workload."* ([developers.openai.com](https://developers.openai.com/api/docs/deprecations))
+
 ### Where it's a fight
 
 **On independent tests, OpenAI's mid tier finishes a task for a fifth to a tenth of what Claude Sonnet 5.5 costs, and Sonnet's quality lead is down to a few points.**
@@ -364,6 +372,12 @@ GitHub made Fusion generally available on October 28, 2026, and the figures come
 Cat Wu, who led product for Claude Code and Cowork, left Anthropic at the end of October and announced on November 5 that she is joining OpenAI to lead product management for Core Products, the group that builds Codex. Claude Code engineer Thariq Shihipar also left in October. What the buyer can check today is what Anthropic put out after that: Claude Fable 5.2 on November 9, at \$8/\$40 per million tokens with output up to 30% faster. Developers rate Claude Code highest in JetBrains' January 2026 survey (CSAT 91, NPS 54), and Barclays expects half its developers on Claude Code by the end of 2026.
 
 **So what:** Acknowledge the departures plainly, then move to the product in front of the buyer. Offer to run Fable 5.2 on their own code and let their developers judge it, and cite Barclays as a bank standardizing on Claude Code. ([thenextweb.com](https://thenextweb.com/news/cat-wu-claude-code-anthropic-openai-core-products))
+
+**"OpenAI's Skydive does computer tasks in 2 minutes instead of 11. Doesn't that leave Claude behind?"**
+
+The speed gain is real. OpenAI says Skydive responds 17 to 26 times faster than ChatGPT's existing computer use, and on OSWorld 2.1 it takes about 2 minutes per task instead of 11, at similar accuracy to ChatGPT's previous computer use. The reach is narrow. It runs only in the macOS ChatGPT app (a Windows version is announced, not shipped), for Pro users outside the EEA, UK and Switzerland and for Business Premium users. It also draws on the same allowance as Codex, so a Business Premium seat's roughly 5 hours a week of Skydive leaves nothing for Codex. On the coding tool itself, JetBrains' 2026 survey has about 39% of developers using Claude Code at work versus 16% for Codex.
+
+**So what:** Agree Skydive is fast, then offer to run the buyer's own coding tasks on Claude Code so their developers judge the tool they will use every day. ([openai.com](https://openai.com/index/meet-skydive/))
 
 ## Cut Log
 

@@ -346,23 +346,23 @@
   },
   {
     "subject_key": "slack | positioning | agentic-os",
-    "claim": "Salesforce positions Slack as 'the operating system for work', and that claim now has shipped backing. Since the August 26 Claudeforce launch Claude is the default model across Slackbot, Claude Tag and Slack Code, and at Dreamforce on September 15 Slackbot arrived inside Salesforce Lightning, Slackforce Surfaces launched and the Salesforce in Claude plugin with 37 sales skills moved to open beta. That is the frame a Teams rep will meet in Salesforce-centric accounts.",
+    "claim": "Salesforce positions Slack as 'the operating system for work', and that claim now has shipped backing. Since the August 26 Claudeforce launch Claude is the default model across Slackbot, Claude Tag and Slack Code, and at Dreamforce on September 15 Slackbot arrived inside Salesforce Lightning, Slackforce Surfaces launched and the Salesforce in Claude plugin with 37 sales skills moved to open beta. Slack now also connects to OpenAI's agents (ChatGPTforce, December 2) and Google's (Geminiforce, December 9), so Salesforce pitches it as the place where any vendor's AI agents work. That is the frame a Teams rep will meet in Salesforce-centric accounts.",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 1,
-    "as_of": "2026-09-15",
+    "as_of": "2026-12-02",
     "confidence": "high",
     "id": "c_91c8b56039db",
     "verified": true,
-    "derived_from": "c_50a404b8c1c6",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_bda1c25260ff",
+    "updated_on": "2026-12-15",
     "provenance": {
-      "source_url": "https://slack.com/blog/news/ai-powered-interface-for-work",
+      "source_url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/",
       "source_tier": "primary",
-      "as_of": "2026-09-15",
-      "fact_id": "c_50a404b8c1c6",
-      "stamped_on": "2026-12-10",
+      "as_of": "2026-12-02",
+      "fact_id": "c_bda1c25260ff",
+      "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
   },
@@ -517,7 +517,7 @@
   },
   {
     "subject_key": "microsoft-teams vs slack | ai-agents | contested",
-    "claim": "**The agent race is genuinely contested. Don't wave it away.**\n\nSlack now spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. Salesforce now has the same kind of deal with all three major AI labs: Claudeforce (August 26), ChatGPTforce (December 3) and Geminiforce (December 9). Since Dreamforce on September 15, Slackbot also runs inside Salesforce Lightning. Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, with more than 30 million paid seats as of June 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.\n\n**Soundbite:** *\"Slack now connects to Claude, OpenAI and Gemini, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams with more than 30 million paid seats as of June, no connector wiring and no separate agent to buy per seat.\"*",
+    "claim": "**The agent race is genuinely contested. Don't wave it away.**\n\nSlack spans orchestration and coding: Slackbot's MCP client is generally available over 20-plus apps, and Slack Code runs AI coding agents on every plan. Salesforce has the same kind of deal with all three major AI labs: Claudeforce (August 26), ChatGPTforce (December 2) and Geminiforce (December 9). With ChatGPTforce, OpenAI's dots agents can be messaged and added to channels in Slack like teammates. Devin, GitHub Copilot, Vercel and OpenAI's agents each stay a separate purchase, and Agentforce adds CRM context for Salesforce shops. Microsoft counters with Copilot wired across Teams, Office and Power Platform, with more than 30 million paid seats as of June 2026. Whoever already runs the customer's core systems usually wins the AI on top of them.\n\n**Soundbite:** *\"Slack now connects to Claude, OpenAI and Gemini, a strong story for Salesforce shops. For M365 shops, Copilot already runs in Teams with more than 30 million paid seats as of June, no connector wiring and no separate agent to buy per seat.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
@@ -527,14 +527,14 @@
     "id": "c_b2350bd04b5d",
     "verified": true,
     "persona": "technical_evaluator",
-    "derived_from": "c_830b31ed5d88",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_bda1c25260ff",
+    "updated_on": "2026-12-15",
     "provenance": {
-      "source_url": "https://www.salesforce.com/news/stories/geminiforce-announcement/",
+      "source_url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/",
       "source_tier": "primary",
-      "as_of": "2026-12-09",
-      "fact_id": "c_830b31ed5d88",
-      "stamped_on": "2026-12-10",
+      "as_of": "2026-12-02",
+      "fact_id": "c_bda1c25260ff",
+      "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
   },
@@ -1952,6 +1952,91 @@
       "as_of": "2026-12-09",
       "fact_id": "c_830b31ed5d88",
       "stamped_on": "2026-12-10",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "salesforce-openai | chatgptforce-partnership",
+    "claim": "On December 2, 2026 Salesforce and OpenAI launched ChatGPTforce. Inside Slack, OpenAI's always-on agents, called dots, can be messaged directly, added to channels and given work like any teammate. The Salesforce plugin for ChatGPT is in beta. Voice for Slackbot, built on OpenAI's GPT-Live, is due in early 2027. Slack now connects to agents from Anthropic (Claudeforce, August), Google (Geminiforce, December 9) and OpenAI. That lets Salesforce pitch Slack as the place where any vendor's AI agents work.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/",
+    "source_tier": "primary",
+    "evidence_excerpt": "In Slack, employees can collaborate with dots just as they would any teammate, messaging them directly, adding them to channels and assigning work.",
+    "as_of": "2026-12-02",
+    "confidence": "high",
+    "id": "c_bda1c25260ff",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.morningstar.com/news/business-wire/20261202502330/salesforce-and-openai-introduce-chatgptforce-bringing-the-power-of-the-1-ai-crm-into-chatgpt",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://smallbiztrends.com/openai-and-salesforce-expand-partnership-to-bring-ai-workflows-to-chatgpt-and-slack/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "microsoft | service-outage | 2026-12-14-west-europe",
+    "claim": "On December 14, 2026 Microsoft confirmed an outage in the Azure Front Door networking routing layer in West Europe that affected multiple Microsoft 365 services, including Teams, SharePoint Online, OneDrive for Business, Office for the Web, the Microsoft 365 admin center, Microsoft Defender for Office 365 and Microsoft Graph. TechCrunch reported that most reports came from Europe and that Outlook was not listed as affected. Microsoft was rerouting requests to alternative infrastructure, which allowed some recovery, and tracked the incident as MO1591835.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://techcrunch.com/2026/12/14/microsoft-is-investigating-a-new-outage-affecting-microsoft-365-services-including-teams/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "We've confirmed an issue affecting the Azure Front Door networking routing layer in West Europe, impacting multiple Microsoft 365 services.",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_87c031787e44",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-15",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "id": "c_cee990dbb188",
+    "subject_key": "slack | objection | multi-vendor-agents",
+    "claim": "**\"Slack lets us use agents from Anthropic, OpenAI and Google in one place. Why would we choose Teams?\"**\n\nThe buyer is right about the reach. Since ChatGPTforce launched on December 2, Slack connects to agents from all three labs, and OpenAI's dots can be messaged directly, added to channels and given work like any teammate. Teams is the broader suite. Meetings hold 300 participants and webinars go to 1,000, and calling, files and compliance come in the same Microsoft 365 license. Slack is still primarily messaging and tops out at 50 on a huddle. For an org already on M365, that is capability it owns today, not a second tool to buy.\n\n**So what:** Concede that Slack's agent choice is real, then ask what else the team needs beyond chat. Show the meetings, calling, files and compliance they already own in their M365 license.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 13,
+    "as_of": "2026-12-02",
+    "updated_on": "2026-12-15",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_bda1c25260ff",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://www.salesforce.com/news/press-releases/2026/12/02/chatgptforce-announcement/",
+      "source_tier": "primary",
+      "as_of": "2026-12-02",
+      "fact_id": "c_bda1c25260ff",
+      "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
   }
