@@ -2590,5 +2590,60 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "subject_key": "aws | supplier | stmicro-laser-interconnect-2026-12",
+    "claim": "On December 16, 2026, STMicroelectronics announced a second multi-year, multi-billion-dollar agreement to supply Amazon Web Services with indium phosphide lasers for the optical interconnects in its AI data centers. ST also issued AWS warrants to buy up to 13.6 million ST shares, which vest mostly as AWS pays for the lasers. AWS is locking in supply for the fiber links between its AI servers years ahead. It gives a rep nothing to say in a deal yet, but it supports AWS's case that it can keep adding AI capacity on parts it controls.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/technology/articles/stmicroelectronics-further-expands-strategic-engagement-061500383.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "ST has issued warrants to AWS for the acquisition of up to 13.6 million ordinary shares of ST.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_9ab21beade83",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "subject_key": "google-cloud | product-lifecycle | blockchain-node-engine-shutdown-2026-12",
+    "claim": "On December 15, 2026, Google Cloud shut down Blockchain Node Engine and Blockchain RPC and deleted all remaining nodes and endpoints. Workloads still running on them now fail. Google disabled new node creation on June 15, 2026 and pointed customers to its partner Quicknode, which is available through Google Cloud Marketplace.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://docs.cloud.google.com/blockchain-node-engine/docs/release-notes",
+    "source_tier": "primary",
+    "evidence_excerpt": "Blockchain Node Engine and Blockchain RPC will be shut down on December 15, 2026. Existing nodes and endpoints will be deleted on this date.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_700ec17b9821",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://cryptobriefing.com/google-cloud-blockchain-node-engine-quicknode/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

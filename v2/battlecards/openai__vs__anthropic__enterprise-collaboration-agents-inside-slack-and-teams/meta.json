@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-15T12:24:29",
+  "last_checked": "2026-12-16T12:19:22",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -48,7 +48,9 @@
     "f_1c8ccfb2eb2e",
     "f_29490d5f3c6c",
     "f_3c9ed1c6925a",
-    "f_e0902a53345e"
+    "f_e0902a53345e",
+    "f_e906df57b45f",
+    "f_6e33e68d4ef4"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",

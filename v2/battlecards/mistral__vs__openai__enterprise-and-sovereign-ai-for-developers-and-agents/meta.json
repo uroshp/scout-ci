@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-15T12:19:18",
+  "last_checked": "2026-12-16T12:12:22",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -109,7 +109,10 @@
     "f_f4fa74787082",
     "f_c2d119058d3e",
     "f_4bb78fc75039",
-    "f_e8c6eabd7660"
+    "f_e8c6eabd7660",
+    "f_08e7d366014d",
+    "f_f0ed862f6eda",
+    "f_9c87860f6e9b"
   ],
   "monitored": true,
   "lead_election": {
@@ -159,15 +162,15 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-14",
-    "basis": "2c07eadcc48518d8",
+    "ranked_on": "2026-12-16",
+    "basis": "84c1456166d29b41",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "c807c179bb",
       "openai | battlecard-frontier-quality | where-they-win": "660ec57a2d",
       "mistral | battlecard-self-host | where-we-win": "5aa51b6be3",
       "mistral | battlecard-si-channel | contested": "2041f19e8a",
-      "openai | battlecard-enterprise-scale | where-they-win": "ca86f40189",
+      "openai | battlecard-enterprise-scale | where-they-win": "03308c891c",
       "mistral | battlecard-sovereign-wins | where-we-win": "ecef5344b0",
       "mistral | battlecard-cost | where-we-win": "dc73b83531",
       "mistral | battlecard-vibe-agent | where-we-win": "27f09e742a",
@@ -181,11 +184,11 @@
       "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down its GPT-5 and o3 API models, and the fine-tuned versions with them, on December 11, and closes self-serve fine-tuning tomorrow, December 15; any buyer with tuned models has lost them and needs a replacement OpenAI won't let them train, while our open weights on their own hardware ca",
-      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and claims it beats rivals on Terminal-Bench 4.1, so the buyer will hear about it this week; the rep must admit OpenAI leads on the hardest tasks and turn that into a trial on the buyer's own codebase.",
-      "mistral | battlecard-cost | where-we-win": "GPT-6.3 Astra launched on December 11 at the same $8 input and $40 output per million tokens, Mistral Medium 3.5 costs $1.50 and $7.50, and self-hosted Devstral 2 has no per-token fee, which gives the economic buyer a direct comparison against their API bill."
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "On December 11 OpenAI shut down gpt-5, o3 and the fine-tuned versions built on them, and from December 15 nobody can start a new self-serve fine-tuning job, so any buyer with tuned models faces a forced rebuild this week; that lock-in risk is answered directly by open weights the customer runs on it",
+      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and claims a lead on Terminal-Bench 4.1, so the competitor's rep will lead with it; the rep needs the ready answer of conceding the frontier and offering a trial on the buyer's own codebase.",
+      "mistral | battlecard-cost | where-we-win": "GPT-6.3 Astra, released December 11, kept its price at $8 input and $40 output per million tokens, against Mistral Medium 3.5 at $1.50 and $7.50 and self-hosted Devstral 2 with no per-token fee, which gives the economic buyer a concrete comparison of bills."
     },
-    "rationale": "The first screen stays as it is. The only change is the demand-momentum angle, rewritten today with a Wall Street Journal report (dated December 11) that OpenAI's business product missed its internal target by 42%. That is a useful answer to the 'safe default' argument, but it is a report about OpenAI's internal sales, not the buyer's money or risk. It also repeats the retired-agent story that the rebuild plays already cover, so it does not beat tomorrow's fine-tuning deadline, the new flagship ",
+    "rationale": "The first screen stands. The only changed item is the enterprise-scale warning, rewritten today with OpenAI's December 15 Enterprise Signals report. Its proof is OpenAI's own customer data and it restates a scale point buyers have already heard, so it does not outweigh this week's forced fine-tuning rebuild, the December 11 frontier claim, or the price comparison.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

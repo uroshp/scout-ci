@@ -840,25 +840,25 @@
   },
   {
     "subject_key": "openai | battlecard-enterprise-scale | where-they-win",
-    "claim": "**They have scale and enterprise trust we are still building.**\n\nEnterprise is already more than 40% of OpenAI's business, with a vast installed base and the deepest tooling ecosystem in the market. Its reach is also widening: GPT-6 Astra, GPT-6.1 Sol and GPT-6 Luna are coming to Google Cloud's Model Garden, paid from existing Google Cloud commitments (launched in private preview October 21, general availability planned), while Microsoft remains its primary cloud partner. A risk-averse executive buying on brand and breadth feels safe with OpenAI.\n\n**Soundbite:** *\"They're the safe brand. We're the one you actually own and control. For your most sensitive workloads, which matters more?\"*",
+    "claim": "**They have scale and enterprise trust we are still building.**\n\nEnterprise is already more than 40% of OpenAI's business, with a vast installed base and the deepest tooling ecosystem in the market. OpenAI's December 15 Enterprise Signals report adds that agent products produced 76% of ChatGPT Enterprise output tokens in November, up from 38% in May, with Asana and BNY as named references (all OpenAI's own customer data). Its reach is also widening: GPT-6 Astra, GPT-6.1 Sol and GPT-6 Luna are coming to Google Cloud's Model Garden, paid from existing Google Cloud commitments (launched in private preview October 21, general availability planned), while Microsoft remains its primary cloud partner. A risk-averse executive buying on brand and breadth feels safe with OpenAI.\n\n**Soundbite:** *\"They're the safe brand. We're the one you actually own and control. For your most sensitive workloads, which matters more?\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 1,
-    "as_of": "2026-10-21",
+    "as_of": "2026-12-15",
     "confidence": "high",
     "persona": "exec_top_down",
     "id": "c_6f04e082a2f7",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_1d6d7ad4a24a",
+    "updated_on": "2026-12-16",
+    "derived_from": "c_e8448a022ea0",
     "provenance": {
-      "source_url": "https://openai.com/index/openai-models-google-cloud/",
+      "source_url": "https://openai.com/signals/enterprise-data/",
       "source_tier": "primary",
-      "as_of": "2026-10-21",
-      "fact_id": "c_1d6d7ad4a24a",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-15",
+      "fact_id": "c_e8448a022ea0",
+      "stamped_on": "2026-12-16",
       "source_class": "company_statement"
     }
   },
@@ -1406,38 +1406,36 @@
     "source_class": "unknown"
   },
   {
-    "id": "c_21be6aaf4116",
     "subject_key": "mistral | partnership | microsoft-sovereign-cloud-2026",
-    "claim": "Microsoft expanded its strategic partnership with Mistral on July 21, 2026, including a multibillion dollar commitment tied to Mistral's Europe-based GPU infrastructure. Mistral Medium 3.5 and OCR 4 are now live in Microsoft Foundry, Mistral Medium 3.5 is in Microsoft Copilot Studio, and Azure Local runs Mistral models in cloud, cloud-connected or fully disconnected environments.",
+    "claim": "On December 15, 2026 Microsoft began rolling out Mistral Large 4 through Copilot Cowork for customers in its Frontier program, with completion expected by late December. It is disabled by default and an admin must enable it and accept Mistral's terms. Mistral hosts the model outside Microsoft-managed environments and processes data as an independent processor. For EU and EFTA customers, Mistral processes data and outputs inside the EU/EFTA. It is not available in US Government or sovereign clouds, and billing is usage-based through Copilot Credits.",
     "claim_type": "fact",
-    "section": "snapshot",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 9,
-    "as_of": "2026-07-21",
-    "updated_on": "2026-07-22",
-    "verified": true,
-    "confidence": "medium",
-    "persona": "economic_buyer",
-    "source_url": "https://www.prnewswire.com/in/news-releases/microsoft-and-mistral-expand-strategic-partnership-to-give-enterprises-and-regulated-industries-frontier-ai-they-can-control-302830228.html",
+    "order": 2,
+    "source_url": "https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/available-today-mistral-large-4-and-more-grok-availability-in-microsoft-copilot/4582112",
     "source_tier": "primary",
-    "evidence_excerpt": "Mistral Medium 3.5 and OCR 4 are now available in Microsoft Foundry, and Mistral Medium 3.5 is now in Microsoft Copilot Studio.",
+    "evidence_excerpt": "Mistral Large 4 from Mistral AI starts rolling out through Copilot Cowork for customers in the Frontier program",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_21be6aaf4116",
+    "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-07-22",
+      "fetched_at": "2026-12-16",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.cio.com/article/4199721/microsoft-doubles-down-on-sovereign-ai-with-expanded-mistral-partnership.html",
-        "source_tier": "reputable_secondary",
+        "source_url": "https://mc.merill.net/message/MC1595000",
+        "source_tier": "primary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       }
     ],
-    "source_class": "company_statement"
+    "source_class": "unknown"
   },
   {
     "subject_key": "openai | product-launch | presence-2026",
@@ -3462,5 +3460,90 @@
       }
     ],
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai | enterprise-agent-adoption | signals-2026-12",
+    "claim": "OpenAI published its Enterprise Signals report on December 15, 2026. It says agent products (Codex, ChatGPT Work and Dots) produced 76% of ChatGPT Enterprise output tokens in November, up from 38% in May and 3% a year earlier. Its top 10% of customers now use 8.1 times as many tokens per active user as a typical customer, up from 4.9 times in May. OpenAI names Asana and BNY as reference customers: Asana says Codex agents finished a test-system migration in about two weeks, and BNY says it cut legal review time by 75%. All of these figures are OpenAI's own data from its own customers. OpenAI also says token volume does not directly measure business value or cost, and that firms in Europe, the Middle East and Africa are underrepresented among its heaviest users.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://openai.com/signals/enterprise-data/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Agentic products, including Codex, ChatGPT Work, and Dots, accounted for 76% of enterprise output tokens, up from 38% in May.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_e8448a022ea0",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://openai.com/index/enterprise-ai-in-2027/",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://www.unite.ai/openai-reports-enterprise-ai-usage-gap-widening-as-agent-use-grows/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "mistral | financing | les-ulis-debt-2026",
+    "claim": "On December 15, 2026 Mistral announced €229 million in bank financing to add AI compute capacity at Les Ulis, south of Paris. La Banque Postale, Crédit Agricole CIB, Natixis CIB, BNP Paribas, Bpifrance and HSBC are the lenders. Mistral says it is the first AI compute financing backed by France's Garantie des Projets Stratégiques, with the French state covering part of the lenders' risk through Bpifrance Assurance Export. Mistral also took $830 million in debt in March, and says it wants 200MW of capacity across Europe by the end of 2027.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/mistral-229m-les-ulis-compute-financing",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Mistral said it is the first AI compute financing backed by the Garantie des Projets Stratégiques, a state guarantee scheme for strategically important projects.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_62f5fee0e598",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "id": "c_5fd496aa4183",
+    "subject_key": "openai | objection-agent-adoption-proof | current",
+    "claim": "**\"OpenAI just reported that agents are 76% of its enterprise usage, and Asana and BNY are getting real results. Why would we bet on anyone else?\"**\n\nThe adoption is real, and it is OpenAI's own data from its own customers. The same report says token volume does not directly measure business value or cost, and that firms in Europe, the Middle East and Africa are underrepresented among its heaviest users. Every OpenAI contract sits under the US Cloud Act, while Mistral is under French jurisdiction and can run on your own hardware. ABN AMRO signed a strategic partnership with Mistral on August 5, 2026, explicitly to cut its dependence on non-European providers.\n\n**So what:** Agree that agents are taking off, then ask where the agents will run and who controls the data they touch. Offer a Devstral pilot on the buyer's own hardware.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 10,
+    "as_of": "2026-12-15",
+    "updated_on": "2026-12-16",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_e8448a022ea0",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://openai.com/signals/enterprise-data/",
+      "source_tier": "primary",
+      "as_of": "2026-12-15",
+      "fact_id": "c_e8448a022ea0",
+      "stamped_on": "2026-12-16",
+      "source_class": "company_statement"
+    }
   }
 ]

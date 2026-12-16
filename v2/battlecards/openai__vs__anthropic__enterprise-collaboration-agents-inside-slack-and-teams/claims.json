@@ -208,26 +208,26 @@
   },
   {
     "subject_key": "openai | flagship-product | collaboration-agent",
-    "claim": "On December 9, 2026 OpenAI began testing outbound phone calls for Dots with a small group of users. Samir Ahmed, who works on Dots and ChatGPT, announced the test on X. A Dot will always identify itself as an AI assistant on the call. OpenAI has not said which plans or regions are included or when the test will widen.",
+    "claim": "On December 15, 2026 OpenAI updated Dotmail so a ChatGPT Dot can email other people on a user's behalf, for example vendors or a group event, and handle the back-and-forth replies. By default the Dot introduces itself and CCs the user unless told otherwise. OpenAI says the update is rolling out to ChatGPT Pro and Business users.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 2,
-    "source_url": "https://www.igeeksblog.com/chatgpt-dots-phone-calls-test/",
+    "order": 1,
+    "source_url": "https://9to5mac.com/2026/12/15/chatgpt-dots-send-emails-on-your-behalf/",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "OpenAI has started testing outbound calls with a small group of users, so a Dot can dial a number and talk on your behalf.",
-    "as_of": "2026-12-09",
-    "confidence": "medium",
+    "evidence_excerpt": "By default, your Dot will introduce itself and CC you unless you ask it to do otherwise, according to OpenAI.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
     "id": "c_87321b84b715",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-10",
-      "detail": null
+      "method": "fuzzy",
+      "fetched_at": "2026-12-16",
+      "detail": "partial_ratio 0.991"
     },
-    "source_class": "unknown"
+    "source_class": "news"
   },
   {
     "subject_key": "anthropic | rate-limit-change | 2026",
@@ -1540,6 +1540,29 @@
         "source_class": "unknown"
       }
     ],
+    "source_class": "unknown"
+  },
+  {
+    "subject_key": "openai | business-performance | agent-adoption",
+    "claim": "OpenAI's Enterprise Signals report, published around December 15, 2026, says leading organizations were seven times as likely as typical organizations to use agents regularly for browser and computer tasks. OpenAI says use at typical firms more than doubled over the past year, while the gap between typical and high-adoption firms widened.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.theneuron.ai/digest/everything-that-happened-in-ai-today-december-16-2026/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "leading organizations were seven times as likely as typical organizations to use agents regularly for browser and computer tasks",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_cda67d52c9d8",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
     "source_class": "unknown"
   }
 ]

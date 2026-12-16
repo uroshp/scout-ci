@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-15T12:04:46",
+  "last_checked": "2026-12-16T12:05:01",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -127,7 +127,9 @@
     "f_cf30f9db227d",
     "f_a7ef041e189f",
     "f_5aea58589b8d",
-    "f_072c1932d871"
+    "f_072c1932d871",
+    "f_1054f5e2978b",
+    "f_6b269f8f3756"
   ],
   "monitored": true,
   "lead_election": {

@@ -4773,5 +4773,51 @@
       "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "claude-code | voice-ssh-mcp-events-release",
+    "claim": "On December 15, 2026 Anthropic released several Claude Code features. Voice conversations in Claude Code are in beta on web and desktop for Pro, Max, Ultra and Team plans, and work in cloud and local sessions. SSH sessions in Claude Desktop's Code tab are generally available, so Claude Code can run on a remote machine the customer manages. MCP events are in beta, a way for Claude Code to react to events from MCP servers. The same changelog lists Salesforce in Claude as generally available on Team and Enterprise plans, with new skills for Marketing, Revenue Cloud and B2B Commerce.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://claude.com/changelog/voice-conversations-in-claude-code",
+    "source_tier": "primary",
+    "evidence_excerpt": "You can now have a voice conversation with Claude in Claude Code on web and desktop, in beta on Pro, Max, Ultra, and Team plans.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_00aa6c080872",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | ipo-lockup-expiration",
+    "claim": "The first post-IPO lockup release took effect on December 15, 2026. Up to 303 million Anthropic shares (174 million Class A and 129 million Class N) became eligible for sale, roughly one-third of the number of shares sold in the IPO. Per The Motley Fool, the stock barely moved. Further releases follow on January 5 (303 million shares), January 19 and February 2 (353 million each), and the largest is tied to the first annual earnings report. Anthropic joins the Nasdaq-100 on December 21.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.fool.com/investing/2026/12/15/anthropic-survived-its-first-big-lockup-expiration-is-the-stock-a-buy-before-the-end-of-the-year/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The Dec. 15 release covered up to 174 million Class A shares and 129 million Class N shares.",
+    "as_of": "2026-12-15",
+    "confidence": "high",
+    "id": "c_ba6c9deec947",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-16",
+      "detail": null
+    },
+    "source_class": "news"
   }
 ]
