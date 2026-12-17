@@ -1,0 +1,5 @@
+# What a hand-run `gcloud builds submit` uploads (the engine deploy). Without this file gcloud
+# reads only .gitignore, and a file ignored through a machine-wide git rule is uploaded.
+.git
+.claude/
+#!include:.gitignore
