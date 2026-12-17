@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-16T12:08:29",
+  "last_checked": "2026-12-17T12:09:47",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -111,7 +111,7 @@
     "lead": "google-cloud vs aws | ai-infra-growth | q1-2026",
     "lead_kind": "angle",
     "lead_since": "2026-12-09",
-    "lead_as_of": "2026-12-01",
+    "lead_as_of": "2026-12-02",
     "order": [
       "battlecard | win | bnp-paribas-financial-services-reference",
       "battlecard | win | verizon-gemini-enterprise-reference",
@@ -121,7 +121,7 @@
       "battlecard | win | clearlake-pe-portfolio-reference",
       "battlecard | win | gemini-flash-first-party-velocity"
     ],
-    "ranked_on": "2026-12-10",
+    "ranked_on": "2026-12-17",
     "basis": "e11edc81ee53156b",
     "seen": {
       "battlecard | win | tpu-silicon-scale": "57027e7a30",
@@ -144,11 +144,11 @@
       "google-cloud | reliability-objection | current": "57711318a8"
     },
     "reasons": {
-      "google-cloud vs aws | ai-infra-growth | q1-2026": "The buyer will hear that Bedrock's Ergo, launched December 1, 2026 at $1/$3, and Luna at $0.20/$1.20 both cost less than Flash, which doubles to $1.50/$7.50 on January 1, 2027; this angle admits the gap first and moves the talk to total cost of the workload, which is the biggest money question in th",
-      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026, AWS AI Factories runs Claude inside a customer's own data center, on top of 100,000+ Claude customers on Bedrock, so a rep who meets a Claude-standardized buyer without the Vertex answer will lose ground this week.",
-      "battlecard | contested | delivery-deployment-muscle": "IBM started building and certifying agents on Bedrock and AgentCore on December 9, 2026, which weakens our shared IBM practice, so the rep has to ask early which cloud the IBM team will build on and then point to Verizon on Gemini Enterprise and the 134,000-chip TPU fabric."
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash's price doubles on January 1, 2027, two weeks from now, and Bedrock now has two cheaper models: GPT-5.6 Luna at $0.20/$1.20 and Amazon's Ergo since December 1, 2026. That is the most immediate money question in the deal, and the rep can answer it by pricing real volume at the 2027 rates",
+      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026, AWS AI Factories runs Claude inside a customer's own data center, on top of 100,000+ Claude customers on Bedrock. A rep facing a Claude-standardized buyer without the Vertex answer and the quota-wait line will lose ground this week.",
+      "battlecard | contested | delivery-deployment-muscle": "Since December 9, 2026, IBM builds and certifies agents on Bedrock and AgentCore, which turns a shared partner into AWS's delivery team. The rep has to ask early which cloud the IBM team plans to build on and answer with Verizon's production Gemini Enterprise and the 134,000-chip TPU fabric."
     },
-    "rationale": "The first screen stays as it is. The three items stand on evidence from December 1, 2 and 9, and the delivery angle rewritten today covers yesterday's IBM news. The other rewritten items (TPU scale and vertical integration) rest on evidence from October 28 and don't beat any of the three.",
+    "rationale": "I kept the first screen as it is because nothing on the card changed since it was judged on December 10. These three are still the freshest deal movers, from December 2 to December 10, and they cover price, model lock-in and delivery partners. The vertical-integration and agent-platform angles are strong but overlap the pricing and Claude stories and are no stronger.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

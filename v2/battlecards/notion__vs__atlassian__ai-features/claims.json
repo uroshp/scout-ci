@@ -1869,5 +1869,37 @@
       "stamped_on": "2026-12-10",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "notion | custom-blocks-ai-platform",
+    "claim": "Notion put Custom Blocks in beta, listed on its release page under December 16, 2026. Teams can use Notion Agent or a coding agent of their choice to build a custom block, database view or full-screen page powered by their Notion data. Trade press reports the beta covers Business and Enterprise workspaces with Workers enabled, and that Notion first announced it in an X thread on December 8, 2026.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.notion.com/releases",
+    "source_tier": "primary",
+    "evidence_excerpt": "Use your Notion Agent or favorite coding agent to build a custom block, database view, or full-screen page powered by your Notion data.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_2798ce1fa338",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://runtimewire.com/article/notion-beta-lets-coding-agents-build-interactive-tools-on-live-workspace-data",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

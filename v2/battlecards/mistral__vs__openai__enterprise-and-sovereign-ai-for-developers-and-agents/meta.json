@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-16T12:12:22",
+  "last_checked": "2026-12-17T12:16:13",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -112,7 +112,10 @@
     "f_e8c6eabd7660",
     "f_08e7d366014d",
     "f_f0ed862f6eda",
-    "f_9c87860f6e9b"
+    "f_9c87860f6e9b",
+    "f_abcf01436bda",
+    "f_510b5f2626a4",
+    "f_fa0d2233b6fb"
   ],
   "monitored": true,
   "lead_election": {

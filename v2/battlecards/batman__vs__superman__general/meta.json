@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-10T01:30:38",
+  "last_checked": "2026-12-17T12:08:32",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -66,7 +66,7 @@
       "superman | key-person-concentration | current",
       "the batman | franchise-standalone-strength | current"
     ],
-    "ranked_on": "2026-12-10",
+    "ranked_on": "2026-12-17",
     "basis": "4c0c37072d25477b",
     "seen": {
       "the batman | franchise-standalone-strength | current": "079a64a929",
@@ -81,11 +81,11 @@
       "competitive-verdict | superman-key-person-risk | current": "0c7ac61b0b"
     },
     "reasons": {
-      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, citing the Hollywood Reporter account that Superman fell short on impact, and that sits on top of a 2023 slate that lost an estimated $1.1 to 1.2B; this is the freshest and largest risk point a buyer can weigh against Superman this week.",
-      "competitive-verdict | sequel-gap-exposure | current": "Our biggest weakness is timing: Man of Tomorrow arrives in July 2027 and Batman Part II is dated February 18, 2028 after the October 2026 filming pause, so the rep has to raise it first, confirm that filming has resumed and the date is unchanged, and then pivot to standalone strength.",
-      "superman | dcu-momentum-reset | current": "The competitor's rep will lead with Superman's $125M opening and A- CinemaScore, and this item, rewritten today, lets our rep concede that and answer with Supergirl's August 2026 result: $125.9M worldwide on a $170M budget, with a reported loss near $200M."
+      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, and a Hollywood Reporter account says Skydance felt Superman lacked pop culture impact; with the 2023 slate's $1.1 to 1.2B collapse behind it, this is the freshest and biggest risk point a buyer can't wave away.",
+      "competitive-verdict | sequel-gap-exposure | current": "Our own weak spot: Man of Tomorrow comes out July 2027 and Batman Part II is February 18, 2028 after the October 5, 2026 filming pause, so the rep has to raise the pause before the buyer does, confirm the date hasn't moved, and pivot to standalone strength.",
+      "superman | dcu-momentum-reset | current": "The buyer will hear about Superman's $125M opening and A- CinemaScore, and this gives the rep an honest answer: Supergirl finished in August 2026 at $125.9M worldwide on a $170M budget, so one strong reset is not a self-sustaining franchise."
     },
-    "rationale": "The Superman momentum warning was rewritten today with Supergirl's money-losing August 2026 result, so it replaces the international-weakness play, whose evidence dates from July 2025. That gives the rep an answer to Superman's strongest claim. The December 1 leadership change stays in first place and the sequel-gap angle stays second. The key-person items tell the same leadership story as the lead, so they were not given a separate slot.",
+    "rationale": "Nothing on the card changed since December 10, so the first screen stands. The two other December 1 leadership items (key-person-concentration and superman-key-person-risk) tell the same story as the lead, and the remaining items rest on 2023 and 2025 evidence the buyer has likely heard already.",
     "judged_by": "claude-opus-5-5"
   },
   "recheck": {

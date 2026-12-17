@@ -4819,5 +4819,99 @@
       "detail": null
     },
     "source_class": "news"
+  },
+  {
+    "subject_key": "openai | credit-facility",
+    "claim": "Some of OpenAI's banks are refusing to lend it more ahead of its planned IPO. Reuters reported on December 16, 2026 that OpenAI has spent recent weeks asking banks to expand its unused revolving credit line. That line is about $5.2 billion and is backed by a syndicate that includes JPMorgan Chase, Citigroup, Goldman Sachs and Morgan Stanley. Some of those banks have said they don't want more exposure to OpenAI, because investors have grown wary of companies that are years from profit. The Information expects OpenAI to burn $45 billion in cash in 2026, up from an earlier projection of $25 billion, and another $40 billion in 2027. Anthropic, by contrast, secured a $15 billion revolving credit facility in September, before its November IPO.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/technology/ai/articles/openai-said-face-bank-resistance-154604515.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Some banks have reportedly expressed reluctance to increase their exposure to OpenAI, citing growing caution among investors toward companies with a long road to profitability.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_193689db6f49",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://lufkindailynews.com/news_reuters/business/exclusive-openai-faces-resistance-from-banks-in-bid-for-additional-credit-sources-say/article_f6f63e6e-0822-5396-a31f-9da0b70c3f60.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://wtbx.com/2026/12/16/openai-faces-resistance-from-banks-in-bid-for-additional-credit-sources-say/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | chip-infrastructure-financing",
+    "claim": "Anthropic is in early talks to borrow about $17 billion to buy Nvidia chips, per Bloomberg on December 16, 2026. Goldman Sachs, Apollo and Blackstone are discussing how to arrange it. It would be the first deal under Nvidia's $500 billion financing partnership. Bloomberg says the talks are early and the size and structure could change. Anthropic previously arranged similar chip funding through Apollo and Blackstone, with Broadcom guaranteeing most of that debt. Anthropic's IPO filing lists $895.4 billion of purchase commitments, almost all for computing power.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic is in talks with lenders to raise about $17B to buy chips from Nvidia, Bloomberg reported on Wednesday.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_9fda8fea467a",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://qz.com/anthropic-nvidia-chips-17-billion-debt-talks-121626",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | opus-4-launch-security-weakening",
+    "claim": "Mrinank Sharma, who led Anthropic's safeguards research team until May 2025 and left the company on February 9, 2026, filed a sworn declaration on December 16, 2026 in a multistate federal lawsuit involving Rhode Island, Kentucky, New Hampshire and New Mexico. He alleges Anthropic revised its ASL-3 security requirements through RSP Version 2.2 on May 14, 2025, eight days before Claude Opus 4 launched. He says the revision limited insider-risk protections to basic threats. He also alleges the model shipped with a known jailbreak that was not fixed. He cites an internal note in which CEO Dario Amodei described ASL-3 security as held together with bobby pins and duct tape. These are allegations in a legal filing and have not been tested in court.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://cryptobriefing.com/former-anthropic-safeguards-lead-alleges-weakened-security/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Sharma says the ASL-3 rules were revised through RSP Version 2.2 on May 14, 2025, eight days before Claude Opus 4 launched.",
+    "as_of": "2026-12-16",
+    "confidence": "medium",
+    "id": "c_3a891dd5c312",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

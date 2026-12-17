@@ -1564,5 +1564,92 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "anthropic | compute-financing | 2026",
+    "claim": "Anthropic is borrowing to buy more Nvidia chips. On December 16, 2026 Bloomberg reported that Goldman Sachs, Apollo and Blackstone are in early talks to arrange about $17 billion of debt for Anthropic to buy Nvidia chips. It would be the first deal from Nvidia's $500 billion financing partnership. The size and structure could still change, and the deal is unlikely to close before the new year. It comes on top of a $35 billion TPU debt deal and $895.4 billion of purchase commitments in Anthropic's IPO filing, almost all of it for computing power.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic is in talks with lenders to raise about $17B to buy chips from Nvidia, Bloomberg reported on Wednesday.",
+    "as_of": "2026-12-16",
+    "confidence": "medium",
+    "id": "c_5d0f3d6181a0",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://finance.yahoo.com/technology/ai/articles/anthropic-talks-raise-17b-debt-235005054.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai-vs-anthropic | legal | state-ag-frontier-safety-suit",
+    "claim": "On December 16, 2026 the attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire sued OpenAI, Anthropic, Google, Meta, SpaceX and four Chinese AI companies in the U.S. District Court for the District of Rhode Island. They allege the companies are building increasingly advanced models without addressing existing safety issues. They filed a motion for a preliminary injunction that would block the American companies from training or releasing cutting-edge models until they can establish their systems are appropriately safe. The suit targets high-risk models and does not seek financial penalties or restraint of commonly used commercial models. OpenAI and Anthropic both disagree with or answered the claims publicly.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.cnbc.com/2026/12/16/four-states-sue-anthropic-openai-meta-spacex-over-safety-concerns.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The AGs of Rhode Island, Kentucky, New Mexico and New Hampshire filed the suit in the U.S. District Court for the District of Rhode Island.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_3270da1cfbae",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai | financing | bank-credit-resistance",
+    "claim": "Reuters reported on December 16, 2026 that some banks are resisting OpenAI's effort to expand its revolving credit facility ahead of a planned IPO. The existing facility is unused and had grown to about $5.2 billion by July. The banks cited are wary of more exposure to a company facing a prolonged path to profitability. Reuters also reported OpenAI is expected to burn $45 billion in cash in 2026. OpenAI declined to comment.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://wtaq.com/2026/12/16/openai-faces-resistance-from-banks-in-bid-for-additional-credit-sources-say/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "OpenAI is facing resistance from some banks as it seeks additional credit ahead of a planned initial public offering",
+    "as_of": "2026-12-16",
+    "confidence": "medium",
+    "id": "c_059d83129ac2",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

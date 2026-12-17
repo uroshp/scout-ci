@@ -2758,5 +2758,99 @@
       "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "google | legal-action | ftc-school-ai-settlement",
+    "claim": "On December 16, 2026 Google agreed to pay $1 billion to settle FTC claims that it rolled out Gemini to children under 13 without parental consent, in violation of COPPA. It is the largest COPPA settlement to date. In November Google had told schools that AI could not be separated from Search. Under the settlement, K-12 schools worldwide can choose a version of Search with no AI Overviews, AI Mode or Lens, and parents get the same switch through Family Link. The changes roll out over the coming months.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.cnbc.com/2026/12/16/google-to-pay-1-billion-let-schools-opt-out-of-ai-mode-in-ftc-settlement.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The settlement is the largest to date under the Children's Online Privacy Protection Act.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_fe46f3b1bacd",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://techcrunch.com/2026/12/16/google-will-let-schools-switch-off-ai-in-search-after-1b-ftc-settlement/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.pbs.org/newshour/education/google-says-it-will-allow-schools-using-its-search-tool-to-opt-out-of-ai-in-an-ftc-settlement",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "google | product-launch | gemini-titanium",
+    "claim": "On December 16, 2026 Google DeepMind launched Gemini Titanium, a frontier cybersecurity model for vulnerability discovery, patching, pentesting and SecOps. Access is limited to a new vetted tier called Fairwind Beacon, open only to approved critical infrastructure operators, allied governments and authorized red-team providers. It costs $6 per million input tokens and $30 per million output tokens. Google says Chrome's team used it to find 140 previously unknown flaws, and that it scored 0.0% attack success on Gray Swan's prompt-injection benchmark 1.0.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/",
+    "source_tier": "primary",
+    "evidence_excerpt": "Titanium is priced at $6 per million input tokens and $30 per million output tokens.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_b5381a4b465b",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://finance.yahoo.com/news/google-launches-gemini-titanium-ai-102427874.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "perplexity | enterprise-metrics | 2026-q4",
+    "claim": "On December 14, 2026 Perplexity CEO Aravind Srinivas said in a LinkedIn year-end post that enterprise is 48% of Perplexity's revenue, including 52 of the Fortune 100. He also said Perplexity has processed more than one quadrillion tokens so far this year, and 74% of them are agent tasks in Computer or Teammates.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 0,
+    "source_url": "https://techcrunch.com/2026/12/14/perplexity-raises-at-35-billion-valuation-with-participation-from-nvidia/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "“Enterprise is 48% of revenue, including 52 of F100,” Srinivas wrote in the post.",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_e771f37e3468",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "source_class": "news"
   }
 ]

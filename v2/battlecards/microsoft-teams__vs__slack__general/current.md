@@ -161,11 +161,11 @@ Often true, and worth conceding: users rate Slack's search and integration exper
 
 **So what:** Scope it (how many seats actually need that versus the whole org), then weigh Copilot, Office-native depth and one bundled license against a separate paid tool the rest of the company won't fully use. ([zapier.com](https://zapier.com/blog/slack-vs-microsoft-teams/))
 
-**"Microsoft 365 went down globally in November. How can we rely on Teams?"**
+**"Microsoft had another outage this week in Europe, and a global one in November. How can we rely on Teams?"**
 
-The November 12 to 14, 2026 outage hit Outlook, Teams and Copilot. In Teams, call and meeting joins, group chats and channel messages kept working. The failures were Exchange-linked (scheduling and editing meetings, invitations, live events), and Microsoft reported no malicious activity. Teams also had worldwide disruptions in late 2025. Microsoft backs M365 with a financially-backed 99.9% uptime SLA and publishes incident reviews.
+On December 17, 2026 (incident MO1596765), a sign-in degradation hit Microsoft 365 apps, Teams included, for users in the UK, Germany, the Netherlands, France and Poland. It started at 09:18 CET. By 11:44 CET Microsoft said auto-retry was working and affected users might no longer see errors. No root cause has been published, and Business Today calls it the third Microsoft outage in four days. The November 12 to 14, 2026 outage hit Outlook, Teams and Copilot, but Teams calls, meeting joins, chats and channel messages kept working, and the failures were Exchange-linked. Microsoft backs M365 with a financially-backed 99.9% uptime SLA and publishes incident reviews.
 
-**So what:** Put the SLA and continuity options (including Teams Phone fallback) on the table, and ask whether the buyer holds Slack, which has its own outage history, to the same standard. ([it-connect.tech](https://www.it-connect.tech/microsoft-365-outage-hits-outlook-teams-and-copilot-for-11-hours/))
+**So what:** Put the SLA and continuity options (including Teams Phone fallback) on the table, and ask whether the buyer holds Slack, which has its own outage history, to the same standard. ([365fanatic.com](https://www.365fanatic.com/m365-status/MO1596765/))
 
 **"Isn't Teams' meeting UI cluttered enough to cause accidental screen-shares?"**
 

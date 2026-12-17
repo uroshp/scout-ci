@@ -821,25 +821,25 @@
   },
   {
     "subject_key": "microsoft-teams | objection | reliability-outage",
-    "claim": "**\"Microsoft 365 went down globally in November. How can we rely on Teams?\"**\n\nThe November 12 to 14, 2026 outage hit Outlook, Teams and Copilot. In Teams, call and meeting joins, group chats and channel messages kept working. The failures were Exchange-linked (scheduling and editing meetings, invitations, live events), and Microsoft reported no malicious activity. Teams also had worldwide disruptions in late 2025. Microsoft backs M365 with a financially-backed 99.9% uptime SLA and publishes incident reviews.\n\n**So what:** Put the SLA and continuity options (including Teams Phone fallback) on the table, and ask whether the buyer holds Slack, which has its own outage history, to the same standard.",
+    "claim": "**\"Microsoft had another outage this week in Europe, and a global one in November. How can we rely on Teams?\"**\n\nOn December 17, 2026 (incident MO1596765), a sign-in degradation hit Microsoft 365 apps, Teams included, for users in the UK, Germany, the Netherlands, France and Poland. It started at 09:18 CET. By 11:44 CET Microsoft said auto-retry was working and affected users might no longer see errors. No root cause has been published, and Business Today calls it the third Microsoft outage in four days. The November 12 to 14, 2026 outage hit Outlook, Teams and Copilot, but Teams calls, meeting joins, chats and channel messages kept working, and the failures were Exchange-linked. Microsoft backs M365 with a financially-backed 99.9% uptime SLA and publishes incident reviews.\n\n**So what:** Put the SLA and continuity options (including Teams Phone fallback) on the table, and ask whether the buyer holds Slack, which has its own outage history, to the same standard.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 5,
-    "as_of": "2026-11-13",
+    "as_of": "2026-12-17",
     "confidence": "medium",
     "id": "c_9a912c35edb6",
     "verified": true,
     "persona": "security_regulated",
     "source_class": "unknown",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_d0adb99597bd",
+    "updated_on": "2026-12-17",
+    "derived_from": "c_b805e3fbb887",
     "provenance": {
-      "source_url": "https://www.it-connect.tech/microsoft-365-outage-hits-outlook-teams-and-copilot-for-11-hours/",
+      "source_url": "https://www.365fanatic.com/m365-status/MO1596765/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-11-13",
-      "fact_id": "c_d0adb99597bd",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-17",
+      "fact_id": "c_b805e3fbb887",
+      "stamped_on": "2026-12-17",
       "source_class": "unknown"
     }
   },
@@ -2039,5 +2039,37 @@
       "stamped_on": "2026-12-15",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "microsoft | service-outage | 2026-12-17-eu-multi",
+    "claim": "On December 17, 2026 Microsoft logged incident MO1596765: users in the United Kingdom, Germany, the Netherlands, France and Poland could be unable to sign in to multiple Microsoft 365 applications, including Teams and OneDrive, and saw repeated login prompts or HTTP 503 errors. The incident started at 09:18 CET and Microsoft classed it as a service degradation. By 11:44 CET Microsoft said auto-retry mechanisms were working and previously affected users might no longer see errors, while it continued to verify full restoration. Business Today reports it was the third Microsoft outage in four days, after the December 14 West Europe incident. Microsoft has not published a root cause in the sources reviewed.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 0,
+    "source_url": "https://www.365fanatic.com/m365-status/MO1596765/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Our investigation indicates that the following region(s) are impacted by this issue: United Kingdom, Germany, Netherlands, France, Poland.",
+    "as_of": "2026-12-17",
+    "confidence": "high",
+    "id": "c_b805e3fbb887",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-17",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.businesstoday.in/technology/news/story/microsoft-365-suffers-outage-again-disrupting-access-to-multiple-apps-574044-2026-12-17",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
   }
 ]

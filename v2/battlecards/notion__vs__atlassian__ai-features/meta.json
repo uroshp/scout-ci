@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-16T12:17:17",
+  "last_checked": "2026-12-17T12:21:16",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -51,7 +51,8 @@
     "f_b54419f7fb99",
     "f_4b569f5234d3",
     "f_966c4aee70ff",
-    "f_92dbdc0df9aa"
+    "f_92dbdc0df9aa",
+    "f_038c1c7a1f0a"
   ],
   "monitored": true,
   "lead_election": {
@@ -110,13 +111,13 @@
     "lead": "notion-vs-atlassian | ai-pricing-verdict | current",
     "lead_kind": "angle",
     "lead_since": "2026-12-09",
-    "lead_as_of": "2026-11-02",
+    "lead_as_of": "2026-11-18",
     "order": [
       "battlecard | data-governance | where-we-win",
       "battlecard | model-choice | where-we-win",
       "battlecard | cross-functional-buyers | where-we-win"
     ],
-    "ranked_on": "2026-12-10",
+    "ranked_on": "2026-12-17",
     "basis": "0fc03aa5752414ca",
     "seen": {
       "battlecard | cross-functional-buyers | where-we-win": "2f25d969dd",
@@ -133,11 +134,11 @@
       "notion | adverse-readiness-verdict | current": "a89d799d78"
     },
     "reasons": {
-      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian raised Cloud list prices 3% to 10% on October 13, then began metering Rovo chat, every automation step and each code review from one shared credit pool on December 3, a week ago, while Notion Business stays at $20 a seat with a set monthly allowance, so the rep can show the money gap now.",
-      "battlecard | engineering-sdlc | where-they-win": "Bitbucket added Code Reviewer and Agentic Pipelines on December 8, two days ago, and Atlassian says its own median pull request cycle time fell 31%, so the competitor's rep will lead with it and our rep needs the soundbite that moves the deal to specs, docs and cross-team work.",
-      "notion | adverse-readiness-verdict | current": "The Fireworks AI vendor breach Notion disclosed in November and the November 2 move to monthly AI credit allowances are recent enough for the Atlassian rep to raise, and this item gives honest, ready answers to both."
+      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian's dated public moves, a 3% to 10% list-price rise on October 13 and metering of Rovo chat, automation steps and code reviews from one shared credit pool since December 3, 2026, give finance buyers a combined cost to compare with Notion's $20 seat and fixed monthly allowance, and it is the ",
+      "battlecard | engineering-sdlc | where-they-win": "Since December 8, 2026 Bitbucket has had Code Reviewer and Agentic Pipelines, and Atlassian claims a 31% cut in its own pull request cycle time, so the competitor's rep will lead with it this week, and this card tells our rep how to concede the build pipeline and move the talk to specs, docs and cro",
+      "notion | adverse-readiness-verdict | current": "The November Fireworks AI vendor breach and the November 2 move to per-member AI credits are recent, public Notion news the Atlassian rep can raise, and this card gives our rep an honest answer to each before the buyer asks."
     },
-    "rationale": "The first screen stays as it is: the two rewritten plays (cross-functional buyers and model choice) rest on evidence from September and October and don't outweigh the December pricing and Bitbucket news or the readiness answers for November's disclosures.",
+    "rationale": "Nothing on the card changed since the December 10 judgment, so the first screen stays as it was. It still covers three different subjects: the December pricing and metering contrast, Atlassian's December 8 engineering push, and recent Notion news the rep must answer. The older governance and scale points do not beat any of the three.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
