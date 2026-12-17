@@ -5,16 +5,24 @@ State lives in the private store (`ask/state.json`, under the RC prefix on RC) a
 optimistic concurrency (selfserve.update_data), so two engine instances cannot both take the last
 dollar. `start()` reserves the per-question cap; `settle()` replaces the reservation with the
 actual cost. The day rolls over on the UTC date.
+
+A store write that fails is tried ONCE more (2026-12-17: an eight-minute GitHub outage answered
+the ledger's write with a 500, and two visitors were told the day's budget was spent). A second
+failure still fails closed, and the state `start()` returns carries `store_error` so the caller can
+say the store was unreachable instead of calling the budget spent.
 """
 from __future__ import annotations
 
 import json
+import time
 from datetime import date
 
 from scout import selfserve
 
 
 class Ledger:
+    RETRY_WAIT_S = 1.0
+
     def __init__(self, path: str, ceiling_usd: float, reserve_usd: float):
         self.path, self.ceiling, self.reserve = path, float(ceiling_usd), float(reserve_usd)
 
@@ -41,6 +49,16 @@ class Ledger:
         s = state or self.read()
         return round(self.ceiling - s["spend_usd"] - s["in_flight_usd"], 4)
 
+    def _update(self, tx, message: str) -> None:
+        """One read-modify-write with one retry. The retry re-reads the file, so `tx` runs on the
+        fresh content. If the first write landed although the store answered with an error, the
+        retry reserves twice: room is understated for the day, spend is never overstated."""
+        try:
+            selfserve.update_data(self.path, tx, message)
+        except Exception:
+            time.sleep(self.RETRY_WAIT_S)
+            selfserve.update_data(self.path, tx, message)
+
     def start(self, reserve: float | None = None) -> tuple[bool, dict]:
         """Reserve one question's cap (the default, or a smaller one for a cheaper path). (True,
         state) if it fits under the ceiling, else (False, state)."""
@@ -60,10 +78,13 @@ class Ledger:
             return json.dumps(s, indent=1)
 
         try:
-            selfserve.update_data(self.path, tx, "ask: ledger start")
+            self._update(tx, "ask: ledger start")
         except Exception:
-            # the store is unreachable: fail CLOSED (no spend without a ledger)
-            return False, self._fresh(None)
+            # the store is unreachable: fail CLOSED (no spend without a ledger). The flag is on the
+            # returned state only, never in the store.
+            s = self._fresh(None)
+            s["store_error"] = True
+            return False, s
         return bool(out.get("ok")), out.get("state", {})
 
     def settle(self, actual_usd: float, reserve: float | None = None) -> None:
@@ -76,6 +97,6 @@ class Ledger:
             s["spend_usd"] = round(s["spend_usd"] + float(actual_usd or 0.0), 4)
             return json.dumps(s, indent=1)
         try:
-            selfserve.update_data(self.path, tx, "ask: ledger settle")
+            self._update(tx, "ask: ledger settle")
         except Exception:
             pass

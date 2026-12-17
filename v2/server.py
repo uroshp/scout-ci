@@ -618,6 +618,16 @@ def _requester() -> dict:
     return {"ip": ip, "cid": cid, "keys": selfserve.requester_keys(ip, cid)}
 
 
+def _ask_blocked() -> bool:
+    """Whether this visitor is on the block list, which covers a question as well as a report.
+    A store that can't be read lets the question through: the visitor quota and the engine's
+    daily ceiling still bound the spend, and a storage blip must not close Ask for everyone."""
+    try:
+        return selfserve.is_blocked(_requester()["keys"])
+    except Exception:
+        return False
+
+
 def _already_has_report_html() -> str | None:
     """The create page for a visitor who already has a report (or is blocked): a link to theirs
     and the contact link, no form. None for a new visitor, and None when the store can't be read
@@ -664,6 +674,14 @@ def api_ask():
     # it to answer in context and to reuse the facts it already verified; canned mode ignores it)
     history = [h for h in (body.get("history") or [])[-6:]
                if isinstance(h, dict) and isinstance(h.get("question"), str) and re.fullmatch(r"a_[0-9a-f]{12}", str(h.get("answer_id") or ""))]
+    ip = _client_ip()
+    if not _ASK_IP.check(ip)[0]:
+        return jsonify({"message": "Too many questions from your network right now. Try again in a minute."}), 429
+    if _ask_blocked():
+        # a refused attempt counts toward the burst guard, so a blocked client cannot make the
+        # viewer read the store on every request
+        _ASK_IP.hit(ip)
+        return jsonify({"message": selfserve.ASK_BY_REQUEST_MSG}), 403
     if config.ASK_CANNED_ID:
         a = _load_answer(config.ASK_CANNED_ID)
         if not a:
@@ -680,9 +698,7 @@ def api_ask():
         # proves it came through a rendered page (the engine verifies it with the shared secret)
         from scout.asktoken import page_token, record_id_for
         cid = request.cookies.get("scout_cid") or uuid.uuid4().hex[:16]
-        ip, exempt = _client_ip(), cid in config.ASK_QUOTA_BYPASS_CIDS
-        if not _ASK_IP.check(ip)[0]:
-            return jsonify({"message": "Too many questions from your network right now. Try again in a minute."}), 429
+        exempt = cid in config.ASK_QUOTA_BYPASS_CIDS
         if not exempt and not _ASK_CID.check(cid)[0]:
             return jsonify({"message": f"You've used today's {config.ASK_VISITOR_QUOTA} questions. Browse the answers so far, or come back tomorrow."}), 429
         _ASK_IP.hit(ip)                                  # count only a request both limits allowed

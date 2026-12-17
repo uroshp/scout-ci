@@ -39,9 +39,39 @@ class Ledger(unittest.TestCase):
             ok3, _ = L.start(); self.assertTrue(ok3)                                        # 1.1 + 3 <= 5
 
     def test_store_down_fails_closed(self):
-        with mock.patch.object(selfserve, "update_data", side_effect=RuntimeError("github down")):
-            ok, _ = ledger.Ledger("ask/state.json", 10, 1).start()
+        with mock.patch.object(selfserve, "update_data", side_effect=RuntimeError("github down")) as up, \
+                mock.patch.object(ledger.Ledger, "RETRY_WAIT_S", 0):
+            ok, s = ledger.Ledger("ask/state.json", 10, 1).start()
         self.assertFalse(ok)
+        self.assertEqual(up.call_count, 2)                    # one retry, then closed
+        self.assertTrue(s["store_error"])                     # the caller can tell this from a spent budget
+        self.assertEqual(s["refused"], 0)
+
+    def test_one_failed_write_is_retried_and_reserves_once(self):
+        # 2026-12-17: GitHub answered the ledger's write with a 500 for eight minutes and two
+        # visitors were told the day's budget was spent
+        st = _Store(); calls = []
+
+        def flaky(path, transform, message, **kw):
+            calls.append(path)
+            if len(calls) == 1:
+                raise RuntimeError("500 from the store")
+            return st.update(path, transform, message)
+        with mock.patch.object(selfserve, "read_data", side_effect=st.read), mock.patch.object(selfserve, "update_data", side_effect=flaky), \
+                mock.patch.object(ledger.Ledger, "RETRY_WAIT_S", 0):
+            L = ledger.Ledger("ask/state.json", 10, 3)
+            ok, s = L.start()
+            self.assertTrue(ok); self.assertNotIn("store_error", s)
+            self.assertEqual((s["in_flight_usd"], s["questions"]), (3.0, 1))
+            L.settle(0.5)
+        self.assertNotIn("store_error", st.files["ask/state.json"])
+        self.assertEqual(json.loads(st.files["ask/state.json"])["spend_usd"], 0.5)
+
+    def test_a_ceiling_refusal_is_not_a_store_error(self):
+        st = _Store()
+        with mock.patch.object(selfserve, "read_data", side_effect=st.read), mock.patch.object(selfserve, "update_data", side_effect=st.update):
+            ok, s = ledger.Ledger("ask/state.json", 2, 3).start()
+        self.assertFalse(ok); self.assertNotIn("store_error", s)
 
     def test_day_rollover(self):
         st = _Store(); st.files["ask/state.json"] = json.dumps({"day": "2000-01-01", "spend_usd": 9.0, "in_flight_usd": 0, "questions": 4})
@@ -193,6 +223,14 @@ class Engine(unittest.TestCase):
         self.assertEqual(r.status_code, 200)
         s = json.loads(self.st.files["ask/state.json"]); self.assertEqual((s["spend_usd"], s["in_flight_usd"]), (8.7, 0.0))
 
+    def test_store_down_says_try_again_and_never_budget_spent(self):
+        with mock.patch.object(selfserve, "update_data", side_effect=RuntimeError("500 from the store")), \
+                mock.patch.object(ledger.Ledger, "RETRY_WAIT_S", 0), mock.patch.object(eng.ask, "quick_ask") as qa:
+            r = self.c.post("/ask", json={"question": "x"}, headers={"Authorization": "Bearer owner-key"})
+        self.assertEqual(r.status_code, 503)
+        self.assertIn("Try again in a minute", r.json()["message"]); self.assertNotIn("budget", r.json()["message"])
+        qa.assert_not_called()                                 # still closed: nothing runs unrecorded
+
     def test_quick_is_the_default_and_streams_its_own_stages(self):
         seen = {}
         def fake_quick(question, **kw):
@@ -270,3 +308,15 @@ class SlackCaller(unittest.TestCase):
         # the owner is not blocked by Slack's cap
         with mock.patch.object(eng.ask, "quick_ask", side_effect=self._answer(0.1)):
             self.assertEqual(self.c.post("/ask", json={"question": "three"}, headers={"Authorization": "Bearer owner-key"}).status_code, 200)
+
+    def test_slack_ledger_store_error_says_try_again_and_releases_the_reservation(self):
+        def slack_file_down(path, transform, message, **kw):
+            if path == "ask/slack_state.json":
+                raise RuntimeError("500 from the store")
+            return self.st.update(path, transform, message)
+        with mock.patch.object(selfserve, "update_data", side_effect=slack_file_down), mock.patch.object(ledger.Ledger, "RETRY_WAIT_S", 0), \
+                mock.patch.object(eng.ask, "quick_ask") as qa:
+            r = self.c.post("/ask", json={"question": "one"}, headers={"Authorization": "Bearer slack-key"})
+        self.assertEqual(r.status_code, 503); self.assertIn("Try again in a minute", r.json()["message"])
+        self.assertNotIn("budget", r.json()["message"]); qa.assert_not_called()
+        self.assertEqual(json.loads(self.st.files["ask/state.json"])["in_flight_usd"], 0.0)   # the engine's reservation is released

@@ -58,6 +58,44 @@ class ViewerLimits(unittest.TestCase):
         with mock.patch.object(config, "ASK_QUOTA_BYPASS_CIDS", ["visitor-a"]):
             self.assertEqual(c.post("/api/ask", json={"question": "q"}, headers=h2).status_code, 200)  # the owner's cid is exempt
 
+    def test_a_blocked_network_gets_no_question(self):
+        # 2026-12-17: the block list had only guarded the report form; a blocked carrier range came
+        # back and asked two questions
+        listed = {"used": {}, "blocked": ["net:2001:db8::/32", "ip:203.0.113.70", "cid:visitor-z9"]}
+        q = {"question": "q"}
+        c = server.app.test_client(); c.set_cookie("scout_cid", "visitor-c")
+        with mock.patch.object(server.selfserve, "load_requesters", return_value=listed):
+            r = c.post("/api/ask", json=q, headers={"X-Forwarded-For": "2001:db8:104f:b966::1"})     # inside the listed range
+            self.assertEqual(r.status_code, 403)
+            self.assertEqual(r.get_json(), {"message": server.selfserve.ASK_BY_REQUEST_MSG})         # no page token, no engine URL
+            self.assertEqual(c.post("/api/ask", json=q, headers={"X-Forwarded-For": "203.0.113.70"}).status_code, 403)
+            cz = server.app.test_client(); cz.set_cookie("scout_cid", "visitor-z9")                 # a listed cookie, any address
+            self.assertEqual(cz.post("/api/ask", json=q, headers={"X-Forwarded-For": "198.51.100.7"}).status_code, 403)
+            with mock.patch.object(config, "ASK_CANNED_ID", "a_0123456789ab"):                      # the review site refuses too
+                self.assertEqual(c.post("/api/ask", json=q, headers={"X-Forwarded-For": "203.0.113.70"}).status_code, 403)
+            # everyone else asks as before, and the refusals above spent none of this visitor's day
+            h = {"X-Forwarded-For": "198.51.100.8"}
+            r = c.post("/api/ask", json=q, headers=h)
+            self.assertEqual(r.status_code, 200); self.assertIn("token", r.get_json())
+            self.assertEqual(c.post("/api/ask", json=q, headers=h).status_code, 200)
+            self.assertEqual(c.post("/api/ask", json=q, headers=h).status_code, 429)                # the daily two
+
+    def test_a_blocked_client_cannot_make_the_viewer_read_the_store_on_every_request(self):
+        c = server.app.test_client()
+        h = {"X-Forwarded-For": "203.0.113.70"}
+        with mock.patch.object(server.selfserve, "load_requesters", return_value={"used": {}, "blocked": ["ip:203.0.113.70"]}) as lr:
+            for _ in range(3):
+                self.assertEqual(c.post("/api/ask", json={"question": "q"}, headers=h).status_code, 403)
+            self.assertEqual(c.post("/api/ask", json={"question": "q"}, headers=h).status_code, 429)   # the burst guard, before the store
+            self.assertEqual(lr.call_count, 3)
+
+    def test_an_unreadable_block_list_lets_the_question_through(self):
+        # a storage blip must not close Ask for everyone; the quota and the daily ceiling still hold
+        c = server.app.test_client()
+        with mock.patch.object(server.selfserve, "load_requesters", side_effect=RuntimeError("store down")):
+            r = c.post("/api/ask", json={"question": "q"}, headers={"X-Forwarded-For": "203.0.113.70"})
+        self.assertEqual(r.status_code, 200); self.assertIn("token", r.get_json())
+
     def test_request_endpoint_is_limited_per_ip(self):
         c = server.app.test_client()
         h = {"X-Forwarded-For": "203.0.113.9"}

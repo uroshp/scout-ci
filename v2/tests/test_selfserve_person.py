@@ -92,6 +92,17 @@ class Index(unittest.TestCase):
         self.assertEqual(selfserve.prior_report(["ip:198.51.100.99"]), {"job_id": None, "blocked": True})
         self.assertIsNone(selfserve.prior_report(["ip:198.51.100.98"]))
 
+    def test_is_blocked_reads_the_same_list_as_the_report_rule(self):
+        # 2026-12-17: the list guards a question as well as a report, so both read it one way
+        listed = {"used": {}, "blocked": ["net:2001:db8:40f2::/48", "ip:198.51.100.99", "cid:visitor-z9"]}
+        for ip, cid in (("2001:db8:40f2:104f:b966::1", None), ("198.51.100.99", None), ("203.0.113.5", "visitor-z9")):
+            keys = selfserve.requester_keys(ip, cid)
+            self.assertTrue(selfserve.is_blocked(keys, listed), (ip, cid))
+            self.assertEqual(selfserve.prior_report(keys, requesters=listed), {"job_id": None, "blocked": True})
+        self.assertFalse(selfserve.is_blocked(selfserve.requester_keys("203.0.113.5", "visitor-a1"), listed))
+        self.assertFalse(selfserve.is_blocked([], listed))
+        self.assertFalse(selfserve.is_blocked(["ip:198.51.100.99"]))          # the stored list is empty here
+
     def test_a_blocked_carrier_range_refuses_every_address_inside_it(self):
         # 2026-11-24: one visitor arrived on three different /64s of one carrier in a day
         d = selfserve.load_requesters()

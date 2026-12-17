@@ -127,6 +127,8 @@ def _run_ask(question: str, mode: str, competitor: str | None) -> dict:
     reserve = config.ASK_MAX_USD if mode == "deep" else config.ASK_QUICK_MAX_USD
     ok, state = L.start(reserve)
     if not ok:
+        if state.get("store_error"):
+            raise RuntimeError("Ask Scout is briefly unavailable; try again in a minute")
         raise RuntimeError("today's Ask budget is spent; try again tomorrow")
     try:
         fn = ask.ask if mode == "deep" else ask.quick_ask

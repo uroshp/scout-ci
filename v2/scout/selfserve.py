@@ -422,8 +422,9 @@ def gate(state: dict | None = None) -> dict:
 # part rotates), and the viewer's two-year cookie id. The index below lives in the private store,
 # so it survives instance restarts and is the same for the app and the Action. The app refuses a
 # second request up front; the Action re-checks at the point of spend (authoritative, as with
-# the pool gate). A blocked key is refused outright. An earlier request that ended in an error or
-# a rejection does not count: that visitor got nothing.
+# the pool gate). A blocked key is refused outright, for a report and for an Ask Scout question
+# (is_blocked; the viewer checks it before it issues a question's page token). An earlier request
+# that ended in an error or a rejection does not count: that visitor got nothing.
 _CID_RE = re.compile(r"[A-Za-z0-9_-]{8,64}")
 
 
@@ -508,6 +509,16 @@ def _key_blocked(key: str, blocked: list[str]) -> bool:
     return False
 
 
+def is_blocked(keys: list[str], requesters: dict | None = None) -> bool:
+    """Whether any key a visitor is known by is on the block list. The list covers every paid
+    action a visitor can start: a report, and an Ask Scout question (2026-12-17: a blocked
+    network came back and asked two questions; the list had only ever guarded the report form)."""
+    if not keys:
+        return False
+    d = requesters if requesters is not None else load_requesters()
+    return any(_key_blocked(k, d["blocked"]) for k in keys)
+
+
 def prior_report(keys: list[str], exclude_job_id: str | None = None,
                  requesters: dict | None = None) -> dict | None:
     """What this visitor already has. None when they are new. Otherwise {"job_id": the earliest
@@ -517,7 +528,7 @@ def prior_report(keys: list[str], exclude_job_id: str | None = None,
     if not keys:
         return None
     d = requesters if requesters is not None else load_requesters()
-    blocked = any(_key_blocked(k, d["blocked"]) for k in keys)
+    blocked = is_blocked(keys, d)
     seen = []
     for k in keys:
         lst = [e for e in d["used"].get(k, []) if isinstance(e, dict) and e.get("job_id")]
@@ -546,6 +557,7 @@ def prior_report(keys: list[str], exclude_job_id: str | None = None,
 
 ONE_PER_VISITOR_MSG = "One report per visitor, and you already have one. For another, get in touch."
 BY_REQUEST_MSG = "Reports are by request at the moment. For access, get in touch."
+ASK_BY_REQUEST_MSG = "Questions are by request at the moment. For access, get in touch."
 
 
 # --- jobs --------------------------------------------------------------------

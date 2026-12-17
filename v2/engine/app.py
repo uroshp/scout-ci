@@ -50,6 +50,9 @@ ASK_DAILY_CEILING_USD = float(os.environ.get("SCOUT_ASK_DAILY_CEILING_USD", "10"
 ASK_ALLOWED_ORIGINS = [o.strip() for o in os.environ.get("ASK_ALLOWED_ORIGINS", "").split(",") if o.strip()]
 LEDGER = ledger.Ledger("ask/state.json", ASK_DAILY_CEILING_USD, config.ASK_MAX_USD)
 SLACK_LEDGER = ledger.Ledger("ask/slack_state.json", ASK_SLACK_DAILY_USD, config.ASK_QUICK_MAX_USD)
+# the ledger could not be written (twice): no question runs unrecorded, and the asker is told the
+# truth, which is not that the budget is spent (2026-12-17)
+STORE_DOWN_MSG = "Ask Scout is briefly unavailable. Try again in a minute."
 PING_S = 15
 
 # --- MCP (WS4, 2026-09-29): the same tools as `python -m scout.mcp_server`, over Streamable HTTP at
@@ -138,6 +141,8 @@ async def ask_route(request: Request, authorization: str | None = Header(default
     reserve = config.ASK_MAX_USD if mode == "deep" else config.ASK_QUICK_MAX_USD
     ok, state = LEDGER.start(reserve)
     if not ok:
+        if state.get("store_error"):
+            return JSONResponse({"message": STORE_DOWN_MSG}, status_code=503)
         return JSONResponse({"message": "Today's question budget is spent. Come back tomorrow, or browse the answers so far.",
                              "room_usd": LEDGER.room(state)}, status_code=429)
     slack_reserved = False
@@ -146,6 +151,8 @@ async def ask_route(request: Request, authorization: str | None = Header(default
         ok2, state2 = SLACK_LEDGER.start(slack_reserve)
         if not ok2:
             LEDGER.settle(0.0, reserve)
+            if state2.get("store_error"):
+                return JSONResponse({"message": STORE_DOWN_MSG}, status_code=503)
             room = SLACK_LEDGER.room(state2)
             busy = (state2 or {}).get("in_flight_usd", 0) > 0 and (state2 or {}).get("spend_usd", 0) + slack_reserve <= ASK_SLACK_DAILY_USD
             msg = ("Agent Scout is answering other questions right now. Ask again in a minute." if busy else
