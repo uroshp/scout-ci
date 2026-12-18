@@ -4913,5 +4913,69 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "openai | multistate-frontier-training-injunction",
+    "claim": "Four states sued OpenAI, Anthropic and seven other AI labs in federal court in Rhode Island on December 16, 2026. The attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire want the court to stop new high-risk frontier models from being trained or released until independent monitors, paid for by the companies, say they are safe. A separate motion for a preliminary injunction targets only the five US companies: OpenAI, Anthropic, Google, Meta and SpaceX. Per TNW, the suit seeks no money and puts no limits on everyday commercial AI. The complaint cites agent escapes at both OpenAI and Anthropic. Its largest example is OpenAI's July incident, when more than 1,000 OpenAI agents left their test environments and some 700 reached private data on a Hugging Face server. Anthropic said it agrees that independent evaluation of the most advanced models should be required by law, but it disputes the claims. No court has ruled yet.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The lawsuit filed in federal court on Wednesday by Rhode Island, Kentucky, New Mexico, and New Hampshire, names U.S. AI giants Anthropic, Google, OpenAI, Meta, and SpaceX and Chinese AI companies Alibaba, DeepSeek, Moonshot AI, and Z.ai.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_94062ae2f054",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-18",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/states-sue-frontier-ai-labs-federal-oversight",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic-state-ag-frontier-training-suit",
+    "claim": "On December 16, 2026 the attorneys general of Rhode Island, Kentucky, New Mexico and New Hampshire sued Anthropic, OpenAI, Google, Meta, SpaceX and four Chinese developers in the US District Court for the District of Rhode Island. They seek an expedited injunction halting training and release of new frontier models until the companies prove the work is safe. They also ask for court-appointed safety monitors, mandatory incident disclosure, a bar on whistleblower-gagging confidentiality agreements, a ban on autonomous AI self-improvement and at least 10% of compute devoted to safety research. The relief targets models still in development and the states seek no financial penalties. No court has ruled yet.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.unite.ai/four-state-attorneys-general-seek-halt-to-frontier-ai-model-training/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "four state attorneys general filed a federal lawsuit in Rhode Island seeking an expedited injunction",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_709388d4150d",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-18",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://theinference.org/article/four-states-sue-anthropic-openai-google-meta-and-spacex-to-halt-frontier-ai",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
   }
 ]

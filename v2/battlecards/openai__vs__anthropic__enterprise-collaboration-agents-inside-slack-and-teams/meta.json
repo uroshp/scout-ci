@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-17T12:23:14",
+  "last_checked": "2026-12-18T12:21:37",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -86,7 +86,7 @@
       "openai | differentiator | multi-surface",
       "openai | differentiator | federal-defense-procurement"
     ],
-    "ranked_on": "2026-12-11",
+    "ranked_on": "2026-12-18",
     "basis": "efb503606df1205b",
     "seen": {
       "coding-benchmarks | comparison | current": "fe038f28bc",
@@ -100,11 +100,11 @@
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, so buyers are hearing about it right now; the rep can answer that Dots already works in Slack and Teams, and Salesforce confirmed Slack shared-channel support on December 2.",
-      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 says its cloud providers would not supply all the compute it asked for, and on December 9 Nscale paused the 460-megawatt site meant for Anthropic, which gives the rep a reliability risk to raise against an always-on agent.",
-      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers that their contact and spend data may have been exposed, which gives the rep a security point to use when a prospect cites Anthropic's safety brand."
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 with 20,000+ weekly organizations, but it works only in Slack, while OpenAI's Dots agents already work in Slack and Teams, and Salesforce confirmed on December 2 that teams can assign Dots work in Slack shared channels; the buyer has likely just heard about the lau",
+      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 admits its cloud providers would not supply all the compute it asked for, and on December 9 Nscale paused the 460-megawatt site meant for Anthropic, which gives the rep a recent, documented reliability risk to raise against an always-on agent.",
+      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers their contact, plan and spend data may have been exposed, which is a disclosure the buyer cannot wave away and goes straight at the security and trust claim Anthropic sells on."
     },
-    "rationale": "The card was rewritten today with the December 9 Nscale pause, which adds fresh public evidence to the S-1 disclosure, so capacity-ceiling moves above the month-old trust notice. Multi-surface stays first because it answers this week's Claude Tag launch, and the rewritten Slack-default warning stays off the first screen because its evidence is from September and multi-surface already covers the Slack story.",
+    "rationale": "The first screen stays as it is: nothing on the card changed since December 11, and the three current items still lead with the newest proof on the biggest decisions. The Menlo coding-share warning (November 3) is the strongest item left out, but it is older and narrower than these three, and the federal play only applies to defense deals.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

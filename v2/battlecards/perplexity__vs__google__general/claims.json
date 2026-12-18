@@ -620,24 +620,24 @@
   },
   {
     "subject_key": "perplexity | list-price | max-tier",
-    "claim": "Perplexity's tiers run Free, Pro at $20/month, and Max at $200/month; the Comet agentic browser launched as a $200/month Max-only benefit before going free worldwide in October 2025. Multiagent, the top effort level in Computer launched November 17, 2026, is available only to Max and Enterprise Max subscribers, so price deals that need it at those tiers.",
+    "claim": "Perplexity's tiers run Free, Pro at $20/month, and Max at $200/month; the Comet agentic browser launched as a $200/month Max-only benefit before going free worldwide in October 2025. Perplexity for Engineering, the coding agent launched December 17, 2026, is included on Pro and Max plans. Multiagent, the top effort level in Computer launched November 17, 2026, is available only to Max and Enterprise Max subscribers, so price deals that need it at those tiers.",
     "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 0,
-    "as_of": "2026-11-17",
+    "as_of": "2026-12-17",
     "confidence": "high",
     "id": "c_0edb571df274",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-10",
-    "derived_from": "c_ee4e1c9edcd6",
+    "updated_on": "2026-12-18",
+    "derived_from": "c_b25d638596d6",
     "provenance": {
-      "source_url": "https://www.unite.ai/perplexity-launches-multiagent-to-coordinate-frontier-ai-models/",
+      "source_url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-11-17",
-      "fact_id": "c_ee4e1c9edcd6",
-      "stamped_on": "2026-12-10",
+      "as_of": "2026-12-17",
+      "fact_id": "c_b25d638596d6",
+      "stamped_on": "2026-12-18",
       "source_class": "news"
     }
   },
@@ -2852,5 +2852,90 @@
       "detail": null
     },
     "source_class": "news"
+  },
+  {
+    "subject_key": "perplexity | product | engineering-coding-agent",
+    "claim": "On December 17, 2026 Perplexity launched Perplexity for Engineering, a coding agent in its Mac app and a command line tool for macOS and Linux, included on Pro and Max plans. Engineers can switch to a model from another provider mid-task and run agents on several machines. Per Perplexity's disclosures, its CLI ranks first on Artificial Analysis's Coding Agent Index at 60.2, using Gemini 4 Carbon as writer and Claude Opus 5.5 as reviewer, just ahead of Copilot Fusion at 60.1.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity for Engineering is out today in the Perplexity Mac app and on the command line.",
+    "as_of": "2026-12-17",
+    "confidence": "high",
+    "id": "c_b25d638596d6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-18",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://theagentlog.com/updates/2026-12-17-perplexity-engineering/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://macdailynews.com/2026/12/17/perplexity-brings-its-engineering-coding-agent-to-the-mac-app-and-command-line/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "perplexity | product | hydra-1-flash",
+    "claim": "On December 17, 2026 Perplexity released Hydra 1 Flash, an open-weight research model with 321B parameters under an MIT license for weights and a 1M-token context window, also served through the Perplexity API. Vals AI scored it 55.77% on Legal Research Bench v2 at $0.09 per task, first among open-weight models. The margin over the GLM 5.3 base model is within the error range, and Claude Opus 5.5 scores higher at 57.21%.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.marktechpost.com/2026/12/17/perplexity-releases-hydra-1-flash-a-321b-open-weight-research-model/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity has released Perplexity Hydra 1 Flash, an open-weight model for web research.",
+    "as_of": "2026-12-17",
+    "confidence": "high",
+    "id": "c_e8aeaac54448",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-18",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "id": "c_53e69ca6b508",
+    "subject_key": "perplexity | battlecard | multi-model-coding-agent",
+    "claim": "**Perplexity for Engineering: a coding agent that mixes vendors' models, included in Pro and Max.**\n\nLaunched December 17, 2026 in the Perplexity Mac app and as a command line tool for macOS and Linux. Engineers can switch to a model from another provider mid-task and run agents on several machines. Per Perplexity's disclosures, its CLI ranks first on Artificial Analysis's Coding Agent Index at 60.2, using Gemini 4 Carbon as writer and Claude Opus 5.5 as reviewer, just ahead of Copilot Fusion at 60.1.\n\n**Soundbite:** \"Our coding agent ranks first on the Coding Agent Index with Gemini writing and Claude reviewing, and it comes with the Pro and Max plan you already pay for.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 5,
+    "as_of": "2026-12-17",
+    "updated_on": "2026-12-18",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_b25d638596d6",
+    "persona": "eng_led",
+    "provenance": {
+      "source_url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-17",
+      "fact_id": "c_b25d638596d6",
+      "stamped_on": "2026-12-18",
+      "source_class": "news"
+    }
   }
 ]

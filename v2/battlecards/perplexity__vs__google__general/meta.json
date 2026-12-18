@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-17T12:27:51",
+  "last_checked": "2026-12-18T12:23:24",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -67,7 +67,9 @@
     "f_1dc1256bd970",
     "f_27e42016a49c",
     "f_500ffc11746e",
-    "f_0a621afc5787"
+    "f_0a621afc5787",
+    "f_b3f987602e04",
+    "f_1559f9ebf29a"
   ],
   "monitored": true,
   "lead_election": {
@@ -100,33 +102,40 @@
       "last": "2026-12-09",
       "persona": "technical_evaluator",
       "reason": "Wrong anchor, so the routing is wrong. An audience lead is a proactive opening, and its anchor cannot be a back-foot fact (audience rule 3). This op's derived_from is c_8caf0c4e9078, Google's Gemini agent launch, which is a competitor strength and therefore back-foot. The prose follows that anchor: "
+    },
+    "audience-lead | eng_led | c_b5664c37e73b <- c_b25d638596d6": {
+      "n": 1,
+      "last": "2026-12-18",
+      "persona": "eng_led",
+      "reason": "The routing is correct. This is a front-foot audience lead for the engineering-led reader, anchored on c_b25d638596d6, Perplexity for Engineering, a real launch. It speaks in an engineer's terms and names no other reader. It is not a duplicate: the multi-model-coding-agent play exists, but this vari"
     }
   },
   "search_mode": "extended",
   "play_rank": {
     "movers": [
-      "perplexity | battlecard | multi-model-orchestration",
+      "perplexity | battlecard | multi-model-coding-agent",
       "google | battlecard | workspace-lockin",
       "perplexity-vs-google | price-vs-value | 2026"
     ],
     "kinds": {
-      "perplexity | battlecard | multi-model-orchestration": "play",
+      "perplexity | battlecard | multi-model-coding-agent": "play",
       "google | battlecard | workspace-lockin": "warning",
       "perplexity-vs-google | price-vs-value | 2026": "angle"
     },
-    "lead": "perplexity | battlecard | multi-model-orchestration",
+    "lead": "perplexity | battlecard | multi-model-coding-agent",
     "lead_kind": "play",
-    "lead_since": "2026-12-09",
-    "lead_as_of": "2026-11-17",
+    "lead_since": "2026-12-18",
+    "lead_as_of": "2026-12-17",
     "order": [
+      "perplexity | battlecard | multi-model-coding-agent",
       "perplexity | battlecard | multi-model-orchestration",
       "perplexity | battlecard | fedramp-gov-neutrality",
       "perplexity | battlecard | hybrid-compute-privacy-mac",
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "ranked_on": "2026-12-15",
-    "basis": "075fd7175571d157",
+    "ranked_on": "2026-12-18",
+    "basis": "fe298e0c58200267",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "7e01c379c7",
       "perplexity-vs-google | battlecard | agentic-race": "cda046bf50",
@@ -138,17 +147,18 @@
       "google | battlecard | workspace-lockin": "eb54cebb66",
       "perplexity | battlecard | portable-computer-on-device": "166aa8f2da",
       "perplexity | battlecard | hybrid-compute-privacy-mac": "112f95b335",
+      "perplexity | battlecard | multi-model-coding-agent": "0fcc8ce491",
       "perplexity-vs-google | price-vs-value | 2026": "37d3b40e1e",
       "perplexity-vs-google | competitive-frame | 2026": "6f0072b03e",
       "perplexity | legal-exposure | 2026": "2250a6b9ac",
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-orchestration": "Google's Gemini agent went generally available on December 9 with only Gemini and Claude today and OpenAI still in preview, while Perplexity's Computer routes across 19 models now and its Multiagent level, shipped November 17, has Claude, GPT and Gemini check each other live, so this is the stronges",
-      "google | battlecard | workspace-lockin": "The Gemini agent went generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9, and the minis preview gives agents their own Workspace accounts, so a rep who can't present Perplexity as the neutral research layer alongside Workspace will lose the switching-cost argument this wee",
-      "perplexity-vs-google | price-vs-value | 2026": "Google made its consumer agent free with usage limits on December 14, so buyers will raise it on today's call, and this item gives the rep a concrete cost answer: Portable Computer, launched August 25, runs agent work on the buyer's own hardware for zero billing credits."
+      "perplexity | battlecard | multi-model-coding-agent": "Perplexity for Engineering shipped yesterday, December 17, and is included in Pro and Max; Perplexity reports it ranks first on Artificial Analysis's Coding Agent Index at 60.2, using Gemini as writer and Claude as reviewer, which gives the rep a ranking to show and a live multi-model demo.",
+      "google | battlecard | workspace-lockin": "Google's Gemini agent went generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9, and minis started in preview the same day, so the rep needs the answer that Perplexity adds to Workspace rather than replacing it, or the lock-in objection will cost ground this week.",
+      "perplexity-vs-google | price-vs-value | 2026": "Google made its consumer agent free on December 14, so the buyer has just heard \"free\"; this item gives the rep the cost answer: Portable Computer runs agent work on local hardware with zero billing credits."
     },
-    "rationale": "Google's free consumer agent from December 14 is the newest thing a buyer will bring up, so the rewritten price-vs-value angle, which answers it with on-device agent work that costs no credits, moves into third place. It replaces the FedRAMP play, whose evidence is from October 20 and which only matters to government buyers. The two items above it still hold because both rest on the December 9 agent launch.",
+    "rationale": "The coding agent launched yesterday and takes first place; it replaces the multi-model orchestration play because both tell the multi-model story, and the new item carries the fresher proof: a shipped product and a first-place index score. Workspace lock-in and the answer to Google's free agent both rest on December evidence and cover different ground, so they stay.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-17T12:16:13",
+  "last_checked": "2026-12-18T12:14:17",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -115,7 +115,9 @@
     "f_9c87860f6e9b",
     "f_abcf01436bda",
     "f_510b5f2626a4",
-    "f_fa0d2233b6fb"
+    "f_fa0d2233b6fb",
+    "f_29b09ce06d61",
+    "f_67f4dcef7a0e"
   ],
   "monitored": true,
   "lead_election": {
@@ -165,17 +167,17 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-16",
-    "basis": "84c1456166d29b41",
+    "ranked_on": "2026-12-18",
+    "basis": "fe09d00f635f173f",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
-      "mistral | battlecard-coding-capability | contested": "c807c179bb",
+      "mistral | battlecard-coding-capability | contested": "206de3e33c",
       "openai | battlecard-frontier-quality | where-they-win": "660ec57a2d",
       "mistral | battlecard-self-host | where-we-win": "5aa51b6be3",
       "mistral | battlecard-si-channel | contested": "2041f19e8a",
       "openai | battlecard-enterprise-scale | where-they-win": "03308c891c",
       "mistral | battlecard-sovereign-wins | where-we-win": "ecef5344b0",
-      "mistral | battlecard-cost | where-we-win": "dc73b83531",
+      "mistral | battlecard-cost | where-we-win": "ee254b12c4",
       "mistral | battlecard-vibe-agent | where-we-win": "27f09e742a",
       "mistral | ocr4-product-launch | 2026": "4b9f798200",
       "mistral | battlecard-agent-builder-rebuild | where-we-win": "fb586e44a1",
@@ -187,11 +189,11 @@
       "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "On December 11 OpenAI shut down gpt-5, o3 and the fine-tuned versions built on them, and from December 15 nobody can start a new self-serve fine-tuning job, so any buyer with tuned models faces a forced rebuild this week; that lock-in risk is answered directly by open weights the customer runs on it",
-      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and claims a lead on Terminal-Bench 4.1, so the competitor's rep will lead with it; the rep needs the ready answer of conceding the frontier and offering a trial on the buyer's own codebase.",
-      "mistral | battlecard-cost | where-we-win": "GPT-6.3 Astra, released December 11, kept its price at $8 input and $40 output per million tokens, against Mistral Medium 3.5 at $1.50 and $7.50 and self-hosted Devstral 2 with no per-token fee, which gives the economic buyer a concrete comparison of bills."
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down gpt-5, o3 and the models tuned on them on December 11 and closed new self-serve fine-tuning on December 15, so any buyer with a tuned model is losing it this week, and open weights on their own hardware are the direct answer to that lock-in.",
+      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and claims a Terminal-Bench 4.1 coding lead, which the OpenAI rep will lead with, so our rep has to concede the frontier and turn the talk to a trial on the buyer's own codebase.",
+      "mistral | battlecard-cost | where-we-win": "Rewritten today: GPT-6.3 Astra (December 11) kept the $8/$40 per-million-token price, while the Mistral 5 Flash preview (December 17) lists at $0.21/$0.60 and self-hosted Devstral 2 has no per-token fee, which gives the economic buyer a hard number to compare."
     },
-    "rationale": "The first screen stands. The only changed item is the enterprise-scale warning, rewritten today with OpenAI's December 15 Enterprise Signals report. Its proof is OpenAI's own customer data and it restates a scale point buyers have already heard, so it does not outweigh this week's forced fine-tuning rebuild, the December 11 frontier claim, or the price comparison.",
+    "rationale": "The first screen stays as it was. The rewritten cost play stays third with fresher December 17 pricing. The new coding angle covers the same coding-trial ground as the frontier warning, and its Mistral 5 Flash score comes from Mistral's own internal tests, so it doesn't replace the warning.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
