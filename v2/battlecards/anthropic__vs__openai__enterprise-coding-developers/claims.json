@@ -3586,15 +3586,15 @@
   },
   {
     "subject_key": "anthropic | pretraining-delay",
-    "claim": "Anthropic CEO Dario Amodei said on November 30, 2026 that the company delayed the pretraining of its next model until January 2027 as part of its effort to pace the frontier and meet its safety and security goals. Anthropic had released Fable 5.2 and Mythos 5.2 earlier that month. Anthropic's current models remain in market and the delay concerns the following generation.",
+    "claim": "On December 18, 2026 Anthropic announced that starting with its next Opus model it will block work on LLM pretraining data, tokenizers, model architectures, optimizers and scaling, at all model sizes. Blocked work falls back to an earlier Claude model automatically in Anthropic's apps, and API developers can opt in. Most reinforcement learning and kernel work stays unblocked on the next Opus. Anthropic says it has also changed how it trains released models since Fable 5.2 to slow their gains at LLM research, that this has frustrated some customers, and that it delayed its next major pretraining run by at least six weeks.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 3,
-    "source_url": "https://www.cnbc.com/2026/11/30/anthropic-delays-ai-model-pretraining-january.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "delayed the pretraining of its next model until January as part of its effort to pace the frontier",
-    "as_of": "2026-11-30",
+    "order": 2,
+    "source_url": "https://www.anthropic.com/news/expanding-safeguards-ai-research",
+    "source_tier": "primary",
+    "evidence_excerpt": "Starting with our next Opus model, we will block research on pretraining, the first stage of building large language models (LLMs).",
+    "as_of": "2026-12-18",
     "confidence": "high",
     "id": "c_534e7e7be7eb",
     "verified": true,
@@ -3602,10 +3602,10 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-09",
+      "fetched_at": "2026-12-19",
       "detail": null
     },
-    "source_class": "news"
+    "source_class": "company_statement"
   },
   {
     "id": "c_eb969b5132cd",
@@ -4970,6 +4970,77 @@
     "corroboration": [
       {
         "source_url": "https://theinference.org/article/four-states-sue-anthropic-openai-google-meta-and-spacex-to-halt-frontier-ai",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai-codex | shared-usage-allowance | 2026-12",
+    "claim": "**On ChatGPT Business, Codex now uses up the same allowance as everyday chat.**\n\nOn December 14, 2026 OpenAI started rolling out one shared, token-measured usage allowance across ChatGPT and Codex on its Plus, Pro and Business plans. Before this, regular chats had their own limits and only Work and Codex shared a pool. Now a long Codex session leaves less room for reasoning chats, and the reverse is also true. Only Instant text chats stay unlimited. A Business Standard seat has to have room in both a five-hour window and a weekly window, while a Business Premium seat has a weekly cap only. Once a seat hits its limit, Codex is unavailable until the allowance resets, unless the workspace pays for credits up to its spending limit. When OpenAI announced the change in November, it did not publish how large the combined allowances would be.",
+    "claim_type": "fact",
+    "section": "pricing",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+    "source_tier": "primary",
+    "evidence_excerpt": "ChatGPT and Codex now share one usage allowance.",
+    "as_of": "2026-12-14",
+    "confidence": "high",
+    "id": "c_bb6f0c66ef96",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-19",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://help.openai.com/en/articles/20001625-understanding-chatgpt-and-codex-usage-limits",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://www.androidauthority.com/chatgpt-codex-shared-usage-limits-3739254/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | valuation",
+    "claim": "Anthropic closed above a $2 trillion market cap for the first time on December 18, 2026. Shares rose 12.78% to a record $155.07, a market value of $2.07 trillion, after a six-day winning streak. Anthropic is set to join the Nasdaq-100 before the open on December 21. The stock priced at $83 in the November 19 IPO.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.cnbc.com/2026/12/18/anthropic-stock-ipo-market-cap.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Shares of Anthropic closed up 12% on Friday, lifting the artificial intelligence company's market capitalization above $2 trillion for the first time.",
+    "as_of": "2026-12-18",
+    "confidence": "high",
+    "id": "c_c84da822b47f",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-19",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.businesstoday.in/markets/story/anthropic-tops-2-trillion-valuation-ahead-of-nasdaq-100-debut-overtakes-meta-tsmc-574486-2026-12-19",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,

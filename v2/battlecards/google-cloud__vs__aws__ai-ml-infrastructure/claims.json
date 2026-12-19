@@ -2668,5 +2668,28 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | model-launch | gemini-helium-bigquery-2026-12",
+    "claim": "On December 18, 2026, Google Cloud made the gemini-helium model generally available in BigQuery generative AI functions. Data teams can call it from SQL alongside the other Gemini models BigQuery already supports, without moving data out of the warehouse.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://cloud.google.com/bigquery/docs/release-notes",
+    "source_tier": "primary",
+    "evidence_excerpt": "BigQuery generative AI functions now support the gemini-helium model.",
+    "as_of": "2026-12-18",
+    "confidence": "high",
+    "id": "c_4d0ca0027fdf",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-19",
+      "detail": null
+    },
+    "source_class": "company_statement"
   }
 ]

@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-18T12:10:32",
+  "last_checked": "2026-12-19T12:08:40",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -70,7 +70,8 @@
     "f_a7fb140d4de0",
     "f_a90b13ef707c",
     "f_24d4af4195da",
-    "f_f9705f5a6859"
+    "f_f9705f5a6859",
+    "f_7000998ccebd"
   ],
   "monitored": true,
   "watch": {

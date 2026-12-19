@@ -889,26 +889,26 @@
   },
   {
     "subject_key": "google | battlecard | gemini-benchmark-strength",
-    "claim": "**Gemini is a genuinely top-tier model family: concede the benchmark fight and win the trust fight.**\n\nGemini 3 Pro topped LMArena at 1501 Elo with PhD-level reasoning scores. Google's Gemini 4 Argon, open to everyone since October 13, 2026 through the paid Gemini API and the Gemini app for AI Pro and Ultra subscribers, ranks first on the Vals Index and claims leads in long-horizon coding, finance and legal work with a 1 million token output limit. Perplexity builds no frontier model of its own. A buyer can evaluate and run Argon today, so for benchmark-driven technical buyers this is Google's strongest card. Pivot from raw model scores to answer accuracy, citations and the freedom to use Gemini inside Perplexity when it's the best fit.\n\n**Soundbite:** \"We pick the best model for each task, so you always get the strongest answer without managing any of it.\"",
+    "claim": "**Gemini is a genuinely top-tier model family: concede the benchmark fight and win the trust fight.**\n\nGoogle's Gemini 4 Argon, open to everyone since October 13, 2026, ranks first on the Vals Index and claims leads in long-horizon coding, finance and legal work. On December 18 Google released Gemini Helium, now the default for the Gemini agent and rolling into Docs, Sheets, Slides and Apps Script. It scores 55 on the Artificial Analysis Intelligence Index (Hydrogen: 50) and, by Google's account, matches Hydrogen's top score with over 40% fewer output tokens at the same API price. Perplexity builds no frontier model of its own, so for benchmark-driven technical buyers this is Google's strongest card. Pivot from raw model scores to answer accuracy, citations and the freedom to use Gemini inside Perplexity when it's the best fit.\n\n**Soundbite:** \"We pick the best model for each task, so you always get the strongest answer without managing any of it.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_they_win",
     "order": 1,
-    "as_of": "2026-10-13",
+    "as_of": "2026-12-18",
     "confidence": "high",
     "persona": "technical_evaluator",
     "id": "c_49e406ca9a75",
     "verified": true,
     "source_class": "company_statement",
-    "updated_on": "2026-12-10",
-    "derived_from": "c_a414df163e54",
+    "updated_on": "2026-12-19",
+    "derived_from": "c_6243f77c6184",
     "provenance": {
-      "source_url": "https://tech.yahoo.com/ai/gemini/articles/gemini-4-argon-finally-available-181205904.html",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-10-13",
-      "fact_id": "c_a414df163e54",
-      "stamped_on": "2026-12-10",
-      "source_class": "unknown"
+      "source_url": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
+      "source_tier": "primary",
+      "as_of": "2026-12-18",
+      "fact_id": "c_6243f77c6184",
+      "stamped_on": "2026-12-19",
+      "source_class": "company_statement"
     }
   },
   {
@@ -2935,6 +2935,61 @@
       "as_of": "2026-12-17",
       "fact_id": "c_b25d638596d6",
       "stamped_on": "2026-12-18",
+      "source_class": "news"
+    }
+  },
+  {
+    "subject_key": "google | ai-model-release | gemini-helium",
+    "claim": "On December 18, 2026 Google released Gemini Helium, a faster model that replaces Gemini Hydrogen about a month after Hydrogen launched. Helium is now the default model for the Gemini agent. Google also put it in the Gemini app for Workspace business and enterprise plans and started rolling it into Docs, Sheets, Slides and Apps Script. On the Artificial Analysis Intelligence Index, Helium scores 55 against Hydrogen's 50, and Google says it matches Hydrogen's top score while using over 40% fewer output tokens. API pricing is unchanged from Hydrogen at $1.50 per million input tokens and $7.50 per million output tokens.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://workspaceupdates.googleblog.com/2026/12/introducing-gemini-helium-in-google-workspace.html",
+    "source_tier": "primary",
+    "evidence_excerpt": "Starting today, we are bringing Gemini Helium , our newest model for best-in-class intelligence with speed and efficiency, to Google Workspace customers",
+    "as_of": "2026-12-18",
+    "confidence": "high",
+    "id": "c_6243f77c6184",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-19",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://9to5google.com/2026/12/18/gemini-helium/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_2bacc0d72a57",
+    "subject_key": "audience-lead | eng_led | c_b5664c37e73b",
+    "claim": "**Perplexity for Engineering ranks first on a coding agent index and lets you switch models mid-task.**\n\nIt launched December 17 in the Mac app and as a command line tool for macOS and Linux, included on Pro and Max plans. Per Perplexity's disclosures, the CLI scores 60.2 on Artificial Analysis's Coding Agent Index, using Gemini 4 Carbon as writer and Claude Opus 5.5 as reviewer. Copilot Fusion is right behind at 60.1, so the lead is 0.1 points. Engineers can switch to another provider's model in the middle of a task and run agents on several machines.\n\n**Soundbite:** \"We rank first on the Coding Agent Index by a narrow margin, and you can swap models mid-task without leaving the tool.\"\n\n**So what:** Offer the engineer the CLI on one of their own repos today, since it is already included in their Pro or Max plan. Give the ranking as a close first place and let their own task results make the case.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 9,
+    "as_of": "2026-12-17",
+    "updated_on": "2026-12-19",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_b25d638596d6",
+    "persona": "eng_led",
+    "provenance": {
+      "source_url": "https://9to5mac.com/2026/12/17/perplexity-for-engineering-mac-ai-coding-agent/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-17",
+      "fact_id": "c_b25d638596d6",
+      "stamped_on": "2026-12-19",
       "source_class": "news"
     }
   }

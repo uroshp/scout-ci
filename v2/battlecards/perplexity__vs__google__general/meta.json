@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-18T12:23:24",
+  "last_checked": "2026-12-19T12:23:40",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -69,7 +69,9 @@
     "f_500ffc11746e",
     "f_0a621afc5787",
     "f_b3f987602e04",
-    "f_1559f9ebf29a"
+    "f_1559f9ebf29a",
+    "f_4129fad4b793",
+    "f_e52b5014bbb0"
   ],
   "monitored": true,
   "lead_election": {
@@ -102,25 +104,19 @@
       "last": "2026-12-09",
       "persona": "technical_evaluator",
       "reason": "Wrong anchor, so the routing is wrong. An audience lead is a proactive opening, and its anchor cannot be a back-foot fact (audience rule 3). This op's derived_from is c_8caf0c4e9078, Google's Gemini agent launch, which is a competitor strength and therefore back-foot. The prose follows that anchor: "
-    },
-    "audience-lead | eng_led | c_b5664c37e73b <- c_b25d638596d6": {
-      "n": 1,
-      "last": "2026-12-18",
-      "persona": "eng_led",
-      "reason": "The routing is correct. This is a front-foot audience lead for the engineering-led reader, anchored on c_b25d638596d6, Perplexity for Engineering, a real launch. It speaks in an engineer's terms and names no other reader. It is not a duplicate: the multi-model-coding-agent play exists, but this vari"
     }
   },
   "search_mode": "extended",
   "play_rank": {
     "movers": [
       "perplexity | battlecard | multi-model-coding-agent",
-      "google | battlecard | workspace-lockin",
-      "perplexity-vs-google | price-vs-value | 2026"
+      "google | battlecard | gemini-benchmark-strength",
+      "google | battlecard | workspace-lockin"
     ],
     "kinds": {
       "perplexity | battlecard | multi-model-coding-agent": "play",
-      "google | battlecard | workspace-lockin": "warning",
-      "perplexity-vs-google | price-vs-value | 2026": "angle"
+      "google | battlecard | gemini-benchmark-strength": "warning",
+      "google | battlecard | workspace-lockin": "warning"
     },
     "lead": "perplexity | battlecard | multi-model-coding-agent",
     "lead_kind": "play",
@@ -134,15 +130,15 @@
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "ranked_on": "2026-12-18",
-    "basis": "fe298e0c58200267",
+    "ranked_on": "2026-12-19",
+    "basis": "097989df667c18d0",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "7e01c379c7",
       "perplexity-vs-google | battlecard | agentic-race": "cda046bf50",
       "google | battlecard | distribution-moat": "4aadd52d42",
       "perplexity | battlecard | ad-free-cited": "b0bc5789f3",
       "perplexity-vs-google | battlecard | price-parity": "72f16b5dc0",
-      "google | battlecard | gemini-benchmark-strength": "72c09e7d87",
+      "google | battlecard | gemini-benchmark-strength": "3679cdf38c",
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
       "google | battlecard | workspace-lockin": "eb54cebb66",
       "perplexity | battlecard | portable-computer-on-device": "166aa8f2da",
@@ -154,11 +150,11 @@
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-coding-agent": "Perplexity for Engineering shipped yesterday, December 17, and is included in Pro and Max; Perplexity reports it ranks first on Artificial Analysis's Coding Agent Index at 60.2, using Gemini as writer and Claude as reviewer, which gives the rep a ranking to show and a live multi-model demo.",
-      "google | battlecard | workspace-lockin": "Google's Gemini agent went generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9, and minis started in preview the same day, so the rep needs the answer that Perplexity adds to Workspace rather than replacing it, or the lock-in objection will cost ground this week.",
-      "perplexity-vs-google | price-vs-value | 2026": "Google made its consumer agent free on December 14, so the buyer has just heard \"free\"; this item gives the rep the cost answer: Portable Computer runs agent work on local hardware with zero billing credits."
+      "perplexity | battlecard | multi-model-coding-agent": "Perplexity for Engineering launched December 17 and is included in Pro and Max; Perplexity says its CLI ranks first on Artificial Analysis's Coding Agent Index at 60.2, with Gemini writing the code and Claude reviewing it, so the rep has something new to show.",
+      "google | battlecard | gemini-benchmark-strength": "Google released Gemini Helium on December 18, scoring 55 on the Artificial Analysis Intelligence Index, and made it the default model in the Gemini agent, so the Google rep will lead with it and our rep needs the concede-and-pivot answer ready.",
+      "google | battlecard | workspace-lockin": "Google's Gemini agent became generally available inside Gmail, Docs and Chat on December 9, alongside the minis preview, so Workspace lock-in is the biggest switching-risk objection and the rep needs the 'additive layer on top of Workspace' answer."
     },
-    "rationale": "The coding agent launched yesterday and takes first place; it replaces the multi-model orchestration play because both tell the multi-model story, and the new item carries the fresher proof: a shipped product and a first-place index score. Workspace lock-in and the answer to Google's free agent both rest on December evidence and cover different ground, so they stay.",
+    "rationale": "Google's December 18 Helium release, written onto the card today, is the competitor's freshest and strongest point, so the warning that answers it takes second place. The coding-agent play keeps first place and Workspace lock-in stays third. The price-vs-value angle drops off because its newest news is a free consumer agent with usage limits in four countries, which weighs less in an enterprise deal than the Helium launch or lock-in.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
@@ -292,5 +288,22 @@
       "evidence_as_of": "2026-02-18",
       "note": "Searched for the Feb 2026 ads exit and any reversal: reports confirm the Feb 18 exit and the executive quote, and I found no announced plan to bring ads back."
     }
+  },
+  "pending_candidates": {
+    "my_company": [
+      {
+        "signal": "CEO Aravind Srinivas said on December 18, 2026 that Perplexity 'might file for an IPO earlier in 2027,' shifting the previously stated self-imposed 2028 IPO line",
+        "subject_key": "perplexity | strategic-milestone | ipo-roadmap",
+        "about": "my_company",
+        "valence": "front_foot",
+        "substantial": true,
+        "why_new": "Tracked subject states Perplexity is 'holding a self-imposed 2028 IPO line by choice.' The December 18 statement signals acceleration to 2027, a material shift in public IPO timing strategy.",
+        "source_hint": "https://fourweekmba.com/ai-perplexity-eyes-a-2027-ipo-says-burn-is-5x-below-anthropic"
+      }
+    ],
+    "since": "2026-12-18",
+    "my_since": "2026-12-18",
+    "attempts": 1,
+    "reason": "own-side candidates did not ground"
   }
 }
