@@ -138,7 +138,11 @@ def build(now: datetime) -> tuple[dict, str]:
             hits = sum(1 for r in ok_today if (r.get("budget") or {}).get("budget_hit"))
             trace_note = (f"; reasoning traces {traced} of {len(ok_today)} answers today, budget hit {hits}"
                           + ("  <-- REASONING SET ON BUT NO TRACE" if traced == 0 else ""))
-        lines.append(f"- {name}: {vendor} {tag}: {n_all} results, {state}{warm}{hist}{trace_note}")
+        # A call stored as timed out (2026-12-19) is attempted and unanswered; it must be seen here,
+        # or a model that cannot finish a kind of call would lose those calls without a word.
+        n_late = sum(1 for r in results if r.get("backend") == name and r.get("reason") == "timeout")
+        late_note = f"; {n_late} stored as timed out (no answer inside the wait)" if n_late else ""
+        lines.append(f"- {name}: {vendor} {tag}: {n_all} results, {state}{warm}{hist}{trace_note}{late_note}")
     lines.append("")
     # brief-ready summary (2026-10-01): what the executive brief needs, without re-reading results
     brief_arms = []

@@ -208,9 +208,10 @@ def turn_cap(record: dict) -> int:
 
 
 # --- backend chat turns -------------------------------------------------------------------------------
-def _ollama_turn(messages: list[dict], *, tools: bool, schema: dict | None, timeout: float = 900.0,
+def _ollama_turn(messages: list[dict], *, tools: bool, schema: dict | None, timeout: float | None = None,
                  backend: str = "ollama") -> dict:
     cfg = rb.ollama_cfg(backend)
+    timeout = timeout or rb.call_timeout(backend)      # the arm's own wait (2026-12-19); nothing sent changes
     body = {"model": cfg["tag"], "stream": False, "think": cfg["think"], "keep_alive": "20m", "messages": messages,
             "options": {"num_ctx": cfg["num_ctx"], "temperature": 0, "seed": rb.OLLAMA_SEED,
                         "num_predict": 1024 + cfg["think_reserve"]}}   # a turn cannot run away

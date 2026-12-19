@@ -57,6 +57,29 @@ class Registry(unittest.TestCase):
             self.assertEqual(r["status"], "ok"); self.assertEqual(r["backend_model"], rb.ollama_cfg(name)["tag"])
             self.assertIsNone(r["thinking"])       # a model with no `thinking` field still parses
 
+    def test_each_arm_waits_its_own_time_and_the_wait_is_not_a_setting(self):
+        # 2026-12-19: Magistral reads about 56 tokens a second and writes about 6, so its largest
+        # call needs about 940 s; every arm waited 900 s and that call was cut each night. The wait
+        # is the arm's own, it reaches both request paths, and it is NOT in the settings key: a
+        # longer wait changes which calls get an answer, never the answer, so no period opens.
+        self.assertEqual(rb.call_timeout("ollama"), 1800.0)
+        for name in ("ollama_gemma4", "ollama_gptoss", "ollama_bolt", "ollama_nano30b"):
+            self.assertEqual(rb.call_timeout(name), 900.0)
+        for name in rb.OLLAMA_MODELS:
+            self.assertNotIn("timeout", json.dumps(rb.settings_key(name)))
+        body = {"message": {"role": "assistant", "content": '{"verdict":"confirm","reason":"r"}'},
+                "prompt_eval_count": 8, "eval_count": 3}
+        for name, want in (("ollama", 1800.0), ("ollama_bolt", 900.0)):
+            with mock.patch.object(rb.httpx, "post", return_value=_Resp(200, body)) as post, \
+                 mock.patch.object(rb, "ollama_version", return_value={"tag": rb.ollama_cfg(name)["tag"]}), \
+                 mock.patch.object(rb, "ollama_budget", return_value=(256, 8, "estimate")):
+                rb.drive_replay(_rec(), name)
+            self.assertEqual(post.call_args.kwargs["timeout"], want)
+            from scout import localagent as la
+            with mock.patch.object(la.httpx, "post", return_value=_Resp(200, body)) as post:
+                la._ollama_turn([{"role": "user", "content": "u"}], tools=False, schema=None, backend=name)
+            self.assertEqual(post.call_args.kwargs["timeout"], want)
+
     def test_fit_uses_the_arms_own_window(self):
         with mock.patch.dict(rb.OLLAMA_MODELS["ollama_bolt"], {"num_ctx": 64}):
             ok, reason, _ = rb.fits(_rec(), "ollama_bolt", "x" * 3000, "y" * 3000)

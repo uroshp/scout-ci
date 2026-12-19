@@ -38,7 +38,7 @@ from scout import config, rolespecs
 def _arm(key: str, tag: str, vendor: str, num_ctx: int = 49152, chars_per_token: float = 3.0,
          think: bool = True, think_reserve: int = 2048, temperature: float = 0.0,
          top_p: float | None = None, top_k: int | None = None, think_level: str | None = None,
-         system_prefix: str | None = None) -> dict:
+         system_prefix: str | None = None, call_timeout_s: float = 900.0) -> dict:
     # think_reserve: output tokens a model may spend reasoning before its answer, on top of the
     # role's output reserve; together they bound generation (num_predict) and feed the fit check.
     # A call still reasoning at that bound is continued once with the trace closed (see _ollama).
@@ -63,7 +63,11 @@ def _arm(key: str, tag: str, vendor: str, num_ctx: int = 49152, chars_per_token:
             "think_level": _f("THINK_LEVEL", think_level, str),
             # text prepended to Scout's system prompt for a model whose reasoning is triggered by its
             # own system prompt (Magistral); part of the settings key as a hash
-            "system_prefix": system_prefix}
+            "system_prefix": system_prefix,
+            # how long the client waits for ONE answer (seconds). Not a model setting and not in the
+            # settings key: a longer wait changes which calls get an answer, never the answer. Sized
+            # to the arm's measured speed (see the Magistral entry). Env: SCOUT_OLLAMA_CALL_TIMEOUT_<KEY>.
+            "call_timeout_s": _f("CALL_TIMEOUT", call_timeout_s, float)}
 
 
 # Mistral's own default system prompt for Magistral, verbatim from the Ollama model's `system` layer
@@ -94,7 +98,15 @@ OLLAMA_MODELS = {
     # are in the settings key, so the 948 earlier rows (no trace, temperature 0) are history.
     "ollama": _arm("MAGISTRAL", os.environ.get("SCOUT_OLLAMA_TAG", "magistral:24b"), "Mistral AI",
                    num_ctx=int(os.environ.get("SCOUT_OLLAMA_NUM_CTX", "49152")),     # 49152 since 2026-09-29
-                   temperature=0.7, top_p=0.95, system_prefix=MAGISTRAL_SYSTEM),
+                   temperature=0.7, top_p=0.95, system_prefix=MAGISTRAL_SYSTEM,
+                   # The wait is sized to the model's speed (2026-12-19). On this box Magistral reads
+                   # about 56 tokens a second and writes about 6 (server log, 11/1 and 12/18, unchanged).
+                   # The screen call of the largest card is a 20,700-token prompt and 3,548 tokens of
+                   # room (answer + reasoning): 6 min to read, 9.5 min to write, about 940 s. The old
+                   # 900 s wait cut it every night from 12/9, when that prompt grew by a tenth, and the
+                   # cut call was retried first on every attempt: the arm replayed 10 calls in 10 nights.
+                   # The largest prompt the model's window can hold needs about 1,340 s; 1,800 covers it.
+                   call_timeout_s=1800),
     # NVIDIA Nemotron 3 Nano 4B ran as the NVIDIA arm 2026-09-30 to 2026-11-02 (reasoning off; the
     # 30B MoE builds, 23-25 GB at Q4, cannot sit fully on a 24 GB box) and is RETIRED in favour of
     # Bolt E4B below (Uroš, 11/2); its 1,117 results stay as history (RETIRED_OLLAMA).
@@ -132,6 +144,11 @@ def is_ollama(backend: str) -> bool:
 
 def ollama_cfg(backend: str) -> dict:
     return OLLAMA_MODELS[backend]
+
+
+def call_timeout(backend: str) -> float:
+    """Seconds the client waits for one answer from this arm (the arm's own, 900 unless it says so)."""
+    return float(ollama_cfg(backend).get("call_timeout_s") or 900.0)
 
 # The OpenRouter study (scout/orstudy.py) is the only caller. The two pinned hosted arms that also
 # lived here were retired 2026-11-13: the study covers the same models on the same calls.
@@ -493,8 +510,9 @@ def _cut_trace(thinking: str) -> str:
     return thinking[:cut] if cut >= len(thinking) // 2 else thinking
 
 
-def _ollama(record: dict, system: str, user: str, timeout: float = 900.0, backend: str = "ollama",
+def _ollama(record: dict, system: str, user: str, timeout: float | None = None, backend: str = "ollama",
             budget: tuple | None = None) -> dict:
+    timeout = timeout or call_timeout(backend)
     role = record.get("role")
     schema = rolespecs.role_schema(role)
     cfg = ollama_cfg(backend)

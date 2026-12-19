@@ -105,6 +105,35 @@ def _save_state(st):
     json.dump(st, open(STATE_PATH, "w"), indent=1)
 
 
+# A call that runs out its wait is given one more try after the server restart; the second time it
+# is stored as skipped/timeout and never retried in that settings period (2026-12-19: one call that
+# could not finish inside the wait was retried first on every attempt of every night, and Magistral
+# replayed 10 calls in 10 nights). A stored timeout counts as attempted and unanswered.
+TIMEOUT_STRIKES = 2
+STRIKE_MAX_AGE_H = 72
+
+
+def _is_timeout(replay: dict) -> bool:
+    """The server took the call and did not answer inside the client's wait (httpx ReadTimeout)."""
+    return replay.get("reason") == "transport" and "ReadTimeout" in str(replay.get("text") or "")
+
+
+def _strike(st: dict, key: str, now: datetime) -> int:
+    """Count one more timeout for this call and return the count. A strike older than
+    STRIKE_MAX_AGE_H is forgotten, so a one-off stall weeks ago never pairs with a new one."""
+    kept = {}
+    for k, v in (st.get("timeouts") or {}).items():
+        try:
+            if (now - datetime.fromisoformat(v["at"])).total_seconds() <= STRIKE_MAX_AGE_H * 3600:
+                kept[k] = v
+        except Exception:
+            continue
+    n = int((kept.get(key) or {}).get("n") or 0) + 1
+    kept[key] = {"n": n, "at": now.isoformat(timespec="seconds")}
+    st["timeouts"] = kept
+    return n
+
+
 def main():
     _load_env()
     from scout import modelcompare, replaybackends, rolespecs
@@ -261,11 +290,35 @@ def main():
                 # infrastructure, not a model result. Never persisted; the arm stops with exit 3
                 # so run.sh restarts the server and resumes (results are idempotent).
                 print(f"  {mode:6} {c['role']:14} {str(c.get('slug'))[:26]:26} TRANSPORT: {str(replay.get('text'))[:100]}; arm stops for a restart")
+                if replaybackends.is_ollama(backend) and _is_timeout(replay) and args.write:
+                    # The call ran out the arm's wait. Once: the restart retries it (a stalled
+                    # server looks the same). Twice: it is stored as skipped/timeout so it can
+                    # never again stand in front of every other call. The strike is saved before
+                    # the exit, or the next attempt would not know about it.
+                    skey = f"{backend}:{modelcompare.result_name(c['call_id'], mode, args.repeat)}"
+                    strikes = _strike(st, skey, datetime.now())
+                    if strikes >= TIMEOUT_STRIKES:
+                        wait = int(replaybackends.call_timeout(backend))
+                        print(f"  {mode:6} {c['role']:14} {str(c.get('slug'))[:26]:26} skipped timeout: no answer inside "
+                              f"{wait}s {strikes} times; stored, not retried")
+                        late = {**replay, "status": "skipped", "reason": "timeout", "duration_ms": wait * 1000}
+                        cmp_ = modelcompare.compare_call(c, {**late, "backend": backend})
+                        try:
+                            modelcompare.persist(modelcompare.result_record(c, late, cmp_, backend=backend, mode=mode,
+                                                                           rep=args.repeat, call_ref=c.get("_call_ref")))
+                            st["timeouts"].pop(skey, None)
+                        except Exception as e:
+                            print(f"  persist of the timeout skip failed ({type(e).__name__})", file=sys.stderr)
+                    try:
+                        _save_state(st)
+                    except Exception as e:
+                        print(f"  could not save the timeout count ({type(e).__name__})", file=sys.stderr)
                 if backend == "apple_ondevice" and args.write:
                     # Apple's bridge exits on the call itself (a context overflow the count said
                     # would fit): persist it as skipped/bridge_crash so it is never retried
-                    # (2026-10-01: three restarts burned on one call). Ollama transport = the
-                    # server is lost, not the call: nothing persisted, the restart resumes.
+                    # (2026-10-01: three restarts burned on one call). An Ollama server that is
+                    # lost is never persisted (the restart resumes); a call that times out twice
+                    # is, above.
                     crash = {**replay, "status": "skipped", "reason": "bridge_crash"}
                     cmp_ = modelcompare.compare_call(c, {**crash, "backend": backend})
                     try:
