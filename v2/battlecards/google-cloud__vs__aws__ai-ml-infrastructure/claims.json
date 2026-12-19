@@ -2645,5 +2645,28 @@
       }
     ],
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "google-cloud | partnership | siemens-innexis-ana-2026-12",
+    "claim": "On December 18, 2026, Siemens announced support for its Innexis Architecture Native Acceleration (ANA) virtual SoC software on Google Cloud. It runs on C4A metal instances powered by Google Axion Arm processors, so embedded and automotive teams can develop and validate software before physical hardware exists. Support is in beta, with production availability planned for early 2027 and a CES 2027 demonstration.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.eenewseurope.com/en/siemens-brings-virtual-soc-development-to-google-cloud",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Support for Google Cloud is currently in beta, with production availability planned for early 2027.",
+    "as_of": "2026-12-18",
+    "confidence": "high",
+    "id": "c_a922b1eb8780",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-18",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]
