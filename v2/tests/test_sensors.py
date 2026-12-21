@@ -687,6 +687,51 @@ class ScreenPrecisionSample(unittest.TestCase):
             self.assertEqual(compare.sample_total(), 9)
             self.assertEqual(compare.sample_precision(), {"judged": 9, "material": 4, "precision": 0.44, "cost": 2.6})
 
+    @staticmethod
+    def _run_cards(judged=0, material=0, cost=0.0):
+        return [{"slug": "a", "misses_a": 0, "errors": 0, "sources": 10, "screen_cost": 0.01, "screen_subst": 1,
+                 "triage_subst": 1, "findings": 2, "sample": {"judged": judged, "material": material, "cost": cost}}]
+
+    def test_a_finished_sample_stays_finished_when_its_rows_leave_the_window(self):
+        # 2026-12-21: the tally was summed from a 61-run window; the October rows left it, the total
+        # read 34 of 35 and the finished sample judged five more candidates for $1.10
+        from unittest import mock
+        from datetime import date, timedelta
+        from scout.sensors import compare
+        st = _Store()
+        day = date(2026, 10, 8)
+        with mock.patch.object(compare.selfserve, "read_data", st.read), mock.patch.object(compare.selfserve, "write_data", st.write):
+            compare.update_streak(day.isoformat(), self._run_cards(20, 9, 4.0), gate_runs=7, write=True)
+            compare.update_streak((day + timedelta(days=1)).isoformat(), self._run_cards(15, 6, 3.0), gate_runs=7, write=True)
+            self.assertEqual(compare.sample_total(), 35)
+            for i in range(2, 72):
+                s = compare.update_streak((day + timedelta(days=i)).isoformat(), self._run_cards(), gate_runs=7, write=True)
+            self.assertEqual(len(s["runs"]), 61)
+            self.assertEqual(sum(r["sample_judged"] for r in s["runs"]), 0)      # every sampled row has left the window
+            self.assertEqual(compare.sample_total(), 35)
+            self.assertEqual(compare.sample_precision(), {"judged": 35, "material": 15, "precision": 0.43, "cost": 7.0})
+
+    def test_a_tally_file_from_before_the_lifetime_count_is_read_from_its_rows_once(self):
+        from unittest import mock
+        import json as _json
+        from scout.sensors import compare
+        st = _Store()
+        rows = [{"date": "2026-10-10", "sample_judged": 5, "sample_material": 2, "sample_cost": 0.9}]
+        rows += [{"date": f"2026-11-{d:02d}", "sample_judged": 0, "sample_material": 0, "sample_cost": 0.0} for d in range(1, 30)]
+        rows += [{"date": f"2026-12-{d:02d}", "sample_judged": 0, "sample_material": 0, "sample_cost": 0.0} for d in range(1, 31)]
+        rows += [{"date": "2026-12-31", "sample_judged": 30, "sample_material": 12, "sample_cost": 6.0}]
+        self.assertEqual(len(rows), 61)
+        st.d[compare.STREAK] = _json.dumps({"runs": rows})
+        with mock.patch.object(compare.selfserve, "read_data", st.read), mock.patch.object(compare.selfserve, "write_data", st.write):
+            self.assertEqual(compare.sample_total(), 35)
+            s = compare.update_streak("2027-01-02", self._run_cards(), gate_runs=7, write=True)   # the 10/10 row leaves
+            self.assertEqual(s["runs"][0]["date"], "2026-11-01")
+            self.assertEqual(compare.sample_total(), 35)
+            # a second run on one date replaces its row; both runs' verdicts stay counted
+            compare.update_streak("2027-01-04", self._run_cards(2, 1, 0.4), gate_runs=7, write=True)
+            compare.update_streak("2027-01-04", self._run_cards(1, 0, 0.2), gate_runs=7, write=True)
+            self.assertEqual(compare.sample_total(), 38)
+
 
 class PassAndRendererDeadlines(unittest.TestCase):
     """2026-10-08: two morning runs hung inside the sensor pass after a browser error and never

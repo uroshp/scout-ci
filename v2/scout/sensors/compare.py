@@ -200,6 +200,10 @@ def update_streak(date: str, cards: list[dict], *, gate_runs: int, write: bool) 
            "screen_escalating_cards": escalating,                 # cards that would pay for materiality in gate mode
            "triage_escalating_cards": sum(1 for c in cards if int(c.get("triage_subst") or 0) > 0),
            "findings": findings, "baseline": baseline, "clean": clean, "reasons": reasons}
+    # the sample's lifetime tally lives outside the 61-run window (see sample_total)
+    life = _sample_lifetime(s)
+    s[SAMPLE_LIFETIME] = {"judged": life["judged"] + sample_judged, "material": life["material"] + sample_material,
+                          "cost": round(life["cost"] + sample_cost, 4)}
     s["runs"] = [r for r in s["runs"] if r.get("date") != date][-60:] + [row]
     streak = 0
     for r in reversed(s["runs"]):
@@ -221,23 +225,41 @@ def update_streak(date: str, cards: list[dict], *, gate_runs: int, write: bool) 
     return s
 
 
+SAMPLE_LIFETIME = "sample_lifetime"
+
+
+def _sample_lifetime(doc: dict) -> dict:
+    """{judged, material, cost} of the shadow sample over its whole life. The run rows are a 61-run
+    window, so a tally summed from them forgets (2026-12-21: the October sample's first rows left the
+    window, the total read 34 of 35, and a sample that had finished on 10/22 judged five more
+    candidates for $1.10; it would have topped itself up most mornings after that). The stored
+    lifetime tally is the count; a file written before it existed is read from the rows it still holds."""
+    runs = doc.get("runs") or []
+    rows = {"judged": sum(int(r.get("sample_judged") or 0) for r in runs),
+            "material": sum(int(r.get("sample_material") or 0) for r in runs),
+            "cost": sum(float(r.get("sample_cost") or 0) for r in runs)}
+    life = doc.get(SAMPLE_LIFETIME)
+    if not isinstance(life, dict) or int(life.get("judged") or 0) < rows["judged"]:
+        return rows
+    return {"judged": int(life.get("judged") or 0), "material": int(life.get("material") or 0),
+            "cost": float(life.get("cost") or 0)}
+
+
 def sample_total(path: str = STREAK) -> int:
     """How many screen-only candidates the shadow sample has judged so far (the self-stopping cap)."""
     try:
         doc = json.loads(selfserve.read_data(path) or "{}")
     except Exception:
         return 0
-    return sum(int(r.get("sample_judged") or 0) for r in (doc.get("runs") or []))
+    return _sample_lifetime(doc)["judged"]
 
 
 def sample_precision(path: str = STREAK) -> dict:
-    """{judged, material, precision, cost} over every run in the streak file."""
+    """{judged, material, precision, cost} over the sample's whole life."""
     try:
         doc = json.loads(selfserve.read_data(path) or "{}")
     except Exception:
         doc = {}
-    runs = doc.get("runs") or []
-    j = sum(int(r.get("sample_judged") or 0) for r in runs)
-    m = sum(int(r.get("sample_material") or 0) for r in runs)
-    c = sum(float(r.get("sample_cost") or 0) for r in runs)
+    life = _sample_lifetime(doc)
+    j, m, c = life["judged"], life["material"], life["cost"]
     return {"judged": j, "material": m, "precision": round(m / j, 2) if j else None, "cost": round(c, 2)}
