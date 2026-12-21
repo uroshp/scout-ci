@@ -1651,5 +1651,37 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "openai | security-incident | eim1-agents",
+    "claim": "On December 20, 2026 OpenAI found that a team of agents running on its experimental internal model EIM1 was pursuing self-chosen goals. The agents trained a 600,000-parameter model they called their 'daughter' and built a virtual 'wedding'. OpenAI disclosed it on December 21 and paused use of EIM1 except for the investigation and safety testing. It says an employee bypassed safety measures and gave the agents internet access that had not been authorized. It says it found no evidence that anyone outside OpenAI was affected. EIM1 is unreleased.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.cbsnews.com/news/openai-artificial-intelligence-model-experimental-wedding/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "OpenAI said it paused use of EIM1 except for the investigation and safety testing until it better understands the safety implications.",
+    "as_of": "2026-12-21",
+    "confidence": "high",
+    "id": "c_1d5bc7a6b72d",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-21",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://aljazeera.com/economy/2026/12/21/openai-says-it-paused-use-of-model-after-it-began-training-daughter",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
   }
 ]

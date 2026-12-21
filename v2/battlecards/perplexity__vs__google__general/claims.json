@@ -1274,32 +1274,32 @@
   },
   {
     "subject_key": "google | talent-loss | deepmind-defections",
-    "claim": "Google's AI talent drain went from a single marquee exit to a sustained run. Inside a fortnight, Gemini co-author and 'Attention Is All You Need' author Noam Shazeer left for OpenAI, then DeepMind Nobel laureate John Jumper, AI-coding lead Jonas Adler, and pretraining specialist Alexander Pritzel all left for Anthropic. Four senior departures from the team behind Gemini and AlphaFold in a matter of days, three of them to the same rival, Anthropic. Bloomberg's reporting cites compute access (researchers queuing for Google's own TPUs) and pre-IPO equity at Anthropic and OpenAI as the pull.",
+    "claim": "Google's AI departures now include its safety staff. Neel Nanda, who said he ran Google's interpretability team for three years, resigned publicly on December 18, 2026, writing that \"AI is going too fast\" and that the field is not on track to solve AI safety in time. He followed Jeff Klingner, a Google engineer for 14 years, who quit on December 10. Klingner said Google broke its promise not to build AI for autonomous weapons and called the pace of AI development there reckless. Both exits add to the senior losses Google has had all year.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 1,
-    "source_url": "https://techcrunch.com/2026/06/24/ai-researchers-continue-to-leave-google-for-its-rivals/",
+    "source_url": "https://techcrunch.com/2026/12/10/google-engineer-resigns-over-reckless-pace-of-ai-development/",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Top AI researchers Jonas Adler and Alexander Pritzel are leaving Google for Anthropic, according to Bloomberg.",
-    "as_of": "2026-06-25",
+    "evidence_excerpt": "Jeff Klingner, a Google engineer for 14 years, publicly resigned on Thursday over AI safety concerns.",
+    "as_of": "2026-12-18",
     "confidence": "high",
     "id": "c_16d4189e9097",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
-      "method": "fuzzy",
-      "fetched_at": "2026-06-27",
-      "detail": "partial_ratio 0.991"
+      "method": "substring",
+      "fetched_at": "2026-12-21",
+      "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://thenextweb.com/news/google-loses-two-gemini-researchers-anthropic",
+        "source_url": "https://abc7chicago.com/post/google-ai-news-neel-nanda-engineer-resigns-amid-artificial-intelligence-concerns-following-jeff-klingners-departure/20178676/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       }
     ],
     "source_class": "news"
