@@ -43,12 +43,28 @@ class HowPanel(unittest.TestCase):
     def test_every_challenger_arm_has_an_equal_lane(self):
         vendors = {cfg.get("vendor") or cfg.get("maker") or "" for cfg in replaybackends.OLLAMA_MODELS.values()}
         lanes = dict(page._HOW_CHALLENGERS)
-        self.assertEqual(len(lanes), len(replaybackends.LOCAL_BACKENDS))
-        for tag_word, company in (("magistral", "Mistral"), ("gemma4", "Google"), ("nemotron", "NVIDIA")):
+        # one lane per arm that runs at night: every Ollama arm (Apple's model left the comparison on
+        # 2026-12-21, it cannot reason, and its lane left the panel with it)
+        self.assertFalse(replaybackends.APPLE_ARM_LIVE)
+        self.assertEqual(len(lanes), len(replaybackends.OLLAMA_MODELS))
+        for tag_word, company in (("Ministral", "Mistral"), ("gemma4", "Google"), ("nemotron", "NVIDIA")):
             self.assertTrue(any(tag_word in str(c) for c in replaybackends.OLLAMA_MODELS.values()), tag_word)
             self.assertIn(company, lanes)
-        self.assertIn("Apple", lanes)
+        self.assertNotIn("Apple", lanes); self.assertIn("OpenAI", lanes)
+        self.assertNotIn("Apple", self.panel)
+        self.assertIn("six model lanes", self.panel); self.assertIn("Mistral, Google, NVIDIA and OpenAI.", self.panel)
         self.assertEqual(self.panel.count('class="hw-track"'), len(lanes))     # one plain band each
+
+    def test_the_panel_counts_its_models_from_the_lanes(self):
+        # 2026-12-21: the panel said "replayed by four other models" while five ran. The number is
+        # counted from the lanes, in both places it is said, so it cannot fall behind them.
+        n = len(page._HOW_CHALLENGERS)
+        self.assertEqual(n, 5)
+        self.assertEqual(self.panel.count("replayed by five other models."), 2)      # wide and narrow layouts
+        self.assertNotIn("four other models", self.panel)
+        with mock.patch.object(page, "_HOW_CHALLENGERS", page._HOW_CHALLENGERS[:4]):
+            four = page._how_panel()
+        self.assertIn("replayed by four other models.", four); self.assertIn("five model lanes", four)
 
     def test_figures_are_live_or_absent(self):
         fig = page._how_figures()

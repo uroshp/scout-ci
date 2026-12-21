@@ -209,12 +209,20 @@ def turn_cap(record: dict) -> int:
 
 # --- backend chat turns -------------------------------------------------------------------------------
 def _ollama_turn(messages: list[dict], *, tools: bool, schema: dict | None, timeout: float | None = None,
-                 backend: str = "ollama") -> dict:
+                 backend: str = rb.DEFAULT_OLLAMA) -> dict:
     cfg = rb.ollama_cfg(backend)
     timeout = timeout or rb.call_timeout(backend)      # the arm's own wait (2026-12-19); nothing sent changes
-    body = {"model": cfg["tag"], "stream": False, "think": cfg["think"], "keep_alive": "20m", "messages": messages,
-            "options": {"num_ctx": cfg["num_ctx"], "temperature": 0, "seed": rb.OLLAMA_SEED,
-                        "num_predict": 1024 + cfg["think_reserve"]}}   # a turn cannot run away
+    # The arm's own settings, the same ones a direct call sends (replaybackends._ollama): sampling,
+    # and the reasoning level for a model that takes one. Until 2026-12-21 every arm ran the loop at
+    # temperature 0 with reasoning as a plain on/off (rb.LOOP_SETTINGS).
+    options = {"num_ctx": cfg["num_ctx"], "temperature": cfg["temperature"], "seed": rb.OLLAMA_SEED,
+               "num_predict": 1024 + cfg["think_reserve"]}             # a turn cannot run away
+    if cfg["top_p"] is not None:
+        options["top_p"] = cfg["top_p"]
+    if cfg["top_k"] is not None:
+        options["top_k"] = cfg["top_k"]
+    body = {"model": cfg["tag"], "stream": False, **rb.think_field(backend), "keep_alive": "20m",
+            **rb.NO_TRUNCATE, "messages": messages, "options": options}
     if tools:
         body["tools"] = TOOLS
     if schema:
@@ -226,6 +234,10 @@ def _ollama_turn(messages: list[dict], *, tools: bool, schema: dict | None, time
         return {"status": "error", "reason": "transport", "text": f"{type(e).__name__}: {e}", "duration_ms": 0}
     ms = int((time.monotonic() - t0) * 1000)
     if r.status_code != 200:
+        over = rb.context_overflow(r.status_code, r.text)
+        if over is not None:      # the conversation outgrew the window: say so, never answer on a cut one
+            return {"status": "skipped", "reason": "context_exceeded", "text": r.text[:200], "duration_ms": ms,
+                    "observed_token_count": over or None}
         return {"status": "error", "reason": "error", "text": r.text[:500], "duration_ms": ms}
     data = r.json()
     msg = data.get("message") or {}
@@ -290,6 +302,12 @@ def run_loop(record: dict, backend: str, *, rep: int = 0) -> dict:
     protocol = TOOL_PROTOCOL[backend]
     role = record.get("role")
     system, user = loop_prompts(record, protocol)
+    # An arm whose reasoning is triggered by its own system prompt (the Mistral models) gets that
+    # prompt here too, exactly as the direct path adds it (replaybackends._ollama). Until 2026-12-21
+    # the loop left it out, and Magistral answered every tool-loop call without reasoning: 0 traces
+    # in 34 answers from 11/4 to 12/4, while all 195 of its direct answers carried one.
+    if rb.is_ollama(backend) and rb.ollama_cfg(backend).get("system_prefix"):
+        system = rb.ollama_cfg(backend)["system_prefix"] + "\n\n" + system
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
     cap = turn_cap(record)
     reserve = rolespecs.output_reserve(role)
@@ -326,7 +344,8 @@ def run_loop(record: dict, backend: str, *, rep: int = 0) -> dict:
                        tokens={"input": tokens_in, "output": tokens_out, "thinking": None},
                        thinking="\n---\n".join(thinking_parts) or None,
                        backend_model="SystemLanguageModel" if backend == "apple_ondevice" else rb.ollama_cfg(backend)["tag"],
-                       backend_version=(rb.apple_version() if backend == "apple_ondevice" else rb.ollama_version(backend)),
+                       backend_version=(rb.apple_version() if backend == "apple_ondevice"
+                                        else {**rb.ollama_version(backend), "loop_settings": rb.LOOP_SETTINGS}),
                        schema_enforced=protocol == "action_json",
                        reasoning="unsupported" if backend == "apple_ondevice" else "thinking")
         r.update(kw)

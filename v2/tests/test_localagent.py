@@ -55,7 +55,7 @@ class NativeProtocol(unittest.TestCase):
              mock.patch.object(la, "tool_search", side_effect=_search_ok), \
              mock.patch.object(la, "tool_fetch", side_effect=_fetch_ok), \
              mock.patch.object(rb, "ollama_version", return_value={"tag": "t"}):
-            r = la.run_loop(rec(), "ollama")
+            r = la.run_loop(rec(), "ollama_ministral")
         self.assertEqual(r["status"], "ok")
         self.assertEqual(r["text"], FINAL)
         self.assertEqual(r["loop"]["tool_protocol"], "native")
@@ -68,6 +68,26 @@ class NativeProtocol(unittest.TestCase):
         # live list, so index the position, not the tail)
         msgs = turn.call_args_list[1][0][0]
         self.assertEqual(msgs[3]["role"], "tool"); self.assertEqual(msgs[3]["tool_name"], "search")
+
+    def test_the_tool_loop_sends_the_arms_own_reasoning_prompt(self):
+        # 2026-12-21: the direct path put Mistral's reasoning prompt in front of Scout's system prompt
+        # and the tool loop did not, so Magistral answered all 34 of its tool-loop calls without
+        # reasoning while every direct answer carried a trace. Both paths now send the same prompt.
+        final = [{"status": "ok", "message": {"role": "assistant", "content": FINAL}, "text": FINAL, "tool_calls": [],
+                  "thinking": "worked through it", "duration_ms": 10, "tokens": {"input": 300, "output": 80}}]
+        with mock.patch.object(la, "_ollama_turn", side_effect=final) as turn, \
+             mock.patch.object(rb, "ollama_version", return_value={"tag": "t"}):
+            r = la.run_loop(rec(), "ollama_ministral")
+        system = turn.call_args_list[0][0][0][0]
+        self.assertEqual(system["role"], "system")
+        self.assertTrue(system["content"].startswith(rb.MINISTRAL_SYSTEM))
+        self.assertIn(la._LOOP_PREAMBLE, system["content"]); self.assertIn("TRIAGE SYSTEM", system["content"])
+        self.assertEqual(r["thinking"], "worked through it")
+        # an arm that reasons through the `think` setting gets Scout's prompt unchanged
+        with mock.patch.object(la, "_ollama_turn", side_effect=final) as turn, \
+             mock.patch.object(rb, "ollama_version", return_value={"tag": "t"}):
+            la.run_loop(rec(), "ollama_bolt")
+        self.assertTrue(turn.call_args_list[0][0][0][0]["content"].startswith(la._LOOP_PREAMBLE))
         self.assertIsNotNone(r["loop"]["replay_lag_hours"]); self.assertFalse(r["loop"]["format_retry"])
         self.assertEqual(r["cost_usd"], 0.0)
 
@@ -78,7 +98,7 @@ class NativeProtocol(unittest.TestCase):
                  {"status": "ok", "message": {"role": "assistant", "content": FINAL}, "text": FINAL, "tool_calls": [],
                   "duration_ms": 1, "tokens": {}}]
         with mock.patch.object(la, "_ollama_turn", side_effect=steps), mock.patch.object(rb, "ollama_version", return_value={}):
-            r = la.run_loop(rec(), "ollama")
+            r = la.run_loop(rec(), "ollama_ministral")
         self.assertEqual(r["status"], "ok"); self.assertFalse(r["loop"]["tool_arg_schema_ok"])
         self.assertEqual(r["loop"]["tool_calls"][0]["status"], "bad_args")
 
@@ -89,7 +109,7 @@ class NativeProtocol(unittest.TestCase):
                       "duration_ms": 1, "tokens": {}}
         with mock.patch.object(la, "_ollama_turn", side_effect=[tool_step] * 4 + [final_step]) as turn, \
              mock.patch.object(la, "tool_search", side_effect=_search_ok), mock.patch.object(rb, "ollama_version", return_value={}):
-            r = la.run_loop(rec(max_turns=4), "ollama")
+            r = la.run_loop(rec(max_turns=4), "ollama_ministral")
         self.assertEqual(r["status"], "ok"); self.assertEqual(r["loop"]["turns"], 5)
         self.assertFalse(turn.call_args_list[-1].kwargs["tools"])           # the forced final turn has no tools
         self.assertIsNotNone(turn.call_args_list[-1].kwargs["schema"])      # and is schema-constrained
@@ -101,7 +121,7 @@ class NativeProtocol(unittest.TestCase):
                  {"status": "ok", "message": {"role": "assistant", "content": FINAL}, "text": FINAL, "tool_calls": [],
                   "duration_ms": 1, "tokens": {}}]
         with mock.patch.object(la, "_ollama_turn", side_effect=steps) as turn, mock.patch.object(rb, "ollama_version", return_value={}):
-            r = la.run_loop(rec(), "ollama")
+            r = la.run_loop(rec(), "ollama_ministral")
         self.assertTrue(r["loop"]["format_retry"]); self.assertEqual(r["text"], FINAL)
         self.assertEqual(turn.call_count, 2)
 
@@ -114,7 +134,7 @@ class NativeProtocol(unittest.TestCase):
                   "text": '{"has_candidates": false, "candidates": []}', "tool_calls": [], "duration_ms": 1, "tokens": {}}]
         with mock.patch.object(la, "_ollama_turn", side_effect=steps), mock.patch.object(la, "tool_search", side_effect=_search_dead), \
              mock.patch.object(rb, "ollama_version", return_value={}):
-            r = la.run_loop(rec(), "ollama")
+            r = la.run_loop(rec(), "ollama_ministral")
         self.assertTrue(r["loop"]["tool_failure"])
         # one live search among dead ones is NOT a tool failure
         self.assertFalse(la._tool_failure([_search_dead("a")[1], _search_ok("b")[1]]))
@@ -127,7 +147,7 @@ class NativeProtocol(unittest.TestCase):
                       "duration_ms": 1, "tokens": {}}
         with mock.patch.object(la, "_ollama_turn", side_effect=[tool_step, tool_step, tool_step, final_step]) as turn, \
              mock.patch.object(la, "tool_search", side_effect=_search_ok) as search, mock.patch.object(rb, "ollama_version", return_value={}):
-            r = la.run_loop(rec(max_turns=6), "ollama")
+            r = la.run_loop(rec(max_turns=6), "ollama_ministral")
         self.assertEqual(search.call_count, 1)                                  # executed once
         self.assertEqual(r["loop"]["repeated_tool_calls"], 2)
         self.assertEqual([t["status"] for t in r["loop"]["tool_calls"]], ["ok", "repeated", "repeated"])
@@ -138,8 +158,78 @@ class NativeProtocol(unittest.TestCase):
     def test_backend_error_mid_loop_is_surfaced(self):
         with mock.patch.object(la, "_ollama_turn", return_value={"status": "error", "reason": "transport", "text": "boom"}), \
              mock.patch.object(rb, "ollama_version", return_value={}):
-            r = la.run_loop(rec(), "ollama")
+            r = la.run_loop(rec(), "ollama_ministral")
         self.assertEqual((r["status"], r["reason"]), ("error", "transport"))
+
+
+class LoopSettings(unittest.TestCase):
+    """2026-12-21 (Uroš): the tool loop runs an arm under the arm's own settings. Until then every arm
+    ran it at temperature 0 with reasoning as a plain on/off, while each stored row carried the arm's
+    vendor sampling as if it had applied."""
+
+    class _Resp:
+        status_code = 200
+        def json(self):
+            return {"message": {"role": "assistant", "content": FINAL, "thinking": "t"}, "prompt_eval_count": 9, "eval_count": 4}
+
+    def _sent(self, backend):
+        with mock.patch.object(la.httpx, "post", return_value=self._Resp()) as post:
+            step = la._ollama_turn([{"role": "system", "content": "S"}, {"role": "user", "content": "U"}],
+                                   tools=True, schema=None, backend=backend)
+        self.assertEqual(step["status"], "ok")
+        return post.call_args.kwargs["json"]
+
+    def test_a_loop_turn_sends_the_arms_sampling_and_reasoning_level(self):
+        bolt = self._sent("ollama_bolt")
+        self.assertEqual((bolt["options"]["temperature"], bolt["options"]["top_p"], bolt["options"]["top_k"]), (1.0, 0.95, 64))
+        self.assertIs(bolt["think"], True); self.assertEqual(bolt["options"]["seed"], rb.OLLAMA_SEED)
+        gpt = self._sent("ollama_gptoss")
+        self.assertEqual(gpt["think"], "medium"); self.assertEqual(gpt["options"]["temperature"], 1.0)
+        self.assertNotIn("top_p", gpt["options"]); self.assertNotIn("top_k", gpt["options"])
+        for name in rb.OLLAMA_MODELS:                       # no arm runs the loop at temperature 0 any more
+            sent = self._sent(name)
+            self.assertEqual(sent["options"]["temperature"], rb.ollama_cfg(name)["temperature"])
+            self.assertGreater(sent["options"]["temperature"], 0)
+
+    def test_a_loop_turn_for_an_arm_without_a_reasoning_switch_sends_no_think_field(self):
+        # the server refuses `think: true` for the Mistral model; its reasoning comes from its prompt
+        self.assertNotIn("think", self._sent("ollama_ministral"))
+        for name in rb.OLLAMA_MODELS:
+            self.assertIs(self._sent(name)["truncate"], False)
+
+    def test_a_conversation_that_outgrows_the_window_ends_as_too_large_never_as_an_answer(self):
+        # 2026-12-21: left alone, the server cuts an oversized conversation to half the window and
+        # answers. With `truncate: false` it refuses, and the loop records the turn it happened on.
+        class Refused:
+            status_code = 400
+            text = '{"error":"request (51200 tokens) exceeds the available context size (49152 tokens), try increasing it"}'
+        with mock.patch.object(la.httpx, "post", return_value=Refused()):
+            step = la._ollama_turn([{"role": "system", "content": "S"}, {"role": "user", "content": "U"}],
+                                   tools=True, schema=None, backend="ollama_bolt")
+        self.assertEqual((step["status"], step["reason"], step["observed_token_count"]), ("skipped", "context_exceeded", 51200))
+        with mock.patch.object(la, "_ollama_turn", side_effect=[step]), \
+             mock.patch.object(rb, "ollama_version", return_value={**rb.settings_key("ollama_bolt")}):
+            r = la.run_loop(rec(), "ollama_bolt")
+        self.assertEqual((r["status"], r["reason"], r["loop"]["turn_at_exceed"]), ("skipped", "context_exceeded", 1))
+
+    def test_loop_rows_carry_the_mark_and_older_loop_rows_are_history(self):
+        final = [{"status": "ok", "message": {"role": "assistant", "content": FINAL}, "text": FINAL, "tool_calls": [],
+                  "thinking": "t", "duration_ms": 10, "tokens": {"input": 300, "output": 80}}]
+        key = rb.settings_key("ollama_bolt")
+        with mock.patch.object(la, "_ollama_turn", side_effect=final), \
+             mock.patch.object(rb, "ollama_version", return_value={**key, "digest": "d"}):
+            r = la.run_loop(rec(), "ollama_bolt")
+        self.assertEqual(r["backend_version"]["loop_settings"], rb.LOOP_SETTINGS)
+        row = {"backend": "ollama_bolt", "mode": "loop", "backend_version": r["backend_version"]}
+        self.assertTrue(rb.is_current_period(row))
+        old = {"backend": "ollama_bolt", "mode": "loop", "backend_version": {**key, "digest": "d"}}
+        self.assertFalse(rb.is_current_period(old))         # written while the loop ran at temperature 0
+        # a direct row never carried the mark and is judged on the arm's settings alone
+        self.assertTrue(rb.is_current_period({"backend": "ollama_bolt", "mode": "exact", "backend_version": {**key, "digest": "d"}}))
+        self.assertTrue(rb.is_current_period({"backend": "ollama_bolt", "mode": "frozen", "backend_version": {**key, "digest": "d"}}))
+        # a retired arm's loop rows stay as they were read before
+        last = rb.RETIRED_OLLAMA["ollama_nano30b"]
+        self.assertTrue(rb.is_current_period({"backend": "ollama_nano30b", "mode": "loop", "backend_version": dict(last)}))
 
 
 class ActionJsonProtocol(unittest.TestCase):

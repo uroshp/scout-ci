@@ -20,9 +20,10 @@ could hold that role. Nothing here changes the older lanes' bars.
 
 - Reference: the live paid model as it ran (one sample; its self-agreement ceiling is `unmeasured`
   until the optional paid re-run is authorised).
-- `apple_ondevice`: Apple's on-device model as `fm serve` exposes it (macOS 27, one fixed setting,
-  no reasoning level, guardrails default), temperature 0, schema-constrained JSON; the served
-  model's name is read from `fm models` and recorded in the version (see below).
+- `apple_ondevice`: RETIRED from the nightly comparison 2026-12-21 (see "2026-12-21" below). It was
+  Apple's on-device model as `fm serve` exposes it (macOS 27, one fixed setting, no reasoning level,
+  guardrails default), temperature 0, schema-constrained JSON; the served model's name is read from
+  `fm models` and recorded in the version (see below). Its results stay as history.
 - The Ollama arms (one backend NAME per model, each its own results folder, scorecard column and
   streak; run one after another, each alone on the box, unloaded before the next loads; the order
   rotates by weekday; per-arm cap 45 min inside the 05:00-08:30 window). Registry:
@@ -49,8 +50,8 @@ could hold that role. Nothing here changes the older lanes' bars.
   Smoke 2026-11-02 (reasoning on, nothing written): Nemotron 10 of 10 answered and parsed in 19 s to
   190 s a call, traces 1.1k to 7.5k characters; Gemma 9 of 10 (the skip above), 52 s to 258 s,
   traces 5k to 15k characters; no budget hit on either.
-  - `ollama` = Mistral AI, Magistral Small 1.2 24B q4_K_M (the original arm; the name stays so
-    its labels and streaks hold).
+  - `ollama` = Mistral AI, Magistral Small 1.2 24B q4_K_M (the original arm). RETIRED 2026-12-21;
+    `ollama_ministral` holds the Mistral lane (see "2026-12-21" below).
   - `ollama_nemotron` = NVIDIA, Nemotron 3 Nano 4B q8_0 (added 2026-09-30). NVIDIA's 30B MoE
     builds are 23-25 GB on Ollama and cannot sit fully on a 24 GB box, so the edge-class model
     represents the vendor; its arm is read as "edge model vs 24B-class", like Apple's.
@@ -65,8 +66,9 @@ could hold that role. Nothing here changes the older lanes' bars.
     own parameter file. Smoke 11/2: 10 of 10 answered and parsed, 27 s to 196 s a call. The 74B Bolt
     (2-bit experts, 22 GB of weights, NVIDIA's recipes start at a 32 GB RTX card or a 64 GB Spark)
     does not fit a 24 GB Mac, whose GPU gets 17.8 GB by default and about 21.5 GB at most.
-  - `ollama_nano30b` = NVIDIA, Nemotron 3 Nano 30B-A3B (30B total, ~3.5B active, hybrid Mamba-2
-    MoE), the peer to Gemma 4 26B-A4B; unsloth's IQ4_XS GGUF, 18.2 GB (Ollama's own builds are 24 GB
+  - `ollama_nano30b` = NVIDIA, Nemotron 3 Nano 30B-A3B: RETIRED 2026-12-21; `ollama_lightning`
+    holds the NVIDIA 30B lane (see "2026-12-21" below). It was 30B total, ~3.5B active, hybrid Mamba-2
+    MoE, the peer to Gemma 4 26B-A4B; unsloth's IQ4_XS GGUF, 18.2 GB (Ollama's own builds are 24 GB
     GGUF or MLX-only, and MLX needs a 32 GB Mac). Fits once macOS lets the GPU take 21 GB:
     `sudo sysctl iogpu.wired_limit_mb=21504` (Uroš, 2026-11-02 21:20 PT; resets at reboot, so a
     LaunchDaemon or /etc/sysctl.conf entry is the follow-up). Reasoning on, temperature 0.6, top_p
@@ -93,6 +95,63 @@ could hold that role. Nothing here changes the older lanes' bars.
     "AFM 3 Core Advanced", the 20B sparse model, since macOS 27.2; the arm had assumed the 3B
     "instruct_3b" from 9/28). Its window is still 8,192 tokens (probed 11/2: 8,070 answered,
     9,570 refused), so its coverage does not change.
+  - **2026-12-21: current models, every arm reasons, proven from output.** Uroš, 12/20: "using old
+    models is not simulating real world"; 12/21: "make sure all models are reasoning. non resoning
+    make no sense for this", then "retire apple and fix the tool-loop settings".
+    - Mistral lane: `ollama_ministral` = Ministral 3 14B Reasoning (Dec 2025), Mistral's own Q4_K_M
+      GGUF, 8.2 GB, `num_ctx` 49152, temperature 1.0, top_p 0.95 per its card, reserve 8192, with
+      Mistral's published system prompt in front of Scout's (`MINISTRAL_SYSTEM`). Everything Mistral
+      released in 2026 is 95B parameters or more and does not fit this box. The server has no
+      reasoning switch for this GGUF: `think: true` is refused ("does not support thinking"), so
+      the request carries no `think` field (`think_switch`). The model reasons from the published
+      prompt alone and the server returns the trace apart from the answer; without that prompt it
+      answered a test question at once, with no trace, and got it wrong. At the budget it is
+      continued once without that prompt, the trace handed back as the assistant's own words. It
+      reads about 100 tokens a second and writes about 10 (Magistral: 56 and 6), so it keeps
+      Magistral's 1,800 s wait for one answer. Magistral (`ollama`) is retired with its history.
+    - NVIDIA 30B lane: `ollama_lightning` = Nemotron 3.5 Lightning 30B-A3B (released 2026-08-11),
+      bartowski's IQ4_XS GGUF, 18.9 GB (Ollama's own build is 25 GB), `num_ctx` 49152, reasoning on,
+      temperature 1.0, top_p 0.95 per NVIDIA's card, reserve 8192. 17.1 GiB in memory, all of it on
+      the GPU under `iogpu.wired_limit_mb=21504`, which a root boot job now sets at every restart
+      (`~/scout-tools/gpu-limit/`, 2026-12-20; the limit had reset and the 30B lane wrote nothing
+      from 11/9 to 12/20). It reads about 340 tokens a second and writes about 30. Nemotron 3 Nano
+      30B (`ollama_nano30b`) is retired with its history; its last night, 12/20, was its first
+      since 11/9: 14 answers, all with a trace.
+    - By-hand test 2026-12-21 on stored production calls, nothing written (direct = the stored
+      prompt as it ran; tool loop = the model searches for itself):
+      Lightning direct fact-check verdict: 388 s, 14,023 tokens in, 38,089-character trace, budget
+      reached and continued once, answer parsed. Lightning tool loop, search step: 224 s, 13 turns,
+      12 searches, a trace on 12 turns, answer parsed.
+      Ministral direct fact-check verdict: 384 s, 14,133 tokens in, 8,585-character trace, no budget
+      hit, answer parsed. Ministral tool loop, search step: 344 s, 2 turns, 5 searches, a trace on
+      both turns, answer parsed. Ministral with the
+      budget forced to 96 tokens (the rescue path): 312 s, continued once, answer parsed; the
+      continuation reads the prompt again (about 100 s for 10,800 tokens), because it goes out
+      without Mistral's prompt.
+    - Apple (`apple_ondevice`) left the nightly comparison (`APPLE_ARM_LIVE = False`). It has no
+      reasoning setting (`fm respond`, `fm serve` and `fm chat` on macOS 27.2.1 list none; none of
+      its 121 December answers carries a trace) and its 8,192-token window refused 1,343 of its
+      1,490 December calls. The lane script, the nightly read-out and the canary read the flag; the
+      backend still runs by hand. Look again when macOS ships a model with a reasoning setting.
+    - The tool loop runs an arm under the arm's own settings (`LOOP_SETTINGS = "arm"`): its
+      sampling, its reasoning level and its system prompt, as a direct call does. Until this date
+      the loop sent temperature 0 and a plain on/off for reasoning to every arm, and left the
+      Mistral prompt out, so Magistral answered all 34 of its tool-loop calls (11/4 to 12/4)
+      without reasoning while all 195 direct answers carried a trace. Every new tool-loop row
+      carries the mark; rows without it are history for the live arms and the lane redoes them,
+      newest first.
+    - Reasoning is checked from stored output every night, per arm and per path: the read-out
+      prints "reasoning traces N of M answers today (tool loop X of Y)" and marks an arm that
+      answered on either path without a trace; the canary turns the mark into a finding.
+    - An oversized prompt is refused, never cut (`NO_TRUNCATE`). Left alone, the server cuts a
+      prompt larger than the window to half the window and answers anyway, with a warning in its
+      own log only. The exact token count is itself a chat call, so on an oversized prompt it came
+      back as the cut size, the fit check passed, and the call ran on half its prompt and was
+      stored as an answer: 4 rows in 7,885, all Ask Scout answers of 32k to 54k tokens (Gemma 12/18
+      and 12/21, gpt-oss and Bolt 12/21). Every request now says `truncate: false`: the server
+      refuses with the real size, the call is recorded `context_exceeded`, and a tool-loop
+      conversation that outgrows the window ends the same way. The 4 rows are set aside
+      (`answered_on_cut_prompt`) and the lane runs those calls again.
   A swap of any arm's tag is a new period, never silent. An arm is "warming up" until it has
   attempted 20 calls in the period. The `common` population is per ROLE (2026-10-19): an arm joins
   a role's population once it attempted at least 90% of that role's calls (`COMMON_COVERAGE`); an

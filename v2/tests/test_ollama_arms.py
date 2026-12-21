@@ -32,16 +32,17 @@ def _rec(role="gate_judge"):
 
 class Registry(unittest.TestCase):
     def test_three_arms_registered_and_unknown_still_raises(self):
-        for name in ("ollama", "ollama_bolt", "ollama_gemma4", "ollama_gptoss"):
+        for name in ("ollama_ministral", "ollama_bolt", "ollama_gemma4", "ollama_gptoss", "ollama_lightning"):
             self.assertIn(name, rb.BACKENDS); self.assertIn(name, rb.LOCAL_BACKENDS)
             self.assertTrue(rb.is_ollama(name)); self.assertIn("tag", rb.ollama_cfg(name))
             self.assertIn(name, localagent.TOOL_PROTOCOL)
         self.assertFalse(rb.is_ollama("apple_ondevice"))
-        for bad in ("ollama.gemma", "ollama_lightning", "mistral_hosted"):
+        # an unknown name raises, and so does a retired arm's: its history is read, never replayed
+        for bad in ("ollama.gemma", "ollama_superfast", "mistral_hosted", "ollama", "ollama_nano30b"):
             with self.assertRaises(rb.UnknownBackend):
                 rb.drive_replay(_rec(), bad)
         self.assertTrue(all("." not in n for n in rb.OLLAMA_MODELS))   # load_results skips dotted folders
-        self.assertEqual(rb.OLLAMA_MODELS["ollama"]["tag"], rb.OLLAMA_TAG)   # Magistral keeps its name
+        self.assertEqual(rb.OLLAMA_MODELS[rb.DEFAULT_OLLAMA]["tag"], rb.OLLAMA_TAG)   # the aliases follow the default arm
 
     def test_each_arm_sends_its_own_tag_and_context(self):
         body = {"message": {"role": "assistant", "content": '{"verdict":"confirm","reason":"r"}'},
@@ -62,14 +63,15 @@ class Registry(unittest.TestCase):
         # call needs about 940 s; every arm waited 900 s and that call was cut each night. The wait
         # is the arm's own, it reaches both request paths, and it is NOT in the settings key: a
         # longer wait changes which calls get an answer, never the answer, so no period opens.
-        self.assertEqual(rb.call_timeout("ollama"), 1800.0)
-        for name in ("ollama_gemma4", "ollama_gptoss", "ollama_bolt", "ollama_nano30b"):
-            self.assertEqual(rb.call_timeout(name), 900.0)
+        # (Magistral retired 2026-12-21. Ministral, the Mistral model after it, writes about 12
+        # tokens a second here and keeps the 1,800 s wait; every other arm waits 900 s.)
+        for name in rb.OLLAMA_MODELS:
+            self.assertEqual(rb.call_timeout(name), 1800.0 if name == "ollama_ministral" else 900.0)
         for name in rb.OLLAMA_MODELS:
             self.assertNotIn("timeout", json.dumps(rb.settings_key(name)))
         body = {"message": {"role": "assistant", "content": '{"verdict":"confirm","reason":"r"}'},
                 "prompt_eval_count": 8, "eval_count": 3}
-        for name, want in (("ollama", 1800.0), ("ollama_bolt", 900.0)):
+        for name, want in (("ollama_ministral", 1800.0), ("ollama_bolt", 900.0)):
             with mock.patch.object(rb.httpx, "post", return_value=_Resp(200, body)) as post, \
                  mock.patch.object(rb, "ollama_version", return_value={"tag": rb.ollama_cfg(name)["tag"]}), \
                  mock.patch.object(rb, "ollama_budget", return_value=(256, 8, "estimate")):
@@ -163,6 +165,13 @@ class Canary(unittest.TestCase):
         # an arm the runner skipped on purpose (the run's deadline passed before it started) left its trace
         self.assertEqual(lc.arm_problems(log + "2026-10-24 06:31:00 PDT  ollama_gemma4 arm skipped (deadline 06:30 "
                                                "passed before it started; it catches up tomorrow night)\n"), [])
+        # Apple's arm is retired (2026-12-21): a night without its line is clean. While an arm of its
+        # kind is live, its missing line is a finding again.
+        no_apple = "2026-12-22 23:00:00 PST  === replay start\n" + "".join(
+            f"2026-12-23 01:00:00 PST  {name} arm exit 0\n" for name in rb.OLLAMA_MODELS)
+        self.assertEqual(lc.arm_problems(no_apple), [])
+        with mock.patch.object(rb, "APPLE_ARM_LIVE", True):
+            self.assertEqual(lc.arm_problems(no_apple), ["replay: the Apple arm left no exit line today"])
 
     def test_arbiter_silence_is_a_finding(self):
         lc = _script("lanes_canary")
@@ -253,6 +262,24 @@ class Canary(unittest.TestCase):
         self.assertEqual(len(bad), 1); self.assertIn("stale copy", bad[0]); self.assertIn("could not read Username", bad[0])
         self.assertEqual(lc.mirror_problems(base + "[store] mirror pull failed (x)\n"), [])    # still running: not yet a finding
         self.assertEqual(lc.mirror_problems(""), [])
+
+    def test_an_arm_that_answered_without_reasoning_is_a_canary_finding(self):
+        # 2026-12-21 (Uroš: every local model reasons). The read-out marks an arm whose answers carry
+        # no reasoning trace; the canary turns that mark into a finding so it reaches a person.
+        lc = _script("lanes_canary")
+        clean = ("## Arms\n- ollama_ministral: Mistral AI tag: 40 results, 12 today; reasoning traces 12 of 12 answers today "
+                 "(tool loop 3 of 3), budget hit 0\n- ollama_bolt: NVIDIA tag: 90 results, 30 today; reasoning traces 30 of 30 "
+                 "answers today, budget hit 1\n")
+        self.assertEqual(lc.reasoning_problems(clean), [])
+        self.assertEqual(lc.reasoning_problems(""), [])
+        bad = clean + ("- ollama_gemma4: Google tag: 50 results, 9 today; reasoning traces 6 of 9 answers today (tool loop 0 of 3), "
+                       "budget hit 0  <-- NO REASONING TRACE in the tool-loop answers\n"
+                       "- ollama_gptoss: OpenAI tag: 50 results, 4 today; reasoning traces 0 of 4 answers today, budget hit 0"
+                       "  <-- REASONING SET ON BUT NO TRACE\n")
+        probs = lc.reasoning_problems(bad)
+        self.assertEqual(len(probs), 2)
+        self.assertIn("arm ollama_gemma4 answered without reasoning last night (no reasoning trace in the tool-loop answers)", probs[0])
+        self.assertIn("arm ollama_gptoss answered without reasoning last night", probs[1])
 
 
 if __name__ == "__main__":

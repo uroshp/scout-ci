@@ -215,6 +215,7 @@ def check_replay(day: date) -> list[str]:
         if why:
             problems.append(f"replay: scored a backlog: {why} (newest bundle {newest[0]})")
     problems += arm_problems(run_log)
+    problems += reasoning_problems(run_log)
     if "=== replay end ===" not in run_log:
         problems.append("replay: the last run has no '=== replay end ===' line (aborted)")
     else:
@@ -248,8 +249,23 @@ def arm_problems(today_log: str) -> list[str]:
     for name in replaybackends.OLLAMA_MODELS:
         if f"{name} arm exit" not in today_log and f"{name} arm skipped" not in today_log:
             out.append(f"replay: arm {name} left no exit line today (never started, or the runner predates it)")
-    if "apple arm exit" not in today_log and "apple arm skipped" not in today_log:
+    if replaybackends.APPLE_ARM_LIVE and "apple arm exit" not in today_log and "apple arm skipped" not in today_log:
         out.append("replay: the Apple arm left no exit line today")
+    return out
+
+
+def reasoning_problems(today_log: str) -> list[str]:
+    """Every local arm reasons (Uroš, 2026-12-21: a model that does not reason makes no sense in this
+    comparison). The nightly read-out counts the answers that carry a reasoning trace, per arm and
+    per path, and marks an arm that answered with none; that mark is a finding here, so it reaches
+    a person. Magistral answered without reasoning for five weeks (found 11/2) and then for a month
+    in the tool loop alone (found 12/10), each time with the setting on and nobody reading the output."""
+    out = []
+    for line in (today_log or "").splitlines():
+        if "<-- REASONING SET ON BUT NO TRACE" in line or "<-- NO REASONING TRACE" in line:
+            arm = line.strip().lstrip("- ").split(":", 1)[0]
+            what = line.split("<--", 1)[1].strip().lower()
+            out.append(f"replay: arm {arm} answered without reasoning last night ({what})")
     return out
 
 

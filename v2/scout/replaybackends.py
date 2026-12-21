@@ -8,7 +8,7 @@ the live hook builds) to a candidate model and returns a uniform result dict. Ba
                   role. Fit is pre-flighted with `fm count-tokens` (exact); a call that does not fit
                   is persisted as `context_exceeded` and never sent. No reasoning level exists on
                   this model (verified 2026-09-28); guardrails are not settable over HTTP (default).
-  ollama*         the Ollama arms (OLLAMA_MODELS: Magistral, Nemotron Nano, Gemma 4) via `ollama serve`
+  ollama*         the Ollama arms (OLLAMA_MODELS, one per vendor model) via `ollama serve`
                   on loopback, reasoning on, seed, `format` = the role schema; pre-flight estimate
                   with a reasoning reserve; a call still reasoning at the bound is continued once
                   with its trace closed; the server log is scanned for silent prompt truncation.
@@ -31,19 +31,21 @@ import httpx
 from scout import config, rolespecs
 
 # Ollama arms (2026-09-30): one backend NAME per model, each its own results folder, scorecard
-# column and streak. "ollama" stays Magistral's name so its labels, snapshots and streaks hold.
-# Names carry no dot (modelcompare.load_results skips dotted folders). Per-arm env overrides:
-# SCOUT_OLLAMA_TAG_<KEY>, SCOUT_OLLAMA_NUM_CTX_<KEY> where KEY = the name upper-cased minus
-# "OLLAMA_" ("MAGISTRAL" for the legacy name; the legacy SCOUT_OLLAMA_TAG/NUM_CTX still apply to it).
+# column and streak. A new model gets a new name and the old one moves to RETIRED_OLLAMA, so a
+# stored row's backend always names the model that wrote it ("ollama" was Magistral's name from
+# 2026-09-28 until it retired on 2026-12-21). Names carry no dot (modelcompare.load_results skips
+# dotted folders). Per-arm env overrides: SCOUT_OLLAMA_TAG_<KEY>, SCOUT_OLLAMA_NUM_CTX_<KEY> where
+# KEY = the name upper-cased minus "OLLAMA_".
 def _arm(key: str, tag: str, vendor: str, num_ctx: int = 49152, chars_per_token: float = 3.0,
          think: bool = True, think_reserve: int = 2048, temperature: float = 0.0,
          top_p: float | None = None, top_k: int | None = None, think_level: str | None = None,
-         system_prefix: str | None = None, call_timeout_s: float = 900.0) -> dict:
+         system_prefix: str | None = None, call_timeout_s: float = 900.0,
+         think_switch: bool = True) -> dict:
     # think_reserve: output tokens a model may spend reasoning before its answer, on top of the
     # role's output reserve; together they bound generation (num_predict) and feed the fit check.
     # A call still reasoning at that bound is continued once with the trace closed (see _ollama).
-    # temperature / top_p / top_k: the arm's sampling. Magistral keeps temperature 0; the two
-    # small models run their vendor's recommended reasoning-mode sampling (2026-11-02). Per-arm env:
+    # temperature / top_p / top_k: the arm's sampling, each arm on its vendor's recommended
+    # reasoning-mode values (2026-11-02). Per-arm env:
     # SCOUT_OLLAMA_THINK_<KEY> (1/0), SCOUT_OLLAMA_TEMPERATURE_<KEY>, SCOUT_OLLAMA_TOP_P_<KEY>,
     # SCOUT_OLLAMA_TOP_K_<KEY>, SCOUT_OLLAMA_THINK_RESERVE_<KEY> (smoke tests; the lane sets none).
     def _f(name, default, cast):
@@ -62,51 +64,68 @@ def _arm(key: str, tag: str, vendor: str, num_ctx: int = 49152, chars_per_token:
             # `think` value in place of the boolean; part of the settings key
             "think_level": _f("THINK_LEVEL", think_level, str),
             # text prepended to Scout's system prompt for a model whose reasoning is triggered by its
-            # own system prompt (Magistral); part of the settings key as a hash
+            # own system prompt (the Mistral models); part of the settings key as a hash
             "system_prefix": system_prefix,
+            # False for a model the server has no reasoning switch for: it rejects `think: true`
+            # ("does not support thinking") and the model reasons from its system prompt alone
+            # (system_prefix), with the server still returning the trace apart from the answer.
+            # The request then carries no `think` field at all. Not in the settings key: it says how
+            # the request is spelled, and `thinking` + `system_prefix` already say the arm reasons.
+            "think_switch": think_switch,
             # how long the client waits for ONE answer (seconds). Not a model setting and not in the
             # settings key: a longer wait changes which calls get an answer, never the answer. Sized
-            # to the arm's measured speed (see the Magistral entry). Env: SCOUT_OLLAMA_CALL_TIMEOUT_<KEY>.
+            # to the arm's measured speed (Magistral needed 1,800 on this box, 2026-12-19). Env:
+            # SCOUT_OLLAMA_CALL_TIMEOUT_<KEY>.
             "call_timeout_s": _f("CALL_TIMEOUT", call_timeout_s, float)}
 
 
-# Mistral's own default system prompt for Magistral, verbatim from the Ollama model's `system` layer
-# (magistral:24b). It is what makes the model open a <think> block. Scout's judge/challenger prompts
-# REPLACE the system prompt, so with it absent Magistral never reasoned: 910 of 910 stored answers
-# carry an empty trace (found 2026-11-02). Public vendor text, not Scout methodology.
-MAGISTRAL_SYSTEM = (
-    "A user will ask you to solve a task. You should first draft your thinking process (inner monologue) "
-    "until you have derived the final answer. Afterwards, write a self-contained summary of your thoughts "
-    "(i.e. your summary should be succinct but contain all the critical steps you needed to reach the "
-    "conclusion). You should use Markdown and Latex to format your response. Write both your thoughts and "
-    "summary in the same language as the task posed by the user.\n\nYour thinking process must follow the "
-    "template below:\n<think>\nYour thoughts or/and draft, like working through an exercise on scratch paper. "
-    "Be as casual and as long as you want until you are confident to generate a correct answer.\n</think>")
+# Mistral's published system prompt for the Ministral 3 reasoning models, verbatim from
+# SYSTEM_PROMPT.txt in mistralai/Ministral-3-14B-Reasoning-2512 (read 2026-12-21). The model card says
+# to use it together with one's own system prompt; it is what makes the model open a [THINK] block.
+# Scout's prompts replace the system prompt, and without this text Magistral, the Mistral model
+# before this one, never reasoned (found 2026-11-02: every stored answer had an empty trace).
+# Public vendor text, not Scout methodology.
+MINISTRAL_SYSTEM = (
+    '# HOW YOU SHOULD THINK AND ANSWER\n\nFirst draft your thinking process (inner monologue) until you '
+    'arrive at a response. Format your response using Markdown, and use LaTeX for any mathematical '
+    'equations. Write both your thoughts and the response in the same language as the input.\n\nYour '
+    'thinking process must follow the template below:[THINK]Your thoughts or/and draft, like working '
+    'through an exercise on scratch paper. Be as casual and as long as you want until you are confident '
+    'to generate the response to the user.[/THINK]Here, provide a self-contained response.')
 
 # Arms retired from the nightly rotation keep their history: the scorecard reads their rows under the
 # settings they last ran with (2026-11-02: Nemotron 3 Nano 4B retired, Bolt E4B is NVIDIA's edge arm).
 RETIRED_OLLAMA = {
     "ollama_nemotron": {"tag": "nemotron-3-nano:4b-q8_0", "num_ctx": 49152, "thinking": False, "vendor": "NVIDIA"},
+    # Retired 2026-12-21, when a newer model of the same vendor took each lane (Uroš: "using old models
+    # is not simulating real world"). Each entry is the arm's last settings key, as its stored rows
+    # carry it: Magistral Small 1.2 24B with Mistral's reasoning prompt (the hash) at 0.7 / 0.95, and
+    # Nemotron 3 Nano 30B at 0.6 / 0.95.
+    "ollama": {"tag": "magistral:24b", "num_ctx": 49152, "thinking": True, "vendor": "Mistral AI",
+               "sampling": {"temperature": 0.7, "top_p": 0.95, "top_k": None, "think_reserve": 2048},
+               "system_prefix": "b463543743eb"},
+    "ollama_nano30b": {"tag": "hf.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF:IQ4_XS", "num_ctx": 49152,
+                       "thinking": True, "vendor": "NVIDIA",
+                       "sampling": {"temperature": 0.6, "top_p": 0.95, "top_k": None, "think_reserve": 8192}},
 }
 
 OLLAMA_MODELS = {
     # Defaults are the LANE's settings (2026-11-02): the period filter compares stored results with
     # these from any process (the nightly read-out, the 1st/15th check-in Action, the canary), so a
     # value that only lives in ~/scout-replay/env would set every real result aside as history.
-    # Magistral: reasoning REAL since 2026-11-02 (Uroš). Mistral's own reasoning instruction goes in
-    # front of Scout's prompt (MAGISTRAL_SYSTEM) and the model runs its recommended 0.7 / 0.95; both
-    # are in the settings key, so the 948 earlier rows (no trace, temperature 0) are history.
-    "ollama": _arm("MAGISTRAL", os.environ.get("SCOUT_OLLAMA_TAG", "magistral:24b"), "Mistral AI",
-                   num_ctx=int(os.environ.get("SCOUT_OLLAMA_NUM_CTX", "49152")),     # 49152 since 2026-09-29
-                   temperature=0.7, top_p=0.95, system_prefix=MAGISTRAL_SYSTEM,
-                   # The wait is sized to the model's speed (2026-12-19). On this box Magistral reads
-                   # about 56 tokens a second and writes about 6 (server log, 11/1 and 12/18, unchanged).
-                   # The screen call of the largest card is a 20,700-token prompt and 3,548 tokens of
-                   # room (answer + reasoning): 6 min to read, 9.5 min to write, about 940 s. The old
-                   # 900 s wait cut it every night from 12/9, when that prompt grew by a tenth, and the
-                   # cut call was retried first on every attempt: the arm replayed 10 calls in 10 nights.
-                   # The largest prompt the model's window can hold needs about 1,340 s; 1,800 covers it.
-                   call_timeout_s=1800),
+    # Mistral lane: Ministral 3 14B Reasoning (Dec 2025) since 2026-12-21. It is the newest Mistral
+    # model this 24 GB box can hold: everything Mistral released in 2026 is 95B parameters or more.
+    # Mistral's own Q4_K_M GGUF, 8.2 GB. Its card: the published system prompt alongside one's own
+    # (MINISTRAL_SYSTEM), temperature 1 "for most environments", and its code samples use top_p 0.95.
+    # Budget 8192 like the other arms. It took the lane from Magistral Small 1.2 24B (RETIRED_OLLAMA
+    # "ollama"), which wrote about 6 tokens a second here and answered six calls a night.
+    # Measured 2026-12-21 on this box: the server has no reasoning switch for this GGUF (`think:
+    # true` is refused) and the model reasons from the published prompt alone, the trace returned
+    # apart from the answer; without that prompt it answers at once with no trace (think_switch).
+    # It writes about 12 tokens a second, so one answer gets the wait Magistral had.
+    "ollama_ministral": _arm("MINISTRAL", "hf.co/mistralai/Ministral-3-14B-Reasoning-2512-GGUF:Q4_K_M",
+                             "Mistral AI", think=True, think_reserve=8192, temperature=1.0, top_p=0.95,
+                             system_prefix=MINISTRAL_SYSTEM, think_switch=False, call_timeout_s=1800.0),
     # NVIDIA Nemotron 3 Nano 4B ran as the NVIDIA arm 2026-09-30 to 2026-11-02 (reasoning off; the
     # 30B MoE builds, 23-25 GB at Q4, cannot sit fully on a 24 GB box) and is RETIRED in favour of
     # Bolt E4B below (Uroš, 11/2); its 1,117 results stay as history (RETIRED_OLLAMA).
@@ -126,16 +145,33 @@ OLLAMA_MODELS = {
     # 1.0, top_p 0.95, top_k 64. Smoke 11/2: 10 of 10 answered and parsed, 27 s to 196 s a call.
     "ollama_bolt": _arm("BOLT", "nemotron-3.5-bolt:e4b-q8_0", "NVIDIA", think=True, think_reserve=8192,
                         temperature=1.0, top_p=0.95, top_k=64),
-    # NVIDIA Nemotron 3 Nano 30B-A3B, the peer to Gemma 4 26B-A4B (30B total, ~3.5B active, hybrid
-    # Mamba-2 MoE). Ollama's own builds are 24 GB (GGUF) or MLX-only (18 GB, gated to 32 GB Macs);
-    # this is unsloth's IQ4_XS GGUF, 18.2 GB, which fits once macOS lets the GPU take 21 GB
-    # (`sudo sysctl iogpu.wired_limit_mb=21504`, Uroš 2026-11-02; resets at reboot). NVIDIA's Nano
-    # card: reasoning on at temperature 0.6, top_p 0.95; budget 8192 like the other arms.
-    "ollama_nano30b": _arm("NANO30B", "hf.co/unsloth/Nemotron-3-Nano-30B-A3B-GGUF:IQ4_XS", "NVIDIA",
-                           think=True, think_reserve=8192, temperature=0.6, top_p=0.95),
+    # NVIDIA 30B lane: Nemotron 3.5 Lightning 30B-A3B (released 2026-08-11) since 2026-12-21, the
+    # successor to the Nemotron 3 Nano 30B that ran here (RETIRED_OLLAMA "ollama_nano30b") and the
+    # peer to Gemma 4 26B-A4B. Ollama's own GGUF build is 25 GB; this is bartowski's IQ4_XS GGUF,
+    # 18.9 GB, which fits once macOS lets the GPU take 21 GB (`iogpu.wired_limit_mb=21504`, set at
+    # every restart by a root boot job since 2026-12-20). NVIDIA's card: reasoning on by default,
+    # temperature 1.0, top_p 0.95; budget 8192 like the other arms.
+    "ollama_lightning": _arm("LIGHTNING", "hf.co/bartowski/NVIDIA-Nemotron-3.5-Lightning-30B-A3B-GGUF:IQ4_XS",
+                             "NVIDIA", think=True, think_reserve=8192, temperature=1.0, top_p=0.95),
 }
 BACKENDS = ("apple_ondevice", *OLLAMA_MODELS, "anthropic")
 LOCAL_BACKENDS = ("apple_ondevice", *OLLAMA_MODELS)
+
+# Apple's on-device model left the nightly comparison on 2026-12-21 (Uroš: every local model
+# reasons; one that does not makes no sense here). It has no reasoning setting: `fm respond`,
+# `fm serve` and `fm chat` on macOS 27.2.1 list none, and none of its 121 December answers carries
+# a trace. Its 8,192-token window also refused 1,343 of its 1,490 December calls. Its results stay
+# in the store as history and the backend below still runs by hand. The lane (~/scout-replay/run.sh),
+# the nightly read-out and the canary read this flag. Look again when macOS ships a model with a
+# reasoning setting.
+APPLE_ARM_LIVE = False
+
+# The tool loop runs an arm under the arm's own settings since 2026-12-21: its sampling, its
+# reasoning level and its system prompt, exactly as a direct call does. Before that the loop sent
+# temperature 0 and a plain on/off for reasoning to every arm, while each stored row carried the
+# arm's settings as if they had applied. A tool-loop row is in the current period only with this
+# mark; the rows written before it are history.
+LOOP_SETTINGS = "arm"
 
 
 def is_ollama(backend: str) -> bool:
@@ -149,6 +185,50 @@ def ollama_cfg(backend: str) -> dict:
 def call_timeout(backend: str) -> float:
     """Seconds the client waits for one answer from this arm (the arm's own, 900 unless it says so)."""
     return float(ollama_cfg(backend).get("call_timeout_s") or 900.0)
+
+
+def think_field(backend: str, value=None) -> dict:
+    """The `think` part of a chat request for this arm: its reasoning level or on/off, or `value`
+    when given (a continuation turns reasoning down). Empty for an arm the server has no switch for."""
+    cfg = ollama_cfg(backend)
+    if not cfg.get("think_switch", True):
+        return {}
+    if value is None:
+        value = cfg["think_level"] if (cfg["think"] and cfg["think_level"]) else cfg["think"]
+    return {"think": value}
+
+
+# Every chat request says `truncate: false`. Without it the server cuts a prompt that is larger than
+# the window down to half the window and answers anyway, with a warning in its own log only. Found
+# 2026-12-21: the exact token count is itself a chat call, so on an oversized prompt it came back as
+# the CUT size, the fit check passed, and the call ran on half its prompt and was stored as an
+# answer (4 rows, all Ask Scout answers of 32k to 54k tokens: Gemma 12/18 and 12/21, gpt-oss and
+# Bolt 12/21). With the field the server refuses with the real size, and the call is recorded as
+# larger than the window.
+NO_TRUNCATE = {"truncate": False}
+_OVERFLOW_RE = re.compile(r"\((\d+) tokens\) exceeds the available context size")
+
+
+def context_overflow(status_code: int, text: str) -> int | None:
+    """The prompt's real size when the server refused it as larger than the window, else None
+    (0 when it refused without naming a size)."""
+    if status_code == 200 or "exceeds the available context size" not in (text or ""):
+        return None
+    m = _OVERFLOW_RE.search(text)
+    return int(m.group(1)) if m else 0
+
+
+def answered_on_cut_prompt(result: dict) -> bool:
+    """True for a stored answer the server produced from a cut prompt (see NO_TRUNCATE): the counted
+    prompt is exactly the server's cut size, half the window plus the few tokens it keeps, while the
+    character estimate says the prompt was larger."""
+    if result.get("status") != "ok":
+        return False
+    ctx = (result.get("backend_version") or {}).get("num_ctx")
+    obs, est = result.get("observed_token_count"), result.get("est_tokens_in")
+    if not (ctx and obs and est):
+        return False
+    return ctx // 2 <= obs <= ctx // 2 + 16 and est > obs * 1.15
 
 # The OpenRouter study (scout/orstudy.py) is the only caller. The two pinned hosted arms that also
 # lived here were retired 2026-11-13: the study covers the same models on the same calls.
@@ -173,8 +253,9 @@ try:
         OLLAMA_URL = os.environ.get("SCOUT_OLLAMA_URL", "http://127.0.0.1:9")
 except Exception:
     pass
-OLLAMA_TAG = OLLAMA_MODELS["ollama"]["tag"]            # Magistral's (legacy aliases; arms read ollama_cfg)
-OLLAMA_NUM_CTX = OLLAMA_MODELS["ollama"]["num_ctx"]
+DEFAULT_OLLAMA = "ollama_ministral"                    # the arm a call without a backend name means
+OLLAMA_TAG = OLLAMA_MODELS[DEFAULT_OLLAMA]["tag"]      # legacy aliases; arms read ollama_cfg
+OLLAMA_NUM_CTX = OLLAMA_MODELS[DEFAULT_OLLAMA]["num_ctx"]
 OLLAMA_THINK_RESERVE = 2048
 OLLAMA_SEED = 7
 OLLAMA_CHARS_PER_TOKEN = 3.0
@@ -255,7 +336,7 @@ def ollama_count_tokens(backend: str, system: str, user: str) -> int | None:
     key = (backend, cfg["tag"], hash(system), hash(user))
     if key in _count_cache:
         return _count_cache[key]
-    body = {"model": cfg["tag"], "stream": False, "think": False, "keep_alive": "20m",
+    body = {"model": cfg["tag"], "stream": False, "think": False, "keep_alive": "20m", **NO_TRUNCATE,
             "messages": [{"role": "system", "content": system}, {"role": "user", "content": user}],
             "options": {"num_ctx": cfg["num_ctx"], "num_predict": 1, "temperature": 0}}
     n = None
@@ -263,6 +344,10 @@ def ollama_count_tokens(backend: str, system: str, user: str) -> int | None:
         r = httpx.post(f"{OLLAMA_URL}/api/chat", json=body, timeout=600)
         if r.status_code == 200:
             n = r.json().get("prompt_eval_count")
+        else:
+            over = context_overflow(r.status_code, r.text)
+            if over is not None:           # larger than the window: the refusal names the real size
+                n = over or cfg["num_ctx"] + 1
     except Exception as e:
         print(f"[replay] token count failed ({type(e).__name__}: {e})", file=sys.stderr)
     _count_cache[key] = n
@@ -447,12 +532,16 @@ def is_current_period(result: dict) -> bool:
         if not bv.get("tag"):
             return True
         cur = RETIRED_OLLAMA[backend]
-        return all(bv.get(k) == v for k, v in cur.items()) and "sampling" not in bv
+        return all(bv.get(k) == v for k, v in cur.items()) and ("sampling" in cur or "sampling" not in bv)
     if backend not in OLLAMA_MODELS:
         return True
     bv = result.get("backend_version") or {}
     if not bv.get("tag"):                  # no settings on record (fixtures): kept, never dropped unseen
         return True
+    if (result.get("mode") or "exact") == "loop" and bv.get("loop_settings") != LOOP_SETTINGS:
+        return False                       # a tool-loop row from before the loop ran the arm's own settings
+    if answered_on_cut_prompt(result):
+        return False                       # the model saw half its prompt; the lane runs the call again
     cur = settings_key(backend)
     return all(bv.get(k) == v for k, v in cur.items()) and ("sampling" in cur or "sampling" not in bv)
 
@@ -467,7 +556,7 @@ def ollama_server_version() -> str | None:
         return None
 
 
-def ollama_version(backend: str = "ollama") -> dict:
+def ollama_version(backend: str = DEFAULT_OLLAMA) -> dict:
     cfg = ollama_cfg(backend)
     base = settings_key(backend)
     try:
@@ -480,7 +569,7 @@ def ollama_version(backend: str = "ollama") -> dict:
         return base
 
 
-def ollama_resident(backend: str = "ollama") -> dict | None:
+def ollama_resident(backend: str = DEFAULT_OLLAMA) -> dict | None:
     """/api/ps row for the arm's tag (None if not loaded). The arm aborts unless size_vram == size."""
     tag = ollama_cfg(backend)["tag"]
     try:
@@ -492,13 +581,14 @@ def ollama_resident(backend: str = "ollama") -> dict | None:
     return None
 
 
-def ollama_unload(backend: str = "ollama") -> None:
+def ollama_unload(backend: str = DEFAULT_OLLAMA) -> None:
     try:
         httpx.post(f"{OLLAMA_URL}/api/generate", json={"model": ollama_cfg(backend)["tag"], "keep_alive": 0}, timeout=60)
     except Exception:
         pass
 
 
+BUDGET_TRACE_LEAD = "My reasoning so far:\n"
 BUDGET_NUDGE = ("Your reasoning budget is spent; the trace above is everything you worked out. "
                 "Answer now, in the required output format, without further reasoning.")
 
@@ -510,7 +600,7 @@ def _cut_trace(thinking: str) -> str:
     return thinking[:cut] if cut >= len(thinking) // 2 else thinking
 
 
-def _ollama(record: dict, system: str, user: str, timeout: float | None = None, backend: str = "ollama",
+def _ollama(record: dict, system: str, user: str, timeout: float | None = None, backend: str = DEFAULT_OLLAMA,
             budget: tuple | None = None) -> dict:
     timeout = timeout or call_timeout(backend)
     role = record.get("role")
@@ -531,12 +621,12 @@ def _ollama(record: dict, system: str, user: str, timeout: float | None = None, 
         options["top_p"] = cfg["top_p"]
     if cfg["top_k"] is not None:
         options["top_k"] = cfg["top_k"]
+    own_system = system                    # Scout's prompt alone (the continuation of a no-switch arm)
     if cfg.get("system_prefix"):
         system = cfg["system_prefix"] + "\n\n" + system
     messages = [{"role": "system", "content": system}, {"role": "user", "content": user}]
-    think_value = cfg["think_level"] if (cfg["think"] and cfg["think_level"]) else cfg["think"]
-    body = {"model": cfg["tag"], "stream": False, "think": think_value, "keep_alive": "20m",
-            "messages": messages, "options": options}
+    body = {"model": cfg["tag"], "stream": False, **think_field(backend), "keep_alive": "20m",
+            **NO_TRUNCATE, "messages": messages, "options": options}
     if schema:
         body["format"] = schema
     reasoning = "thinking" if cfg["think"] else "none"
@@ -549,6 +639,10 @@ def _ollama(record: dict, system: str, user: str, timeout: float | None = None, 
                        backend_model=cfg["tag"], backend_version=ver, reasoning=reasoning)
     ms = int((time.monotonic() - t0) * 1000)
     if r.status_code != 200:
+        over = context_overflow(r.status_code, r.text)
+        if over is not None:               # the count said it fit and the server says it does not
+            return _result(status="skipped", reason="context_exceeded", observed_token_count=over or prompt_n,
+                           duration_ms=ms, backend_model=cfg["tag"], backend_version=ver, reasoning=reasoning)
         return _result(status="error", reason="error", text=r.text[:500], duration_ms=ms,
                        backend_model=cfg["tag"], backend_version=ver, reasoning=reasoning)
     data = r.json()
@@ -571,10 +665,17 @@ def _ollama(record: dict, system: str, user: str, timeout: float | None = None, 
         # A levelled model (gpt-oss) keeps reasoning with think=False and answered nothing in the
         # 11/2 forced pass; it continues at its lowest level with room for a short trace instead.
         follow_think = "low" if cfg["think_level"] else False
-        follow = {**body, "think": follow_think,
+        follow = {**body, **think_field(backend, follow_think),
                   "messages": messages + [{"role": "assistant", "content": "", "thinking": trace},
                                           {"role": "user", "content": BUDGET_NUDGE}],
                   "options": {**options, "num_predict": reserve + (1024 if cfg["think_level"] else 0)}}
+        if not cfg.get("think_switch", True):
+            # No switch to turn: this arm reasons because its system prompt says so. The continuation
+            # goes out without that prompt, the trace as the assistant's own words (its template has
+            # no separate place for one), and the model answers at once (measured 2026-12-21).
+            follow["messages"] = [{"role": "system", "content": own_system},
+                                  messages[1], {"role": "assistant", "content": BUDGET_TRACE_LEAD + trace},
+                                  {"role": "user", "content": BUDGET_NUDGE}]
         t1 = time.monotonic()
         try:
             r2 = httpx.post(f"{OLLAMA_URL}/api/chat", json=follow, timeout=timeout)

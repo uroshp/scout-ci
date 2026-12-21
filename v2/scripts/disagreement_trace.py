@@ -27,7 +27,8 @@ sys.path.insert(0, os.path.dirname(HERE))
 
 from scout import arbiter, modelcompare, selfserve  # noqa: E402
 
-LOCAL = ("ollama", "ollama_gemma4", "ollama_gptoss", "ollama_bolt", "ollama_nemotron", "apple_ondevice")   # nemotron = retired, history
+LOCAL = ("ollama_ministral", "ollama_gemma4", "ollama_gptoss", "ollama_bolt", "ollama_lightning", "apple_ondevice",
+         "ollama", "ollama_nano30b", "ollama_nemotron")   # the last three are retired arms, read as history
 REFERENCE = "anthropic"
 
 

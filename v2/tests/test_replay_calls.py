@@ -166,9 +166,9 @@ class Runner(unittest.TestCase):
         def replay(c, b, **kw):
             seen.append(b)
             return {"status": "ok", "reason": None, "text": JUDGE_REF, "duration_ms": 1, "backend_model": b, "backend_version": {}, "cost_usd": 0.0}
-        _run(["--backend", "ollama", "--backend", "apple_ondevice", "--no-window", "--run", "--write"], store, replay=replay)
-        self.assertEqual(seen, ["ollama", "apple_ondevice"])
-        self.assertEqual(sorted(store.writes), ["shadow_models/apple_ondevice/2026-09/c_1.json", "shadow_models/ollama/2026-09/c_1.json"])
+        _run(["--backend", "ollama_ministral", "--backend", "apple_ondevice", "--no-window", "--run", "--write"], store, replay=replay)
+        self.assertEqual(seen, ["ollama_ministral", "apple_ondevice"])
+        self.assertEqual(sorted(store.writes), ["shadow_models/apple_ondevice/2026-09/c_1.json", "shadow_models/ollama_ministral/2026-09/c_1.json"])
 
     def test_a_call_that_times_out_twice_is_stored_and_stops_blocking_the_arm(self):
         # 2026-12-19: Magistral's screen call on the largest card needed about 940 s against a 900 s
@@ -183,28 +183,28 @@ class Runner(unittest.TestCase):
             seen.append(c["call_id"])
             if c["call_id"] == "c_slow":
                 return {"status": "error", "reason": "transport", "text": "ReadTimeout: timed out",
-                        "backend_model": "m", "backend_version": dict(rb.settings_key("ollama"))}
+                        "backend_model": "m", "backend_version": dict(rb.settings_key("ollama_ministral"))}
             return {"status": "ok", "reason": None, "text": JUDGE_REF, "duration_ms": 5, "backend_model": "m",
-                    "backend_version": dict(rb.settings_key("ollama")), "cost_usd": 0.0}
-        argv = ["--backend", "ollama", "--no-window", "--run", "--write", "--redo-period"]
+                    "backend_version": dict(rb.settings_key("ollama_ministral")), "cost_usd": 0.0}
+        argv = ["--backend", "ollama_ministral", "--no-window", "--run", "--write", "--redo-period"]
         with self.assertRaises(SystemExit) as cm:
             _run(argv, store, replay=replay, state=state)
         self.assertEqual(cm.exception.code, 3)
         self.assertEqual(store.writes, [])
-        self.assertEqual(state["timeouts"]["ollama:c_slow.json"]["n"], 1)
+        self.assertEqual(state["timeouts"]["ollama_ministral:c_slow.json"]["n"], 1)
         with self.assertRaises(SystemExit) as cm:
             _run(argv, store, replay=replay, state=state)
         self.assertEqual(cm.exception.code, 3)
-        self.assertEqual(store.writes, ["shadow_models/ollama/2026-09/c_slow.json"])
-        rec = json.loads(store.files["shadow_models/ollama/2026-09/c_slow.json"])
+        self.assertEqual(store.writes, ["shadow_models/ollama_ministral/2026-09/c_slow.json"])
+        rec = json.loads(store.files["shadow_models/ollama_ministral/2026-09/c_slow.json"])
         self.assertEqual((rec["status"], rec["reason"]), ("skipped", "timeout"))
-        self.assertEqual(rec["duration_ms"], int(rb.call_timeout("ollama")) * 1000)
+        self.assertEqual(rec["duration_ms"], int(rb.call_timeout("ollama_ministral")) * 1000)
         self.assertTrue(rb.is_current_period(rec))                 # stored under the arm's current settings
-        self.assertNotIn("ollama:c_slow.json", state["timeouts"])   # the count is cleared once stored
+        self.assertNotIn("ollama_ministral:c_slow.json", state["timeouts"])   # the count is cleared once stored
         out = _run(argv, store, replay=replay, state=state)
         self.assertEqual(seen, ["c_slow", "c_slow", "c_next"])
         self.assertIn("1 replayed, 1 already done", out)
-        self.assertEqual(store.writes[-1], "shadow_models/ollama/2026-09/c_next.json")
+        self.assertEqual(store.writes[-1], "shadow_models/ollama_ministral/2026-09/c_next.json")
 
     def test_a_lost_server_is_never_stored_and_an_old_strike_is_forgotten(self):
         # a connection error is the server, not the call: no strike, nothing stored, however often
@@ -213,17 +213,17 @@ class Runner(unittest.TestCase):
         down = lambda c, b, **kw: {"status": "error", "reason": "transport", "text": "ConnectError: refused"}
         for _ in range(3):
             with self.assertRaises(SystemExit):
-                _run(["--backend", "ollama", "--no-window", "--run", "--write"], store, replay=down, state=state)
+                _run(["--backend", "ollama_ministral", "--no-window", "--run", "--write"], store, replay=down, state=state)
         self.assertEqual(store.writes, []); self.assertFalse(state.get("timeouts"))
         # a strike from four days ago does not pair with one today
-        st = {"timeouts": {"ollama:c_1.json": {"n": 1, "at": (FROZEN_NOW - timedelta(days=4)).isoformat()}}}
-        self.assertEqual(rc._strike(st, "ollama:c_1.json", FROZEN_NOW), 1)
-        self.assertEqual(rc._strike(st, "ollama:c_1.json", FROZEN_NOW), 2)
+        st = {"timeouts": {"ollama_ministral:c_1.json": {"n": 1, "at": (FROZEN_NOW - timedelta(days=4)).isoformat()}}}
+        self.assertEqual(rc._strike(st, "ollama_ministral:c_1.json", FROZEN_NOW), 1)
+        self.assertEqual(rc._strike(st, "ollama_ministral:c_1.json", FROZEN_NOW), 2)
         # without --write nothing is counted (a dry look never changes what the lane does next)
         state2 = {}
         slow = lambda c, b, **kw: {"status": "error", "reason": "transport", "text": "ReadTimeout: timed out"}
         with self.assertRaises(SystemExit):
-            _run(["--backend", "ollama", "--no-window", "--run"], store, replay=slow, state=state2)
+            _run(["--backend", "ollama_ministral", "--no-window", "--run"], store, replay=slow, state=state2)
         self.assertEqual(state2, {})
 
     def test_anthropic_refused_without_allow_spend(self):
@@ -234,19 +234,19 @@ class Runner(unittest.TestCase):
 
     def test_modes_pick_the_right_roles_and_rep_needs_its_twin(self):
         store = _Store([call("c_j"), call("c_t", role="triage")])
-        out = _run(["--backend", "ollama", "--no-window"], store)
+        out = _run(["--backend", "ollama_ministral", "--no-window"], store)
         self.assertIn("exact  judge", out); self.assertNotIn("triage", out.split("ESTIMATE")[0].split("planned")[1])
-        out = _run(["--backend", "ollama", "--no-window", "--mode", "all"], store)
+        out = _run(["--backend", "ollama_ministral", "--no-window", "--mode", "all"], store)
         self.assertIn("frozen triage", out); self.assertIn("loop   triage", out); self.assertIn("planned=3", out)
         loop_ok = {"status": "ok", "reason": None, "text": '{"has_candidates":false,"candidates":[]}', "duration_ms": 1,
                    "backend_model": "m", "backend_version": {}, "cost_usd": 0.0, "loop": {"tool_protocol": "native", "tool_calls": [], "hosts": [], "tool_failure": False}}
         # a rep-1 loop run with no rep-0 result is skipped
-        _run(["--backend", "ollama", "--no-window", "--mode", "loop", "--repeat", "1", "--run", "--write"], store, loop=lambda c, b, rep=0: dict(loop_ok))
+        _run(["--backend", "ollama_ministral", "--no-window", "--mode", "loop", "--repeat", "1", "--run", "--write"], store, loop=lambda c, b, rep=0: dict(loop_ok))
         self.assertEqual(store.writes, [])
-        _run(["--backend", "ollama", "--no-window", "--mode", "loop", "--run", "--write"], store, loop=lambda c, b, rep=0: dict(loop_ok))
-        self.assertEqual(store.writes, ["shadow_models/ollama/2026-09/c_t.loop.json"])
-        _run(["--backend", "ollama", "--no-window", "--mode", "loop", "--repeat", "1", "--run", "--write"], store, loop=lambda c, b, rep=0: dict(loop_ok))
-        self.assertEqual(store.writes[-1], "shadow_models/ollama/2026-09/c_t.loop.r1.json")
+        _run(["--backend", "ollama_ministral", "--no-window", "--mode", "loop", "--run", "--write"], store, loop=lambda c, b, rep=0: dict(loop_ok))
+        self.assertEqual(store.writes, ["shadow_models/ollama_ministral/2026-09/c_t.loop.json"])
+        _run(["--backend", "ollama_ministral", "--no-window", "--mode", "loop", "--repeat", "1", "--run", "--write"], store, loop=lambda c, b, rep=0: dict(loop_ok))
+        self.assertEqual(store.writes[-1], "shadow_models/ollama_ministral/2026-09/c_t.loop.r1.json")
 
     def test_window_and_deadline_stop_cleanly(self):
         store = _Store([call("c_1"), call("c_2")])
@@ -311,16 +311,39 @@ class Checkin(unittest.TestCase):
 
     def test_a_stored_timeout_is_named_on_the_arms_line(self):
         # 2026-12-19: a call stored as timed out must be visible in the read-out, never a quiet loss
-        rows, labels = self._results(3, 3, backend="ollama")
+        rows, labels = self._results(3, 3, backend="ollama_ministral")
         late = dict(rows[0]); late.update(call_id="c_late", status="skipped", reason="timeout")
         with mock.patch.object(mc, "load_results", return_value=rows + [late]), mock.patch.object(mc, "load_labels", return_value=labels), \
              mock.patch.object(selfserve, "list_data", return_value=[]), mock.patch.object(selfserve, "read_data", return_value=None), \
              mock.patch.object(mck, "_recent_bundles", return_value=[]):
             _, body = mck.build(datetime(2026, 9, 29, 1, 30))
-        line = next(l for l in body.splitlines() if l.startswith("- ollama:"))
+        line = next(l for l in body.splitlines() if l.startswith("- ollama_ministral:"))
         self.assertIn("1 stored as timed out (no answer inside the wait)", line)
         other = next(l for l in body.splitlines() if l.startswith("- ollama_bolt:"))
         self.assertNotIn("timed out", other)
+
+    def test_an_arm_that_reasons_on_one_path_only_is_marked_on_its_line(self):
+        # 2026-12-21: Magistral reasoned on all 195 direct answers and on none of its 34 tool-loop
+        # answers for a month. The read-out counted both together, so the line showed traces and no
+        # one saw it. The count is per path now, and a path with answers and no trace is marked.
+        rows, labels = self._results(3, 3, backend="ollama_ministral")
+        today = "2026-09-29T01:00:00"
+        for r in rows:
+            r.update(replayed_at=today, thinking="worked through it")
+        loop = [dict(rows[0], call_id=f"c_loop{i}", mode="loop", thinking=None) for i in range(2)]
+        def build(extra):
+            with mock.patch.object(mc, "load_results", return_value=rows + extra), mock.patch.object(mc, "load_labels", return_value=labels), \
+                 mock.patch.object(selfserve, "list_data", return_value=[]), mock.patch.object(selfserve, "read_data", return_value=None), \
+                 mock.patch.object(mck, "_recent_bundles", return_value=[]):
+                _, body = mck.build(datetime(2026, 9, 29, 1, 30))
+            return next(l for l in body.splitlines() if l.startswith("- ollama_ministral:"))
+        line = build(loop)
+        self.assertIn("reasoning traces 6 of 8 answers today (tool loop 0 of 2)", line)
+        self.assertIn("<-- NO REASONING TRACE in the tool-loop answers", line)
+        ok = build([dict(r, thinking="searched, then answered") for r in loop])
+        self.assertIn("(tool loop 2 of 2)", ok); self.assertNotIn("<--", ok)
+        none = build([])
+        self.assertIn("reasoning traces 6 of 6 answers today, budget hit", none); self.assertNotIn("<--", none)
 
     def test_new_period_resets_the_prior(self):
         rows, labels = self._results(10, 8)

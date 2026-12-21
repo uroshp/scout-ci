@@ -94,39 +94,123 @@ class Backends(unittest.TestCase):
                 "prompt_eval_count": 80, "eval_count": 30}
         with mock.patch.object(rb, "ollama_version", return_value={"tag": rb.OLLAMA_TAG}), \
              mock.patch.object(rb.httpx, "post", return_value=_Resp(200, body)) as post:
-            r = rb.drive_replay(rec("gate_judge"), "ollama")
+            r = rb.drive_replay(rec("gate_judge"), rb.DEFAULT_OLLAMA)
         sent = post.call_args.kwargs["json"]
         self.assertEqual(sent["options"]["num_ctx"], rb.OLLAMA_NUM_CTX)
-        self.assertEqual(sent["options"]["temperature"], 0.7); self.assertTrue(sent["think"])
-        self.assertTrue(sent["messages"][0]["content"].startswith(rb.MAGISTRAL_SYSTEM)); self.assertTrue(sent["messages"][0]["content"].endswith("S"))
+        self.assertEqual(sent["options"]["temperature"], 1.0)
+        # the server has no reasoning switch for the Mistral model (it refuses `think: true`), so the
+        # request carries no `think` field: its reasoning comes from the prompt below
+        self.assertNotIn("think", sent); self.assertIs(sent["truncate"], False)
+        # the Mistral arm sends Mistral's own reasoning prompt in front of Scout's system prompt
+        self.assertTrue(sent["messages"][0]["content"].startswith(rb.MINISTRAL_SYSTEM)); self.assertTrue(sent["messages"][0]["content"].endswith("S"))
         self.assertEqual(sent["format"]["properties"]["verdict"]["enum"], ["confirm", "reject"])
         self.assertEqual(r["thinking"], "hmm"); self.assertEqual(r["reasoning"], "thinking")
         big = rec("judge", user="w" * (rb.OLLAMA_NUM_CTX * 3))
         with mock.patch.object(rb, "ollama_version", return_value={}), mock.patch.object(rb.httpx, "post") as post, \
              mock.patch.object(rb, "ollama_count_tokens", return_value=None):
-            r2 = rb.drive_replay(big, "ollama")
+            r2 = rb.drive_replay(big, rb.DEFAULT_OLLAMA)
         self.assertEqual((r2["status"], r2["reason"]), ("skipped", "context_exceeded")); post.assert_not_called()
 
-    def test_small_arms_reason_with_vendor_sampling_and_magistral_key_is_unchanged(self):
-        # 2026-11-02 (Uroš): reasoning ON for Nemotron and Gemma under their vendors' reasoning-mode
-        # sampling and a budget; Magistral untouched, so its settings key (its period) is unchanged.
-        nem, gem, mag = rb.ollama_cfg("ollama_bolt"), rb.ollama_cfg("ollama_gemma4"), rb.ollama_cfg("ollama")
+    def test_every_arm_reasons_with_its_vendor_sampling_and_retired_arms_keep_their_last_key(self):
+        # 2026-11-02 (Uroš): reasoning ON for every arm under its vendor's reasoning-mode sampling and
+        # a budget. 2026-12-21: Ministral 3 14B Reasoning took the Mistral lane from Magistral and
+        # Nemotron 3.5 Lightning 30B took the NVIDIA 30B lane from Nemotron 3 Nano 30B; the two old
+        # arms are retired under their own names, so a stored row always names the model behind it.
+        nem, gem, mis = rb.ollama_cfg("ollama_bolt"), rb.ollama_cfg("ollama_gemma4"), rb.ollama_cfg("ollama_ministral")
         self.assertTrue(nem["think"]); self.assertEqual((nem["temperature"], nem["top_p"], nem["top_k"], nem["think_reserve"]), (1.0, 0.95, 64, 8192))
         self.assertNotIn("ollama_nemotron", rb.OLLAMA_MODELS); self.assertIn("ollama_nemotron", rb.RETIRED_OLLAMA)
         self.assertTrue(gem["think"]); self.assertEqual((gem["temperature"], gem["top_p"], gem["top_k"]), (1.0, 0.95, 64))
-        self.assertTrue(mag["think"]); self.assertEqual((mag["temperature"], mag["top_p"], mag["top_k"]), (0.7, 0.95, None))
-        key = rb.settings_key("ollama")
-        self.assertEqual(key["sampling"]["temperature"], 0.7); self.assertEqual(len(key["system_prefix"]), 12)
-        # the 948 rows written before 11/2 (temperature 0, no prefix) are history
-        self.assertFalse(rb.is_current_period({"backend": "ollama", "backend_version": {"tag": mag["tag"], "num_ctx": 49152, "thinking": True, "vendor": "Mistral AI"}}))
+        self.assertTrue(mis["think"]); self.assertEqual((mis["temperature"], mis["top_p"], mis["top_k"], mis["think_reserve"]), (1.0, 0.95, None, 8192))
+        self.assertIn("Ministral-3-14B-Reasoning", mis["tag"])
+        key = rb.settings_key("ollama_ministral")
+        self.assertEqual(key["sampling"]["temperature"], 1.0); self.assertEqual(len(key["system_prefix"]), 12)
+        # Magistral is retired under its own name with its last settings: the rows of its last
+        # period read as current, the rows written before 11/2 (temperature 0, no prefix) are history
+        for gone in ("ollama", "ollama_nano30b"):
+            self.assertNotIn(gone, rb.OLLAMA_MODELS); self.assertNotIn(gone, rb.BACKENDS); self.assertIn(gone, rb.RETIRED_OLLAMA)
+        last = rb.RETIRED_OLLAMA["ollama"]
+        self.assertEqual((last["tag"], last["sampling"]["temperature"], last["system_prefix"]), ("magistral:24b", 0.7, "b463543743eb"))
+        self.assertTrue(rb.is_current_period({"backend": "ollama", "backend_version": {**last, "digest": "d"}}))
+        self.assertFalse(rb.is_current_period({"backend": "ollama", "backend_version": {"tag": "magistral:24b", "num_ctx": 49152, "thinking": True, "vendor": "Mistral AI"}}))
+        self.assertFalse(rb.is_current_period({"backend": "ollama", "backend_version": {**last, "system_prefix": "000000000000"}}))
+        n30_last = rb.RETIRED_OLLAMA["ollama_nano30b"]
+        self.assertTrue(rb.is_current_period({"backend": "ollama_nano30b", "backend_version": {**n30_last, "digest": "d"}}))
+        self.assertFalse(rb.is_current_period({"backend": "ollama_nano30b", "backend_version": {**n30_last, "num_ctx": 32768}}))
         self.assertEqual(rb.settings_key("ollama_bolt")["sampling"], {"temperature": 1.0, "top_p": 0.95, "top_k": 64, "think_reserve": 8192})
         gpt = rb.ollama_cfg("ollama_gptoss")
         self.assertEqual((gpt["think"], gpt["think_level"], gpt["temperature"], gpt["top_p"]), (True, "medium", 1.0, None))
         self.assertEqual(rb.settings_key("ollama_gptoss")["sampling"]["think_level"], "medium")
         self.assertIsNone(rb.ollama_cfg("ollama_bolt")["think_level"])
-        self.assertEqual(len(rb.OLLAMA_MODELS), 5)   # Magistral, Gemma 4, gpt-oss, Bolt E4B, Nano 30B (2026-11-02)
-        n30 = rb.ollama_cfg("ollama_nano30b")
-        self.assertEqual((n30["vendor"], n30["think"], n30["temperature"], n30["top_p"], n30["think_reserve"]), ("NVIDIA", True, 0.6, 0.95, 8192))
+        self.assertEqual(len(rb.OLLAMA_MODELS), 5)   # Ministral 3 14B, Gemma 4, gpt-oss, Bolt E4B, Lightning 30B (2026-12-21)
+        l30 = rb.ollama_cfg("ollama_lightning")
+        self.assertEqual((l30["vendor"], l30["think"], l30["temperature"], l30["top_p"], l30["think_reserve"]), ("NVIDIA", True, 1.0, 0.95, 8192))
+        self.assertIn("Lightning-30B", l30["tag"])
+
+    def test_an_oversized_prompt_is_refused_never_answered_on_a_cut_prompt(self):
+        # 2026-12-21: the server cuts a prompt larger than the window to half the window and answers
+        # anyway. The exact count is itself a chat call, so it returned the CUT size (24,578 for a
+        # 49,837-token Ask Scout call), the fit check passed and the call was stored as an answer on
+        # three arms. Every request now says `truncate: false`; the refusal carries the real size.
+        refusal = _Resp(400, {"error": "request (49837 tokens) exceeds the available context size (49152 tokens), try increasing it"})
+        refusal.text = '{"error":"request (49837 tokens) exceeds the available context size (49152 tokens), try increasing it"}'
+        big = rec("judge", user="w" * 135000)                    # about 45,000 by the estimate: counted
+        rb._count_cache.clear(); self.addCleanup(rb._count_cache.clear)
+        with mock.patch.object(rb, "ollama_version", return_value={"tag": "b"}), \
+             mock.patch.object(rb.httpx, "post", return_value=refusal) as post:
+            r = rb.drive_replay(big, "ollama_bolt")
+        self.assertEqual(post.call_count, 1)                     # the count; the real call never goes out
+        self.assertIs(post.call_args.kwargs["json"]["truncate"], False)
+        self.assertEqual((r["status"], r["reason"], r["observed_token_count"]), ("skipped", "context_exceeded", 49837))
+        # the count said it fit and the real call is refused all the same: skipped, never an answer
+        ok_count = _Resp(200, {"prompt_eval_count": 30000, "message": {"content": ""}})
+        rb._count_cache.clear()
+        with mock.patch.object(rb, "ollama_version", return_value={"tag": "b"}), \
+             mock.patch.object(rb.httpx, "post", side_effect=[ok_count, refusal]) as post:
+            r = rb.drive_replay(big, "ollama_bolt")
+        self.assertEqual(post.call_count, 2); self.assertIs(post.call_args.kwargs["json"]["truncate"], False)
+        self.assertEqual((r["status"], r["reason"], r["observed_token_count"]), ("skipped", "context_exceeded", 49837))
+        self.assertEqual(rb.context_overflow(400, "model not found"), None)
+        self.assertEqual(rb.context_overflow(500, "prompt exceeds the available context size"), 0)
+
+    def test_a_stored_answer_on_a_cut_prompt_is_history(self):
+        # the four rows of 12/18 and 12/21: counted prompt = half the window plus the few tokens the
+        # server keeps, estimate far above it. The lane runs those calls again and records them as
+        # larger than the window. An honest row of the same arm stays.
+        bv = {**rb.settings_key("ollama_bolt")}
+        cut = {"backend": "ollama_bolt", "mode": "exact", "status": "ok", "backend_version": bv,
+               "est_tokens_in": 48287, "observed_token_count": 24579}
+        self.assertTrue(rb.answered_on_cut_prompt(cut)); self.assertFalse(rb.is_current_period(cut))
+        gem = {"backend": "ollama_gemma4", "mode": "exact", "status": "ok", "backend_version": {**rb.settings_key("ollama_gemma4")},
+               "est_tokens_in": 31836, "observed_token_count": 16387}
+        self.assertFalse(rb.is_current_period(gem))
+        honest = {**cut, "est_tokens_in": 24000, "observed_token_count": 24579}      # a prompt that really is that size
+        self.assertFalse(rb.answered_on_cut_prompt(honest)); self.assertTrue(rb.is_current_period(honest))
+        small = {**cut, "est_tokens_in": 9000, "observed_token_count": 10100}
+        self.assertTrue(rb.is_current_period(small))
+        self.assertFalse(rb.answered_on_cut_prompt({**cut, "status": "skipped"}))
+
+    def test_an_arm_without_a_reasoning_switch_continues_without_its_reasoning_prompt(self):
+        # Ministral reasons because Mistral's system prompt tells it to; there is no switch to turn
+        # off at the budget. The continuation leaves that prompt out and hands the trace back as the
+        # assistant's own words, and the model answers at once (measured 2026-12-21).
+        first = {"message": {"role": "assistant", "content": "", "thinking": "step one\nstep two\nstep three unfin"},
+                 "done_reason": "length", "prompt_eval_count": 100, "eval_count": 8200}
+        second = {"message": {"role": "assistant", "content": '{"verdict":"reject","reason":"r"}'}, "done_reason": "stop", "eval_count": 20}
+        with mock.patch.object(rb, "ollama_version", return_value={"tag": "m"}), \
+             mock.patch.object(rb.httpx, "post", side_effect=[_Resp(200, first), _Resp(200, second)]) as post:
+            r = rb.drive_replay(rec("gate_judge"), "ollama_ministral")
+        sent, follow = (c.kwargs["json"] for c in post.call_args_list)
+        self.assertNotIn("think", sent); self.assertNotIn("think", follow)
+        self.assertTrue(sent["messages"][0]["content"].startswith(rb.MINISTRAL_SYSTEM))
+        self.assertEqual(follow["messages"][0], {"role": "system", "content": "S"})      # Scout's prompt alone
+        self.assertEqual(follow["messages"][1], sent["messages"][1])
+        self.assertEqual(follow["messages"][2], {"role": "assistant", "content": rb.BUDGET_TRACE_LEAD + "step one\nstep two"})
+        self.assertEqual(follow["messages"][3], {"role": "user", "content": rb.BUDGET_NUDGE})
+        self.assertEqual(follow["options"]["num_predict"], rb.rolespecs.output_reserve("gate_judge"))
+        self.assertIn("format", follow); self.assertIs(follow["truncate"], False)
+        self.assertEqual((r["status"], r["text"], r["budget_hit"], r["continuation"]),
+                         ("ok", '{"verdict":"reject","reason":"r"}', True, "chat_think_off"))
+        self.assertEqual(r["thinking"], "step one\nstep two\nstep three unfin")
 
     def test_ollama_request_carries_the_arm_sampling(self):
         body = {"message": {"role": "assistant", "content": '{"verdict":"confirm","reason":"r"}', "thinking": "t"},
@@ -185,11 +269,11 @@ class Backends(unittest.TestCase):
             r = rb.drive_replay(rec("gate_judge"), "ollama_bolt")
         self.assertEqual(post.call_count, 2); self.assertIs(r["budget_hit"], True)
         self.assertEqual(r["text"], '{"verdict":"confirm","reason":"r"}')
-        # Magistral (reasoning on, temperature 0) gets the same rescue
+        # the Mistral arm (reasoning through its system prompt) gets the same rescue
         with mock.patch.object(rb, "ollama_version", return_value={"tag": "m"}), \
              mock.patch.object(rb.httpx, "post", side_effect=[_Resp(200, first), _Resp(200, second)]) as post:
-            r = rb.drive_replay(rec("gate_judge"), "ollama")
-        self.assertEqual(post.call_count, 2); self.assertEqual(post.call_args_list[1].kwargs["json"]["options"]["temperature"], 0.7)
+            r = rb.drive_replay(rec("gate_judge"), "ollama_ministral")
+        self.assertEqual(post.call_count, 2); self.assertEqual(post.call_args_list[1].kwargs["json"]["options"]["temperature"], 1.0)
 
     def test_ollama_reasoning_budget_adapts_to_the_room_left(self):
         # 2026-11-02 (Uroš: no exclusions): a long prompt on Gemma's 32k window runs with a smaller
@@ -234,9 +318,9 @@ class Backends(unittest.TestCase):
         self.assertTrue(rb.is_current_period({"backend": "ollama_nemotron", "backend_version": nano_off}))
         self.assertFalse(rb.is_current_period({"backend": "ollama_nemotron", "backend_version": {**nano_off, "thinking": True}}))
         self.assertIn("system_prefix", rb.settings_key.__code__.co_names) if False else None
-        mag16 = {"tag": rb.OLLAMA_TAG, "num_ctx": 16384, "thinking": True, "vendor": "Mistral AI"}
-        self.assertFalse(rb.is_current_period({"backend": "ollama", "backend_version": mag16}))
-        self.assertTrue(rb.is_current_period({"backend": "ollama", "backend_version": {**rb.settings_key("ollama"), "digest": "d"}}))
+        mis16 = {"tag": rb.OLLAMA_TAG, "num_ctx": 16384, "thinking": True, "vendor": "Mistral AI"}
+        self.assertFalse(rb.is_current_period({"backend": "ollama_ministral", "backend_version": mis16}))
+        self.assertTrue(rb.is_current_period({"backend": "ollama_ministral", "backend_version": {**rb.settings_key("ollama_ministral"), "digest": "d"}}))
         self.assertTrue(rb.is_current_period({"backend": "apple_ondevice", "backend_version": {"macos_build": "x"}}))
         self.assertTrue(rb.is_current_period({"backend": "ollama", "backend_version": {"v": 1}}))   # no tag on record: kept
 

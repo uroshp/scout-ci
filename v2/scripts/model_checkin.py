@@ -119,7 +119,7 @@ def build(now: datetime) -> tuple[dict, str]:
     from scout import replaybackends as _rb
     today = now.date().isoformat()
     lines.append("## Arms")
-    arms = [("apple_ondevice", "Apple", "SystemLanguageModel")] + \
+    arms = ([("apple_ondevice", "Apple", "SystemLanguageModel")] if _rb.APPLE_ARM_LIVE else []) + \
            [(name, cfg["vendor"], cfg["tag"]) for name, cfg in _rb.OLLAMA_MODELS.items()]
     for name, vendor, tag in arms:
         n_all = sum(1 for r in results if r.get("backend") == name)
@@ -136,8 +136,18 @@ def build(now: datetime) -> tuple[dict, str]:
         trace_note = ""
         if think_on and ok_today:
             hits = sum(1 for r in ok_today if (r.get("budget") or {}).get("budget_hit"))
-            trace_note = (f"; reasoning traces {traced} of {len(ok_today)} answers today, budget hit {hits}"
-                          + ("  <-- REASONING SET ON BUT NO TRACE" if traced == 0 else ""))
+            # Counted per path (2026-12-21): the tool loop builds its own request. Magistral reasoned
+            # on all 195 direct answers and on none of its 34 tool-loop answers for a month, and this
+            # line, which counted both together, never said so.
+            loop_ok = [r for r in ok_today if (r.get("mode") or "exact") == "loop"]
+            loop_traced = sum(1 for r in loop_ok if (r.get("thinking") or "").strip())
+            direct_n, direct_traced = len(ok_today) - len(loop_ok), traced - loop_traced
+            flag = ("  <-- REASONING SET ON BUT NO TRACE" if traced == 0
+                    else "  <-- NO REASONING TRACE in the tool-loop answers" if loop_ok and loop_traced == 0
+                    else "  <-- NO REASONING TRACE in the direct answers" if direct_n and direct_traced == 0 else "")
+            trace_note = (f"; reasoning traces {traced} of {len(ok_today)} answers today"
+                          + (f" (tool loop {loop_traced} of {len(loop_ok)})" if loop_ok else "")
+                          + f", budget hit {hits}" + flag)
         # A call stored as timed out (2026-12-19) is attempted and unanswered; it must be seen here,
         # or a model that cannot finish a kind of call would lose those calls without a word.
         n_late = sum(1 for r in results if r.get("backend") == name and r.get("reason") == "timeout")

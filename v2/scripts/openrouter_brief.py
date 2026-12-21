@@ -20,8 +20,10 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 HOME = os.path.expanduser("~/scout-replay")
 MIRROR = os.path.expanduser("~/code/scout-user-data")
 JOBS = {"screen": "screening news", "audience_judge": "audience judge", "judge": "verification judge", "gate_judge": "gate"}
-LOCAL = {"ollama_gemma4": "Gemma 4 on the mini", "ollama_gptoss": "gpt-oss 20B on the mini", "ollama": "Magistral on the mini",
-         "ollama_bolt": "Bolt E4B on the mini", "ollama_nano30b": "Nemotron Nano 30B on the mini",
+LOCAL = {"ollama_gemma4": "Gemma 4 on the mini", "ollama_gptoss": "gpt-oss 20B on the mini",
+         "ollama_ministral": "Ministral 3 14B on the mini", "ollama_lightning": "Nemotron 3.5 Lightning 30B on the mini",
+         "ollama_bolt": "Bolt E4B on the mini",
+         "ollama": "Magistral on the mini (retired)", "ollama_nano30b": "Nemotron Nano 30B on the mini (retired)",
          "ollama_nemotron": "Nemotron Nano 4B on the mini (retired)", "apple_ondevice": "Apple on-device"}
 
 

@@ -1073,9 +1073,12 @@ _STATEMENT = "Deal-moving, always-fresh competitive briefs prepared by AI agents
 
 # The challenger lanes: company, then the model as a reader would name it. The registry of what
 # actually runs is scout/replaybackends.py (tests/test_how_panel.py keeps the two in step).
-_HOW_CHALLENGERS = (("Mistral", "Magistral 24B"), ("Google", "Gemma 4 26B"),
-                    ("NVIDIA", "Nemotron 3.5 Bolt"), ("NVIDIA 30B", "Nemotron 3 Nano 30B"), ("OpenAI", "gpt-oss 20B"),
-                    ("Apple", "Apple on-device model"))
+_HOW_CHALLENGERS = (("Mistral", "Ministral 3 14B"), ("Google", "Gemma 4 26B"),
+                    ("NVIDIA", "Nemotron 3.5 Bolt"), ("NVIDIA 30B", "Nemotron 3.5 Lightning"), ("OpenAI", "gpt-oss 20B"))
+# The panel names how many models replay each decision and how many lanes the diagram shows. Both
+# are counted from the lanes above, so the sentence cannot fall behind them (2026-12-21: it said
+# "four other models" while five ran).
+_COUNT_WORD = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight"}
 
 
 def _model_label(model_id: str) -> str:
@@ -1166,7 +1169,8 @@ def _how_panel() -> str:
     except Exception:
         pass
     mcp_href = f"{_html.escape(config.SOURCE_REPO_URL)}/blob/main/v2/docs/mcp.md"
-    evaluated = ('Every decision is recorded and replayed by four other models. '
+    n_chal = len(_HOW_CHALLENGERS)
+    evaluated = (f'Every decision is recorded and replayed by {_COUNT_WORD.get(n_chal, n_chal)} other models. '
                  'When they disagree, a blind arbiter rules from the source.')
     return (
         '<div class="how" id="how" hidden>'
@@ -1177,8 +1181,8 @@ def _how_panel() -> str:
         'writes the edit from the source, and checks it before it reaches the card. '
         'Each model has one job, and none approves its own work.</p></div>'
         '<div class="hw-diagram" role="img" aria-label="Four steps in order: watch, weigh, write, judge, '
-        'ending in a decision: publish, cut or hold. Below, seven model lanes run across all five stages: '
-        'the default models, then Mistral, Google, NVIDIA twice, OpenAI and Apple.">'
+        f'ending in a decision: publish, cut or hold. Below, {_COUNT_WORD.get(n_chal + 1, n_chal + 1)} model lanes run across all five stages: '
+        'the default models, then Mistral, Google, NVIDIA twice and OpenAI.">'
         f'<div class="hw-row"><div class="hw-ln"></div><div class="hw-flow">{flow}</div></div>'
         f'<div class="hw-lanes">{default_lane}'
         f'<div class="hw-ev"><div class="hw-evh">Evaluated</div><p>{evaluated}</p></div>'
@@ -1202,7 +1206,7 @@ def _how_panel() -> str:
         '<li><b>Built with a coding agent on a Mac mini.</b> Additional infra: Google Cloud, GitHub, Ollama, Resend.</li>'
         '</ul></div>'
         '<div class="hw-col"><h4>The evals</h4><ul>'
-        '<li><b>Every decision made by the frontier models is run through on-device challengers:</b> Mistral, Google, NVIDIA and Apple.</li>'
+        '<li><b>Every decision made by the frontier models is run through on-device challengers:</b> Mistral, Google, NVIDIA and OpenAI.</li>'
         '<li><b>Evaluated:</b> agreement with the reference, Cohen\u2019s kappa, precision on adjudicated disagreements with a 95% interval, '
         'coverage, parse rate and latency.</li>'
         '<li><b>Disputes go to a blind arbiter model;</b> the human author reviews every ruling.</li>'
