@@ -227,6 +227,57 @@ class Screen(unittest.TestCase):
         self.assertTrue(r["candidates"][0]["substantial"])
         self.assertAlmostEqual(r["cost_usd"], 0.00975)                     # 9000 in + 150 out on Haiku 4.5 list prices
 
+    def test_haiku_5_5_is_priced_by_prompt_length(self):
+        """2026-12-20: Haiku 5.5 has two rate cards. A request whose prompt (every input token, cached
+        or not) is 100,000 tokens or fewer pays $0.10 / $0.50 per million; a longer one pays $0.50 /
+        $2.50 on the whole request."""
+        short = {"input_tokens": 9000, "output_tokens": 150, "cache_read_input_tokens": 0, "cache_creation_input_tokens": 0}
+        self.assertAlmostEqual(screen.cost_of("claude-haiku-5-5", short), 0.000975)      # a tenth of Haiku 4.5's 0.00975
+        edge = {"input_tokens": 60000, "output_tokens": 1000, "cache_read_input_tokens": 30000, "cache_creation_input_tokens": 10000}
+        self.assertAlmostEqual(screen.cost_of("claude-haiku-5-5", edge), 0.00805)        # exactly 100,000: still the lower card
+        long = {"input_tokens": 60000, "output_tokens": 1000, "cache_read_input_tokens": 30000, "cache_creation_input_tokens": 10001}
+        self.assertAlmostEqual(screen.cost_of("claude-haiku-5-5", long), 0.040251)       # one token over: the higher card
+        self.assertAlmostEqual(screen.cost_of("claude-haiku-4-5-20251001", long), 0.080501, places=5)   # 4.5 has one card
+        self.assertIsNone(screen.cost_of("some-other-model", short))
+
+    def _run_with(self, msg):
+        class _Client:
+            class messages:
+                @staticmethod
+                def create(**kw):
+                    assert kw["max_tokens"] == screen.MAX_OUTPUT_TOKENS
+                    return msg
+        with mock.patch.object(screen, "system_prompt", return_value="SYSTEM"), \
+             mock.patch.object(screen.judgment, "require"), mock.patch.object(screen.judgment, "assert_clean"), \
+             mock.patch.object(config, "FAST_MODEL", "claude-haiku-5-5"):
+            return screen.run({"competitor": "Acme"}, [{"subject_key": "acme | x", "claim": "old"}], self._findings(), "2026-10-02", client=_Client())
+
+    def test_a_declined_or_cut_answer_is_a_failed_screen_never_nothing_found(self):
+        """Haiku 5.5 can decline a request, and an answer can stop at the cap. Before 12/20 both read as
+        "0 candidates, ok", which is the quiet miss; now the step says what happened and keeps its cost."""
+        class _Usage:
+            input_tokens = 9000; output_tokens = 150; cache_read_input_tokens = 0; cache_creation_input_tokens = 0
+
+        class _Declined:
+            content = []; usage = _Usage(); stop_reason = "refusal"; stop_details = {"category": "general_harms"}
+        r = self._run_with(_Declined())
+        self.assertEqual((r["status"], r["candidates"]), ("failed", []))
+        self.assertIn("declined", r["detail"]); self.assertIn("general_harms", r["detail"])
+        self.assertAlmostEqual(r["cost_usd"], 0.000975)
+
+        class _Half:
+            type = "tool_use"; name = "screen"; input = {"candidates": [{"finding_id": "f1", "signal": "half an ans"}]}
+
+        class _Cut:
+            content = [_Half()]; usage = _Usage(); stop_reason = "max_tokens"
+        r = self._run_with(_Cut())
+        self.assertEqual((r["status"], r["candidates"]), ("failed", []))
+        self.assertIn("cut at the 2048-token cap", r["detail"])
+
+        class _Empty:
+            content = []; usage = _Usage(); stop_reason = "end_turn"
+        self.assertEqual(self._run_with(_Empty())["detail"], "the model returned no screen call")
+
     def test_missing_block_skips_instead_of_failing(self):
         with mock.patch.object(screen, "system_prompt", return_value=None):
             r = screen.run({"competitor": "Acme"}, [], self._findings(), "2026-10-02")

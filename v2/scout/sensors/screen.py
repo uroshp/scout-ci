@@ -47,9 +47,19 @@ TOOL = {
         "required": ["candidates"],
     },
 }
-# Haiku 4.5 list prices per million tokens (input, output, cache read, cache write); other models
-# fall back to the input/output pair only, which under-counts and is marked `approx` in the result.
-_PRICES = {"claude-haiku-4-5-20251001": (1.00, 5.00, 0.10, 1.25)}
+# List prices per million tokens (input, output, cache read, 5-minute cache write). A model that is
+# not listed gets no figure (None), which the caller records as 0.
+_PRICES = {
+    "claude-haiku-4-5-20251001": (1.00, 5.00, 0.10, 1.25),
+    "claude-haiku-5-5": (0.10, 0.50, 0.01, 0.125),
+}
+# Haiku 5.5 is priced by the request's prompt length, counting every input token, cached or not:
+# the card above up to 100,000 tokens, this one for a longer prompt. Each request is priced whole.
+_LONG_PROMPT = {"claude-haiku-5-5": (100_000, (0.50, 2.50, 0.05, 0.625))}
+# The answer's cap. December 2026's largest answer was 3,410 characters: about 1,140 tokens as Haiku
+# 4.5 counts them and about 1,500 as Haiku 5.5 does (its tokenizer makes about 30% more tokens of the
+# same text), which is where the old cap of 1,500 sat.
+MAX_OUTPUT_TOKENS = 2048
 
 
 def system_prompt() -> str | None:
@@ -64,8 +74,27 @@ def cost_of(model: str, usage) -> float | None:
     if not p:
         return None
     g = lambda k: float(getattr(usage, k, 0) or (usage.get(k, 0) if isinstance(usage, dict) else 0) or 0)
+    long_prompt = _LONG_PROMPT.get(model)
+    if long_prompt and g("input_tokens") + g("cache_read_input_tokens") + g("cache_creation_input_tokens") > long_prompt[0]:
+        p = long_prompt[1]
     return round((g("input_tokens") * p[0] + g("output_tokens") * p[1]
                   + g("cache_read_input_tokens") * p[2] + g("cache_creation_input_tokens") * p[3]) / 1e6, 6)
+
+
+def unanswered(msg, out) -> str | None:
+    """Why a forced screen call did not come back whole, or None when it did. Haiku 5.5 can decline a
+    request (stop_reason "refusal"), and an answer can be cut at the cap; either one used to read as
+    "nothing found", which is the quiet failure this names instead."""
+    stop = getattr(msg, "stop_reason", None)
+    if stop == "refusal":
+        d = getattr(msg, "stop_details", None)
+        cat = (d.get("category") if isinstance(d, dict) else getattr(d, "category", None)) or "no category given"
+        return f"the model declined the request ({cat})"
+    if stop == "max_tokens":
+        return f"the answer was cut at the {MAX_OUTPUT_TOKENS}-token cap"
+    if out is None:
+        return "the model returned no screen call"
+    return None
 
 
 def _digest(claims: list[dict]) -> str:
@@ -141,7 +170,7 @@ def run(meta: dict, claims: list[dict], findings: list[dict], cutoff: str, sig_b
         if client is None:
             import anthropic
             client = anthropic.Anthropic()
-        msg = client.messages.create(model=model, max_tokens=1500, system=system, tools=[TOOL],
+        msg = client.messages.create(model=model, max_tokens=MAX_OUTPUT_TOKENS, system=system, tools=[TOOL],
                                      tool_choice={"type": "tool", "name": "screen"},
                                      messages=[{"role": "user", "content": user}])
         out = None
@@ -150,10 +179,12 @@ def run(meta: dict, claims: list[dict], findings: list[dict], cutoff: str, sig_b
                 out = block.input
         usage = getattr(msg, "usage", None)
         cost = cost_of(model, usage)
+        problem = unanswered(msg, out)
         calllog.record_direct(role=ROLE, model=model, system=system, user=user, tools=[TOOL],
                               tool_choice={"type": "tool", "name": "screen"},
-                              result_text=json.dumps(out) if out is not None else "", usage=usage,
-                              duration_ms=int((time.monotonic() - t0) * 1000))
+                              result_text=(json.dumps(out) if out is not None else "") if not problem else None,
+                              usage=usage, duration_ms=int((time.monotonic() - t0) * 1000),
+                              **({"status": "failed", "error": problem} if problem else {}))
         try:
             from scout import generate
             generate._merge_role_totals({ROLE: {
@@ -162,6 +193,9 @@ def run(meta: dict, claims: list[dict], findings: list[dict], cutoff: str, sig_b
                 "cache_creation": int(getattr(usage, "cache_creation_input_tokens", 0) or 0), "messages": 1}})
         except Exception:
             pass
+        if problem:                                   # the call was paid for; its answer is not usable
+            print(f"[sensors] screen failed ({problem})", file=sys.stderr)
+            return {"candidates": [], "cost_usd": cost or 0.0, "status": "failed", "detail": problem}
         cands = validate(out, index)
         return {"candidates": cands, "cost_usd": cost or 0.0, "status": "ok",
                 "detail": f"{len(cands)} candidate(s), {sum(1 for c in cands if c['substantial'])} substantial, from {len(index)} finding(s)"}

@@ -28,7 +28,14 @@ ORCHESTRATOR_MODEL = os.environ.get("ORCHESTRATOR_MODEL", "claude-opus-5-5")
 SUBAGENT_MODEL = os.environ.get("SUBAGENT_MODEL", "claude-sonnet-5-5")
 # Triage gate: cheap "is there anything here at all?" check (§6). Runs on EVERY check, so
 # it uses Haiku — the cheapest model — to keep the no-news floor low (lever A).
-FAST_MODEL = os.environ.get("FAST_MODEL", "claude-haiku-4-5-20251001")
+# Haiku 5.5 since 2026-12-20 (Uroš: "using old models is not simulating real world"); Haiku 4.5 ran
+# here until then. What the move changed, all handled where the model is called:
+#   - price by prompt length: $0.10 / $0.50 per million tokens for a request whose prompt is 100K
+#     tokens or fewer, $0.50 / $2.50 above it (Haiku 4.5 was $1 / $5 at any length);
+#   - a newer tokenizer: the same text is about 30% more tokens, so a cap sized on 4.5 holds less;
+#   - it thinks unless a tool call is forced, and it can decline a request (stop_reason "refusal");
+#   - it needs Claude Code 2.1.293 or newer (see MODEL_MIN_CLI below).
+FAST_MODEL = os.environ.get("FAST_MODEL", "claude-haiku-5-5")
 # LOCKSTEP (Uroš, 2026-10-03: "latest models and latest SDK, updated in lockstep"): the models run
 # through the Claude Code binary the Agent SDK bundles, and a new model id can need a newer binary
 # (Opus 5.5 needs 2.1.280+; the pinned SDK of 10/3 bundled 2.1.179 and every Opus call failed with
@@ -38,7 +45,9 @@ FAST_MODEL = os.environ.get("FAST_MODEL", "claude-haiku-4-5-20251001")
 # rebuild from the pins; the mini's venv and the engine image must be rebuilt). tests/
 # test_models_lockstep.py asserts the pins agree and the installed binary is new enough;
 # monitor.preflight refuses a run on a binary that is too old, before any spend.
-MODEL_MIN_CLI = "2.1.280"
+# 2.1.334 (2026-12-20): Haiku 5.5 runs from 2.1.293, and from 2.1.334 the binary prices its long
+# prompts on the higher rate card; Scout's cost numbers for the search step come from the binary.
+MODEL_MIN_CLI = "2.1.334"
 
 # --- Analytics ----------------------------------------------------------------
 # GA4 Measurement ID for the viewer. This is a CLIENT-side id (it ships in every

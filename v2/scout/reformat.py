@@ -175,6 +175,9 @@ def classify_persona(claim_text: str, section: str, zone=None) -> str | None:
         if out is not None:
             pid = out.get("persona")
             return pid if pid in personas else None
+        # Haiku 5.5 can decline a request (stop_reason "refusal"); say so instead of a silent None
+        print(f"[reformat] persona classify returned no answer (stop_reason={getattr(msg, 'stop_reason', None)})",
+              file=sys.stderr)
     except Exception as e:
         print(f"[reformat] persona classify failed ({type(e).__name__}: {e})", file=sys.stderr)
         calllog.record_direct(role="persona", model=config.FAST_MODEL, system=sys_prompt, user=user,

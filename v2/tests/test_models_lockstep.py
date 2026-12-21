@@ -50,7 +50,11 @@ class Lockstep(unittest.TestCase):
         with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.179"):
             self.assertIn("does not support the configured models", monitor.preflight({"GITHUB_REF_NAME": "main"}))
             self.assertIsNone(monitor.preflight({}))
+        # 2026-12-20: the binary that was new enough for Opus 5.5 is too old for Haiku 5.5 (2.1.293 runs
+        # it, 2.1.334 prices its long prompts), so a runner still on the 10/3 SDK is refused too
         with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.286"):
+            self.assertIn("2.1.334 or newer", monitor.preflight({"GITHUB_REF_NAME": "main"}))
+        with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.353"):
             self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main"}))
             self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main", "SCOUT_REHEARSAL": "1",
                                                  "SCOUT_SELFSERVE_DATA_PREFIX": "rehearsal", "SCOUT_STORE_ROOT": "/tmp/x"}))

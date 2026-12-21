@@ -63,6 +63,9 @@ Generally, in a corporate environment spending even $10 for a base battlecard th
 
 **Decision:** Cut per-check cost hard before launch:
 - **A — Haiku triage:** the every-check gate runs on `claude-haiku-4-5-20251001` (was Sonnet).
+  Since 2026-12-20 it runs on `claude-haiku-5-5`, the current Haiku: $0.10 / $0.50 per million
+  tokens for a prompt of 100,000 tokens or fewer and $0.50 / $2.50 above that, against $1 / $5.
+  The move needed a newer Agent SDK (0.2.200, Claude Code 2.1.353); see `MODEL_MIN_CLI`.
 - **B — capped searches:** triage gets its own tight caps — ≤5 searches (bounded by
   `TRIAGE_MAX_TURNS=8`) and a hard `$0.50` budget ceiling.
 - **Strict gate:** triage tags each candidate `substantial: true/false`; the expensive Opus
