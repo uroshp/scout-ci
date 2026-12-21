@@ -1170,7 +1170,7 @@ def _how_panel() -> str:
         pass
     mcp_href = f"{_html.escape(config.SOURCE_REPO_URL)}/blob/main/v2/docs/mcp.md"
     n_chal = len(_HOW_CHALLENGERS)
-    evaluated = (f'Every decision is recorded and replayed by {_COUNT_WORD.get(n_chal, n_chal)} other models. '
+    evaluated = (f'Every decision is recorded, and {_COUNT_WORD.get(n_chal, n_chal)} other models replay a share of them each night. '
                  'When they disagree, a blind arbiter rules from the source.')
     return (
         '<div class="how" id="how" hidden>'
@@ -1206,10 +1206,10 @@ def _how_panel() -> str:
         '<li><b>Built with a coding agent on a Mac mini.</b> Additional infra: Google Cloud, GitHub, Ollama, Resend.</li>'
         '</ul></div>'
         '<div class="hw-col"><h4>The evals</h4><ul>'
-        '<li><b>Every decision made by the frontier models is run through on-device challengers:</b> Mistral, Google, NVIDIA and OpenAI.</li>'
+        '<li><b>Decisions made by the frontier models are replayed by on-device challengers:</b> Mistral, Google, NVIDIA and OpenAI.</li>'
         '<li><b>Evaluated:</b> agreement with the reference, Cohen\u2019s kappa, precision on adjudicated disagreements with a 95% interval, '
         'coverage, parse rate and latency.</li>'
-        '<li><b>Disputes go to a blind arbiter model;</b> the human author reviews every ruling.</li>'
+        '<li><b>Disputes go to a blind arbiter model.</b></li>'
         '<li><b>The goal is to learn when on-device models can take on a job.</b></li>'
         '</ul></div>'
         '</div>'

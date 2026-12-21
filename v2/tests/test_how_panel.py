@@ -60,11 +60,20 @@ class HowPanel(unittest.TestCase):
         # counted from the lanes, in both places it is said, so it cannot fall behind them.
         n = len(page._HOW_CHALLENGERS)
         self.assertEqual(n, 5)
-        self.assertEqual(self.panel.count("replayed by five other models."), 2)      # wide and narrow layouts
+        self.assertEqual(self.panel.count("five other models replay"), 2)            # wide and narrow layouts
         self.assertNotIn("four other models", self.panel)
         with mock.patch.object(page, "_HOW_CHALLENGERS", page._HOW_CHALLENGERS[:4]):
             four = page._how_panel()
-        self.assertIn("replayed by four other models.", four); self.assertIn("five model lanes", four)
+        self.assertIn("four other models replay", four); self.assertIn("five model lanes", four)
+
+    def test_the_panel_claims_only_what_the_stored_evals_show(self):
+        # 2026-12-21: the panel said every decision is replayed (December: 32% to 46% a lane) and
+        # that the author reviews every ruling (187 stored, none marked reviewed)
+        self.assertIn("replay a share of them each night", self.panel)
+        self.assertIn("Decisions made by the frontier models are replayed by on-device challengers:", self.panel)
+        self.assertNotIn("run through on-device challengers", self.panel)
+        self.assertNotIn("reviews every ruling", self.panel)
+        self.assertIn("Disputes go to a blind arbiter model.", self.panel)
 
     def test_figures_are_live_or_absent(self):
         fig = page._how_figures()
