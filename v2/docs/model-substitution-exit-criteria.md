@@ -128,6 +128,11 @@ could hold that role. Nothing here changes the older lanes' bars.
       budget forced to 96 tokens (the rescue path): 312 s, continued once, answer parsed; the
       continuation reads the prompt again (about 100 s for 10,800 tokens), because it goes out
       without Mistral's prompt.
+      The largest call tried, a search-screen call of 21,086 tokens: Lightning 424 s, budget reached
+      and continued once, answer parsed. Ministral was still reasoning on it after 20 minutes
+      (about 8,700 tokens written at about 10 a second) when the test was stopped at 07:52 PT, so a
+      Ministral call that uses its whole 8192 budget takes about 25 minutes with the continuation.
+      Lightning reached its budget on both direct calls tried (2 of 2).
     - Apple (`apple_ondevice`) left the nightly comparison (`APPLE_ARM_LIVE = False`). It has no
       reasoning setting (`fm respond`, `fm serve` and `fm chat` on macOS 27.2.1 list none; none of
       its 121 December answers carries a trace) and its 8,192-token window refused 1,343 of its
