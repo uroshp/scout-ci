@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-19T12:23:40",
+  "last_checked": "2026-12-21T12:15:33",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -71,7 +71,8 @@
     "f_b3f987602e04",
     "f_1559f9ebf29a",
     "f_4129fad4b793",
-    "f_e52b5014bbb0"
+    "f_e52b5014bbb0",
+    "f_9a905388b903"
   ],
   "monitored": true,
   "lead_election": {
@@ -288,22 +289,5 @@
       "evidence_as_of": "2026-02-18",
       "note": "Searched for the Feb 2026 ads exit and any reversal: reports confirm the Feb 18 exit and the executive quote, and I found no announced plan to bring ads back."
     }
-  },
-  "pending_candidates": {
-    "my_company": [
-      {
-        "signal": "CEO Aravind Srinivas said on December 18, 2026 that Perplexity 'might file for an IPO earlier in 2027,' shifting the previously stated self-imposed 2028 IPO line",
-        "subject_key": "perplexity | strategic-milestone | ipo-roadmap",
-        "about": "my_company",
-        "valence": "front_foot",
-        "substantial": true,
-        "why_new": "Tracked subject states Perplexity is 'holding a self-imposed 2028 IPO line by choice.' The December 18 statement signals acceleration to 2027, a material shift in public IPO timing strategy.",
-        "source_hint": "https://fourweekmba.com/ai-perplexity-eyes-a-2027-ipo-says-burn-is-5x-below-anthropic"
-      }
-    ],
-    "since": "2026-12-18",
-    "my_since": "2026-12-18",
-    "attempts": 1,
-    "reason": "own-side candidates did not ground"
   }
 }
