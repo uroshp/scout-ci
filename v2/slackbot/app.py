@@ -18,7 +18,7 @@ from slack_bolt import App, Assistant
 from slack_bolt.adapter.socket_mode import SocketModeHandler
 from slack_sdk.errors import SlackApiError
 
-from slackbot import engine, render, state
+from slackbot import engine, render, state, taps
 
 log = logging.getLogger("scout.slack")
 logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name)s %(message)s")
@@ -116,6 +116,8 @@ def _started(say, set_suggested_prompts):
 
 @assistant.user_message
 def _assistant_message(payload, client, context, set_status):
+    if taps.on_word(client, payload.get("user") or "", payload["channel"], payload.get("text") or ""):
+        return
     try:
         set_status("thinking…")
     except Exception:  # noqa: BLE001
@@ -133,6 +135,8 @@ app.use(assistant)
 def _dm(event, client, context):
     if event.get("channel_type") != "im" or event.get("subtype") or event.get("bot_id"):
         return
+    if taps.on_word(client, event.get("user") or "", event["channel"], event.get("text") or ""):
+        return                                                          # the tap game's word, not a question
     _spawn(answer_in_thread, client, team=context.team_id or "", channel=event["channel"],
            thread_ts=event.get("thread_ts") or event["ts"], user=event.get("user") or "",
            question=_clean(event.get("text", ""), client), ts_for_token=event["ts"])
@@ -200,6 +204,19 @@ def _open(ack):
     ack()
 
 
+# --- the tap game (slackbot/taps.py): Uroš's blind check on the arbiter, in his DM ---------------
+@app.action(re.compile(r"^tap_(confirm|reject|pass)$"))
+def _tap(ack, body, client):
+    ack()
+    _spawn(taps.on_tap, client, body)
+
+
+@app.action("tap_full")
+def _tap_full(ack, body, client):
+    ack()
+    _spawn(taps.on_full, client, body)
+
+
 def main():
     for k in ("SLACK_BOT_TOKEN", "SLACK_APP_TOKEN", "SCOUT_ENGINE_URL", "ASK_SLACK_KEY"):
         if not os.environ.get(k):
@@ -207,6 +224,7 @@ def main():
             sys.exit(2)
     who = app.client.auth_test()
     log.info("connected as %s in %s", who.get("user"), who.get("team"))
+    taps.start(app.client)
     SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"]).start()
 
 

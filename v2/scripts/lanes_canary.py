@@ -221,6 +221,7 @@ def check_replay(day: date) -> list[str]:
     else:
         problems += arbiter_problems(run_log)
         problems += mirror_problems(run_log)
+        problems += tap_problems(run_log)
     return problems
 
 
@@ -285,6 +286,30 @@ def reasoning_problems(today_log: str) -> list[str]:
             arm = line.strip().lstrip("- ").split(":", 1)[0]
             what = line.split("<--", 1)[1].strip().lower()
             out.append(f"replay: arm {arm} answered without reasoning last night ({what})")
+    return out
+
+
+def tap_problems(today_log: str, now: datetime | None = None) -> list[str]:
+    """The tap game (scout/tapgame.py, 2026-12-21) has two unattended halves. The nightly step says
+    so when it fails ("[taps] sync failed ..."). The Slack bot leaves posted.json when it sends a
+    card: a sitting dealt more than a day ago with no card sent means the bot is not sending."""
+    from zoneinfo import ZoneInfo
+    from scout import tapgame
+    out = [f"tap game: the nightly step failed ({ln.split('sync failed', 1)[1].strip(' ()')[:140]})"
+           for ln in (today_log or "").splitlines() if "[taps] sync failed" in ln]
+    if tapgame.is_off():
+        return out
+    now = now or datetime.now(ZoneInfo("America/Los_Angeles"))
+    posted = tapgame._read(os.path.join(tapgame.tap_dir(), "posted.json"), {})
+    done = {a["id"] for a in tapgame.answers()}
+    for d in tapgame.deals():
+        ids = [c.get("id") for c in d.get("cards") or []]
+        try:
+            age_h = (now - datetime.fromisoformat(d["dealt_at"])).total_seconds() / 3600
+        except (KeyError, ValueError, TypeError):
+            continue
+        if ids and age_h > 24 and not any(i in posted or i in done for i in ids):
+            out.append(f"tap game: {len(ids)} rulings were dealt for {d.get('period')} and the Slack bot has sent none")
     return out
 
 

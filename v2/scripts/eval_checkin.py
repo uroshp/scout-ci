@@ -186,7 +186,7 @@ def brief(snapshot: dict, ver: dict, auth: dict, v_ver: dict, v_auth: dict, mode
                 f"- Numbers: {rs['items']} disagreements arbitrated (Opus 5.5), {rs['agreed']} ratified by you, {rs['overruled']} overruled, {rs['pending']} waiting for your read.",
                 "- Outcomes vs the arbiter: " + "; ".join(f"{w} {o['right']}/{o['arbitrated']}" for w, o in rs["outcomes"]) + ".",
                 "- Most common failure modes: " + ", ".join(f"{m} ({n})" for m, n in rs["causes"][:4]) + ".",
-                "- Next step: ratify the pending rulings in scout-labels (three things per item, Enter to agree).", ""]
+                "- Next step: tap through the five rulings Scout sends you in Slack." + (" Your last thirty taps overruled the arbiter more than one time in five: read its rulings before trusting the table above." if rs.get("flag") else ""), ""]
     out += ["Detail for every number is in the appendix below and in the stored snapshot.", ""]
     return "\n".join(out)
 
@@ -202,7 +202,7 @@ def _research_summary() -> dict | None:
     r = rep["review"]
     return {"items": rep["cost"]["items"], "agreed": r["agreed"], "overruled": r["overruled"], "pending": r["pending"],
             "outcomes": sorted(rep["outcomes"].items(), key=lambda kv: -(kv[1]["precision"] or 0)),
-            "causes": list(rep["causes"]["overall"].items()), "usd": rep["cost"]["usd"]}
+            "causes": list(rep["causes"]["overall"].items()), "usd": rep["cost"]["usd"], "flag": rep["review"].get("flag", False)}
 
 
 _VERDICT_COLOR = {"ELIGIBLE": ("#2f7d4f", "#e8f3ec"), "ACCUMULATE": ("#8a6322", "#f7efe0"),
@@ -302,7 +302,7 @@ def brief_html(now: datetime, ver: dict, auth: dict, v_ver: dict, v_auth: dict, 
                                 [("The number", f"<b>{rs['items']}</b> disagreements arbitrated; {rs['agreed']} ratified by you, {rs['overruled']} overruled, {rs['pending']} waiting for your read. Spend ${rs['usd']}."),
                                  ("", table),
                                  ("What it means", e("Most common failure modes: " + ", ".join(f"{m} ({n})" for m, n in rs["causes"][:4]) + ". The overrule rate is the arbiter's own error rate.")),
-                                 ("Next step", "Ratify the pending rulings in <code>scout-labels</code> (three things per item, Enter to agree).")],
+                                 ("Next step", "Tap through the five rulings Scout sends you in Slack." + (" Your last thirty taps overruled the arbiter more than one time in five: read its rulings before trusting the table above." if rs.get("flag") else ""))],
                                 "#34566b"))
     footer = ('<div style="color:#5f5e54;font-size:12px;margin-top:6px">The full tables for every lane are in the plain-text part of this email and in the stored snapshot. '
               'Bars and rules: docs/eval-exit-criteria.md and docs/model-substitution-exit-criteria.md.</div>')

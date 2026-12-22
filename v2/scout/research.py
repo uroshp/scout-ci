@@ -81,8 +81,10 @@ def causes(records: list) -> dict:
 def review(records: list) -> dict:
     c = Counter((rec.get("review") or {}).get("status") or "pending" for rec in records)
     decided = c["agreed"] + c["overruled"]
+    from scout import tapgame                                    # the last thirty reads decide the flag
     return {"agreed": c["agreed"], "overruled": c["overruled"], "pending": c["pending"],
-            "overrule_rate": round(c["overruled"] / decided, 3) if decided else None}
+            "overrule_rate": round(c["overruled"] / decided, 3) if decided else None,
+            "flag": tapgame.tally(records)["flag"]}
 
 
 def by_period(records: list) -> dict:

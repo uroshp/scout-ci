@@ -13,7 +13,7 @@ if os.path.exists(ENV_PATH):                       # the mini's creds (the repla
     for line in open(ENV_PATH):
         if "=" in line and not line.startswith("#"):
             k, v = line.strip().split("=", 1); os.environ.setdefault(k, v.strip().strip('"').strip("'"))
-from scout import adjudicate_models, arbiter, ledger, modelcompare, selfserve  # noqa: E402
+from scout import adjudicate_models, arbiter, ledger, modelcompare, selfserve, tapgame  # noqa: E402
 
 
 def main() -> int:
@@ -62,6 +62,7 @@ def main() -> int:
             L.settle(arbiter.ARBITER_MAX_USD, arbiter.ARBITER_MAX_USD)      # unknown cost: charge the cap
             print(f"  {p['delta_id']}: FAILED ({type(e).__name__}: {str(e)[:160]})", file=sys.stderr)
     print(f"[arbiter] {n} arbitrated")
+    tapgame.nightly()                               # the tap game: taps become labels, the next five are dealt
     return 0
 
 
