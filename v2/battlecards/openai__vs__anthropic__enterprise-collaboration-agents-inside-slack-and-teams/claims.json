@@ -417,26 +417,26 @@
   },
   {
     "subject_key": "anthropic | list-price | enterprise",
-    "claim": "Anthropic's Enterprise plan lists a $20 per seat price with usage billed separately at API rates, and its Opus 5 model runs $5 per million input tokens and $25 per million output. For an always-on Slack agent, the seat headline hides a token bill that scales with how hard the agent works.",
-    "claim_type": "fact",
+    "claim": "Anthropic's Enterprise plan lists a $20 per seat price with usage billed separately at API rates. Its current Opus 5.6 costs $4 per million input tokens and $20 per million output, and Sonnet 5.6 costs $2 and $10, so for an always-on Slack agent the seat headline hides a token bill that scales with how hard the agent works.",
+    "claim_type": "interpretation",
     "section": "pricing",
     "zone": null,
     "order": 0,
-    "source_url": "https://claude.com/pricing",
-    "source_tier": "primary",
-    "evidence_excerpt": "Seat price + usage at API rates $20 /seat. Usage cost scales with model and task.",
-    "as_of": "2026-09-15",
+    "as_of": "2026-12-21",
     "confidence": "high",
     "id": "c_a5ebc1bffd3b",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-09-15",
-      "detail": null
-    },
-    "source_class": "company_statement"
+    "source_class": "company_statement",
+    "updated_on": "2026-12-22",
+    "derived_from": "c_706efdbd8a7f",
+    "provenance": {
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_706efdbd8a7f",
+      "stamped_on": "2026-12-22",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "anthropic | pricing-model | collaboration-agent",
@@ -538,27 +538,27 @@
   },
   {
     "subject_key": "coding-benchmarks | comparison | current",
-    "claim": "**Coding benchmark leadership is close and self-reported, so it swings model to model.**\n\nBoth labs publish their own coding scores and the numbers disagree by source; Anthropic's own materials show its tiers separated by only a handful of points, and OpenAI stopped reporting some SWE-bench figures over training-data contamination. Treat any single benchmark either side quotes as directional, not proof. This one genuinely turns on the prospect's own eval.",
+    "claim": "**Claude leads on coding benchmarks today, so concede it and move the conversation to the prospect's own eval.**\n\nIn Anthropic's own table, Opus 5.6 scores 57.6% and Sonnet 5.6 scores 52.1% on FrontierCode 2.0, against 44.1% for GPT-6.3 Astra. Artificial Analysis also ranks Opus 5.6 first on its intelligence index, 65 to 61. Each lab publishes its own coding scores, and OpenAI stopped reporting some SWE-bench figures over training-data contamination. How the models do on the prospect's own code is what decides this one.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "source_url": "https://www.vellum.ai/blog/claude-sonnet-5-benchmarks-explained",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Sonnet 5 lands 5 points ahead of Sonnet 4.6 and 6 points behind Opus 4.8.",
-    "as_of": "2026-06-30",
+    "as_of": "2026-12-21",
     "persona": "technical_evaluator",
     "confidence": "medium",
     "id": "c_2dd57b21f6c7",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-09-15",
-      "detail": null
-    },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-22",
+    "derived_from": "c_706efdbd8a7f",
+    "provenance": {
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_706efdbd8a7f",
+      "stamped_on": "2026-12-22",
+      "source_class": "company_statement"
+    }
   },
   {
     "subject_key": "anthropic | differentiator | slack-default",
@@ -1683,5 +1683,89 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | flagship-product | opus-5-6",
+    "claim": "**Anthropic now leads the coding scoreboards, at the same price as before.**\n\nOn December 21, 2026 Anthropic launched Claude Opus 5.6 and Sonnet 5.6 at the same per-token prices as the previous models: Opus costs $4 in and $20 out per million tokens, and Sonnet costs $2 and $10. In Anthropic's own table, Opus 5.6 scores 57.6% and Sonnet 5.6 scores 52.1% on FrontierCode 2.0, against 44.1% for GPT-6.3 Astra. Artificial Analysis also ranks Opus 5.6 first on its intelligence index with 65 points, ahead of GPT-6.3 Astra at 61. Both models are rolling out in Claude Duet, Anthropic's proactive agent. Two weak spots come with the launch. On AA-Briefcase, a test of agentic office work, both new models scored lower than the versions they replace, and Sonnet 5.6 now trails GPT-6.3 Astra. Anthropic also admits that its new safeguards are conservative and may block some legitimate work, because some cybersecurity, biology, cryptography and LLM pretraining requests get passed to an older model.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+    "source_tier": "primary",
+    "evidence_excerpt": "Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price.",
+    "as_of": "2026-12-21",
+    "confidence": "high",
+    "id": "c_706efdbd8a7f",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-22",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_eecac44e0573",
+    "subject_key": "openai | objection | claude-coding-lead-opus-5-6",
+    "claim": "**\"Claude just beat GPT-6.3 Astra on the coding scoreboards at the same price. Why would we stay with OpenAI?\"**\n\nThe coding numbers are real. Anthropic's table has Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, and Artificial Analysis ranks Opus 5.6 first overall. The launch also has weak spots. On AA-Briefcase, a test of agentic office work, both new Claude models scored lower than the versions they replace, and Sonnet 5.6 now trails GPT-6.3 Astra. Anthropic also says its new safeguards are conservative and may block some legitimate work, because some cybersecurity, biology, cryptography and LLM pretraining requests get passed to an older model.\n\n**So what:** Agree on coding, then offer a side-by-side on the buyer's own office workflows and on any security, biology, cryptography or pretraining prompts they run. For the agent itself, point to Dots, which works in ChatGPT, Slack and Teams today (an administrator enables the Enterprise beta).",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 10,
+    "as_of": "2026-12-21",
+    "updated_on": "2026-12-22",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_706efdbd8a7f",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_706efdbd8a7f",
+      "stamped_on": "2026-12-22",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "id": "c_706efdbd8a7f",
+    "subject_key": "anthropic | flagship-product | opus-5-6",
+    "claim": "Anthropic's current flagship models are Claude Opus 5.6 and Sonnet 5.6, launched December 21, 2026. Opus costs $4 in and $20 out per million tokens, Sonnet costs $2 and $10, and both are rolling out in Claude Duet, Anthropic's proactive agent.",
+    "claim_type": "interpretation",
+    "section": "snapshot",
+    "zone": null,
+    "order": 4,
+    "as_of": "2026-12-21",
+    "updated_on": "2026-12-22",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_706efdbd8a7f",
+    "provenance": {
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_706efdbd8a7f",
+      "stamped_on": "2026-12-22",
+      "source_class": "company_statement"
+    }
   }
 ]

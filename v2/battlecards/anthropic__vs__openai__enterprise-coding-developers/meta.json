@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-21T12:04:34",
+  "last_checked": "2026-12-22T12:05:46",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -139,7 +139,14 @@
     "f_9cae396781d1",
     "f_62bfbba7babf",
     "f_889479eb2f94",
-    "f_f3e2f26b91b4"
+    "f_f3e2f26b91b4",
+    "f_a85bee42c4bc",
+    "f_cbe8445f7346",
+    "f_f320c95695e9",
+    "f_42fc07b17d82",
+    "f_044bd280ac14",
+    "f_abfd322ce9c3",
+    "f_a65cdd087ee4"
   ],
   "monitored": true,
   "lead_election": {
@@ -212,25 +219,32 @@
       "last": "2026-12-15",
       "persona": "economic_buyer",
       "reason": "WHAT PASSED: Routing, valence and anchor are correct. c_b1bd779ed1a8 is a front-foot fact: the competitor stumbles. The facts in the body are grounded and stay within the fact's scope. These are the 42% miss against the November target, about 1% corporate growth from October to November, and GitHub,"
+    },
+    "audience-lead | technical_evaluator | c_225ad1700304 <- c_83fda5141ea8": {
+      "n": 1,
+      "last": "2026-12-22",
+      "persona": "technical_evaluator",
+      "reason": "Routing passes. Fact c_83fda5141ea8 is front-foot because OpenAI stumbles. It works as a proactive opening for a technical evaluator, and it is a reader-specific variant, so the existing fine-tuning-shutdown play does not make it a duplicate. Most of the body is grounded: the December 15 shutdown th"
     }
   },
   "search_mode": "extended",
   "play_rank": {
     "movers": [
+      "battlecard | opus-56-coding-lead | where_we_win",
       "anthropic-vs-openai | enterprise-coding-position | current",
-      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win",
       "battlecard | token-price-undercut | contested"
     ],
     "kinds": {
+      "battlecard | opus-56-coding-lead | where_we_win": "play",
       "anthropic-vs-openai | enterprise-coding-position | current": "angle",
-      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "play",
       "battlecard | token-price-undercut | contested": "angle"
     },
-    "lead": "anthropic-vs-openai | enterprise-coding-position | current",
-    "lead_kind": "angle",
-    "lead_since": "2026-12-14",
-    "lead_as_of": "2026-12-12",
+    "lead": "battlecard | opus-56-coding-lead | where_we_win",
+    "lead_kind": "play",
+    "lead_since": "2026-12-22",
+    "lead_as_of": "2026-12-21",
     "order": [
+      "battlecard | opus-56-coding-lead | where_we_win",
       "battlecard | openai-fine-tuning-shutdown-migration | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win",
       "battlecard | vendor-financial-stability | where_we_win",
@@ -240,19 +254,18 @@
       "battlecard | azure-foundry-ga | where_we_win",
       "battlecard | claude-code-self-hosted | where_we_win",
       "battlecard | bain-global-premier-partnership | where_we_win",
-      "battlecard | fable-51-agentic-cost-cut | where_we_win",
       "battlecard | google-antigravity-claude-adoption | where_we_win",
       "battlecard | claude-for-government-ga | where_we_win",
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "ranked_on": "2026-12-15",
-    "basis": "ef51ce7ea4ce1908",
+    "ranked_on": "2026-12-22",
+    "basis": "b7019208858cb2b5",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
       "battlecard | business-customer-lead | where_we_win": "f5b38d0050",
-      "battlecard | token-price-undercut | contested": "436bfe1955",
+      "battlecard | token-price-undercut | contested": "f38329baae",
       "battlecard | chatgpt-enterprise-install-base | where_they_win": "b07e9810b4",
       "battlecard | independent-index-lead | where_we_win": "4c3362e7af",
       "battlecard | platform-breadth-lockin | contested": "5f17def933",
@@ -260,7 +273,6 @@
       "battlecard | openai-agent-containment-breach | where_we_win": "878886146b",
       "battlecard | claude-code-self-hosted | where_we_win": "036ab8b39d",
       "battlecard | bain-global-premier-partnership | where_we_win": "04e0b956ab",
-      "battlecard | fable-51-agentic-cost-cut | where_we_win": "e651f8cee2",
       "battlecard | google-antigravity-claude-adoption | where_we_win": "c01def1665",
       "battlecard | claude-for-government-ga | where_we_win": "5336317c6a",
       "battlecard | frontier-academy-si-enablement | where_we_win": "cc0c99bfdd",
@@ -268,16 +280,17 @@
       "battlecard | openai-incident-disclosure-lag | where_we_win": "5b5d58432b",
       "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
       "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "f869072b00",
+      "battlecard | opus-56-coding-lead | where_we_win": "0a842dbfa6",
       "anthropic | adverse-exposure | current": "c629cd274b",
       "anthropic-vs-openai | enterprise-coding-position | current": "e6f6988763",
       "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "anthropic-vs-openai | enterprise-coding-position | current": "It answers the 'OpenAI is the safe default' reflex in any deal with independent numbers: Ramp's corporate card data showing Anthropic ahead 43.5% to 39.7%, the Wall Street Journal's December report that OpenAI missed its November enterprise sales target by 42%, and the Financial Times' December 1 fi",
-      "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "OpenAI shut down self-serve fine-tuning today, December 15, three weeks early, so any account with a fine-tuned GPT-4o or GPT-4.1 model must test a replacement before January 14, and the rep can ask today to put Claude in that test.",
-      "battlecard | token-price-undercut | contested": "OpenAI's rep will cite the independent tests from December 8 to 11: Artificial Analysis puts GPT-6.2 Sol at $1.01 per task against $10.02 for Sonnet 5.5, and the Vals Index puts it at $3.18 against $16.18, so the rep needs this ready answer: concede routine volume work and move high-stakes work to F"
+      "battlecard | opus-56-coding-lead | where_we_win": "Anthropic's December 21 table shows Opus 5.6 beating GPT-6.3 Astra on FrontierCode 2.0 (57.6% to 44.1%) at half Astra's list price, and GitHub made it generally available in Copilot the same day, so the rep has a shipped capability the buyer's admin can turn on today.",
+      "anthropic-vs-openai | enterprise-coding-position | current": "Ramp's spend index puts Anthropic ahead 43.5% to 39.7%, the Wall Street Journal (December 2026) reports OpenAI's enterprise sales missed their November target by 42%, and the Financial Times (December 1) puts OpenAI's quarterly operating loss at $13.5B against Anthropic's $567M, which together break",
+      "battlecard | token-price-undercut | contested": "Independent tests from Artificial Analysis and the Vals Index (December 8), rewritten today, show OpenAI's mid tier finishing a task for a fifth to a tenth of Sonnet 5.5's cost, so the rep needs the prepared answer ready: concede routine volume work and point to Opus and Sonnet 5.6 beating Astra on "
     },
-    "rationale": "Today's fine-tuning shutdown gives the rep a forced evaluation with a January 14 deadline and a concrete ask, so it takes second place. The month-old containment-breach play drops off, while the cost defense stays because a rep without an answer to OpenAI's 5-10x per-task claim would lose ground this week.",
+    "rationale": "The Opus 5.6 launch and GitHub Copilot availability from December 21 is the freshest and broadest point on the card, so it takes first place. The adoption-and-finance angle drops to second, and the rewritten cost-per-task angle stays third as the objection the OpenAI rep is most likely to raise. The fine-tuning shutdown leaves the first screen because it only moves deals for accounts running fine-tuned GPT-4o or GPT-4.1 models.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
