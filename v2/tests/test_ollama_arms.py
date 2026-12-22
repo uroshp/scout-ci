@@ -173,6 +173,30 @@ class Canary(unittest.TestCase):
         with mock.patch.object(rb, "APPLE_ARM_LIVE", True):
             self.assertEqual(lc.arm_problems(no_apple), ["replay: the Apple arm left no exit line today"])
 
+    def test_an_arm_added_after_the_run_began_is_not_a_silent_arm(self):
+        # 2026-12-21: two arms joined the registry at 11:18 and the 15:15 pass called them silent in
+        # a run that began the night before. The run's own list is what it owed.
+        from datetime import datetime
+        lc = _script("lanes_canary")
+        new, old = list(rb.OLLAMA_MODELS)[-2:], list(rb.OLLAMA_MODELS)[:-2]
+        began = datetime(2026, 12, 20, 23, 0, 4)
+        log = ("2026-12-20 23:00:04 PST  === replay start\n"
+               f"2026-12-21 00:04:55 PST  ollama up on 11435 (pid 1); arms in order: {' '.join(old)} ollama_nano30b ollama\n"
+               + "".join(f"2026-12-21 02:00:00 PST  {name} arm exit 0\n" for name in old))
+        with mock.patch.object(lc, "_registry_changed_at", return_value=datetime(2026, 12, 21, 11, 18, 14)):
+            self.assertEqual(lc.arm_problems(log, began), [])
+            # an arm the run did list still owes its line
+            cut = log.replace(f"{old[0]} arm exit 0", "cut")
+            self.assertEqual(len(lc.arm_problems(cut, began)), 1)
+            self.assertIn(old[0], lc.arm_problems(cut, began)[0])
+        # the registry is older than the run: the run should have listed them, so they are silent
+        with mock.patch.object(lc, "_registry_changed_at", return_value=datetime(2026, 12, 20, 9, 0)):
+            self.assertEqual([p.split()[2] for p in lc.arm_problems(log, began)], new)
+        # no start time, or a run that printed no list, excuses nothing
+        with mock.patch.object(lc, "_registry_changed_at", return_value=datetime(2026, 12, 21, 11, 18, 14)):
+            self.assertEqual(len(lc.arm_problems(log)), 2)
+            self.assertEqual(len(lc.arm_problems(log.replace("arms in order", "arms"), began)), 2)
+
     def test_arbiter_silence_is_a_finding(self):
         lc = _script("lanes_canary")
         base = "2026-10-19 05:15:00 PDT  === replay start\n2026-10-19 10:56:38 PDT  --- arbiter ---\n"

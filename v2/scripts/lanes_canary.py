@@ -214,7 +214,7 @@ def check_replay(day: date) -> list[str]:
         why = modelcompare.stale_capture(newest[0], started)
         if why:
             problems.append(f"replay: scored a backlog: {why} (newest bundle {newest[0]})")
-    problems += arm_problems(run_log)
+    problems += arm_problems(run_log, started)
     problems += reasoning_problems(run_log)
     if "=== replay end ===" not in run_log:
         problems.append("replay: the last run has no '=== replay end ===' line (aborted)")
@@ -234,19 +234,38 @@ def _replay_running() -> bool:
         return False
 
 
-def arm_problems(today_log: str) -> list[str]:
+def _registry_changed_at() -> datetime | None:
+    """When the arm registry last changed in this checkout: the file's own change time, local."""
+    from scout import replaybackends
+    try:
+        return datetime.fromtimestamp(os.path.getmtime(replaybackends.__file__))
+    except OSError:
+        return None
+
+
+def arm_problems(today_log: str, started: datetime | None = None) -> list[str]:
     """Every configured Ollama arm must leave a trace in today's log: an "<arm> arm exit" line, the
     runner's explicit skip of that arm ("<arm> arm skipped ...": the run's deadline passed before it
     started, 2026-10-23; it catches up the next night) or of all of them ("ollama arms skipped ...").
     A silent arm is a finding (2026-09-30: one oversize call zeroed the Apple arm for days and
-    nothing said so)."""
+    nothing said so).
+
+    An arm that joined the registry after the run began is not silent (2026-12-21: the list changed
+    at 11:18 and the 15:15 pass reported the two new arms missing from a run that began the night
+    before). The run prints the list it read ("arms in order: ..."); an arm absent from that list is
+    excused only while the registry file is newer than the run's start, so the next night owes it."""
     from scout import replaybackends
     if not today_log:
         return []
     if "ollama arms skipped" in today_log:
         return []
+    listed = re.findall(r"arms in order: (.+)", today_log)
+    changed = _registry_changed_at() if (started and listed) else None
+    joined_later = set(replaybackends.OLLAMA_MODELS) - set(listed[0].split()) if (changed and changed > started) else set()
     out = []
     for name in replaybackends.OLLAMA_MODELS:
+        if name in joined_later:
+            continue
         if f"{name} arm exit" not in today_log and f"{name} arm skipped" not in today_log:
             out.append(f"replay: arm {name} left no exit line today (never started, or the runner predates it)")
     if replaybackends.APPLE_ARM_LIVE and "apple arm exit" not in today_log and "apple arm skipped" not in today_log:
