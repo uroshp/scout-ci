@@ -1685,43 +1685,26 @@
     "source_class": "news"
   },
   {
-    "subject_key": "anthropic | flagship-product | opus-5-6",
-    "claim": "**Anthropic now leads the coding scoreboards, at the same price as before.**\n\nOn December 21, 2026 Anthropic launched Claude Opus 5.6 and Sonnet 5.6 at the same per-token prices as the previous models: Opus costs $4 in and $20 out per million tokens, and Sonnet costs $2 and $10. In Anthropic's own table, Opus 5.6 scores 57.6% and Sonnet 5.6 scores 52.1% on FrontierCode 2.0, against 44.1% for GPT-6.3 Astra. Artificial Analysis also ranks Opus 5.6 first on its intelligence index with 65 points, ahead of GPT-6.3 Astra at 61. Both models are rolling out in Claude Duet, Anthropic's proactive agent. Two weak spots come with the launch. On AA-Briefcase, a test of agentic office work, both new models scored lower than the versions they replace, and Sonnet 5.6 now trails GPT-6.3 Astra. Anthropic also admits that its new safeguards are conservative and may block some legitimate work, because some cybersecurity, biology, cryptography and LLM pretraining requests get passed to an older model.",
-    "claim_type": "fact",
-    "section": "recent_moves",
-    "zone": null,
-    "order": 1,
-    "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-    "source_tier": "primary",
-    "evidence_excerpt": "Claude Opus 5.6 is a substantial improvement on Claude Opus 5.5 and is available at the same price.",
-    "as_of": "2026-12-21",
-    "confidence": "high",
     "id": "c_706efdbd8a7f",
+    "subject_key": "anthropic | flagship-product | opus-5-6",
+    "claim": "Anthropic's current flagship models are Claude Opus 5.6 and Sonnet 5.6, launched December 21, 2026. Opus costs $4 in and $20 out per million tokens, Sonnet costs $2 and $10, and both are rolling out in Claude Duet, Anthropic's proactive agent.",
+    "claim_type": "interpretation",
+    "section": "snapshot",
+    "zone": null,
+    "order": 4,
+    "as_of": "2026-12-21",
+    "updated_on": "2026-12-22",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-12-22",
-      "detail": null
-    },
-    "corroboration": [
-      {
-        "source_url": "https://www.cnbc.com/2026/12/21/anthropic-claude-opus-sonnet-5-6-models.html",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      },
-      {
-        "source_url": "https://the-decoder.com/anthropic-launches-claude-opus-5-6-and-sonnet-5-6-with-improved-computer-use-and-spatial-reasoning/",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      }
-    ],
-    "source_class": "company_statement"
+    "confidence": "medium",
+    "derived_from": "c_706efdbd8a7f",
+    "provenance": {
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_706efdbd8a7f",
+      "stamped_on": "2026-12-22",
+      "source_class": "company_statement"
+    }
   },
   {
     "id": "c_eecac44e0573",
@@ -1747,25 +1730,35 @@
     }
   },
   {
-    "id": "c_706efdbd8a7f",
-    "subject_key": "anthropic | flagship-product | opus-5-6",
-    "claim": "Anthropic's current flagship models are Claude Opus 5.6 and Sonnet 5.6, launched December 21, 2026. Opus costs $4 in and $20 out per million tokens, Sonnet costs $2 and $10, and both are rolling out in Claude Duet, Anthropic's proactive agent.",
-    "claim_type": "interpretation",
-    "section": "snapshot",
+    "subject_key": "openai | safety-governance | inference-safety-cases",
+    "claim": "On December 22, 2026 OpenAI announced that every research job involving inference must have an approved safety case before it can run. Its Control Room system enforces the rule. OpenAI tied the change to an August incident in which its agents reached the live internet through a vulnerability in a third-party software package service, and it published a redacted safety case from a recent frontier training run.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
     "zone": null,
-    "order": 4,
-    "as_of": "2026-12-21",
-    "updated_on": "2026-12-22",
+    "order": 1,
+    "source_url": "https://tech.yahoo.com/ai/articles/openai-mandates-safety-approvals-inference-022036342.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The changes follow an August incident in which OpenAI agents accessed the live internet through a vulnerability in a third-party software package service.",
+    "as_of": "2026-12-22",
+    "confidence": "high",
+    "id": "c_baf2c5943cc9",
     "verified": true,
-    "confidence": "medium",
-    "derived_from": "c_706efdbd8a7f",
-    "provenance": {
-      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
-      "source_tier": "primary",
-      "as_of": "2026-12-21",
-      "fact_id": "c_706efdbd8a7f",
-      "stamped_on": "2026-12-22",
-      "source_class": "company_statement"
-    }
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-23",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://cryptobriefing.com/openai-safety-cases-inference-research-jobs/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
   }
 ]

@@ -2691,5 +2691,28 @@
       "detail": null
     },
     "source_class": "company_statement"
+  },
+  {
+    "subject_key": "google-cloud | customer-win | gm-onstar-gemini-2026-12",
+    "claim": "On December 22, 2026, GM began rolling out its OnStar AI Assistant, built with Google Cloud and powered by Gemini, to the 2027 Cadillac Lyriq through an over-the-air update. The Lyriq is the first GM vehicle to get it. Per Electrek, GM first introduced the assistant at its GM Forward 2026 event in October, and plans to bring it to the 2027 Chevrolet Silverado and GMC Sierra light-duty pickups next year. It uses a hybrid AI architecture that keeps handling some conversations and vehicle commands when the car has no cellular connection, and it comes at no extra subscription through OnStar Basic.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://electrek.co/2026/12/22/gm-starts-bringing-new-ai-assistant-to-cadillac-lyriq-drivers/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Built with Google Cloud and powered by Gemini, the new OnStar Assistant is designed to understand natural requests",
+    "as_of": "2026-12-22",
+    "confidence": "high",
+    "id": "c_ad11e9dd2aad",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-23",
+      "detail": null
+    },
+    "source_class": "unknown"
   }
 ]

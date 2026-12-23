@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-22T12:18:52",
+  "last_checked": "2026-12-23T12:07:37",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -124,7 +124,10 @@
     "f_aaf234c04d30",
     "f_b4fdfa8ba9ee",
     "f_75d5bfb92d5f",
-    "f_1d0e310efccd"
+    "f_1d0e310efccd",
+    "f_4244c318d2e3",
+    "f_4037c0db6726",
+    "f_06926c9e2fb5"
   ],
   "monitored": true,
   "lead_election": {
@@ -151,19 +154,19 @@
   "search_mode": "extended",
   "play_rank": {
     "movers": [
-      "openai | battlecard-frontier-quality | where-they-win",
       "mistral | battlecard-fine-tuning-rebuild | where-we-win",
+      "openai | battlecard-frontier-quality | where-they-win",
       "mistral | battlecard-cost | where-we-win"
     ],
     "kinds": {
-      "openai | battlecard-frontier-quality | where-they-win": "warning",
       "mistral | battlecard-fine-tuning-rebuild | where-we-win": "play",
+      "openai | battlecard-frontier-quality | where-they-win": "warning",
       "mistral | battlecard-cost | where-we-win": "play"
     },
-    "lead": "openai | battlecard-frontier-quality | where-they-win",
-    "lead_kind": "warning",
-    "lead_since": "2026-12-22",
-    "lead_as_of": "2026-12-21",
+    "lead": "mistral | battlecard-fine-tuning-rebuild | where-we-win",
+    "lead_kind": "play",
+    "lead_since": "2026-12-23",
+    "lead_as_of": "2026-12-23",
     "order": [
       "mistral | battlecard-fine-tuning-rebuild | where-we-win",
       "mistral | battlecard-cost | where-we-win",
@@ -174,8 +177,8 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-22",
-    "basis": "9a942f5b84d8110f",
+    "ranked_on": "2026-12-23",
+    "basis": "cc938b32310b0db3",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "206de3e33c",
@@ -188,7 +191,7 @@
       "mistral | battlecard-vibe-agent | where-we-win": "27f09e742a",
       "mistral | ocr4-product-launch | 2026": "4b9f798200",
       "mistral | battlecard-agent-builder-rebuild | where-we-win": "fb586e44a1",
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "e68a6f7ce3",
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "a67ec7c8cc",
       "mistral | sovereign-self-host-edge | current": "1a0c3736a9",
       "openai | eu-sovereignty-exposure | current": "9338cff88c",
       "openai | scale-leadership | current": "99254faa61",
@@ -196,11 +199,11 @@
       "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "openai | battlecard-frontier-quality | where-they-win": "OpenAI launched its invitation-only GPT-Ada program on December 21, with AMD, Shopify and Epic Games named, and released GPT-6.3 Astra on December 11; the buyer is hearing this pitch now, and the rep needs to concede the frontier and steer to a trial on the buyer's own codebase.",
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down GPT-5 and o3 and their fine-tuned versions on December 11, and ended new self-serve fine-tuning jobs on December 15, so any buyer who tuned those models has lost them; Mistral's open weights on the buyer's own hardware can't be switched off by a vendor date.",
-      "mistral | battlecard-cost | where-we-win": "List prices settle the budget question: GPT-6.3 Astra (released December 11) keeps $8 input and $40 output per million tokens, while the Mistral 5 Flash preview from December 17 lists at $0.21 and $0.60, and self-hosted Devstral 2 has no per-token fee."
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI pulled GPT-5.6 Sol from ChatGPT today, December 23, less than six months after launch; it shut down the GPT-5 and o3 models and their fine-tuned versions on December 11 and closed self-serve fine-tuning on December 15, so the rep can show the lock-in risk with dated events from OpenAI itself ",
+      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and launched the invitation-only GPT-Ada program with AMD, Shopify and Epic Games on December 21, so the buyer will hear a frontier pitch this week and the rep needs the concede-then-trial answer ready.",
+      "mistral | battlecard-cost | where-we-win": "The GPT-6.3 Astra launch on December 11 kept the $8 and $40 per-million-token price, while the Mistral 5 Flash preview of December 17 lists at $0.21 and $0.60, a published gap the rep can set against the buyer's own API bill."
     },
-    "rationale": "The frontier-quality warning was rewritten today with OpenAI's December 21 GPT-Ada launch, which the buyer will hear about from OpenAI's rep this week, so it moves up to first. The fine-tuning shutdown and the cost comparison keep their places because their December evidence is still the strongest, and together the three cover capability, lock-in and price.",
+    "rationale": "The fine-tuning item was rewritten today with OpenAI pulling GPT-5.6 Sol from ChatGPT, which makes the lock-in story the freshest point that moves a deal, so it moves to first place. The GPT-Ada warning and the cost play are still strong and keep their places.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

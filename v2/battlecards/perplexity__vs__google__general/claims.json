@@ -2992,5 +2992,37 @@
       "stamped_on": "2026-12-19",
       "source_class": "news"
     }
+  },
+  {
+    "subject_key": "perplexity | unit-economics | gross-margin",
+    "claim": "Bloomberg reported on December 22, 2026 that Perplexity's gross margin was negative 219% in the fourth quarter of 2025 and reached positive 17% in the third quarter of 2026 with free users counted. Perplexity's VP of finance, Daniel Kwak, attributed the earlier loss to the cost of top AI models and of serving free users. He said the adjusted margin without free users is now near 50%, helped by in-house models that handle most search traffic and by cheaper open-source tools. He said Perplexity might turn a profit toward the end of 2027 or the beginning of 2028, depending on sales and marketing spend. Bloomberg's story also covered Rogo, Sierra and Harvey.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/ai-costs-negative-gross-margins-rogo-sierra-harvey-perplexity-bloomberg",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Perplexity’s gross margin was negative 219% in the last quarter of 2025, its vice president of finance, Daniel Kwak, told Bloomberg.",
+    "as_of": "2026-12-22",
+    "confidence": "high",
+    "id": "c_4765395582d6",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-23",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://qz.com/ai-startups-negative-gross-margins-openai-anthropic-costs-122226",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
   }
 ]
