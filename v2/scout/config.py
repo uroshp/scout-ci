@@ -222,7 +222,11 @@ JUDGE_FALLBACK_MODEL = os.environ.get("SCOUT_JUDGE_FALLBACK_MODEL", "claude-sonn
 # passed), 14 took three attempts (13 passed), 4 were exhausted; the 10/3 Teams card spent ~$3 on
 # three Opus rewrites that all failed. The judge (Opus) still rules on every attempt; a third
 # failure reaches the owner as AUTHORING FAILED instead of buying a third attempt.
-PROPAGATE_MAX_REWRITES = int(os.environ.get("SCOUT_PROPAGATE_MAX_REWRITES", "2"))
+# 2026-12-24 (Uroš: yes to one more try): THREE attempts. That cap had never met real volume; the
+# search was blind from 10/7 to 12/9. From 12/10 to 12/24 the judge sent 42 drafts back: 13 passed
+# after one rewrite, 15 of the 28 that needed a second passed, 12 ended unwritten and reached him
+# as needs-you items on 9 of 13 mornings. About $0.13 an extra round. Lever: the env below.
+PROPAGATE_MAX_REWRITES = int(os.environ.get("SCOUT_PROPAGATE_MAX_REWRITES", "3"))
 PROPAGATE_REWRITE_MODEL = os.environ.get("SCOUT_PROPAGATE_REWRITE_MODEL", SUBAGENT_MODEL)
 # Urgent-material alert (2026-07-31): when a material op can't be cured (exhausted the rewrites, or
 # the judge ruled cure:"none"), send a SEPARATE urgent email (distinct from the proposals email's
@@ -234,7 +238,9 @@ PROPAGATE_URGENT_EMAIL = os.environ.get("SCOUT_PROPAGATE_URGENT_EMAIL", "1").str
 # PROPAGATE_MAX_REWRITES, so a content rewrite that consumed the rewrite budget (exactly the 7/25
 # case) can't starve the cure. Uncured -> the op is RESTORED to its confirmed state and the render
 # gate condenses-or-holds it (never an exhausted reject). 0 disables (hold-at-gate behavior).
-PROPAGATE_MAX_LENGTH_CURES = int(os.environ.get("SCOUT_PROPAGATE_MAX_LENGTH_CURES", "1"))
+# 2026-12-24: TWO cures. Of 12 confirmed drafts over the cap in two weeks, one cure fixed 3, the gate's
+# condense fixed 4 and 5 were held at 187 to 202 words. About $0.17 an extra cure.
+PROPAGATE_MAX_LENGTH_CURES = int(os.environ.get("SCOUT_PROPAGATE_MAX_LENGTH_CURES", "2"))
 # Supersede-retire sweep (2026-07-25, owner's no-stale-state philosophy): when a routed fact names
 # superseded identifiers (a new flagship, a replaced product), code sweeps active claims still
 # citing them into judge-decided retire candidates (deal-moving lens; lineage kept). Review/live
