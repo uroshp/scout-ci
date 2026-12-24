@@ -741,11 +741,54 @@ def score_row(row: dict) -> dict:
                  (row.get("study") or {}).get("format_ok"), row.get("text"))
 
 
+# The study's reference models (2026-12-24). Every model in the study is graded against production's
+# stored answer, so the reference is the model production ran while those calls were made. The lane's
+# eligibility rule compares a stored call with the job's model TODAY: right for a nightly lane, where
+# a model move opens a new period, and wrong for a study with a fixed start. The Haiku 5.5 move of
+# 12/20 dropped all 333 screening calls and left 2,634 stored results without a call, and the 5.6 move
+# of 12/24 would have emptied the study the same afternoon. So the reference is named here, per tier,
+# and does not follow config. A call a LATER production model answered is outside the study: it is
+# never pooled with these, and it joins only if Uroš opens a second period.
+STUDY_MODELS = {"haiku": "claude-haiku-4-5-20251001", "opus": "claude-opus-5-5", "sonnet": "claude-sonnet-5-5"}
+# Models that answered some of the windows' earliest calls, before a job reached its reference model
+# (the challenger ran on Sonnet 4.6 until 11/2; early October ran on Opus 4.8 and Sonnet 5). Such a
+# call is inside the window and unusable, exactly as before: it counts against its job in the 90%
+# rule, which is what keeps the challenger out (58 usable of 83). The list is history and is closed;
+# any model named in neither list is a later one.
+EARLIER_MODELS = frozenset({"claude-sonnet-4-6", "claude-sonnet-5", "claude-opus-4-8"})
+
+
+def study_model(role: str) -> str | None:
+    """The model that answered this job while the study's calls were made; the job's tier today names it."""
+    s = rolespecs.ROLE_SPECS.get(role)
+    if not s:
+        return None
+    now = str(s["primary_model"]() or "")
+    return next((m for tier, m in STUDY_MODELS.items() if tier in now), now)
+
+
+def in_study(c: dict) -> bool:
+    """False only for a call a later production model answered."""
+    m = c.get("model")
+    return not m or m in STUDY_MODELS.values() or m in EARLIER_MODELS
+
+
+def reference_eligible(c: dict) -> tuple[bool, str | None]:
+    """The lane's eligibility rule, read against the study's reference model for the job. A fallback
+    answer inside the study (the judge's fallback tier, an earlier model) is still refused as one."""
+    s = rolespecs.ROLE_SPECS.get(c.get("role"))
+    if s and not in_study(c):
+        return False, "later_model"
+    if s and c.get("model") == study_model(c.get("role")):
+        c = dict(c, model=s["primary_model"]())      # the lane's rule then meets the job's own model
+    return rolespecs.reference_eligible(c)
+
+
 def reference_ok(c: dict) -> str | None:
     """None when production's stored answer on this call can serve as the reference, else why not:
     the lane's own eligibility rule (a fallback model answered, an unparsed answer), the output
     format, and the grader agreeing with production's answer fed back to it."""
-    ok, why = rolespecs.reference_eligible(c)
+    ok, why = reference_eligible(c)
     if not ok:
         return str(why)
     ref_text = (c.get("result") or {}).get("text") or ""

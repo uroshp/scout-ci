@@ -430,5 +430,52 @@ class PaidTests(OrStudyCase):
         self.assertEqual(r["reason"], "charged")
 
 
+class ReferenceModelTests(unittest.TestCase):
+    """2026-12-24: a production model move must not empty the study. The Haiku 5.5 move dropped every
+    screening call (2,634 stored results without a call) and the 5.6 move would have dropped the rest."""
+
+    def _seen_by_the_lane_rule(self, call):
+        from scout import rolespecs
+        seen = {}
+
+        def rule(record):
+            seen["model"] = record.get("model")
+            return True, None
+        with mock.patch.object(rolespecs, "reference_eligible", side_effect=rule):
+            out = orstudy.reference_eligible(call)
+        return out, seen.get("model")
+
+    def test_a_call_the_study_measured_stays_usable_after_production_moves_on(self):
+        from scout import config
+        with mock.patch.object(config, "ORCHESTRATOR_MODEL", "claude-opus-9-9"), \
+                mock.patch.object(config, "FAST_MODEL", "claude-haiku-9-9"):
+            for role, model, now in (("judge", "claude-opus-5-5", "claude-opus-9-9"),
+                                     ("screen", "claude-haiku-4-5-20251001", "claude-haiku-9-9")):
+                call = {"role": role, "status": "ok", "model": model}
+                self.assertTrue(orstudy.in_study(call))
+                self.assertEqual(orstudy.study_model(role), model)
+                out, met = self._seen_by_the_lane_rule(call)
+                self.assertEqual((out, met), ((True, None), now), role)
+                self.assertEqual(call["model"], model, "the stored call is not rewritten")
+
+    def test_a_call_a_later_model_answered_is_outside_the_study(self):
+        for role, model in (("judge", "claude-opus-5-6"), ("screen", "claude-haiku-5-5"), ("lead_election", "claude-sonnet-5-6")):
+            call = {"role": role, "status": "ok", "model": model}
+            self.assertFalse(orstudy.in_study(call), role)
+            self.assertEqual(orstudy.reference_eligible(call), (False, "later_model"), role)
+
+    def test_a_fallback_answer_inside_the_study_is_still_refused(self):
+        call = {"role": "judge", "status": "ok", "model": "claude-sonnet-5-5", "result": {"text": "{}"}}
+        self.assertTrue(orstudy.in_study(call))
+        self.assertEqual(orstudy.reference_eligible(call), (False, "fallback_model"))
+
+    def test_an_earlier_model_still_counts_against_its_job(self):
+        # the challenger ran on Sonnet 4.6 until 11/2: 25 of its 83 calls. Counted as unusable they
+        # keep the job under the 90% rule and out of the study; skipped, they would let it in.
+        call = {"role": "challenger", "status": "ok", "model": "claude-sonnet-4-6", "result": {"text": "{}"}}
+        self.assertTrue(orstudy.in_study(call))
+        self.assertEqual(orstudy.reference_eligible(call), (False, "fallback_model"))
+
+
 if __name__ == "__main__":
     unittest.main()
