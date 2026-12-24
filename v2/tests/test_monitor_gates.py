@@ -229,6 +229,36 @@ class LiveMode(unittest.TestCase):
         for word in ("URGENT", "ERROR", "AUTHORING FAILED"):
             self.assertNotIn(word, subject + text + html)
 
+    def test_a_rewrite_the_judge_dropped_is_not_a_needs_you_item(self):
+        # 2026-12-24: the 12/17 Teams lead and the 12/24 Anthropic lead went through the rewrite loop and
+        # the judge's last ruling was that leaving them out loses nothing deal-moving; both were emailed
+        # as "Could not be written". Only a point the judge still calls deal-moving waits on Uroš.
+        from scout import monitor, config
+        dropped = {"subject_key": "lead | dropped", "operation": "revise", "judge_verdict": "reject", "material": False, "cure": "none",
+                   "rewrite_exhausted": True, "material_uncured": False, "rewrite_attempts": 2, "judge_reason": "dropping it is correct"}
+        kept = {"subject_key": "obj | kept", "operation": "revise", "judge_verdict": "reject", "material": True, "cure": "prose",
+                "rewrite_exhausted": True, "material_uncured": True, "rewrite_attempts": 2, "judge_reason": "prose only"}
+        unruled = {"subject_key": "obj | unruled", "operation": "add", "judge_verdict": "reject",
+                   "rewrite_exhausted": True, "rewrite_attempts": 2, "judge_reason": "no ruling on materiality"}
+        results = {"a": self._res("a", decisions=[dropped, kept, unruled]), "b": self._res("b", decisions=[dict(dropped)])}
+        sent = {}
+        with mock.patch("scout.display.list_battlecards", return_value=["a", "b"]), \
+             mock.patch.object(monitor, "check", side_effect=lambda slug, write=False: results[slug]), \
+             mock.patch.object(monitor.store, "load_meta", return_value={"monitored": True, "competitor": "X", "my_company": "Y"}), \
+             mock.patch.object(monitor, "_persist_run_cost"), mock.patch("scout.conseq.maybe_notify_ready"), \
+             mock.patch.object(config, "PROPAGATE_MODE", "live"), mock.patch.object(config, "CONSEQUENTIAL_FILTER", "off"), \
+             mock.patch("scout.notify.send_urgent_material") as urgent, mock.patch("scout.notify._dispatch") as disp, \
+             mock.patch("scout.notify.send_run_fyi", return_value={"sent": False}), \
+             mock.patch("scout.notify.send_run_issues", side_effect=lambda cards, dry_run=True: sent.__setitem__("issues", cards) or {"sent": True}):
+            monitor._run_all_impl(write=False, send=True, email_dry_run=True, force=True)
+        urgent.assert_not_called(); disp.assert_not_called()
+        self.assertEqual([c["slug"] for c in sent["issues"]], ["a"])              # card b had only the dropped rewrite
+        self.assertEqual([d["subject_key"] for d in sent["issues"][0]["exhausted"]], ["obj | kept", "obj | unruled"])
+        from scout import notify
+        subject, text, html = notify.render_run_issues(sent["issues"])
+        self.assertEqual(subject, "Scout needs you: 2 items on 1 card")
+        self.assertNotIn("lead | dropped", text)
+
     def test_review_mode_emails_are_unchanged(self):
         from scout import monitor, config
         res = self._res("a", alerts=[{"headline": "price"}], decisions=[{"subject_key": "x | y", "operation": "revise", "judge_verdict": "confirm", "new_text": "n"}])

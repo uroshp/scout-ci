@@ -3016,7 +3016,11 @@ def _run_all_impl(write: bool = True, send: bool = True, email_dry_run: bool = T
             # A deal-moving point that could not be written (the cure loop exhausted, or the judge
             # found no grounded expression) is ONE needs-you item carrying the judge's diagnosis;
             # the separate URGENT email is gone (Uroš 2026-10-10: one email per thing that waits on him).
-            undrafted = [d for d in decisions if d.get("rewrite_exhausted")]
+            # The judge's LAST ruling decides (2026-12-24): a rewrite it ended by calling not
+            # deal-moving waits on nobody, so it is not an item (two of nineteen items in two weeks
+            # were rewrites the judge itself said to drop). It stays in the decision log. A record
+            # with no ruling on materiality still counts, so a missing field never hides a point.
+            undrafted = [d for d in decisions if d.get("rewrite_exhausted") and d.get("material") is not False]
             for d in decisions:
                 if d.get("material_uncured") and d not in undrafted:
                     undrafted.append(dict(d, held_reason="the judge found no grounded correct expression in the facts"))
