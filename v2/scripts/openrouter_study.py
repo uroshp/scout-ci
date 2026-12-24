@@ -47,11 +47,15 @@ def _load_calls(since: str, write: bool = False) -> tuple[list, dict]:
     from scout import orstudy, replaybackends as rb, rolespecs
     lane._require_store()
     raw = lane.load_calls(lane.list_bundles(since))
-    seen, calls, cut_off = set(), [], 0
+    seen, calls, cut_off, later_model = set(), [], 0, 0
     for c in raw:
         spec = rolespecs.spec(c.get("role"))
         if c.get("status") != "ok" or spec is None or spec.get("tools_on") or c.get("call_id") in seen:
             continue
+        if not orstudy.in_study(c):
+            # answered by a later production model: outside the study, before the 90% rule, so a
+            # model move in production never empties a job
+            later_model += 1; continue
         if PAID["on"] and c.get("role") not in PAID["roles"]:
             continue
         if PAID["on"] and c.get("role") == "screen" and str(c.get("run_ts") or "")[:10].replace("-", "") < orstudy.SCREEN_SINCE[:8]:
@@ -76,7 +80,7 @@ def _load_calls(since: str, write: bool = False) -> tuple[list, dict]:
         os.makedirs(orstudy.STUDY_DIR, exist_ok=True)
         _write(order_path, order)
         _write(os.path.join(orstudy.STUDY_DIR, "population.json"), {c["call_id"]: c["role"] for c in calls})
-    return calls, {"cut_off_prompts": cut_off, "left_out": left}
+    return calls, {"cut_off_prompts": cut_off, "left_out": left, "later_model": later_model}
 
 
 def _population() -> dict:
@@ -187,6 +191,7 @@ def verify(calls: list, notes: dict, say=print) -> list:
     for role, why in sorted(notes["left_out"].items()):
         say(f"  note  {role}: left out of the study: " + ", ".join(f"{n} calls ({w})" for w, n in why.items()))
     say(f"  note  {notes['cut_off_prompts']} captured calls left out: their stored prompt is cut off")
+    say(f"  note  {notes.get('later_model', 0)} captured calls are outside the study: a later production model answered them")
     # 1. the grader: a non-answer is never the same decision, on any job, whatever production decided
     wrong = []
     for role in roles:
