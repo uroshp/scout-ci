@@ -1,7 +1,7 @@
 # The research layer (2026-10-01)
 
 A perpetual layer on top of the evals: whenever the live judge and the local models disagree on a
-verdict, a stronger, different model (the arbiter, Opus 5.5) settles the truth from the facts the
+verdict, a stronger, different model (the arbiter, Opus 5.6 since 2026-12-24) settles the truth from the facts the
 proposer had (web search allowed, capped, only when the facts cannot settle a point), then grades
 every side's reasoning, anonymised, on who reasoned best for the tool's goal and why the others
 failed, in a fixed failure vocabulary. Uroš reads three things per item (the edit and its decisive

@@ -331,6 +331,7 @@ PERIODS = [
     ("post_fix", DERIVED_FIX_STAMP),                    # derived capture with the parent fact
     ("card_facts", "2026-10-19T19:30:00"),              # pack 883a36c25267c7a6: CARD FACTS handed to the challenger
     ("sonnet_5_5", "2026-11-03T00:00:00"),              # challenger model claude-sonnet-4-6 -> claude-sonnet-5-5
+    ("sonnet_5_6", "2026-12-25T00:00:00"),              # challenger model claude-sonnet-5-5 -> claude-sonnet-5-6
 ]
 
 

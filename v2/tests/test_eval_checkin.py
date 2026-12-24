@@ -54,18 +54,22 @@ class Brief(unittest.TestCase):
         self.assertEqual(ch.period_of("2026-10-01T00:00:00"), "post_fix")
         self.assertEqual(ch.period_of("2026-10-20T00:00:00"), "card_facts")
         self.assertEqual(ch.period_of("2026-11-03T04:00:00"), "sonnet_5_5")
+        # 2026-12-24: the challenger moved to Sonnet 5.6; the last 5.5 morning stays in its own period
+        self.assertEqual(ch.period_of("2026-12-24T12:00:00"), "sonnet_5_5")
+        self.assertEqual(ch.period_of("2026-12-25T12:00:00"), "sonnet_5_6")
         rows = [{"judged_at": "2026-11-03T04:00:00", "challenger_model": "claude-sonnet-5-5",
                  "items": [{"status": "disagree", "delta_id": "d1"}]},
                 {"judged_at": "2026-10-20T04:00:00", "challenger_model": "claude-sonnet-4-6",
                  "items": [{"status": "disagree", "delta_id": "d2"}, {"status": "agree", "delta_id": "d3"}]}]
         with mock.patch.object(ch, "load_labels", return_value={"d1": "agree"}):
             sl = ch.scorecard_slices(rows)
-        self.assertEqual(sl["current"], "sonnet_5_5")
+        self.assertEqual(sl["current"], "sonnet_5_6")
+        self.assertEqual(sl["periods"]["sonnet_5_6"]["disagreements"], 0)
         self.assertEqual(sl["periods"]["sonnet_5_5"]["adjudicated"], 1); self.assertEqual(sl["periods"]["card_facts"]["disagreements"], 1)
         self.assertEqual(sl["by_model"]["claude-sonnet-5-5"]["precision"], 1.0)
         self.assertEqual(sl["period"]["post_fix"]["disagreements"], 2)
         txt = ec._slices_block(sl)
-        self.assertIn("NAMED PERIODS (current: sonnet_5_5", txt); self.assertIn("claude-sonnet-4-6", txt)
+        self.assertIn("NAMED PERIODS (current: sonnet_5_6", txt); self.assertIn("claude-sonnet-4-6", txt)
 
     def test_brief_leads_with_number_meaning_next_step(self):
         import importlib.util, os

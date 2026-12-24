@@ -51,10 +51,14 @@ class Lockstep(unittest.TestCase):
             self.assertIn("does not support the configured models", monitor.preflight({"GITHUB_REF_NAME": "main"}))
             self.assertIsNone(monitor.preflight({}))
         # 2026-12-20: the binary that was new enough for Opus 5.5 is too old for Haiku 5.5 (2.1.293 runs
-        # it, 2.1.334 prices its long prompts), so a runner still on the 10/3 SDK is refused too
-        with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.286"):
-            self.assertIn("2.1.334 or newer", monitor.preflight({"GITHUB_REF_NAME": "main"}))
-        with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.353"):
+        # it, 2.1.334 prices its long prompts), so a runner still on the 10/3 SDK is refused too.
+        # 2026-12-24: Opus 5.6 and Sonnet 5.6 arrive in 2.1.354, so the 12/20 SDK (which bundled
+        # 2.1.353) is refused as well, and the SDK pinned with the 5.6 move (2.1.358) passes.
+        for old_binary in ("2.1.286", "2.1.353"):
+            with mock.patch.object(sdkcheck, "cli_version", return_value=old_binary):
+                self.assertIn("2.1.354 or newer", monitor.preflight({"GITHUB_REF_NAME": "main"}))
+        self.assertEqual(config.MODEL_MIN_CLI, "2.1.354")
+        with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.358"):
             self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main"}))
             self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main", "SCOUT_REHEARSAL": "1",
                                                  "SCOUT_SELFSERVE_DATA_PREFIX": "rehearsal", "SCOUT_STORE_ROOT": "/tmp/x"}))
