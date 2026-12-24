@@ -4,7 +4,7 @@
   "competitor": "Slack",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-21T12:08:49",
+  "last_checked": "2026-12-24T12:11:57",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7e46a6f50a55",
@@ -92,7 +92,7 @@
     "order": [
       "microsoft-teams | differentiator | all-in-one-video"
     ],
-    "ranked_on": "2026-12-15",
+    "ranked_on": "2026-12-22",
     "basis": "9394b08c0680b73a",
     "seen": {
       "microsoft-teams vs slack | ai-agents | contested": "50d812e9b4",
@@ -106,11 +106,11 @@
       "microsoft-teams | product-quality-exposure | current": "9faf54b663"
     },
     "reasons": {
-      "microsoft-teams vs slack | ai-agents | contested": "Rewritten today, this covers Salesforce's Geminiforce deal (December 9) and ChatGPTforce (December 2), so Slack now has deals with all three major AI labs; the buyer has just heard about them, and the rep needs the soundbite on Copilot's 30 million paid seats as of June, already inside Teams.",
-      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce's own fiscal Q3 disclosure (December 7) says Slack was in all 10 of its largest deals, worth $1.6 billion, so the rep has to reach the executive who signs the CRM deal and make the 'paying twice' case before the bundle is set.",
-      "microsoft-teams | product-quality-exposure | current": "The global Microsoft 365 outage of November 12 to 14 is a recent, dated event the Slack rep will raise, and this item gives the rep the fix dates for the meeting controls plus the point that Teams chat and meetings kept working during the outage."
+      "microsoft-teams vs slack | ai-agents | contested": "This is the freshest point on the card: Salesforce signed Geminiforce on December 9 and ChatGPTforce on December 2, so the buyer is hearing about Slack's agents now, and the rep can answer with Copilot's 30 million paid seats (June 2026) and the fact that it needs no agent bought separately per seat",
+      "salesforce-slack | differentiator | crm-deal-attach": "Salesforce disclosed on December 7 that Slack was part of all 10 of its largest fiscal Q3 deals, worth $1.6 billion in total, so the rep has to reach the executive signing the CRM deal before Slack is locked into the contract, and the card gives the 'paying twice' answer for that conversation.",
+      "microsoft-teams | product-quality-exposure | current": "The global Microsoft 365 outage of November 12 to 14 and the meeting-UI fix still rolling out to GCC and DoD tenants are things Slack's rep will bring up this week, and the card gives dated facts to defuse both."
     },
-    "rationale": "The AI-agents point moves to first because it was rewritten today with Salesforce's December deals with all three major AI labs, which is the newest thing the buyer has heard. The Salesforce deal-attach warning and the product-quality point keep their places. The AI-agent battleground item stays off because it tells the same story as the AI-agents point, and the July pricing item stays off because its evidence is older.",
+    "rationale": "The first screen stays as it is: nothing on the card has changed since December 15, and these three are still the most recent and cover different ground (AI agents, the Salesforce contract bundle, Teams' weak spots). The AI agent battleground item (December 2) belongs to the same AI agent story as the lead, so it stays off.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

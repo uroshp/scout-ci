@@ -45,6 +45,7 @@ Ramp's November 2026 index puts Anthropic at 44.8% of US businesses, up 1.1 poin
 - OpenAI's annualized revenue run rate reached \$40 billion by August 2026, and CFO Sarah Friar told investors enterprise revenue had overtaken consumer for the first time. OpenAI later told investors September annualized revenue was almost \$50 billion, below the roughly \$70 billion it had signaled earlier. Per Reuters, the gap came mainly from comparing directly with Anthropic: OpenAI does not count revenue sold through cloud partners such as AWS and Google Cloud, while Anthropic does. OpenAI still expects about \$70 billion by year-end, per people familiar with the matter. ([zawya.com](https://www.zawya.com/en/special-coverage/openais-september-annualized-revenue-nears-50bln-less-than-previously-indicated-source-says-1586243))
 - Menlo Ventures' November 3, 2026 enterprise survey puts Anthropic at 55% of enterprise LLM API spend, up from 40% a year earlier. OpenAI rose from 27% to 31%. The same report says Claude Code and Codex together take \$24.0 billion of the \$34.0 billion enterprise coding market. That makes coding a two-vendor market, with Anthropic holding the larger share of API dollars. ([menlovc.com](https://menlovc.com/perspective/2026-the-state-of-enterprise-ai/))
 - Claude Duet, Anthropic's proactive agent, became generally available on December 10 for Pro, Max, Ultra and Team plans in 153 countries at no extra cost. Enterprise plans can only request a private beta, and the EEA, UK and Switzerland are excluded. ([support.claude.com](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
+- Anthropic's current flagship models are Claude Opus 5.6 and Sonnet 5.6, launched December 21, 2026. Opus costs \$4 in and \$20 out per million tokens, Sonnet costs \$2 and \$10, and both are rolling out in Claude Duet, Anthropic's proactive agent. ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
 
 ## Recent Strategic Moves
 
@@ -68,7 +69,7 @@ Ramp's November 2026 index puts Anthropic at 44.8% of US businesses, up 1.1 poin
 
 ## Pricing and Packaging
 
-- Anthropic's Enterprise plan lists a \$20 per seat price with usage billed separately at API rates, and its Opus 5 model runs \$5 per million input tokens and \$25 per million output. For an always-on Slack agent, the seat headline hides a token bill that scales with how hard the agent works. ([claude.com](https://claude.com/pricing))
+- Anthropic's Enterprise plan lists a \$20 per seat price with usage billed separately at API rates. Its current Opus 5.6 costs \$4 per million input tokens and \$20 per million output, and Sonnet 5.6 costs \$2 and \$10, so for an always-on Slack agent the seat headline hides a token bill that scales with how hard the agent works. ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
 - Claude Tag went generally available on December 8, 2026 and comes with Team and Enterprise plans at no per-seat charge. Channel work bills by usage under spend limits, so an enterprise running an always-on agent has no seat price to budget against and its cost follows how much work the channels hand to Claude. ([claude.com](https://claude.com/resources/articles/claude-tag-generally-available-in-slack))
 - OpenAI's ChatGPT Business is a flat \$20 per user per month, a low-friction entry point a team lead can start without a procurement cycle before scaling to Enterprise. ([venturebeat.com](https://venturebeat.com/orchestration/openai-unveils-workspace-agents-a-successor-to-custom-gpts-for-enterprises-that-can-plug-directly-into-slack-salesforce-and-more))
 
@@ -90,9 +91,9 @@ The Pentagon told the BBC on October 5 that it "has ceased the use of Anthropic 
 
 ### Where it's a fight
 
-**Coding benchmark leadership is close and self-reported, so it swings model to model.**
+**Claude leads on coding benchmarks today, so concede it and move the conversation to the prospect's own eval.**
 
-Both labs publish their own coding scores and the numbers disagree by source; Anthropic's own materials show its tiers separated by only a handful of points, and OpenAI stopped reporting some SWE-bench figures over training-data contamination. Treat any single benchmark either side quotes as directional, not proof. This one genuinely turns on the prospect's own eval. ([vellum.ai](https://www.vellum.ai/blog/claude-sonnet-5-benchmarks-explained))
+In Anthropic's own table, Opus 5.6 scores 57.6% and Sonnet 5.6 scores 52.1% on FrontierCode 2.0, against 44.1% for GPT-6.3 Astra. Artificial Analysis also ranks Opus 5.6 first on its intelligence index, 65 to 61. Each lab publishes its own coding scores, and OpenAI stopped reporting some SWE-bench figures over training-data contamination. How the models do on the prospect's own code is what decides this one. ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
 
 ### Where Anthropic wins
 
@@ -164,6 +165,12 @@ That is true on launch day: since December 9, Workspace admins can switch on Cla
 Duet is real: since December 10 it checks email, calendar, Slack and other connected apps every few hours and starts work unprompted, on Pro, Max, Ultra and Team plans. Its limits matter in enterprise deals. Enterprise plans can only request a private beta, the EEA, UK and Switzerland are excluded, and Anthropic's help center says the Slack connector has limited features in Duet. Duet's background work also draws on the same weekly usage limits as Claude and Claude Code. Dots works with users in ChatGPT, Slack and Teams, and Salesforce confirmed teams can assign Dots work in Slack shared channels, with access to Salesforce customer information. For Enterprise, Dots is a beta that an administrator enables.
 
 **So what:** Offer to show Dots running in the buyer's own Slack channels and in Teams, with their administrator enabling it. Ask which surfaces and regions their team needs covered. ([support.claude.com](https://support.claude.com/en/articles/17631495-get-started-with-claude-duet))
+
+**"Claude just beat GPT-6.3 Astra on the coding scoreboards at the same price. Why would we stay with OpenAI?"**
+
+The coding numbers are real. Anthropic's table has Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, and Artificial Analysis ranks Opus 5.6 first overall. The launch also has weak spots. On AA-Briefcase, a test of agentic office work, both new Claude models scored lower than the versions they replace, and Sonnet 5.6 now trails GPT-6.3 Astra. Anthropic also says its new safeguards are conservative and may block some legitimate work, because some cybersecurity, biology, cryptography and LLM pretraining requests get passed to an older model.
+
+**So what:** Agree on coding, then offer a side-by-side on the buyer's own office workflows and on any security, biology, cryptography or pretraining prompts they run. For the agent itself, point to Dots, which works in ChatGPT, Slack and Teams today (an administrator enables the Enterprise beta). ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
 
 ## Cut Log
 

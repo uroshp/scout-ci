@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-21T12:13:11",
+  "last_checked": "2026-12-24T12:16:09",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -54,7 +54,10 @@
     "f_23808ae25424",
     "f_4020e34d2fd0",
     "f_2946eb9fb5fa",
-    "f_757eb525a599"
+    "f_757eb525a599",
+    "f_28fdff71883b",
+    "f_d416b1d872bb",
+    "f_f8da720402a7"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -70,27 +73,27 @@
   "search_mode": "extended",
   "play_rank": {
     "movers": [
+      "coding-benchmarks | comparison | current",
       "openai | differentiator | multi-surface",
-      "anthropic | capacity-ceiling | current",
-      "anthropic | trust-brand-erosion | current"
+      "anthropic | capacity-ceiling | current"
     ],
     "kinds": {
+      "coding-benchmarks | comparison | current": "angle",
       "openai | differentiator | multi-surface": "play",
-      "anthropic | capacity-ceiling | current": "angle",
-      "anthropic | trust-brand-erosion | current": "angle"
+      "anthropic | capacity-ceiling | current": "angle"
     },
-    "lead": "openai | differentiator | multi-surface",
-    "lead_kind": "play",
-    "lead_since": "2026-12-09",
-    "lead_as_of": "2026-12-08",
+    "lead": "coding-benchmarks | comparison | current",
+    "lead_kind": "angle",
+    "lead_since": "2026-12-22",
+    "lead_as_of": "2026-12-21",
     "order": [
       "openai | differentiator | multi-surface",
       "openai | differentiator | federal-defense-procurement"
     ],
-    "ranked_on": "2026-12-18",
-    "basis": "efb503606df1205b",
+    "ranked_on": "2026-12-22",
+    "basis": "feb008fc47a1e840",
     "seen": {
-      "coding-benchmarks | comparison | current": "fe038f28bc",
+      "coding-benchmarks | comparison | current": "054fd0ddff",
       "anthropic | differentiator | slack-default": "8231d4f5ae",
       "anthropic | market-share | coding": "00cff919e2",
       "openai | differentiator | multi-surface": "34eb05e7d3",
@@ -101,11 +104,11 @@
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 with 20,000+ weekly organizations, but it works only in Slack, while OpenAI's Dots agents already work in Slack and Teams, and Salesforce confirmed on December 2 that teams can assign Dots work in Slack shared channels; the buyer has likely just heard about the lau",
-      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 admits its cloud providers would not supply all the compute it asked for, and on December 9 Nscale paused the 460-megawatt site meant for Anthropic, which gives the rep a recent, documented reliability risk to raise against an always-on agent.",
-      "anthropic | trust-brand-erosion | current": "Anthropic's own November 7 notice told enterprise customers their contact, plan and spend data may have been exposed, which is a disclosure the buyer cannot wave away and goes straight at the security and trust claim Anthropic sells on."
+      "coding-benchmarks | comparison | current": "Anthropic's table, dated December 21, puts Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, and Artificial Analysis ranks it first 65 to 61, so the rep must concede the point and move the buyer to an eval on their own code before Anthropic's rep uses the numbers.",
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, while OpenAI's Dots agents work in ChatGPT, Slack and Teams, and Salesforce confirmed on December 2 that teams can assign Dots work in Slack shared channels: a capability we have shipped that the rep can show.",
+      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 says its cloud providers would not supply all the compute it asked for, and Nscale paused the 460-megawatt site meant for Anthropic on December 9, which gives reliability-minded buyers a risk point they can check."
     },
-    "rationale": "The first screen stays as it is: nothing on the card changed since December 11, and the three current items still lead with the newest proof on the biggest decisions. The Menlo coding-share warning (November 3) is the strongest item left out, but it is older and narrower than these three, and the federal play only applies to defense deals.",
+    "rationale": "Yesterday's coding benchmark results are what the buyer has just seen, and a rep with no answer to them loses ground, so the rewritten concede-and-redirect angle goes in first. The trust-erosion angle drops off because its November 7 evidence is the oldest on the screen and has likely been heard already, while multi-surface and capacity both rest on December evidence and stay.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {
