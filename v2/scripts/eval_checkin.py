@@ -183,7 +183,7 @@ def brief(snapshot: dict, ver: dict, auth: dict, v_ver: dict, v_auth: dict, mode
     rs = research_summary
     if rs:
         out += ["## 4. Research layer: when models disagree, who is right and why?",
-                f"- Numbers: {rs['items']} disagreements arbitrated (Opus 5.5), {rs['agreed']} ratified by you, {rs['overruled']} overruled, {rs['pending']} waiting for your read.",
+                f"- Numbers: {rs['items']} disagreements arbitrated (Opus), {rs['agreed']} ratified by you, {rs['overruled']} overruled, {rs['pending']} waiting for your read.",
                 "- Outcomes vs the arbiter: " + "; ".join(f"{w} {o['right']}/{o['arbitrated']}" for w, o in rs["outcomes"]) + ".",
                 "- Most common failure modes: " + ", ".join(f"{m} ({n})" for m, n in rs["causes"][:4]) + ".",
                 "- Next step: ratify the pending rulings in scout-labels (three things per item, Enter to agree).", ""]
@@ -297,7 +297,7 @@ def brief_html(now: datetime, ver: dict, auth: dict, v_ver: dict, v_auth: dict, 
         trs = "".join('<tr>' + "".join(f'<td style="padding:6px 8px;border-bottom:1px solid #f0eee6;font-size:13px">{c}</td>' for c in (
             e(w), o["right"], o["wrong"], e(_fmt(o["precision"], pct=True)))) + '</tr>' for w, o in rs["outcomes"])
         table = f'<table style="border-collapse:collapse;width:100%;margin:6px 0 2px">{head}{trs}</table>'
-        cards.append(_lane_card("4. Research layer", "When the models disagree, who is right and why? A stronger model (Opus 5.5) rules from the facts; you ratify.",
+        cards.append(_lane_card("4. Research layer", "When the models disagree, who is right and why? A stronger model (Opus) rules from the facts; you ratify.",
                                 "BASELINE",
                                 [("The number", f"<b>{rs['items']}</b> disagreements arbitrated; {rs['agreed']} ratified by you, {rs['overruled']} overruled, {rs['pending']} waiting for your read. Spend ${rs['usd']}."),
                                  ("", table),

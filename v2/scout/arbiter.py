@@ -8,9 +8,11 @@ inside the judge's rules) and why the others failed, in a FIXED failure vocabula
 counted per model over time. Uroš reads three things per item (content, resolution, diagnosis) and
 ratifies or overrules; ratified verdicts become labels, unread ones stay a separate line.
 
-Records: research/arbiter/<YYYY-MM>/<delta_id>.json in the private store. Model: Opus 5.5
-(claude-opus-5-5), a different and stronger model than the live judge (Opus 4.8), so it never
-grades itself. Spend: per-call cap + a daily ledger (research/arbiter_state.json).
+Records: research/arbiter/<YYYY-MM>/<delta_id>.json in the private store (each carries its
+`arbiter_model`). Model: Opus 5.6 (claude-opus-5-6) since 2026-12-24, Opus 5.5 before. When it was
+built the live judge was Opus 4.8, a different model; since 2026-10-03 the live judge is the same
+Opus as the arbiter, which rules at high effort, with web search, on anonymised arms.
+Spend: per-call cap + a daily ledger (research/arbiter_state.json).
 """
 from __future__ import annotations
 
@@ -24,14 +26,14 @@ from datetime import datetime
 from scout import adjudicate_models, config, modelcompare, rolespecs, selfserve
 from scout import judgment
 
-ARBITER_MODEL = os.environ.get("SCOUT_ARBITER_MODEL", "claude-opus-5-5")
+ARBITER_MODEL = os.environ.get("SCOUT_ARBITER_MODEL", "claude-opus-5-6")
 ARBITER_DIR = "research/arbiter"
 ARBITER_STATE = "research/arbiter_state.json"
 ARBITER_MAX_USD = float(os.environ.get("SCOUT_ARBITER_MAX_USD", "0.75"))        # per item, hard stop
 ARBITER_DAILY_USD = float(os.environ.get("SCOUT_ARBITER_DAILY_USD", "5"))
 ARBITER_DAILY_ITEMS = int(os.environ.get("SCOUT_ARBITER_DAILY_ITEMS", "20"))
 ARBITER_SEARCHES = int(os.environ.get("SCOUT_ARBITER_SEARCHES", "3"))
-PRICE = {"claude-opus-5-5": (4.0, 20.0), "claude-fable-5-1": (10.0, 50.0), "claude-opus-5": (5.0, 25.0)}
+PRICE = {"claude-opus-5-6": (4.0, 20.0), "claude-opus-5-5": (4.0, 20.0), "claude-fable-5-1": (10.0, 50.0), "claude-opus-5": (5.0, 25.0)}
 
 # The failure vocabulary: fixed so causes are countable per model across months. Add, never rename.
 FAILURE_MODES = {
@@ -148,7 +150,7 @@ def _parse(text: str) -> dict:
 
 
 def call_arbiter(prompt: str, *, searches: int = ARBITER_SEARCHES, model: str = ARBITER_MODEL) -> dict:
-    """One arbitration: Opus 5.5, adaptive thinking (the default on 5.5), effort high, web search
+    """One arbitration: the arbiter model, adaptive thinking (its default), effort high, web search
     capped. Loops on pause_turn. Returns {parsed, text, cost_usd, duration_ms, searches_used}."""
     import anthropic
     judgment.require()                              # no model call without the judgment pack

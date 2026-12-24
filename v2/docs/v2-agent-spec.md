@@ -54,8 +54,8 @@ flowchart TD
 Defaults verified against Anthropic docs (June 2026), but **never hardcoded** — set in `.env`/config so the spec survives renames:
 
 ```
-ORCHESTRATOR_MODEL=claude-opus-5-5     # judgment: planning, materiality, synthesis, consistency
-SUBAGENT_MODEL=claude-sonnet-5-5       # legwork: research + verification, run in parallel
+ORCHESTRATOR_MODEL=claude-opus-5-6     # judgment: planning, materiality, synthesis, consistency
+SUBAGENT_MODEL=claude-sonnet-5-6       # legwork: research + verification, run in parallel
 FAST_MODEL=claude-haiku-5-5            # cheap triage gate (the current values; `scout/config.py` is the source)
 ```
 
