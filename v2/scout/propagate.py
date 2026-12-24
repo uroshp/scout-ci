@@ -706,7 +706,7 @@ async def _run_rewrite(meta: dict, worklist: list, facts: list) -> dict:
               "op_index:\n"
             + json.dumps(worklist, ensure_ascii=False, indent=2))
     options = ClaudeAgentOptions(
-        model=config.PROPAGATE_REWRITE_MODEL,             # the authoring tier since 2026-10-03 (Opus judges each attempt)
+        model=config.PROPAGATE_REWRITE_MODEL,             # the judge tier again since 2026-12-24 (config.PROPAGATE_REWRITE_MODEL)
         system_prompt=_AUTHOR_SYSTEM + "\n\n" + _REWRITE_ADDENDUM + "\n\n" + WRITING_STYLE,
         mcp_servers={},
         allowed_tools=[],                                 # TOOLS-OFF: same constraint as the author

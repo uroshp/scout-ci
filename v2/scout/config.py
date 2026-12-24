@@ -227,7 +227,13 @@ JUDGE_FALLBACK_MODEL = os.environ.get("SCOUT_JUDGE_FALLBACK_MODEL", "claude-sonn
 # after one rewrite, 15 of the 28 that needed a second passed, 12 ended unwritten and reached him
 # as needs-you items on 9 of 13 mornings. About $0.13 an extra round. Lever: the env below.
 PROPAGATE_MAX_REWRITES = int(os.environ.get("SCOUT_PROPAGATE_MAX_REWRITES", "3"))
-PROPAGATE_REWRITE_MODEL = os.environ.get("SCOUT_PROPAGATE_REWRITE_MODEL", SUBAGENT_MODEL)
+# 2026-12-24 (Uroš: "put rewrites back on opus"): the rewrite is authored on the JUDGE tier again. The
+# stored outcomes: 7/1 to 10/2, Opus rewriting, 54 drafts sent back, 51 landed, none gave up; 12/10 to
+# 12/24, the authoring tier rewriting, 42 sent back, 29 landed, 12 gave up. The 10/3 move had run at
+# almost no volume until the 12/9 search fix. The first draft stays on the authoring tier. Ripple: the
+# on-device lanes replay rewrite calls, so that role's comparison opens a new period at the 12/25 run.
+# Lever (no deploy): SCOUT_PROPAGATE_REWRITE_MODEL in monitor.yml's env.
+PROPAGATE_REWRITE_MODEL = os.environ.get("SCOUT_PROPAGATE_REWRITE_MODEL", ORCHESTRATOR_MODEL)
 # Urgent-material alert (2026-07-31): when a material op can't be cured (exhausted the rewrites, or
 # the judge ruled cure:"none"), send a SEPARATE urgent email (distinct from the proposals email's
 # AUTHORING-FAILED section) so the owner sees a deal-moving point that went undrafted. review/live
