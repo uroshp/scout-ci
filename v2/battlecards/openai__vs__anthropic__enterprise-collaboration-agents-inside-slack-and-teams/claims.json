@@ -1760,5 +1760,28 @@
       }
     ],
     "source_class": "unknown"
+  },
+  {
+    "id": "c_72e0a4db6c3f",
+    "subject_key": "openai | differentiator | office-agent-work",
+    "claim": "**Claude Opus 5.6 and Sonnet 5.6 both slipped on agentic office work, and Sonnet 5.6 now trails GPT-6.3 Astra.**\n\nClaude Opus 5.6 and Sonnet 5.6, launched December 21, 2026, both scored lower than the models they replace on AA-Briefcase, a test of agentic office work, and Sonnet 5.6 now trails GPT-6.3 Astra. The head-to-head covers Sonnet 5.6 only.\n\n**So what:** In office-automation deals where the buyer is weighing Sonnet 5.6, or assumes the newest Claude is better at office work, point out the regression on AA-Briefcase and that GPT-6.3 Astra beats Sonnet 5.6 there. Do not claim a win over Opus 5.6.\n\n**Soundbite:** \"On agentic office work, the new Claude models went backwards, and GPT-6.3 Astra beats Sonnet 5.6.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 4,
+    "as_of": "2026-12-21",
+    "updated_on": "2026-12-24",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_706efdbd8a7f",
+    "persona": "economic_buyer",
+    "provenance": {
+      "source_url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_706efdbd8a7f",
+      "stamped_on": "2026-12-24",
+      "source_class": "company_statement"
+    }
   }
 ]

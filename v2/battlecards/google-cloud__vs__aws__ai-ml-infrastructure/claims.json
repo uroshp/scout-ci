@@ -572,26 +572,26 @@
   },
   {
     "subject_key": "battlecard | contested | model-breadth",
-    "claim": "**Model breadth is now a real fight, not a Google win.**\n\nBoth platforms offer 200+ models. Since September 2026 Bedrock carries OpenAI's whole GPT-6 family (Astra GA Sept 8, Sol and Luna Sept 22) alongside Claude, Llama and Nova, a genuine strength, and its token spend is growing fast. An OpenAI-standardized buyer can run ChatGPT Work and Codex inference inside their own AWS account. Google now has them too: since October 21, 2026, GPT-6 Astra, Sol, Luna and Codex are in private preview in Model Garden for select enterprise customers, by interest form, bought through Google Cloud Marketplace on the same invoice and counting toward existing commitments. Google also offers first-party Gemini (long-context, multimodal) plus partner models on the Gemini Enterprise Agent Platform. Deals turn on data gravity and price. A bigger model catalog rarely decides them.\n\n**Soundbite:** *\"Both clouds give you a model menu. Only Google owns the model and the chip running it.\"*",
+    "claim": "**Model breadth is now a real fight, not a Google win.**\n\nBedrock made GPT-6.3 Astra, OpenAI's new flagship, generally available on its launch day, December 11, 2026. It carries OpenAI's GPT-6 family (Astra, Sol, Luna since September) alongside Claude, Llama and Nova, a genuine strength, and its token spend is growing fast. An OpenAI-standardized buyer can run ChatGPT Work and Codex inference inside their own AWS account. One third-party test, by Classmethod on December 13, found OpenAI's day-long persistent mode rejected on Bedrock. Since October 21, 2026, GPT-6 Astra, Sol, Luna and Codex are in private preview in Google's Model Garden for select enterprise customers, by interest form, bought through Google Cloud Marketplace on the same invoice and counting toward existing commitments. Google also offers first-party Gemini (long-context, multimodal). Both platforms offer 200+ models. Deals turn on data gravity and price. A bigger model catalog rarely decides them.\n\n**Soundbite:** *\"Both clouds give you a model menu. Only Google owns the model and the chip running it.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 0,
-    "as_of": "2026-10-21",
+    "as_of": "2026-12-11",
     "confidence": "high",
     "id": "c_369574c372a5",
     "verified": true,
     "persona": "technical_evaluator",
     "source_class": "company_statement",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_1ec4f4984f17",
+    "updated_on": "2026-12-24",
+    "derived_from": "c_834bc3f723cf",
     "provenance": {
-      "source_url": "https://www.testingcatalog.com/google-cloud-adds-openai-models-in-private-preview/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-10-21",
-      "fact_id": "c_1ec4f4984f17",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "source_url": "https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_834bc3f723cf",
+      "stamped_on": "2026-12-24",
+      "source_class": "company_statement"
     }
   },
   {

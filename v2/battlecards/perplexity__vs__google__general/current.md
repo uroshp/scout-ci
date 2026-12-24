@@ -184,11 +184,11 @@ Google launched 24/7 background Search Agents at I/O. Its Gemini agent, announce
 
 **Soundbite:** *"Everyone's demoing agents. Ours plug into your actual stack and cite their sources on every answer."* ([blog.google](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/))
 
-**At the Pro tier the sticker price is the same, and Perplexity Pro now includes weekly agent usage.**
+**At the Pro tier the sticker price is the same, and Google now offers a free consumer agent with usage limits.**
 
-Perplexity Pro (\$20) and Google AI Pro (\$19.99) cost effectively the same, and Google folds in YouTube Premium and Workspace. Since November 25, 2026 Perplexity Pro also includes a weekly Computer agent allowance, limited to Light effort with no published task count. Sticker price alone still favors Google's bundle, so steer these deals toward neutrality, citations and connectors.
+Perplexity Pro (\$20) and Google AI Pro (\$19.99) cost effectively the same, and Google folds in YouTube Premium and Workspace. Since November 25, 2026 Perplexity Pro also includes a weekly Computer agent allowance, limited to Light effort with no published task count. Since December 14 Google's consumer Gemini agent is free with usage limits in the U.S., Canada, Australia and South Korea, so don't pitch the allowance as something Google lacks. Sticker price alone still favors Google's bundle, so steer these deals toward neutrality, citations and connectors.
 
-**Soundbite:** *"Same twenty dollars. Ours buys trusted, cited, multi-model research, and now a weekly agent allowance too, not a bundle add-on."* ([superpowerdaily.com](https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits))
+**Soundbite:** *"Same twenty dollars. Ours buys trusted, cited answers across the best models, with no single-vendor lock-in."* ([blog.google](https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/))
 
 ### Where Google wins
 

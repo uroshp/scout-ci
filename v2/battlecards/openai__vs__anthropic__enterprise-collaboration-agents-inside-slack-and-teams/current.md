@@ -89,6 +89,14 @@ The Pentagon told the BBC on October 5 that it "has ceased the use of Anthropic 
 
 **Soundbite:** "The Pentagon has stopped using Anthropic and has signed OpenAI, so with us you are building on a vendor the department already contracts with." ([the-star.co.ke](https://www.the-star.co.ke/news/world/2026-10-05-pentagon-stops-using-anthropic-ai-tools))
 
+**Claude Opus 5.6 and Sonnet 5.6 both slipped on agentic office work, and Sonnet 5.6 now trails GPT-6.3 Astra.**
+
+Claude Opus 5.6 and Sonnet 5.6, launched December 21, 2026, both scored lower than the models they replace on AA-Briefcase, a test of agentic office work, and Sonnet 5.6 now trails GPT-6.3 Astra. The head-to-head covers Sonnet 5.6 only.
+
+**So what:** In office-automation deals where the buyer is weighing Sonnet 5.6, or assumes the newest Claude is better at office work, point out the regression on AA-Briefcase and that GPT-6.3 Astra beats Sonnet 5.6 there. Do not claim a win over Opus 5.6.
+
+**Soundbite:** "On agentic office work, the new Claude models went backwards, and GPT-6.3 Astra beats Sonnet 5.6." ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
+
 ### Where it's a fight
 
 **Claude leads on coding benchmarks today, so concede it and move the conversation to the prospect's own eval.**
