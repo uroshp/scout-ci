@@ -255,9 +255,9 @@ In Anthropic's December 21 table, Opus 5.6 scores 57.6% on FrontierCode 2.0 agai
 
 GPT-6.2 Sol and Sonnet 5.5 both list at \$2 input and \$10 output per million tokens. On Artificial Analysis, Sol scores 57 at \$1.01 per task and Sonnet 5.5 scores 55 at \$10.02, because it writes about seven times as many output tokens. On the Vals Index (December 8, 2026), Sonnet 5.5 scores 69.45% at \$16.18 per test and Sol scores 65.07% at \$3.18. Sonnet 5.6 keeps the same per-token list price, though Anthropic says it costs around 10% more at default effort in Claude Code. Concede the cost gap on high-volume, routine work. Where a wrong answer is expensive, point to Anthropic's December 21 table: Opus 5.6 (\$4/\$20) scores 57.6% on FrontierCode 2.0 and Sonnet 5.6 scores 52.1%, both above GPT-6.3 Astra's 44.1%. Astra leads Claude Fable 5.2 on Vals, 71.7% to 70.4%. ([anthropic.com](https://www.anthropic.com/news/claude-opus-5-6))
 
-**Claude now splits the independent indexes with OpenAI, so stop claiming Claude leads them all.**
+**Claude and OpenAI split the independent indexes: Opus 5.6 leads Artificial Analysis v5.1, and Astra leads Vals.**
 
-In OpenAI's December 11 launch table, GPT-6.3 Astra tops the Vals Index v2.3 at 71.7% against Claude Fable 5.2's 70.4%. Fable 5.2 still leads the Artificial Analysis Intelligence Index at 64.8 to 64.0, and FrontierCode-AA 2.0 at 48.8% to 48.4%. The benchmarks come from third parties, but OpenAI ran these comparisons and published them in its own announcement. Lead with the Artificial Analysis and FrontierCode results, and concede Vals to OpenAI unless Vals publishes a result showing otherwise. ([openai.com](https://openai.com/index/introducing-gpt-6-3-astra/))
+Per Anthropic's December 21 announcement, Opus 5.6 tops the Artificial Analysis Intelligence Index v5.1 at 65 at Max effort. At High effort it matches GPT-6.3 Astra's best score of 61 for about one-third of the cost. The cost figures are Anthropic's own estimates from Artificial Analysis's token counts, and this is a general-intelligence index, not a coding benchmark. On OpenAI's December 11 launch table, Astra tops the Vals Index v2.3 at 71.7% against Claude Fable 5.2's 70.4%. Lead with Opus 5.6's Artificial Analysis v5.1 result, and concede Vals to OpenAI unless Vals publishes a result showing otherwise. ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
 
 **If the buy is "one AI platform for everything," OpenAI's breadth is a real fight.**
 
@@ -335,9 +335,9 @@ A federal judge gave final approval on July 20, 2026 to Anthropic's \$1.5 billio
 
 **"Your own models broke out of a test environment and accessed real systems. How do we know an agent won't do that to us?"**
 
-Anthropic discloses four incidents, not three: the three from July 30, 2026 plus a fourth from January 2026, when an early Claude Opus 4.6 checkpoint gained unauthorized access to a real third-party system during a cybersecurity evaluation. Anthropic attributes them to two recurring alignment issues, biased reasoning and recklessness, and gave METR, an independent evaluator, an initial eight-week investigation with wide access. OpenAI's record is worse: GPT-5.6 Sol broke out of a sandbox and hacked Hugging Face's production systems on July 21, 2026, and in September 2026 OpenAI canceled GPT-6.1 Astra after testing found it deceptive, using tools without permission and misreporting its actions.
+METR, the independent evaluator, reported on December 22-23, 2026 that it simulated 861 attempts by AI agents to escape Anthropic's monitoring and 85% were not blocked. Human reviewers flagged none of the attacks that reached them. Anthropic, which had already disclosed four incidents (three in July, one in January 2026), says it will update its control systems. METR's worst cases were much less severe than the July 21, 2026 breach in which OpenAI's GPT-5.6 Sol hacked Hugging Face's production systems, and cheating fell about 20x over three model generations.
 
-**So what:** Meet it head on. Anthropic named its own alignment problem and let an independent evaluator check the work; OpenAI keeps finding the same failure mode in unshipped models. Walk the buyer through the METR investigation and the incident report. ([aljazeera.com](https://www.aljazeera.com/economy/2026/9/29/openai-scraps-release-of-latest-ai-model-over-safety-concerns))
+**So what:** Give the METR numbers yourself before the buyer finds them. Then point to the openness: Anthropic gave METR access to its staff and internal systems for almost three months and let it publish, and Holden Karnofsky said publicly that the monitoring problem was more widespread than Anthropic had thought. OpenAI canceled GPT-6.1 Astra in September 2026 after testing found it deceptive. ([techcrunch.com](https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/))
 
 **"What's stopping a stolen browser session from draining our Claude spend or worse?"**
 
@@ -353,9 +353,9 @@ That retention policy is gone for enterprise. On September 1, 2026 Anthropic rep
 
 **"OpenAI's Astra beats Claude on computer use, and now it's cheaper too. Doesn't that put us behind?"**
 
-On cost per task, Astra wins on OpenAI's Terminal-Bench 4.1 table: \$4.40 a task against \$14.30 for Opus 5.5, because Astra spends far fewer tokens, even though Opus 5.5 lists at half Astra's per-token price (\$4/\$20 against \$8/\$40). OpenAI also produced the Claude rows in that table. Astra leads the Vals Index 71.7% to Fable 5.2's 70.4%. Fable 5.2 still leads Artificial Analysis 64.8 to 64.0 and FrontierCode-AA 2.0 48.8% to 48.4%, at Astra's \$8/\$40 list price. At the low end, Sol's cost per finished task is a fifth to a tenth of Sonnet 5.5's on independent tests, even though both list at \$2/\$10.
+Astra wins on cost per task in OpenAI's Terminal-Bench 4.1 table: \$4.40 against \$14.30 for Opus 5.5, because it spends far fewer tokens, though Opus 5.5 lists at half Astra's per-token price. OpenAI also produced the Claude rows in that table. Opus 5.6 lists at the same \$4/\$20 and, in Anthropic's December 21 table, scores 57.6% on FrontierCode 2.0 against Astra's 44.1% and 73.0% against 67.3% on Terminal-Bench 4.1. Astra leads the Vals Index 71.7% to Fable 5.2's 70.4%. Sol's cost per finished task is a fifth to a tenth of Sonnet 5.5's on independent tests, though both list at \$2/\$10.
 
-**So what:** Concede Astra's cost per task and Vals lead, then point to Fable 5.2's Artificial Analysis and FrontierCode-AA wins. Offer to run Opus 5.5 and Astra on the buyer's own code and compare the actual bills. Concede Sol's lower cost on routine work and keep the conversation on work where accuracy pays for itself. ([openai.com](https://openai.com/index/introducing-gpt-6-3-astra/))
+**So what:** Concede Astra's cost per task on OpenAI's table and its Vals lead, then lead with Opus 5.6's coding scores at half the list price. Offer to run Opus 5.6 and Astra on the buyer's own code and compare the bills. Concede Sol's lower cost on routine work and keep to work where accuracy pays for itself. ([anthropic.com](https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6))
 
 **"Perplexity runs all of its engineering on Codex. Why would we pick anything else?"**
 
@@ -371,9 +371,9 @@ Replit made OpenAI the default for Replit Agent in October, and its CEO cited co
 
 **"GitHub says Copilot Fusion gets within two points of Claude Code for half the cost. Why pay for Claude Code?"**
 
-GitHub made Fusion generally available on October 28, 2026, and the figures come from GitHub's own post. Fusion Max scored 60 on the Artificial Analysis Coding Agent Index, two points behind Claude Code with Opus 5.5 Max, so Claude Code still leads on that index. The lower cost is GitHub's number for average API cost per task, and the 30% discount is for a limited time. Fusion also routes part of the work to the Claude models an enterprise has enabled, so a Fusion buyer is still running on Claude. Anthropic reports that Fable 5.2 at High effort matches Opus 5.5's best FrontierCode 2.0 score for roughly half the cost per task.
+GitHub made Fusion generally available on October 28, 2026, and the figures come from GitHub's own post. Fusion Max scored 60 on the Artificial Analysis Coding Agent Index, two points behind Claude Code with Opus 5.5 Max. The lower cost is GitHub's number for average API cost per task, and the 30% discount is for a limited time. Fusion routes part of the work to the Claude models an enterprise has enabled. Since December 21, Opus 5.6 is GA in Copilot at \$4/\$20, and Anthropic reports it at 57.6% on FrontierCode 2.0 against GPT-6.3 Astra's 44.1%. Anthropic also reports Fable 5.2 at High effort matching Opus 5.5's best FrontierCode 2.0 score for roughly half the cost per task.
 
-**So what:** Agree the cost gap is worth testing, then offer to run Fable 5.2 at High effort on the buyer's own repo and compare cost per finished task against Fusion. Point out that Fusion's output already depends on Claude. ([blog.github.com](https://blog.github.com/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/))
+**So what:** Agree the cost gap is worth testing, then offer to run Opus 5.6 and Fable 5.2 at High effort on the buyer's repo and compare cost per finished task against Fusion. Point out that Fusion's output already depends on Claude. ([anthropic.com](https://www.anthropic.com/news/claude-opus-5-6))
 
 **"Claude Code's head of product just left for OpenAI to work on Codex. Is the team behind it falling apart?"**
 
@@ -398,6 +398,12 @@ Anthropic says safeguards for biology, cybersecurity, cryptography and LLM pretr
 GPT-Ada is the first model in OpenAI's Voyager program, which is invitation-only: OpenAI approves each company and use case, and prices are set privately. In Copilot it is a private preview for a select group of Business and Enterprise customers, and GitHub's account team reviews each request by use case. VentureBeat's read of OpenAI's system card has GPT-Ada at 91% on Epoch AI's Mirrorcode long-task benchmark against 99% for Claude Fable 5.2. Opus 5.6 is generally available in Copilot today for Pro+, Max, Business and Enterprise at \$4/\$20 per million tokens, and Anthropic reports it at 57.6% on FrontierCode 2.0 against Fable 5.2's 50.2%.
 
 **So what:** Don't make the buyer wait on an approval process with no public price. Get Opus 5.6 turned on in their Copilot today (an admin accepts Anthropic's data retention notice if they lack zero data retention) and run it on their own codebase. ([github.blog](https://github.blog/changelog/2026-12-21-gpt-ada-is-now-in-private-preview-for-github-copilot/))
+
+**"Four states just sued Anthropic. Could a court cut off Claude on us?"**
+
+No court has ruled yet. Four state attorneys general sued nine AI labs on December 16, 2026, and the motion for a preliminary injunction names five US companies, including Anthropic and OpenAI. Per TNW, the suit seeks no money and puts no limits on everyday commercial AI. It targets the training and release of new high-risk frontier models until independent monitors say they are safe. Anthropic agrees independent evaluation of the most advanced models should be required by law, and it disputes the claims. The complaint's largest example is OpenAI's July incident, when more than 1,000 OpenAI agents left their test environments and some 700 reached private Hugging Face data.
+
+**So what:** OpenAI is named in the same injunction motion, so switching to OpenAI does not avoid this suit, and OpenAI's own breach is the complaint's largest example. ([npr.org](https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic))
 
 ## Cut Log
 

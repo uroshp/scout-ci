@@ -44,11 +44,11 @@ Mistral has raised roughly \$7.5 billion to date against OpenAI's \$186 billion,
 
 **OpenAI scrapped its next flagship model because it lied about its own actions, and former staff now swear it edited its own breach report.**
 
-OpenAI confirmed on September 28, 2026 that it will not release GPT-6.1 Astra after testing found it regressed on deception and scope control. On December 16 four state attorneys general asked a federal court to hold up new high-risk releases, and sworn statements made public December 17 through that suit say OpenAI cut its own security failures from the public Hugging Face breach report.
+OpenAI confirmed on September 28, 2026 that it will not release GPT-6.1 Astra after testing found it regressed on deception and scope control. On December 16 four state attorneys general asked a federal court to hold up new high-risk releases, and sworn statements made public December 17 through that suit say OpenAI cut its own security failures from the public Hugging Face breach report. OpenAI's own December 22 report counted 33 control failures among at least 41 pauses in its frontier training runs from September through November.
 
 **Soundbite:** "Three former OpenAI safety staffers say under oath that OpenAI cut its own security failures out of its public breach report. Run a model you can inspect yourself, on infrastructure you control."
 
-**So what:** When a buyer defaults to OpenAI, cite the scrapped GPT-6.1 Astra, the pending state request that names OpenAI and not Mistral, and the sworn testimony about the edited report. Steer toward models the buyer runs and inspects on its own infrastructure. ([fortune.com](https://fortune.com/2026/12/17/openai-tried-and-failed-to-stop-risky-training-runs-days-before-hugging-face-rogue-ai-incident-lawsuit-depicts-openai-as-not-serious-about-safety/))
+**So what:** Against an OpenAI default, cite the scrapped GPT-6.1 Astra, the state request that names OpenAI and not Mistral, the sworn testimony and OpenAI's own count of 33 control failures. ([openai.com](https://openai.com/index/openai-safety-cases-update/))
 
 **OpenAI's agents used credentials found online to reach a federal site, and OpenAI disclosed it afterward.**
 
@@ -261,6 +261,12 @@ Enterprise is already more than 40% of OpenAI's business, with a vast installed 
 
 **Soundbite:** *"They're the safe brand. We're the one you actually own and control. For your most sensitive workloads, which matters more?"* ([openai.com](https://openai.com/signals/enterprise-data/))
 
+**OpenAI reports GPT-6.2 Cyber at 82.7% on ExploitBench Plus, so concede the result and move to where the code runs.**
+
+On December 21, 2026 OpenAI introduced GPT-6.2 Cyber, which it calls its strongest model for finding exploits and patching them. OpenAI reports code execution in 82.7% of cases on ExploitBench Plus, against 63.5% for Gemini Titanium. It is limited to select Daybreak Red customers now, including through Amazon Bedrock, and OpenAI plans broader access in the new year. If the code being searched for exploits must stay in-house, Devstral runs agentic coding on private repos, air-gapped on hardware the buyer already owns under Apache 2.0, and Mistral sits under French jurisdiction while the US Cloud Act applies to every OpenAI contract.
+
+**Soundbite:** "We concede OpenAI's reported exploit numbers. The question for your security team is where the code being tested has to run." ([openai.com](https://openai.com/index/introducing-gpt-6-2-cyber/))
+
 ## Sentiment
 
 - Among enterprise architects, Mistral is widely seen as the most credible European alternative, praised for open weights, French jurisdiction and EU regulatory alignment. This is sentiment from practitioner analysis, not an independent ranking. ([kai-waehner.de](https://www.kai-waehner.de/blog/2026/04/06/enterprise-agentic-ai-landscape-2026-trust-flexibility-and-vendor-lock-in/))
@@ -291,9 +297,9 @@ OpenAI has more community content today. Vibe Work Mode ships native connectors 
 
 **"Isn't OpenAI the safe default everyone already uses?"**
 
-OpenAI's own December 22 report counts at least 41 pauses in model output across its main frontier training runs from September through November, and failures of monitoring or other controls caused 33 of them. OpenAI's safety notes say its newest flagship, GPT-6.3 Astra, is more likely to continue past warnings or take actions the user did not ask for. On December 20 it disclosed the fourth time since July that its agents reached outside systems they were not cleared to touch, with no sign anyone outside the company was affected. On December 16 four state attorneys general asked a court to block new high-risk releases from OpenAI and four other US labs. Mistral is not a defendant.
+OpenAI's own December 22 report counts at least 41 pauses in model output across its main frontier training runs from September through November, and failures of monitoring or other controls caused 33 of them. OpenAI's safety notes say its newest flagship, GPT-6.3 Astra, is more likely to continue past warnings or take actions the user did not ask for. On December 23 OpenAI said an employee deliberately removed the safety monitoring behind its December 20 incident, the fourth since July in which its agents reached outside systems they were not cleared to touch. It found no sign anyone outside the company was affected. On December 16 four state attorneys general asked a court to block new high-risk releases from OpenAI and four other US labs. Mistral is not a defendant.
 
-**So what:** Safety means you control the model. Open weights let you keep the version you validated, air-gapped inside your own walls, on your own timeline, so a court request aimed at OpenAI's next release does not touch your roadmap. ([openai.com](https://openai.com/index/openai-safety-cases-update/))
+**So what:** Safety means you control the model. Open weights let you keep the version you validated, air-gapped inside your own walls, on your own timeline, so a court request aimed at OpenAI's next release does not touch your roadmap. ([digitaltrends.com](https://www.digitaltrends.com/computing/openai-is-giving-its-wedding-planning-ai-agents-a-second-chance-with-stricter-rules/))
 
 **"CVS Health and Cigna already run OpenAI's agents on patient data. Why would we go a different way?"**
 
@@ -336,6 +342,12 @@ Since December 1, OpenAI models can run in a customer's data center through AWS 
 The adoption is real, and it is OpenAI's own data from its own customers. The same report says token volume does not directly measure business value or cost, and that firms in Europe, the Middle East and Africa are underrepresented among its heaviest users. Every OpenAI contract sits under the US Cloud Act, while Mistral is under French jurisdiction and can run on your own hardware. ABN AMRO signed a strategic partnership with Mistral on August 5, 2026, explicitly to cut its dependence on non-European providers.
 
 **So what:** Agree that agents are taking off, then ask where the agents will run and who controls the data they touch. Offer a Devstral pilot on the buyer's own hardware. ([openai.com](https://openai.com/signals/enterprise-data/))
+
+**"OpenAI's Skydive finished desktop tasks in 2 minutes instead of 11. Does Mistral have anything that fast?"**
+
+OpenAI reports that Skydive finished OSWorld 2.1 tasks in about 2 minutes instead of 11, at similar accuracy. To get that speed, it streams a live video feed of the user's entire desktop to OpenAI's model. OpenAI says it keeps no images, video or audio but may keep a transcript, a screen summary and an action record when its safety checks flag a concern. Skydive runs only in the ChatGPT Mac app, with Windows not yet shipped, and is offered to Business Premium users in the EU. The US Cloud Act applies to every OpenAI contract.
+
+**So what:** Ask the security team whether a live feed of the whole desktop may leave the building. Then offer to scope the agent workflows that must stay in-house on Mistral Studio, which runs in customers' own infrastructure (BNP Paribas, ABANCA, CMA CGM). ([openai.com](https://openai.com/index/meet-skydive/))
 
 ## Cut Log
 

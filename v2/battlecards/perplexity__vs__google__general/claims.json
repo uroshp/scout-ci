@@ -841,26 +841,26 @@
   },
   {
     "subject_key": "perplexity-vs-google | battlecard | price-parity",
-    "claim": "**At the Pro tier the sticker price is the same, and Perplexity Pro now includes weekly agent usage.**\n\nPerplexity Pro ($20) and Google AI Pro ($19.99) cost effectively the same, and Google folds in YouTube Premium and Workspace. Since November 25, 2026 Perplexity Pro also includes a weekly Computer agent allowance, limited to Light effort with no published task count. Sticker price alone still favors Google's bundle, so steer these deals toward neutrality, citations and connectors.\n\n**Soundbite:** *\"Same twenty dollars. Ours buys trusted, cited, multi-model research, and now a weekly agent allowance too, not a bundle add-on.\"*",
+    "claim": "**At the Pro tier the sticker price is the same, and Google now offers a free consumer agent with usage limits.**\n\nPerplexity Pro ($20) and Google AI Pro ($19.99) cost effectively the same, and Google folds in YouTube Premium and Workspace. Since November 25, 2026 Perplexity Pro also includes a weekly Computer agent allowance, limited to Light effort with no published task count. Since December 14 Google's consumer Gemini agent is free with usage limits in the U.S., Canada, Australia and South Korea, so don't pitch the allowance as something Google lacks. Sticker price alone still favors Google's bundle, so steer these deals toward neutrality, citations and connectors.\n\n**Soundbite:** *\"Same twenty dollars. Ours buys trusted, cited answers across the best models, with no single-vendor lock-in.\"*",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "contested",
     "order": 1,
-    "as_of": "2026-11-25",
+    "as_of": "2026-12-14",
     "confidence": "high",
     "persona": "economic_buyer",
     "id": "c_653e05dc51de",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_f9b3587c400a",
+    "updated_on": "2026-12-24",
+    "derived_from": "c_0b5499a8f040",
     "provenance": {
-      "source_url": "https://superpowerdaily.com/posts/perplexity-adds-weekly-ai-agent-usage-to-paid-pro-plans-with-effort-limits",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-25",
-      "fact_id": "c_f9b3587c400a",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "source_url": "https://blog.google/innovation-and-ai/products/gemini-app/new-gemini-agent/",
+      "source_tier": "primary",
+      "as_of": "2026-12-14",
+      "fact_id": "c_0b5499a8f040",
+      "stamped_on": "2026-12-24",
+      "source_class": "company_statement"
     }
   },
   {
