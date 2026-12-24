@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-23T12:12:57",
+  "last_checked": "2026-12-24T12:15:31",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -117,7 +117,7 @@
       "battlecard | model-choice | where-we-win",
       "battlecard | cross-functional-buyers | where-we-win"
     ],
-    "ranked_on": "2026-12-17",
+    "ranked_on": "2026-12-24",
     "basis": "0fc03aa5752414ca",
     "seen": {
       "battlecard | cross-functional-buyers | where-we-win": "2f25d969dd",
@@ -134,11 +134,10 @@
       "notion | adverse-readiness-verdict | current": "a89d799d78"
     },
     "reasons": {
-      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian's dated public moves, a 3% to 10% list-price rise on October 13 and metering of Rovo chat, automation steps and code reviews from one shared credit pool since December 3, 2026, give finance buyers a combined cost to compare with Notion's $20 seat and fixed monthly allowance, and it is the ",
-      "battlecard | engineering-sdlc | where-they-win": "Since December 8, 2026 Bitbucket has had Code Reviewer and Agentic Pipelines, and Atlassian claims a 31% cut in its own pull request cycle time, so the competitor's rep will lead with it this week, and this card tells our rep how to concede the build pipeline and move the talk to specs, docs and cro",
-      "notion | adverse-readiness-verdict | current": "The November Fireworks AI vendor breach and the November 2 move to per-member AI credits are recent, public Notion news the Atlassian rep can raise, and this card gives our rep an honest answer to each before the buyer asks."
+      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian's 3% to 10% Cloud price rise on October 13 and its shared-pool metering of chats, automations and code reviews from December 3, 2026 are new costs the buyer is seeing now, and the rep can put them against Notion's unchanged $20 seat with a known monthly allowance.",
+      "battlecard | engineering-sdlc | where-they-win": "Bitbucket's Code Reviewer and Agentic Pipelines shipped December 8, 2026, along with Atlassian's claim of a 31% cut in pull request cycle time, so Atlassian's rep will lead with them this week and our rep needs the line that moves the talk to specs, docs and cross-team work."
     },
-    "rationale": "Nothing on the card changed since the December 10 judgment, so the first screen stays as it was. It still covers three different subjects: the December pricing and metering contrast, Atlassian's December 8 engineering push, and recent Notion news the rep must answer. The older governance and scale points do not beat any of the three.",
+    "rationale": "Nothing on the card has changed since the December 17 judgment, and no item outranks the current three, so the first screen stands. It covers the newest cost story, the newest competitor launch and the recent Notion news the buyer may raise.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

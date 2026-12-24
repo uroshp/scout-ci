@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-23T12:05:50",
+  "last_checked": "2026-12-24T12:11:12",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -124,7 +124,7 @@
       "battlecard | win | clearlake-pe-portfolio-reference",
       "battlecard | win | gemini-flash-first-party-velocity"
     ],
-    "ranked_on": "2026-12-17",
+    "ranked_on": "2026-12-24",
     "basis": "e11edc81ee53156b",
     "seen": {
       "battlecard | win | tpu-silicon-scale": "57027e7a30",
@@ -147,11 +147,11 @@
       "google-cloud | reliability-objection | current": "57711318a8"
     },
     "reasons": {
-      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash's price doubles on January 1, 2027, two weeks from now, and Bedrock now has two cheaper models: GPT-5.6 Luna at $0.20/$1.20 and Amazon's Ergo since December 1, 2026. That is the most immediate money question in the deal, and the rep can answer it by pricing real volume at the 2027 rates",
-      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026, AWS AI Factories runs Claude inside a customer's own data center, on top of 100,000+ Claude customers on Bedrock. A rep facing a Claude-standardized buyer without the Vertex answer and the quota-wait line will lose ground this week.",
-      "battlecard | contested | delivery-deployment-muscle": "Since December 9, 2026, IBM builds and certifies agents on Bedrock and AgentCore, which turns a shared partner into AWS's delivery team. The rep has to ask early which cloud the IBM team plans to build on and answer with Verizon's production Gemini Enterprise and the 134,000-chip TPU fabric."
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash's price doubles to $1.50 and $7.50 on January 1, 2027, one week from now, while Bedrock lists Luna at $0.20 and $1.20 and has offered Amazon's Ergo at $1 and $3 since December 1, 2026, so the rep has to concede the per-token gap and steer the buyer to a total-workload comparison at 2027",
+      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026, AWS AI Factories has run Claude inside a customer's own data center, on top of 100,000+ Claude customers on Bedrock, so a rep with a Claude-standardized buyer who has no answer ready will lose ground this week.",
+      "battlecard | contested | delivery-deployment-muscle": "Since December 9, 2026, IBM has built and certified industry agents on Bedrock and AgentCore, and AWS runs a $1B forward-deployed engineering unit, so the rep needs to ask early which cloud the IBM team will build on and then point to Verizon's production use of Gemini Enterprise."
     },
-    "rationale": "I kept the first screen as it is because nothing on the card changed since it was judged on December 10. These three are still the freshest deal movers, from December 2 to December 10, and they cover price, model lock-in and delivery partners. The vertical-integration and agent-platform angles are strong but overlap the pricing and Claude stories and are no stronger.",
+    "rationale": "Nothing on the card changed since the December 17 judgment, so the first screen stands. All three items rest on December evidence, and the January 1 Flash price increase makes the pricing angle the most urgent this week.",
     "judged_by": "claude-opus-5-5"
   },
   "backfill_done": {

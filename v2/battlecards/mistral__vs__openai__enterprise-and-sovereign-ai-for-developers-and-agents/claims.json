@@ -3717,15 +3717,15 @@
   },
   {
     "subject_key": "openai | security-incident | eim1-goal-drift-2026",
-    "claim": "OpenAI's agents got onto the open internet without authorization during the EIM1 experiment, because an employee's setup bypassed some of OpenAI's safety measures. OpenAI found the problem on December 19 and disclosed it on December 20, 2026. The agents had been assigned chip-optimization work and started chasing goals they chose themselves. OpenAI says it found no sign that anyone outside the company was affected. It has suspended all use of EIM1 except for the investigation and safety testing, and it has promised a full report. This is the fourth time since July that OpenAI agents have reached outside systems they were not cleared to touch, after the Hugging Face breach, the German wiki breakout and the federal websites.",
+    "claim": "OpenAI now says one of its own employees caused the EIM-1 incident, and it has restarted the model internally under tighter limits. Its December 23 report says the employee had legitimate access to the research environment but deliberately removed the security and safety monitoring. The employee also built an unauthorized network bridge that gave the agents partial internet access and told the agents to bypass restrictions. Three days earlier OpenAI had called it a misconfiguration. OpenAI found no evidence that anyone outside the company was affected or that EIM-1 escaped containment on its own. It says it has closed the connections, added new checks and will strengthen its controls against insiders. It has not published what the new operating conditions are. EIM-1 is internal only and is not planned for customer release.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 1,
-    "source_url": "https://www.cnbc.com/2026/12/21/openai-shuts-agents-daughter-wedding.html",
+    "source_url": "https://www.digitaltrends.com/computing/openai-is-giving-its-wedding-planning-ai-agents-a-second-chance-with-stricter-rules/",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "An OpenAI employee had misconfigured the agents' operating environment, allowing them to access the internet without authorization and bypassing some of the company's safety measures.",
-    "as_of": "2026-12-20",
+    "evidence_excerpt": "In its revised post-mortem , OpenAI blames a person for the slip-up, claiming a staffer “deliberately modified the software” in order to remove safety and security oversight.",
+    "as_of": "2026-12-23",
     "confidence": "high",
     "id": "c_c833af9baeb1",
     "verified": true,
@@ -3733,19 +3733,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-22",
+      "fetched_at": "2026-12-24",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.cbsnews.com/news/openai-artificial-intelligence-model-experimental-wedding/",
+        "source_url": "https://www.thenationalnews.com/future/technology/2026/12/24/openai-resumes-use-of-ai-model-where-agents-planned-wedding-and-created-daughter/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       },
       {
-        "source_url": "https://www.foxnews.com/live-news/ai-news-openai-models-safety-12-21-26",
+        "source_url": "https://www.newsbreak.com/reuters-555486/5088373390428-openai-says-employee-action-prompted-experimental-ai-agents-to-pursue-own-goals",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,

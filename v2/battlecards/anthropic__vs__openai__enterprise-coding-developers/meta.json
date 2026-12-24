@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-23T12:04:56",
+  "last_checked": "2026-12-24T12:05:12",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -146,7 +146,11 @@
     "f_42fc07b17d82",
     "f_044bd280ac14",
     "f_abfd322ce9c3",
-    "f_a65cdd087ee4"
+    "f_a65cdd087ee4",
+    "f_1259455406df",
+    "f_afdc94e4bece",
+    "f_36eae55c6fc7",
+    "f_4c08a963b38a"
   ],
   "monitored": true,
   "lead_election": {
@@ -221,10 +225,10 @@
       "reason": "WHAT PASSED: Routing, valence and anchor are correct. c_b1bd779ed1a8 is a front-foot fact: the competitor stumbles. The facts in the body are grounded and stay within the fact's scope. These are the 42% miss against the November target, about 1% corporate growth from October to November, and GitHub,"
     },
     "audience-lead | technical_evaluator | c_225ad1700304 <- c_83fda5141ea8": {
-      "n": 1,
-      "last": "2026-12-22",
+      "n": 2,
+      "last": "2026-12-24",
       "persona": "technical_evaluator",
-      "reason": "Routing passes. Fact c_83fda5141ea8 is front-foot because OpenAI stumbles. It works as a proactive opening for a technical evaluator, and it is a reader-specific variant, so the existing fine-tuning-shutdown play does not make it a duplicate. Most of the body is grounded: the December 15 shutdown th"
+      "reason": "The routing is right. This is a proactive audience-lead for the technical evaluator, anchored on a front-foot fact (c_83fda5141ea8: OpenAI closed fine-tuning early). It doesn't copy the general lead's wording, and an existing play on the same fact doesn't make it a duplicate. Most of the prose is gr"
     }
   },
   "search_mode": "extended",
