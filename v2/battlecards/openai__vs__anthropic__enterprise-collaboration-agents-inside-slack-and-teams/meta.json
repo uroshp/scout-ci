@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-24T12:16:09",
+  "last_checked": "2026-12-25T12:15:32",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -57,7 +57,11 @@
     "f_757eb525a599",
     "f_28fdff71883b",
     "f_d416b1d872bb",
-    "f_f8da720402a7"
+    "f_f8da720402a7",
+    "f_77fa1c9bd961",
+    "f_2fad7df3c6ed",
+    "f_de8867123385",
+    "f_c8f32cffe736"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -88,28 +92,30 @@
     "lead_as_of": "2026-12-21",
     "order": [
       "openai | differentiator | multi-surface",
-      "openai | differentiator | federal-defense-procurement"
+      "openai | differentiator | federal-defense-procurement",
+      "openai | differentiator | office-agent-work"
     ],
-    "ranked_on": "2026-12-22",
-    "basis": "feb008fc47a1e840",
+    "ranked_on": "2026-12-25",
+    "basis": "74ff97dfbdae5efe",
     "seen": {
       "coding-benchmarks | comparison | current": "054fd0ddff",
       "anthropic | differentiator | slack-default": "8231d4f5ae",
       "anthropic | market-share | coding": "00cff919e2",
       "openai | differentiator | multi-surface": "34eb05e7d3",
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
+      "openai | differentiator | office-agent-work": "71ec40de8a",
       "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
       "anthropic | trust-brand-erosion | current": "0b114a8837",
       "anthropic | capacity-ceiling | current": "5504cd4076",
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "coding-benchmarks | comparison | current": "Anthropic's table, dated December 21, puts Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, and Artificial Analysis ranks it first 65 to 61, so the rep must concede the point and move the buyer to an eval on their own code before Anthropic's rep uses the numbers.",
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, while OpenAI's Dots agents work in ChatGPT, Slack and Teams, and Salesforce confirmed on December 2 that teams can assign Dots work in Slack shared channels: a capability we have shipped that the rep can show.",
-      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 says its cloud providers would not supply all the compute it asked for, and Nscale paused the 460-megawatt site meant for Anthropic on December 9, which gives reliability-minded buyers a risk point they can check."
+      "coding-benchmarks | comparison | current": "Buyers have just seen the Claude 5.6 launch, and with Opus 5.6 at 57.6% against 44.1% for GPT-6.3 Astra on FrontierCode 2.0 (evidence dated December 21), a rep needs the concession and the move to the prospect's own eval ready.",
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 as a Slack-only product, while OpenAI's Dots agents have worked in ChatGPT, Slack and Teams since September 29, a shipped difference the rep can show in the call.",
+      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 says its cloud providers would not supply all the compute it asked for, and Nscale paused the West Virginia site meant for Anthropic on December 9, which gives the rep a reliability risk to press."
     },
-    "rationale": "Yesterday's coding benchmark results are what the buyer has just seen, and a rep with no answer to them loses ground, so the rewritten concede-and-redirect angle goes in first. The trust-erosion angle drops off because its November 7 evidence is the oldest on the screen and has likely been heard already, while multi-surface and capacity both rest on December evidence and stay.",
-    "judged_by": "claude-opus-5-5"
+    "rationale": "The first screen stands. The rewritten office-work play is fresh (December 21), but it rests on one benchmark, beats only Sonnet 5.6 and not Opus 5.6, and comes from the same launch the lead already covers, so it does not displace the broader agent-reach or capacity points.",
+    "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
     "2026-12-09": [

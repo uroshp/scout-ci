@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-24T12:12:29",
+  "last_checked": "2026-12-25T12:10:34",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -128,7 +128,8 @@
     "f_4244c318d2e3",
     "f_4037c0db6726",
     "f_06926c9e2fb5",
-    "f_19b4aa0dc1d8"
+    "f_19b4aa0dc1d8",
+    "f_5f5f098adf3e"
   ],
   "monitored": true,
   "lead_election": {
@@ -178,8 +179,8 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-23",
-    "basis": "cc938b32310b0db3",
+    "ranked_on": "2026-12-25",
+    "basis": "e7326bd31d112f6a",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "206de3e33c",
@@ -188,6 +189,7 @@
       "mistral | battlecard-si-channel | contested": "2041f19e8a",
       "openai | battlecard-enterprise-scale | where-they-win": "03308c891c",
       "mistral | battlecard-sovereign-wins | where-we-win": "ecef5344b0",
+      "openai | battlecard-cyber-exploit-model | where-they-win": "2b3bb56a0e",
       "mistral | battlecard-cost | where-we-win": "ee254b12c4",
       "mistral | battlecard-vibe-agent | where-we-win": "27f09e742a",
       "mistral | ocr4-product-launch | 2026": "4b9f798200",
@@ -200,12 +202,12 @@
       "mistral | scale-gap-risk | current": "1c1c9c0b62"
     },
     "reasons": {
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI pulled GPT-5.6 Sol from ChatGPT today, December 23, less than six months after launch; it shut down the GPT-5 and o3 models and their fine-tuned versions on December 11 and closed self-serve fine-tuning on December 15, so the rep can show the lock-in risk with dated events from OpenAI itself ",
-      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 and launched the invitation-only GPT-Ada program with AMD, Shopify and Epic Games on December 21, so the buyer will hear a frontier pitch this week and the rep needs the concede-then-trial answer ready.",
-      "mistral | battlecard-cost | where-we-win": "The GPT-6.3 Astra launch on December 11 kept the $8 and $40 per-million-token price, while the Mistral 5 Flash preview of December 17 lists at $0.21 and $0.60, a published gap the rep can set against the buyer's own API bill."
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down the tuned GPT-5 and o3 models on December 11, closed new self-serve fine-tuning jobs on December 15 and pulled GPT-5.6 Sol from ChatGPT on December 23, so the rep can offer a rebuild on weights no vendor can switch off.",
+      "openai | battlecard-frontier-quality | where-they-win": "The buyer has likely heard about GPT-6.3 Astra, released December 11, and the invitation-only GPT-Ada program launched December 21, so the rep needs the concession and the own-codebase trial offer ready.",
+      "mistral | battlecard-cost | where-we-win": "Published list prices give the rep a checkable gap: GPT-6.3 Astra at $8 and $40 per million tokens since December 11, against $0.21 and $0.60 for the Mistral 5 Flash preview of December 17."
     },
-    "rationale": "The fine-tuning item was rewritten today with OpenAI pulling GPT-5.6 Sol from ChatGPT, which makes the lock-in story the freshest point that moves a deal, so it moves to first place. The GPT-Ada warning and the cost play are still strong and keep their places.",
-    "judged_by": "claude-opus-5-5"
+    "rationale": "The first screen stands: the only item changed since December 23 is the GPT-6.2 Cyber warning, which rests on a December 21 release limited to select customers and matters mainly to security buyers. The current three are just as fresh, reach more deals, and cover lock-in, model quality and price separately.",
+    "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
     "2026-12-09": [

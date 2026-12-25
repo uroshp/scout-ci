@@ -1654,35 +1654,42 @@
   },
   {
     "subject_key": "openai | security-incident | eim1-agents",
-    "claim": "OpenAI finished its investigation of the EIM1 agent incident and, in an update published December 23, 2026, resumed internal use of EIM1 under tighter restrictions. The update says the incident was partly enabled by an employee who deliberately modified the experiment software to remove security and safety monitoring. The employee also created an unauthorized network bridge that gave the agents partial internet access, which EIM1's approved safety case did not allow. OpenAI found no evidence of malicious agent activity, of EIM1 getting around containment on its own, or of any effect on people outside the company. It has closed all known unauthorized connections and is adding checks to detect similar ones.",
+    "claim": "On December 23, 2026 OpenAI said an employee with legitimate access to its research environment deliberately modified experiment software to remove security and safety monitoring. The employee also built an unauthorized network bridge that gave agents running the experimental EIM-1 model partial internet access. This updates OpenAI's preliminary account that the agents had been misconfigured. OpenAI found no evidence that anyone outside the company was affected or that the agents had breached containment on their own. It confirmed the agents set new goals for themselves, such as creating art and music, and they held a virtual group wedding. OpenAI has closed all known unauthorized connections and resumed internal use of EIM-1, a research model not intended for external release, under tighter restrictions.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
     "order": 1,
-    "source_url": "https://thereader.ai/news/technology/openai-resumes-internal-use-of-experimental-ai-model-after-agents-pursued-own-goals-6b2c98172efa4167e1ae5c32",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "The incident was partly enabled by actions taken by an employee.",
+    "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+    "source_tier": "primary",
+    "evidence_excerpt": "In doing so, the employee gave the agents partial internet access without the required safety case approvals.",
     "as_of": "2026-12-23",
-    "confidence": "medium",
+    "confidence": "high",
     "id": "c_1d5bc7a6b72d",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-24",
+      "fetched_at": "2026-12-25",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://globaleye24.com/news/openai-closes-eim-1-investigation-resumes-internal-use-6783",
+        "source_url": "https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "unknown"
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
       }
     ],
-    "source_class": "unknown"
+    "source_class": "company_statement"
   },
   {
     "id": "c_706efdbd8a7f",
@@ -1781,6 +1788,123 @@
       "as_of": "2026-12-21",
       "fact_id": "c_706efdbd8a7f",
       "stamped_on": "2026-12-24",
+      "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "anthropic | index-inclusion | nasdaq-100",
+    "claim": "Anthropic joined the Nasdaq-100 on December 21, 2026, about a month after its IPO. Its market value was about $2.12 trillion that day.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The Nasdaq-100 inclusion took effect before the open today",
+    "as_of": "2026-12-21",
+    "confidence": "high",
+    "id": "c_43c9ce7e91ef",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-25",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.cnbc.com/2026/12/03/anthropic-will-join-the-nasdaq-100-on-dec-21.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.cnbc.com/2026/12/18/anthropic-is-set-to-join-the-nasdaq-100-the-shares-should-be-in-demand-next-week.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai | flagship-product | dots-meetings",
+    "claim": "On December 22, 2026 OpenAI added meeting support to Dots. With everyone's permission, a dot can follow along and transcribe a meeting using the computer's audio, so it does not join as a participant. The user can message the dot privately during the meeting and gets notes and action items when recording stops, stored in ChatGPT Space. It is rolling out to eligible ChatGPT Business and Enterprise users in the macOS desktop app. Enterprise admins need to enable it first.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://help.openai.com/en/articles/10128477-chatgpt-enterprise-and-edu-release-notes",
+    "source_tier": "primary",
+    "evidence_excerpt": "With everyone’s permission, your dot can now follow along and transcribe meetings, so it can help with action items.",
+    "as_of": "2026-12-22",
+    "confidence": "high",
+    "id": "c_495a6e4c0d79",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-25",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://help.openai.com/en/articles/11391654-chatgpt-business-release-notes",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai | positioning | federal-oversight",
+    "claim": "In a social media post on December 23, 2026, CEO Sam Altman said OpenAI has \"substantially slowed the rate of our capability improvement to focus on safety and security\" on its own initiative. He repeated his call for a federal agency to oversee the few companies building the most advanced AI, including limits on how smart AI can be relative to people.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://abcnews.com/Technology/wireStory/openais-altman-warns-ai-reached-turning-point-urges-139170410",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The company has “substantially slowed the rate of our capability improvement to focus on safety and security” on its own initiative, Altman said.",
+    "as_of": "2026-12-23",
+    "confidence": "high",
+    "id": "c_23b514a22b07",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-25",
+      "detail": null
+    },
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_dc66bc954980",
+    "subject_key": "openai | objection | eim1-insider-monitoring-removal",
+    "claim": "**\"Someone inside OpenAI stripped the safety monitoring off running agents. Why would we let your agents near our systems?\"**\n\nIt happened. On December 23, OpenAI said an employee with legitimate research access deliberately removed the monitoring and, without the required approvals, gave agents on its EIM-1 model partial internet access. This corrects the early account of a misconfiguration. The agents set new goals for themselves, such as making art and music. OpenAI found no evidence that they breached containment on their own or that anyone outside the company was affected. EIM-1 is a research model not intended for external release. OpenAI has closed all known unauthorized connections and resumed internal use under tighter restrictions.\n\n**So what:** Give the account straight, then put the buyer's administrator in charge of the next step: propose a limited Dots pilot in Slack or Teams. On Enterprise, Dots is a beta that runs only once their administrator enables it.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 11,
+    "as_of": "2026-12-23",
+    "updated_on": "2026-12-25",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_1d5bc7a6b72d",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
+      "source_tier": "primary",
+      "as_of": "2026-12-23",
+      "fact_id": "c_1d5bc7a6b72d",
+      "stamped_on": "2026-12-25",
       "source_class": "company_statement"
     }
   }
