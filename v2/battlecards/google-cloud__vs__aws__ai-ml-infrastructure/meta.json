@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-24T12:11:12",
+  "last_checked": "2026-12-26T12:06:33",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -103,12 +103,12 @@
   "play_rank": {
     "movers": [
       "google-cloud vs aws | ai-infra-growth | q1-2026",
-      "battlecard | lose | aws-anthropic-claude-depth",
+      "battlecard | contested | model-breadth",
       "battlecard | contested | delivery-deployment-muscle"
     ],
     "kinds": {
       "google-cloud vs aws | ai-infra-growth | q1-2026": "angle",
-      "battlecard | lose | aws-anthropic-claude-depth": "warning",
+      "battlecard | contested | model-breadth": "angle",
       "battlecard | contested | delivery-deployment-muscle": "angle"
     },
     "lead": "google-cloud vs aws | ai-infra-growth | q1-2026",
@@ -124,11 +124,11 @@
       "battlecard | win | clearlake-pe-portfolio-reference",
       "battlecard | win | gemini-flash-first-party-velocity"
     ],
-    "ranked_on": "2026-12-24",
-    "basis": "e11edc81ee53156b",
+    "ranked_on": "2026-12-25",
+    "basis": "77ae801667379e7a",
     "seen": {
       "battlecard | win | tpu-silicon-scale": "57027e7a30",
-      "battlecard | contested | model-breadth": "dbaf49aef1",
+      "battlecard | contested | model-breadth": "785955dd63",
       "battlecard | lose | aws-incumbency-data-gravity": "e56590c59d",
       "battlecard | win | tpu-external-validation-blackstone": "ed137af9bf",
       "battlecard | lose | aws-anthropic-claude-depth": "5624266a66",
@@ -147,12 +147,12 @@
       "google-cloud | reliability-objection | current": "57711318a8"
     },
     "reasons": {
-      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash's price doubles to $1.50 and $7.50 on January 1, 2027, one week from now, while Bedrock lists Luna at $0.20 and $1.20 and has offered Amazon's Ergo at $1 and $3 since December 1, 2026, so the rep has to concede the per-token gap and steer the buyer to a total-workload comparison at 2027",
-      "battlecard | lose | aws-anthropic-claude-depth": "Since December 2, 2026, AWS AI Factories has run Claude inside a customer's own data center, on top of 100,000+ Claude customers on Bedrock, so a rep with a Claude-standardized buyer who has no answer ready will lose ground this week.",
-      "battlecard | contested | delivery-deployment-muscle": "Since December 9, 2026, IBM has built and certified industry agents on Bedrock and AgentCore, and AWS runs a $1B forward-deployed engineering unit, so the rep needs to ask early which cloud the IBM team will build on and then point to Verizon's production use of Gemini Enterprise."
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash doubles to $1.50 and $7.50 on January 1, 2027, one week from today, while Bedrock lists GPT-5.6 Luna at $0.20 and $1.20 and, since December 1, Amazon's Ergo at $1 and $3, so the rep must raise the price gap first and move the talk to total workload cost.",
+      "battlecard | contested | model-breadth": "Bedrock made OpenAI's new flagship GPT-6.3 Astra generally available on its launch day, December 11, 2026, while GPT-6 on Google is still a private preview, so a rep without an answer loses the OpenAI-standardized buyer.",
+      "battlecard | contested | delivery-deployment-muscle": "Since December 9, 2026 IBM builds and certifies industry agents on Bedrock and AgentCore with forward-deployed teams, so the rep should ask early which cloud the IBM team plans to build on and answer with Verizon in production."
     },
-    "rationale": "Nothing on the card changed since the December 17 judgment, so the first screen stands. All three items rest on December evidence, and the January 1 Flash price increase makes the pricing angle the most urgent this week.",
-    "judged_by": "claude-opus-5-5"
+    "rationale": "The rewritten model-breadth item enters at second because the December 11 GPT-6.3 Astra launch on Bedrock is the newest development a buyer will raise; it replaces the Claude depth warning, which covers similar ground on partner models in Bedrock. Pricing stays first with the Flash increase a week away, and the IBM delivery point holds third as separate, recent ground.",
+    "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
     "2026-12-09": [

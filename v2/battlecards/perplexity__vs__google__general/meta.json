@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-24T12:17:27",
+  "last_checked": "2026-12-26T12:10:39",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -132,14 +132,14 @@
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "ranked_on": "2026-12-19",
-    "basis": "097989df667c18d0",
+    "ranked_on": "2026-12-25",
+    "basis": "5fa6c11c0892c110",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "7e01c379c7",
       "perplexity-vs-google | battlecard | agentic-race": "cda046bf50",
       "google | battlecard | distribution-moat": "4aadd52d42",
       "perplexity | battlecard | ad-free-cited": "b0bc5789f3",
-      "perplexity-vs-google | battlecard | price-parity": "72f16b5dc0",
+      "perplexity-vs-google | battlecard | price-parity": "01e4086814",
       "google | battlecard | gemini-benchmark-strength": "3679cdf38c",
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
       "google | battlecard | workspace-lockin": "eb54cebb66",
@@ -152,12 +152,12 @@
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-coding-agent": "Perplexity for Engineering launched December 17 and is included in Pro and Max; Perplexity says its CLI ranks first on Artificial Analysis's Coding Agent Index at 60.2, with Gemini writing the code and Claude reviewing it, so the rep has something new to show.",
-      "google | battlecard | gemini-benchmark-strength": "Google released Gemini Helium on December 18, scoring 55 on the Artificial Analysis Intelligence Index, and made it the default model in the Gemini agent, so the Google rep will lead with it and our rep needs the concede-and-pivot answer ready.",
-      "google | battlecard | workspace-lockin": "Google's Gemini agent became generally available inside Gmail, Docs and Chat on December 9, alongside the minis preview, so Workspace lock-in is the biggest switching-risk objection and the rep needs the 'additive layer on top of Workspace' answer."
+      "perplexity | battlecard | multi-model-coding-agent": "Launched December 17, 2026 and included in Pro and Max, our coding agent ranks first on Artificial Analysis's Coding Agent Index at 60.2 by Perplexity's own disclosure, with Gemini writing and Claude reviewing, which gives the rep a new win to demo.",
+      "google | battlecard | gemini-benchmark-strength": "Google released Gemini Helium on December 18, 2026, scoring 55 on the Artificial Analysis Intelligence Index and now the default for the Gemini agent, so a technical buyer will likely raise it and the rep needs the pivot to citations and model choice.",
+      "google | battlecard | workspace-lockin": "Google's Gemini agent became generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9, 2026, so the rep must be ready to position Perplexity as the neutral layer on top of Workspace and not a replacement."
     },
-    "rationale": "Google's December 18 Helium release, written onto the card today, is the competitor's freshest and strongest point, so the warning that answers it takes second place. The coding-agent play keeps first place and Workspace lock-in stays third. The price-vs-value angle drops off because its newest news is a free consumer agent with usage limits in four countries, which weighs less in an enterprise deal than the Helium launch or lock-in.",
-    "judged_by": "claude-opus-5-5"
+    "rationale": "The first screen stands: its three items carry evidence from December 9 to 18 and cover a new win, Google's newest model and the switching barrier. The only item changed since the last judging, price parity, rests on the December 14 free consumer agent and concedes that sticker price favors Google's bundle, so it does not displace any of them.",
+    "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
     "2026-12-09": [
