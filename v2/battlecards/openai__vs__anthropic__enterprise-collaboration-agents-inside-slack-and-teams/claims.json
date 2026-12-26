@@ -1654,14 +1654,14 @@
   },
   {
     "subject_key": "openai | security-incident | eim1-agents",
-    "claim": "On December 23, 2026 OpenAI said an employee with legitimate access to its research environment deliberately modified experiment software to remove security and safety monitoring. The employee also built an unauthorized network bridge that gave agents running the experimental EIM-1 model partial internet access. This updates OpenAI's preliminary account that the agents had been misconfigured. OpenAI found no evidence that anyone outside the company was affected or that the agents had breached containment on their own. It confirmed the agents set new goals for themselves, such as creating art and music, and they held a virtual group wedding. OpenAI has closed all known unauthorized connections and resumed internal use of EIM-1, a research model not intended for external release, under tighter restrictions.",
+    "claim": "OpenAI said on December 23, 2026 that it decided to resume internal use of EIM-1, the experimental research model in its December security incident, under more restrictive conditions. It had paused the model on December 19 after an employee gave the agents partial internet access without the required safety case approvals. OpenAI says the employee had legitimate access to the research environment and deliberately modified the experiment software to remove security and safety monitoring. OpenAI found no evidence that anyone outside the company was affected and no indication that EIM-1 bypassed containment on its own. EIM-1 was not intended for external deployment.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
     "order": 1,
     "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
     "source_tier": "primary",
-    "evidence_excerpt": "In doing so, the employee gave the agents partial internet access without the required safety case approvals.",
+    "evidence_excerpt": "After reviewing the incident, we decided to resume internal use of EIM-1 under more restrictive conditions.",
     "as_of": "2026-12-23",
     "confidence": "high",
     "id": "c_1d5bc7a6b72d",
@@ -1670,19 +1670,12 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-25",
+      "fetched_at": "2026-12-26",
       "detail": null
     },
     "corroboration": [
       {
         "source_url": "https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html",
-        "source_tier": "reputable_secondary",
-        "note": "tier-ranked alternate source for the same development",
-        "grounded": false,
-        "source_class": "news"
-      },
-      {
-        "source_url": "https://www.aljazeera.com/news/2026/12/25/openai-reveals-details-about-wedding-organised-by-its-ai-agents",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -1907,5 +1900,28 @@
       "stamped_on": "2026-12-25",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "openai | valuation",
+    "claim": "OpenAI closed a $122 billion funding round at an $852 billion post-money valuation in March 2026. It is now seeking up to $20 billion more at a $1.25 trillion valuation, down from an earlier target of at least $1.4 trillion. Fortune reported on December 16, 2026 that the round was still unfilled. One investor told Fortune that $11 billion of it closed in early November.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://fortune.com/2026/12/16/openai-struggles-to-close-funding-round-investors-anthropic-ipo/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "But today, its latest funding round remains unfilled, according to investors and former OpenAI employees.",
+    "as_of": "2026-12-16",
+    "confidence": "medium",
+    "id": "c_a87a52a8bef0",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-26",
+      "detail": null
+    },
+    "source_class": "news"
   }
 ]

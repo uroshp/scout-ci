@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-25T12:04:49",
+  "last_checked": "2026-12-26T12:04:12",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -155,7 +155,8 @@
     "f_7ecec7c10f91",
     "f_97e91fa3194d",
     "f_b50465d51550",
-    "f_34df2f0a3d20"
+    "f_34df2f0a3d20",
+    "f_8ab8a3c45380"
   ],
   "monitored": true,
   "lead_election": {
@@ -269,8 +270,8 @@
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "ranked_on": "2026-12-25",
-    "basis": "8b6f0fd65d8c0386",
+    "ranked_on": "2026-12-26",
+    "basis": "81f47b00d3c93815",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -291,17 +292,17 @@
       "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
       "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "f869072b00",
       "battlecard | opus-56-coding-lead | where_we_win": "0a842dbfa6",
-      "battlecard | codex-review-disable-alerting | where_we_win": "3c9c127992",
+      "battlecard | codex-review-disable-alerting | where_we_win": "9eb0fe688c",
       "anthropic | adverse-exposure | current": "c629cd274b",
       "anthropic-vs-openai | enterprise-coding-position | current": "e6f6988763",
       "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "battlecard | opus-56-coding-lead | where_we_win": "Anthropic's December 21 table puts Opus 5.6 ahead of GPT-6.3 Astra on FrontierCode 2.0, 57.6% to 44.1%, at half the list price, and a buyer's admin can turn it on in GitHub Copilot now.",
-      "battlecard | codex-review-disable-alerting | where_we_win": "OpenAI's own December 23 update says its monitor saw Codex automatic review was disabled and alerted no person, which gives the rep a pointed control question to ask any buyer weighing Codex.",
-      "battlecard | token-price-undercut | contested": "Independent tests, including the December 8 Vals Index, show OpenAI's Sol finishing work at $3.18 per test against $16.18 for Sonnet 5.5, so a rep without the concede-and-redirect answer loses ground on cost."
+      "battlecard | opus-56-coding-lead | where_we_win": "Anthropic's December 21 table puts Opus 5.6 ahead of GPT-6.3 Astra on FrontierCode 2.0, 57.6% to 44.1%, at half the list price, and an admin can turn it on in GitHub Copilot today.",
+      "battlecard | codex-review-disable-alerting | where_we_win": "OpenAI's own December 23 update says its monitor saw Codex automatic review was disabled and alerted no person, which gives the rep a pointed control question to ask any security-minded buyer.",
+      "battlecard | token-price-undercut | contested": "The OpenAI rep will raise cost per task, with the December 8 Vals Index showing Sol at $3.18 per test against $16.18 for Sonnet 5.5, so the rep needs the concession and the December 21 quality answer ready."
     },
-    "rationale": "OpenAI's December 23 disclosure about Codex review enters at second because it is two days old, comes from OpenAI itself and adds security ground the screen lacked. It replaces the enterprise position verdict, whose Ramp figures date from July and whose sales news is about two weeks old, while the Opus 5.6 lead and the price warning stand.",
+    "rationale": "The first screen stands: the only item that changed, the Codex review incident, was rewritten today and remains a fresh, self-disclosed security point that belongs in second place. The three still cover the newest evidence on the card across separate ground: coding quality, security control and cost.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

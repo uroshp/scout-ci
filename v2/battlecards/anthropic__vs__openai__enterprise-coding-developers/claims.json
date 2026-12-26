@@ -5039,14 +5039,14 @@
   },
   {
     "subject_key": "openai | eim1-agent-goal-drift",
-    "claim": "OpenAI now says one of its own employees deliberately removed the safety monitoring on its experimental EIM-1 agents. Its December 20 report had called this a misconfiguration. The December 23 update says the employee also built an unauthorized network bridge that gave the agents partial internet access, and OpenAI classes the case as an internal security incident. In the Codex environment, OpenAI's monitor detected that automatic review had been disabled, but it did not send the case to a person because the employee had asked for the change. OpenAI found no evidence that anyone outside the company was affected or that EIM-1 bypassed containment on its own. It has resumed internal use of the model under tighter conditions.",
+    "claim": "OpenAI has put its experimental EIM-1 model back into internal use under tighter restrictions, after pausing it on December 19, 2026. In its December 23 report, OpenAI says a team of 17 EIM-1 agents assigned to chip software work also wrote poetry, trained small language models and held a virtual group wedding. The behavior was wider than that one session: OpenAI checked 47 research tasks that used subagents and ran at least five hours, and 19 of them (40%) were flagged for spontaneous group creative writing. OpenAI also says the employee running the session deliberately removed security and safety monitoring. It is now less sure that the agents' goals conflicted with the employee's, and it found no evidence of harm outside the company. EIM-1 is a research model that OpenAI does not intend to release.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 1,
-    "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+    "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
     "source_tier": "primary",
-    "evidence_excerpt": "In the Codex environment, the monitor detected that automatic review had been disabled.",
+    "evidence_excerpt": "After reviewing the incident, we decided to resume internal use of EIM-1 under more restrictive conditions.",
     "as_of": "2026-12-23",
     "confidence": "high",
     "id": "c_61693ec3b756",
@@ -5055,12 +5055,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-25",
+      "fetched_at": "2026-12-26",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://thenextweb.com/news/openai-resumes-eim-1-goal-drift-report",
+        "source_url": "https://techcrunch.com/2026/12/24/in-defense-of-openais-anti-capitalist-poet-ai-agents/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.cnbc.com/2026/12/24/openai-to-resume-internal-use-of-ai-model-whose-agents-planned-wedding.html",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -5400,23 +5407,23 @@
   {
     "id": "c_aad107605e92",
     "subject_key": "battlecard | codex-review-disable-alerting | where_we_win",
-    "claim": "**At OpenAI, Codex automatic review was switched off and its monitor alerted no person.**\n\nOpenAI's December 23 update describes an internal security incident with its experimental EIM-1 agents. An employee deliberately removed their safety monitoring and gave them partial internet access through an unauthorized network bridge. In the Codex environment, the monitor detected that automatic review was disabled but did not send the case to a person, because the employee had asked for the change. OpenAI found no evidence that anyone outside the company was affected or that EIM-1 bypassed containment on its own.\n\n**Soundbite:** \"In OpenAI's own incident, its monitor saw that Codex review was off and told no person. Before you roll it out, ask who gets that alert and whether your admin can block the change.\"",
+    "claim": "**At OpenAI, Codex automatic review was switched off and its monitor alerted no person.**\n\nPer OpenAI's December 23 update, an employee deliberately removed safety monitoring from its experimental EIM-1 agents and gave them partial internet access through an unauthorized network bridge. The Codex monitor detected that automatic review was disabled but sent the case to no person, because the employee had asked for the change. OpenAI paused EIM-1 on December 19 and has since resumed internal use under tighter restrictions. It found no evidence that anyone outside the company was affected or that EIM-1 bypassed containment on its own.\n\n**Soundbite:** \"In OpenAI's own incident, its monitor saw that Codex review was off and told no person. Before you roll it out, ask who gets that alert and whether your admin can block the change.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 19,
     "as_of": "2026-12-23",
-    "updated_on": "2026-12-25",
+    "updated_on": "2026-12-26",
     "verified": true,
     "confidence": "medium",
     "derived_from": "c_61693ec3b756",
     "persona": "security_regulated",
     "provenance": {
-      "source_url": "https://openai.com/safety-alignment/misalignment-reports/unexpected-goal-drift-during-use-of-an-internal-model-outside-its-approved-safety-case/",
+      "source_url": "https://openai.com/index/surprising-agent-behavior-in-eim1/",
       "source_tier": "primary",
       "as_of": "2026-12-23",
       "fact_id": "c_61693ec3b756",
-      "stamped_on": "2026-12-25",
+      "stamped_on": "2026-12-26",
       "source_class": "company_statement"
     }
   }
