@@ -140,6 +140,25 @@ class Runner(unittest.TestCase):
         _run(["--backend", "apple_ondevice", "--no-window", "--run", "--write", "--force"], store)
         self.assertEqual(len(store.writes), 2)
 
+    def test_a_call_an_earlier_production_model_answered_is_never_replayed(self):
+        # 2026-12-26: the night after the move to Opus 5.6 and Sonnet 5.6 the lane spent 48 of its
+        # 117 replays on calls the 5.5 models had answered. Such a result can never count, and each
+        # one stood in front of a call that can.
+        old = call("c_old"); old["model"] = "claude-opus-0-0"
+        store = _Store([call("c_new"), old])
+        out = _run(["--backend", "apple_ondevice", "--no-window"], store)
+        self.assertIn("planned=1", out)
+        self.assertIn("left out: 1 call(s) an earlier production model answered", out)
+        seen = []
+        ok = {"status": "ok", "reason": None, "text": JUDGE_REF, "duration_ms": 5, "backend_model": "m",
+              "backend_version": {"v": 1}, "cost_usd": 0.0}
+        _run(["--backend", "apple_ondevice", "--no-window", "--run", "--write", "--force"], store,
+             replay=lambda c, b, **kw: (seen.append(c["call_id"]), dict(ok))[1])
+        self.assertEqual(seen, ["c_new"])
+        self.assertEqual(store.writes, ["shadow_models/apple_ondevice/2026-09/c_new.json"])
+        # nothing left out, nothing said
+        self.assertNotIn("left out", _run(["--backend", "apple_ondevice", "--no-window"], _Store([call("c_1")])))
+
     def test_redo_period_replays_only_results_from_earlier_settings(self):
         # 2026-11-02: a stored result written under the arm's earlier settings (reasoning off) is
         # redone with --redo-period; one under the current settings stays done; without the flag
@@ -344,6 +363,27 @@ class Checkin(unittest.TestCase):
         self.assertIn("(tool loop 2 of 2)", ok); self.assertNotIn("<--", ok)
         none = build([])
         self.assertIn("reasoning traces 6 of 6 answers today, budget hit", none); self.assertNotIn("<--", none)
+
+    def test_the_read_out_counts_only_calls_todays_models_answered_and_says_what_it_set_aside(self):
+        # 2026-12-26: after a production model move the read-out's table mixed both model lines
+        from tests.test_modelcompare import rec, rep
+        rows, labels = self._results(3, 3, backend="ollama_bolt")
+        old = []
+        for i in range(4):
+            r = rec("judge", JUDGE_REF, call_id=f"c_old{i}", model="claude-opus-0-0")
+            rp = rep('{"verdicts":[{"op_index":0,"verdict":"reject","reason":"r"}]}', backend="ollama_bolt")
+            old.append(mc.result_record(r, rp, mc.compare_call(r, rp), backend="ollama_bolt", mode="exact"))
+        with mock.patch.object(mc, "load_results", return_value=rows + old), mock.patch.object(mc, "load_labels", return_value=labels), \
+             mock.patch.object(selfserve, "list_data", return_value=[]), mock.patch.object(selfserve, "read_data", return_value=None), \
+             mock.patch.object(mck, "_recent_bundles", return_value=[]):
+            snap, body = mck.build(datetime(2026, 9, 29, 1, 30))
+        self.assertIn("results on calls an earlier production model answered, set aside, never pooled: {'ollama_bolt': 4}", body)
+        self.assertEqual(snap["closed_reference"], {"ollama_bolt": 4})
+        self.assertEqual(snap["results"], 6)
+        full = next(l for l in body.splitlines() if l.startswith("| ollama_bolt | judge | full |"))
+        self.assertEqual(full.split("|")[4].strip(), "6")                 # n: the six current rows, not ten
+        line = next(l for l in body.splitlines() if l.startswith("- ollama_bolt:"))
+        self.assertIn("6 results", line)
 
     def test_new_period_resets_the_prior(self):
         rows, labels = self._results(10, 8)

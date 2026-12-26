@@ -306,6 +306,48 @@ class Scorecard(unittest.TestCase):
         kept, hist = mc.current_period([n1, n2, a1])
         self.assertEqual([r["call_id"] for r in kept if r["backend"] == "ollama_gemma4"], ["c_1"]); self.assertEqual(hist, {"ollama_gemma4": 1})
 
+    def _on_model(self, backend, call_id, model, text=None):
+        r = rec("judge", self.JUDGE_REF, call_id=call_id, model=model)
+        rp = rep(text or self.JUDGE_REF, backend=backend)
+        return mc.result_record(r, rp, mc.compare_call(r, rp), backend=backend, mode="exact")
+
+    def test_results_on_calls_an_earlier_production_model_answered_are_set_aside_not_pooled(self):
+        # 2026-12-26: two nights after the move to Opus 5.6 the judge cells counted agreement with
+        # the 5.5 judge and with the 5.6 judge together. The period key named the reference model
+        # and nothing kept the two lines apart.
+        disagree = '{"verdicts":[{"op_index":0,"verdict":"reject","reason":"x"},{"op_index":1,"verdict":"confirm","reason":"x"}]}'
+        new = self._on_model("apple_ondevice", "c_1", None)                          # the current judge answered
+        old = self._on_model("apple_ondevice", "c_2", "claude-opus-0-0", disagree)   # an earlier judge answered
+        sc = mc.scorecard([new, old], {})
+        cell = sc["cells"]["apple_ondevice|judge"]["full"]
+        self.assertEqual((cell["n_results"], cell["disagreements"], cell["agreement_rate"]), (1, 0, 1.0))
+        self.assertEqual(len(cell["periods"]), 1)
+        self.assertEqual(sc["closed_reference"], {"apple_ondevice": 1})
+        kept, closed = mc.current_reference([new, old])
+        self.assertEqual(([r["call_id"] for r in kept], closed), (["c_1"], {"apple_ondevice": 1}))
+
+    def test_the_closed_period_is_judged_against_todays_model_not_the_stamp_on_the_row(self):
+        # a row written the night before a model move carries eligible=True; the day after, it is closed
+        row = self._on_model("apple_ondevice", "c_1", None)
+        self.assertTrue(row["reference"]["eligible"][0])
+        self.assertEqual(mc.current_reference([row]), ([row], {}))
+        with mock.patch.object(config, "ORCHESTRATOR_MODEL", "claude-opus-9-9"):      # production moves on
+            kept, closed = mc.current_reference([row])
+        self.assertEqual((kept, closed), ([], {"apple_ondevice": 1}))
+
+    def test_a_row_with_no_reference_model_on_record_is_kept(self):
+        row = self._on_model("apple_ondevice", "c_1", None)
+        bare = dict(row, call_id="c_2", reference={})
+        unknown_role = dict(row, call_id="c_3", role="not_a_role", reference={"model": "claude-opus-0-0"})
+        kept, closed = mc.current_reference([row, bare, unknown_role])
+        self.assertEqual((len(kept), closed), (3, {}))
+
+    def test_the_repeat_floor_leaves_out_calls_an_earlier_model_answered(self):
+        base = self._on_model("ollama", "c_1", "claude-opus-0-0")
+        loop0 = dict(base, mode="loop", rep=0)
+        loop1 = dict(base, mode="loop", rep=1)
+        self.assertEqual(mc.repeat_floor([loop0, loop1]), {})
+
     def test_prompt_size_slices(self):
         a1 = self._res("apple_ondevice", "c_1", self.JUDGE_REF, est=2000)
         a2 = self._res("apple_ondevice", "c_2", self.JUDGE_REF, est=9000)

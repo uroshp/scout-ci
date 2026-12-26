@@ -214,7 +214,16 @@ live escalation; materiality missed material.
   calls whose stored result is from an earlier period (run it with the store mirror env so the
   per-result reads come from the clone, not the API).
 - Reference eligibility: `status == ok`, parses with the live parser, `record.model` equals the
-  role's primary model. Fallback-judged and unparsed references are tallied `reference_unusable`.
+  role's primary model. A call an earlier production model answered (or a fallback) is a closed
+  period (`rolespecs.on_current_model`): the nightly plan leaves it out ("left out: N call(s) an
+  earlier production model answered") and the scorecard sets every stored result on such a call
+  aside and reports the count per arm as `closed_reference`, judged at read time against the
+  model production runs today (enforced since 2026-12-26; before that the period key named the
+  reference model while every cell counted both lines together, and the two nights after the
+  move to Opus 5.6 and Sonnet 5.6 spent 48 of 117 and 23 of 121 replays on 5.5 calls). An
+  unparsed reference yields no judged item. The label queue and the arbiter's list
+  (`adjudicate_models.pending`) and the research digest (`research.variance`) still read every
+  stored result.
 
 ## Verdict vocabulary
 

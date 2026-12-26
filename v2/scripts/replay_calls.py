@@ -178,6 +178,11 @@ def main():
         calls = [c for c in calls if c.get("call_id") == args.call_id]
     if roles:
         calls = [c for c in calls if c.get("role") in roles]
+    # A call an earlier production model answered is a closed period (2026-12-26): its result could
+    # never count, and each one stood in front of a call that can. The night after the move to
+    # Opus 5.6 and Sonnet 5.6, 48 of the lane's 117 replays went to calls the 5.5 models had answered.
+    earlier = sum(1 for c in calls if not rolespecs.on_current_model(c))
+    calls = [c for c in calls if rolespecs.on_current_model(c)]
     plan = []
     for mode in modes:
         for c in calls:
@@ -196,6 +201,8 @@ def main():
         plan = plan[:args.limit]
     print(f"bundles={len(paths)} since={since or 'all'}  calls={len(calls)}  planned={len(plan)}  "
           f"backends={args.backend}  modes={modes}")
+    if earlier:
+        print(f"left out: {earlier} call(s) an earlier production model answered (a closed period, never replayed)")
     # Freshness (2026-09-30): the lane exists to score TODAY's production calls. If the newest
     # bundle is older than the last monitor day, the scorecard would be a backlog dressed as the
     # day's result (that morning's capture had landed under rc/ and nobody was told). Say so in
