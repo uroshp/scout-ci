@@ -479,6 +479,18 @@ def output_reserve(role: str) -> int:
     return int(s["output_reserve"]) if s else 512
 
 
+def on_current_model(record: dict) -> bool:
+    """True when the role's CURRENT production model answered this stored call. A call an earlier
+    model answered (or a fallback) is a closed period: nothing measured today is compared with it.
+    The nightly plan leaves such a call out and the scorecard sets its results aside
+    (`modelcompare.current_reference`). 2026-12-26: for two nights after the move to Opus 5.6 and
+    Sonnet 5.6 the lane replayed calls the 5.5 models had answered (48 of 117 replays, then 23 of
+    121) and the scorecard pooled them with the new period; the rule was written down in config.py
+    and in the exit-criteria doc, and nothing applied it."""
+    s = ROLE_SPECS.get(record.get("role"))
+    return bool(s) and record.get("model") == s["primary_model"]()
+
+
 def reference_eligible(record: dict) -> tuple[bool, str | None]:
     """A live record enters the main cell only if it succeeded, parses with the strict parser, and
     ran on the role's primary model (a fallback-judged or unparsed reference is 'unusable')."""
@@ -487,7 +499,7 @@ def reference_eligible(record: dict) -> tuple[bool, str | None]:
         return False, "unknown_role"
     if record.get("status") != "ok":
         return False, "status"
-    if record.get("model") != s["primary_model"]():
+    if not on_current_model(record):
         return False, "fallback_model"
     parsed = s["parse"](((record.get("result") or {}).get("text")) or "")
     if parsed is None or (s["family"] == CLASSIFICATION and not parsed["items"] and s["unit"] != "run"):

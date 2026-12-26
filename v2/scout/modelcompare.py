@@ -448,6 +448,26 @@ def current_period(results: list) -> tuple[list, dict]:
     return kept, dict(history)
 
 
+def current_reference(results: list) -> tuple[list, dict]:
+    """Rows whose reference is a call the role's CURRENT production model answered, plus how many
+    rows per backend were set aside because an earlier model (or a fallback) answered the call. A
+    production model move closes the period for every role that model answers, and results are
+    never pooled across it. Until 2026-12-26 only the doc said so: the period key named the
+    reference model while every cell counted both lines together, so after the move to Opus 5.6
+    and Sonnet 5.6 the judge cells mixed agreement with 5.5 and with 5.6. The test is made at read
+    time against today's model, never against the `eligible` stamp a row was written with (a row
+    written the night before a move is stamped usable). A row with no reference model on record
+    (fixtures, rows from before the field existed) is kept, never dropped unseen."""
+    kept, closed = [], defaultdict(int)
+    for r in results:
+        model = (r.get("reference") or {}).get("model")
+        if model and rolespecs.spec(r.get("role")) and not rolespecs.on_current_model({"role": r.get("role"), "model": model}):
+            closed[r.get("backend")] += 1
+        else:
+            kept.append(r)
+    return kept, dict(closed)
+
+
 # --- scorecard ----------------------------------------------------------------------------------------
 def _wilson(k: int, n: int, z: float = 1.96) -> tuple | None:
     if not n:
@@ -563,9 +583,11 @@ def scorecard(results: list, labels: dict | None = None) -> dict:
     only) emptied it for arms that had run the whole set, and the 1st/15th brief printed "n/a on 0".
     The reference arm never defines a common population; a cell on an arm that is not comparable for
     its role is marked so and reports its partial numbers for what they are. Rows an Ollama arm
-    wrote under earlier settings are set aside first (`history`), never pooled (2026-11-02)."""
+    wrote under earlier settings are set aside first (`history`), never pooled (2026-11-02), and so
+    are rows on a call an earlier production model answered (`closed_reference`, 2026-12-26)."""
     labels = labels if labels is not None else load_labels()
     results, history = current_period(results)
+    results, closed = current_reference(results)
     by_cell = defaultdict(list)
     backends = sorted({r["backend"] for r in results})
     calls_by_role = defaultdict(set)
@@ -612,6 +634,7 @@ def scorecard(results: list, labels: dict | None = None) -> dict:
         }
     out["modes"] = mode_summary(results, labels)
     out["history"] = history            # earlier-period rows per backend, set aside (2026-11-02)
+    out["closed_reference"] = closed    # rows on calls an earlier production model answered, set aside (2026-12-26)
     return out
 
 
@@ -665,6 +688,7 @@ def repeat_floor(results: list) -> dict:
     agree with each other? A loop-vs-live gap inside this floor is not a model effect (plan C)."""
     base, reps = {}, defaultdict(list)
     results, _ = current_period(results)
+    results, _ = current_reference(results)
     for r in results:
         if r.get("mode") != "loop":
             continue

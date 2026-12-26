@@ -102,6 +102,9 @@ def _same_period(prior_key, period_key, role) -> bool:
 def build(now: datetime) -> tuple[dict, str]:
     from scout import modelcompare
     results, history = modelcompare.current_period(modelcompare.load_results())   # earlier settings periods set aside (2026-11-02)
+    # ... and so is every row on a call an earlier production model answered (2026-12-26): each
+    # number below is against the models production runs today
+    results, closed = modelcompare.current_reference(results)
     labels = modelcompare.load_labels()
     sc = modelcompare.scorecard(results, labels)
     cost = modelcompare.cost_view(_recent_bundles())
@@ -113,6 +116,8 @@ def build(now: datetime) -> tuple[dict, str]:
                  f"human-adjudicated disagreements\n")
     if history:
         lines.append(f"earlier-period results set aside, never pooled (an arm's settings changed): {history}\n")
+    if closed:
+        lines.append(f"results on calls an earlier production model answered, set aside, never pooled: {closed}\n")
     # Arms (2026-09-30): every configured local arm, its vendor + tag, how many results it left
     # TODAY, and whether it is still warming up (below the common-population threshold). An arm
     # with nothing today reads "did not run"; the lanes canary looks for that line.
@@ -239,6 +244,7 @@ def build(now: datetime) -> tuple[dict, str]:
                  "no production switch exists. Bars: docs/model-substitution-exit-criteria.md")
     snapshot = {"brief": brief, "stamp": now.isoformat(timespec="seconds"), "bar": BAR - MARGIN, "margin": MARGIN,
                 "results": len(results), "labels": len(labels), "common_n": sc["common_n"],
+                "closed_reference": closed,
                 "cells": cells_out, "modes": sc.get("modes"), "repeat_floor": floor, "cost": cost}
     return snapshot, "\n".join(lines)
 
