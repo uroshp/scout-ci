@@ -1,6 +1,6 @@
-"""The model watch (Uroš, 2026-12-26): exact names, checked every hour, moved without a gate, tests
+"""The model watch (Uroš, 2026-12-26): exact names, checked every night, moved without a gate, tests
 only, the next morning run confirms the move. No network, no spend: the two lists are fixtures, the
-store is a temp folder, and every side effect of the hourly job is a fake."""
+store is a temp folder, and every side effect of the nightly job is a fake."""
 import importlib.util
 import json
 import os
@@ -321,7 +321,7 @@ class RunRecordsWhatRanIt(unittest.TestCase):
         self.assertEqual(next(iter(written.values()))["runtime"], {"sdk": "0.2.211", "cli": "2.1.400"})
 
 
-# --- the hourly job, every side effect faked -----------------------------------------------------------------
+# --- the nightly job, every side effect faked -----------------------------------------------------------------
 def _script(name):
     spec = importlib.util.spec_from_file_location(name, os.path.join(V2, "scripts", f"{name}.py"))
     m = importlib.util.module_from_spec(spec)
@@ -402,12 +402,38 @@ class Tick(unittest.TestCase):
             self.job.tick([])
         self.assertEqual(self.emails[0][0], "Scout moved to Opus 5.7: one step needs a look")
 
-    def test_an_sdk_move_alone_is_not_emailed_until_its_run_confirms_it(self):
+    def test_an_sdk_release_alone_goes_live_without_an_email(self):
         self.survey["plan"] = {"models": {}, "sdk": ("0.2.205", "0.2.209"), "unread": []}
         with self._live():
             self.job.tick([])
         self.assertEqual((len(self.pushed), self.emails), (1, []))
         self.assertEqual(self.job.load_state()["pending"]["sdk"], ["0.2.205", "0.2.209"])
+        self.assertEqual((self.job.SDK_DAYS, self.job.SDK_SOAK_H), (0, 6), "every night, and only a release at least 6 hours old")
+
+    def test_an_sdk_release_alone_whose_step_did_not_hold_is_emailed(self):
+        self.survey["plan"] = {"models": {}, "sdk": ("0.2.205", "0.2.209"), "unread": []}
+        self.follow = (False, ["The mini's environment did NOT update (it has SDK 0.2.205, the pin is 0.2.209): x", "Site: built, healthcheck 200.", "Ask engine: revision r, image :abc1234, healthcheck 200."])
+        with self._live():
+            self.job.tick([])
+        self.assertEqual([s for s, _l in self.emails], ["Scout moved to SDK 0.2.209: one step needs a look"])
+
+    def test_an_sdk_release_that_fails_its_tests_is_silent_until_the_sdk_has_been_stuck_a_week(self):
+        self.survey["plan"] = {"models": {}, "sdk": ("0.2.205", "0.2.209"), "unread": []}
+        self.suite = {"ok": False, "ran": 1200, "seconds": 27, "failed": ["test_x (tests.test_y.Z)"], "last": "FAILED (failures=1)"}
+        with self._live():
+            self.job.tick([])
+        self.assertEqual((self.pushed, self.emails, len(self.built)), ([], [], 1))
+        for day in (3, 8, 9):
+            with mock.patch.object(self.job, "now_utc", lambda day=day: NOW + timedelta(days=day)), self._live():
+                self.job.tick([])
+        self.assertEqual([s for s, _l in self.emails], ["Scout's SDK has not been able to move for a week"], "once, on day 8")
+        self.assertEqual(len(self.built), 1, "the held release is not rebuilt every night")
+        self.survey["plan"] = {"models": {}, "sdk": ("0.2.205", "0.2.210"), "unread": []}
+        self.suite = {"ok": True, "ran": 1200, "seconds": 27, "failed": [], "last": "OK"}
+        with mock.patch.object(self.job, "now_utc", lambda: NOW + timedelta(days=10)), self._live():
+            self.job.tick([])
+        state = self.job.load_state()
+        self.assertEqual((len(self.pushed), state.get("sdk_behind_since"), state.get("sdk_stuck_told")), (1, None, None), "the next release passes and clears it")
 
     def test_failed_tests_push_nothing_hold_that_exact_move_and_say_so_once(self):
         self.suite = {"ok": False, "ran": 1200, "seconds": 27, "failed": ["test_x (tests.test_y.Z)"], "last": "FAILED (failures=1)"}
@@ -499,6 +525,33 @@ class Pending(unittest.TestCase):
         self.assertIsNone(self.job.load_state()["pending"])
         self.assertEqual(self.rolled, [])
 
+    def test_an_sdk_release_alone_is_confirmed_in_the_log_and_never_emailed(self):
+        self.state["pending"] = {**MOVE, "models": {}}
+        _store_run(self.tmp.name, "20270113T120100", BEFORE)
+        self.job.handle_pending(self.state, datetime(2027, 1, 13, 16, 20, tzinfo=timezone.utc))
+        self.assertEqual((self.emails, self.rolled), ([], []))
+        state = self.job.load_state()
+        self.assertEqual((state["pending"], state["done"][-1]["confirmed"]), (None, "20270113T120100"))
+
+    def test_an_sdk_release_alone_that_did_not_hold_is_rolled_back_like_any_move(self):
+        self.state["pending"] = {**MOVE, "models": {}}
+        _store_run(self.tmp.name, "20270113T120100", BEFORE, sdk="0.2.205")
+        self.job.handle_pending(self.state, datetime(2027, 1, 13, 16, 20, tzinfo=timezone.utc))
+        self.assertEqual(len(self.rolled), 1)
+        self.assertIn("ran on SDK 0.2.205, not 0.2.211", self.rolled[0][0])
+
+    def test_the_morning_job_confirms_and_never_looks_for_anything_new(self):
+        _store_run(self.tmp.name, "20270113T120100", GOOD)
+        looked = []
+        with mock.patch.object(self.job, "survey", lambda *a, **k: looked.append(1)), \
+                mock.patch.object(self.job, "LOCK", os.path.join(self.tmp.name, "lock")), \
+                mock.patch.object(self.job, "now_utc", lambda: datetime(2027, 1, 13, 16, 20, tzinfo=timezone.utc)), \
+                mock.patch.dict(os.environ, {"SCOUT_MODELWATCH_LIVE": "1"}):
+            self.assertEqual(self.job.confirm_cmd(), 0)
+            self.assertEqual(self.job.confirm_cmd(), 0)
+        self.assertEqual(([s for s, _l in self.emails], looked), (["Scout's first run on Opus 5.7: confirmed"], []))
+        self.assertIsNone(self.job.load_state()["pending"])
+
     def test_a_quiet_morning_is_said_once_and_stays_open(self):
         _store_run(self.tmp.name, "20270113T120100", QUIET)
         for _ in range(2):
@@ -557,9 +610,9 @@ class Canary(unittest.TestCase):
             def state(**kw):
                 _write(path, json.dumps(kw))
                 return lc.check_modelwatch(now, path)
-            hour_ago, long_ago = (now - timedelta(minutes=40)).isoformat(), (now - timedelta(hours=11)).isoformat()
-            self.assertEqual(state(last_tick=hour_ago, last_ok_check=hour_ago), [])
-            self.assertIn("last ran 11 hours ago", state(last_tick=long_ago, last_ok_check=long_ago)[0])
+            hour_ago, long_ago = (now - timedelta(hours=22)).isoformat(), (now - timedelta(hours=60)).isoformat()
+            self.assertEqual(state(last_tick=hour_ago, last_ok_check=hour_ago), [], "last night's run is current")
+            self.assertIn("last ran 60 hours ago", state(last_tick=long_ago, last_ok_check=long_ago)[0])
             self.assertIn("has not read", state(last_tick=hour_ago, last_ok_check=long_ago)[0])
             self.assertEqual(state(last_tick=hour_ago, last_ok_check=long_ago, pending={"commit": "x"}), [], "a waiting move skips the read by design")
             self.assertEqual(state(last_tick=hour_ago, last_ok_check=long_ago, stopped={"why": "x"}), [])

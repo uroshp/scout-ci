@@ -1,7 +1,7 @@
 """The models Scout runs, one line each, and the Claude Code binary they need.
 
 This file is data. scripts/model_watch.py rewrites it when Anthropic lists a newer model in a family
-Scout uses (Uroš, 2026-12-26: exact names, checked every hour, moved without a gate, tests only, the
+Scout uses (Uroš, 2026-12-26: exact names, checked every night, moved without a gate, tests only, the
 next morning run confirms the move). By hand: change a line here, then follow the lockstep steps in
 CLAUDE.md. config.py reads its defaults from here; nothing else names a current model.
 """

@@ -15,9 +15,9 @@ Checks (all skipped on a monitor skip day, i.e. Sunday, except the app probe):
      advanced within 30 h, its "newest bundle" line is that day's capture or the day before's (a backlog
      scored instead is a finding), every arm left an exit line, the arbiter ruled, the mirror pulled.
   4. app: the viewer and the engine answer their health checks.
-  5. model watch (2026-12-26): the hourly job that moves Scout to a newer model or SDK ran in the
-     last few hours and could read both lists. It is silent when nothing is newer, so only this
-     tells a quiet week from a job that stopped.
+  5. model watch (2026-12-26): the nightly job that moves Scout to a newer model or SDK ran last
+     night and could read both lists. It says nothing when nothing is newer and nothing about an SDK
+     release, so only this tells a quiet week from a job that stopped.
 Usage: python scripts/lanes_canary.py [--dry] [--date YYYY-MM-DD]
 """
 from __future__ import annotations
@@ -330,11 +330,11 @@ def arbiter_problems(today_log: str) -> list[str]:
 
 
 def check_modelwatch(now: datetime | None = None, path: str | None = None) -> list[str]:
-    """The model watch runs every hour on the mini and says nothing when nothing is newer, so a job
-    that stopped running looks exactly like a quiet week. Its state file carries the time of its last
-    tick and of its last successful read of the two lists. No state file means the job is not
-    installed on this machine (a runner, or before its first tick): no opinion. A move waiting for its
-    morning run and a stop both skip the read by design, and both were already emailed."""
+    """The model watch runs once a night on the mini (10:30 PM Pacific) and says nothing when nothing
+    is newer, so a job that stopped running looks exactly like a quiet week. Its state file carries the
+    time of its last run and of its last successful read of the two lists. No state file means the job
+    is not installed on this machine (a runner, or before its first run): no opinion. A move waiting
+    for its morning run (Saturday's waits for Monday's) and a stop both skip the read by design."""
     path = path or MODELWATCH_STATE
     if not os.path.exists(path):
         return []
@@ -352,9 +352,9 @@ def check_modelwatch(now: datetime | None = None, path: str | None = None) -> li
         except Exception:
             return None
     ticked, read = hours("last_tick"), hours("last_ok_check")
-    if ticked is None or ticked > 3:
-        return ["model watch: the hourly job last ran " + (f"{ticked:.0f} hours ago" if ticked is not None else "at an unknown time")]
-    if not state.get("pending") and not state.get("stopped") and (read is None or read > 8):
+    if ticked is None or ticked > 26:
+        return ["model watch: the nightly job last ran " + (f"{ticked:.0f} hours ago" if ticked is not None else "at an unknown time")]
+    if not state.get("pending") and not state.get("stopped") and (read is None or read > 50):
         return ["model watch: it runs, but has not read Anthropic's model list and the SDK's releases "
                 + (f"for {read:.0f} hours" if read is not None else "yet") + " (see ~/scout-modelwatch/watch.log)"]
     return []
