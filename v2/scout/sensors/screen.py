@@ -15,7 +15,7 @@ import json
 import sys
 import time
 
-from scout import calllog, config, judgment
+from scout import calllog, config, judgment, modelwatch
 
 ROLE = "screen"
 BLOCK = "sensors._SCREEN_SYSTEM"
@@ -70,6 +70,8 @@ def system_prompt() -> str | None:
 def cost_of(model: str, usage) -> float | None:
     if usage is None:
         return None
+    # a model the watch just moved to is priced as the one it replaced until its own line is added
+    model = modelwatch.priced_as(model, _PRICES)
     p = _PRICES.get(model)
     if not p:
         return None

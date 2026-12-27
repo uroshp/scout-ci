@@ -56,8 +56,12 @@ Defaults verified against Anthropic docs (June 2026), but **never hardcoded** â€
 ```
 ORCHESTRATOR_MODEL=claude-opus-5-6     # judgment: planning, materiality, synthesis, consistency
 SUBAGENT_MODEL=claude-sonnet-5-6       # legwork: research + verification, run in parallel
-FAST_MODEL=claude-haiku-5-5            # cheap triage gate (the current values; `scout/config.py` is the source)
+FAST_MODEL=claude-haiku-5-5            # cheap triage gate (the values on 2026-12-24)
 ```
+
+Since 2026-12-26 the current id of each family lives in `scout/models_pinned.py`, and the model watch
+(`scripts/model_watch.py`, hourly on the mini) moves it to a newer model of the same family by itself;
+the file's `HISTORY` lists every move. The block above is not updated on a move.
 
 |Role                                          |Default                  |Why                                                       |
 |----------------------------------------------|-------------------------|----------------------------------------------------------|

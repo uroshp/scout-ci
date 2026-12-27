@@ -63,13 +63,13 @@ class Brief(unittest.TestCase):
                  "items": [{"status": "disagree", "delta_id": "d2"}, {"status": "agree", "delta_id": "d3"}]}]
         with mock.patch.object(ch, "load_labels", return_value={"d1": "agree"}):
             sl = ch.scorecard_slices(rows)
-        self.assertEqual(sl["current"], "sonnet_5_6")
+        self.assertEqual(sl["current"], ch.PERIODS[-1][0])       # the model watch adds a period per later Sonnet move
         self.assertEqual(sl["periods"]["sonnet_5_6"]["disagreements"], 0)
         self.assertEqual(sl["periods"]["sonnet_5_5"]["adjudicated"], 1); self.assertEqual(sl["periods"]["card_facts"]["disagreements"], 1)
         self.assertEqual(sl["by_model"]["claude-sonnet-5-5"]["precision"], 1.0)
         self.assertEqual(sl["period"]["post_fix"]["disagreements"], 2)
         txt = ec._slices_block(sl)
-        self.assertIn("NAMED PERIODS (current: sonnet_5_6", txt); self.assertIn("claude-sonnet-4-6", txt)
+        self.assertIn(f"NAMED PERIODS (current: {ch.PERIODS[-1][0]}", txt); self.assertIn("claude-sonnet-4-6", txt)
 
     def test_brief_leads_with_number_meaning_next_step(self):
         import importlib.util, os

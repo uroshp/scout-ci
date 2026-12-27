@@ -111,11 +111,40 @@ everything else.
 ## Conventions specific to this repo
 
 - **Models and the Agent SDK move in lockstep** (v2, 2026-10-03). The models run through the Claude
-  Code binary that `claude-agent-sdk` bundles, and a new model id can need a newer binary. When a
-  model id in `v2/scout/config.py` changes: bump `claude-agent-sdk` to the latest release in BOTH
-  `v2/requirements.txt` and `v2/requirements-engine.txt`, raise `MODEL_MIN_CLI`, re-pip the mini's
-  venv, redeploy the engine, and rehearse. `tests/test_models_lockstep.py` and `monitor.preflight`
+  Code binary that `claude-agent-sdk` bundles, and a new model id can need a newer binary. The current
+  id of each family and the binary floor live in `v2/scout/models_pinned.py` (since 2026-12-26;
+  `config.py` reads its defaults from it and names no model itself). When a line there changes by
+  hand: bump `claude-agent-sdk` to the latest release in BOTH `v2/requirements.txt` and
+  `v2/requirements-engine.txt`, raise `MIN_CLI`, add a `HISTORY` row, re-pip the mini's venv,
+  redeploy the engine, and rehearse. `tests/test_models_lockstep.py` and `monitor.preflight`
   enforce it; never revert a model to dodge the bump.
+- **The model watch moves the models and the SDK by itself** (v2, 2026-12-26, `scout/modelwatch.py`,
+  `scripts/model_watch.py`; Uroš: "keep exact names, automatically check for model recency and sdk
+  recency, update without any gate, notify me when updated, tests only", and the next morning run
+  confirms the move). Every hour on the mini (launchd `com.urosh.scout-modelwatch`, launcher
+  `~/scout-tools/scout-modelwatch`, state and log in `~/scout-modelwatch/`) it reads Anthropic's
+  model list and the SDK's release list, both free. A higher version in a family Scout uses (Opus,
+  Sonnet, Haiku; never a higher tier, never backwards, never a name it cannot parse) is built in a
+  clean copy of main: `models_pinned.py` and the two SDK pins are rewritten, a fresh environment is
+  installed from the pins, the SDK's bundled binary must name every model, the unit suite must pass.
+  Then it pushes to main with no approval, re-pips the mini's venv, watches the site build, rebuilds
+  the production Ask engine and emails him. An SDK release with no model move is taken at most every
+  `SCOUT_MODELWATCH_SDK_DAYS` (7) and only once it is `SCOUT_MODELWATCH_SDK_SOAK_HOURS` (24) old,
+  and is reported once, with its confirmation. Nothing moves between 2 and 6 AM Pacific or while the
+  on-device lane holds its lock, and nothing else moves while a move waits for its run. The
+  confirmation reads what the run STORED (`modelwatch.confirm`): the calls and who answered them, the
+  step table, the audit, the SDK the run recorded (`runtime` in `costs/<stamp>.json`), the search
+  arguments. A hard failure (a failed step, an old model still asked for, every call on the new
+  model failing, the wrong SDK, no run by 8 AM) is rolled back the same way it went out and the watch
+  stops until `scout-modelwatch release`; a RED audit or a new search argument is a line to read,
+  never a rollback. A move opens a new eval period for every role on the moved model, adds a
+  challenger period for a Sonnet move, and prices a model that has no price line yet as the one it
+  replaced (`modelwatch.priced_as`; add the real line when it lands). Dry proof of the whole build on
+  a made-up model: `scout-modelwatch tick --build --skip-binary --pretend opus=claude-opus-9-9` with
+  `SCOUT_MODELWATCH_HOME` pointed at a scratch folder. A hand run never moves anything (live needs
+  `SCOUT_MODELWATCH_LIVE=1`, which only launchd sets). The canary reports a watch that stopped running
+  or reading (`lanes_canary.check_modelwatch`). To stop it: `launchctl bootout
+  gui/$(id -u)/com.urosh.scout-modelwatch`.
 - **The search mode is code's to set** (v2, 2026-12-09). The bundled `WebSearch` tool has a quick mode
   (`standard`) and a thorough, fresh one (`extended`). Left to choose, the model sent 49 searches in 50
   out quick, and quick returns year-old pages for a query that names today's date: from 10/7 to 12/9

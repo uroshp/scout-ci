@@ -6,7 +6,7 @@ import os
 import re
 import unittest
 
-from scout import config, sdkcheck
+from scout import config, models_pinned, sdkcheck
 
 V2 = config.APP_ROOT
 
@@ -54,14 +54,17 @@ class Lockstep(unittest.TestCase):
         # it, 2.1.334 prices its long prompts), so a runner still on the 10/3 SDK is refused too.
         # 2026-12-24: Opus 5.6 and Sonnet 5.6 arrive in 2.1.354, so the 12/20 SDK (which bundled
         # 2.1.353) is refused as well, and the SDK pinned with the 5.6 move (2.1.358) passes.
-        for old_binary in ("2.1.286", "2.1.353"):
-            with mock.patch.object(sdkcheck, "cli_version", return_value=old_binary):
-                self.assertIn("2.1.354 or newer", monitor.preflight({"GITHUB_REF_NAME": "main"}))
-        self.assertEqual(config.MODEL_MIN_CLI, "2.1.354")
-        with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.358"):
-            self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main"}))
-            self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main", "SCOUT_REHEARSAL": "1",
-                                                 "SCOUT_SELFSERVE_DATA_PREFIX": "rehearsal", "SCOUT_STORE_ROOT": "/tmp/x"}))
+        # 2026-12-26: the floor is models_pinned.MIN_CLI and the model watch raises it by itself, so
+        # the 12/24 facts are asserted against the 12/24 floor and the live floor is read, not written.
+        self.assertEqual(config.MODEL_MIN_CLI, models_pinned.MIN_CLI)
+        with mock.patch.object(config, "MODEL_MIN_CLI", "2.1.354"):
+            for old_binary in ("2.1.286", "2.1.353"):
+                with mock.patch.object(sdkcheck, "cli_version", return_value=old_binary):
+                    self.assertIn("2.1.354 or newer", monitor.preflight({"GITHUB_REF_NAME": "main"}))
+            with mock.patch.object(sdkcheck, "cli_version", return_value="2.1.358"):
+                self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main"}))
+                self.assertIsNone(monitor.preflight({"GITHUB_REF_NAME": "main", "SCOUT_REHEARSAL": "1",
+                                                     "SCOUT_SELFSERVE_DATA_PREFIX": "rehearsal", "SCOUT_STORE_ROOT": "/tmp/x"}))
 
 
 if __name__ == "__main__":
