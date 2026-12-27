@@ -50,24 +50,33 @@ def _bundle_index():
     return idx
 
 
-def pending(backend=None, role=None) -> list:
-    """Item-keyed pending disagreements, each listing every backend that disagreed on it."""
-    labels = modelcompare.load_labels()
+def disagreements(backend=None, role=None, results=None, labels=None) -> list:
+    """Every item some backend disagreed on, labelled or not: pending()'s rows plus "label", the
+    row on record for the item (None while it waits). The arbiter settles one item per card place
+    from this list (arbiter.settle_places), which must see the drafts that already have a label."""
+    labels = modelcompare.load_labels() if labels is None else labels
     by_delta = {}
-    for r in _load(backend):
+    for r in (_load(backend) if results is None else results):
         if r.get("mode", "exact") != "exact" or r.get("rep") or r.get("status") != "ok":
             continue
         if role and r.get("role") != role:
             continue
         for it in (r.get("comparison") or {}).get("items") or []:
             did = it.get("delta_id")
-            if it.get("status") != "disagree" or not did or did in labels:
+            if it.get("status") != "disagree" or not did:
                 continue
             row = by_delta.setdefault(did, {"delta_id": did, "call_id": r["call_id"], "role": r["role"],
                                             "slug": r.get("slug"), "item_id": it["item_id"],
-                                            "reference": it["reference"], "candidates": {}})
+                                            "reference": it["reference"], "candidates": {}, "label": labels.get(did)})
             row["candidates"][r["backend"]] = it["candidate"]
     return sorted(by_delta.values(), key=lambda x: (x["role"], x["slug"] or "", x["delta_id"]))
+
+
+def pending(backend=None, role=None) -> list:
+    """Item-keyed pending disagreements, each listing every backend that disagreed on it. An item
+    with any row on record is not pending: a human label, or the marker of an earlier draft of a card
+    place that counts once (arbiter.mark_repeats)."""
+    return [{k: v for k, v in d.items() if k != "label"} for d in disagreements(backend, role) if d["label"] is None]
 
 
 def _item_text(record: dict, role: str, item_id: str) -> str:
@@ -186,7 +195,7 @@ def _print_digest(backend=None, role=None):
     labels = modelcompare.load_labels()
     pend = pending(backend, role)
     print(f"=== on-device model comparison: adjudication (blinded, truth-first) ===")
-    print(f"labels so far: {len(labels)}   pending items: {len(pend)}")
+    print(f"labels so far: {modelcompare.human_labels(labels)}   pending items: {len(pend)}")
     for p in pend[:40]:
         print(f"  [{p['delta_id']}] {p['role']:14} {str(p['slug'])[:28]:28} item={str(p['item_id'])[:30]}  "
               f"(disagreed by {len(p['candidates'])} arm{'s' if len(p['candidates']) != 1 else ''})")   # never the arms' names: this surface is blind

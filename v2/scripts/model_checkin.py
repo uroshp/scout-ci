@@ -185,7 +185,7 @@ def build(now: datetime) -> tuple[dict, str]:
                            "comparable_roles": [role for role, arms in (sc.get("comparable_by_role") or {}).items() if name in arms],
                            "warming_up": name in (sc.get("warming_up") or []),
                            "eligible": bool(judge_cell.get("comparable")) and name not in (sc.get("warming_up") or [])})
-    brief = {"results": len(results), "labels": len(labels), "common_n": sc["common_n"], "arms": brief_arms,
+    brief = {"results": len(results), "labels": modelcompare.human_labels(labels), "common_n": sc["common_n"], "arms": brief_arms,
              "eligible_coverage": ELIGIBLE_COVERAGE}
     lines.append(f"| backend | role | pop | n | coverage | parse_ok | refusal | agree | kappa | disagreements | "
                  f"adjudicated | precision | CI95 | costly (cand/ref) | p50 ms | verdict |")
@@ -243,7 +243,7 @@ def build(now: datetime) -> tuple[dict, str]:
     lines.append("Verdict vocabulary shared with the other lanes; ELIGIBLE = non-inferior and sustained; "
                  "no production switch exists. Bars: docs/model-substitution-exit-criteria.md")
     snapshot = {"brief": brief, "stamp": now.isoformat(timespec="seconds"), "bar": BAR - MARGIN, "margin": MARGIN,
-                "results": len(results), "labels": len(labels), "common_n": sc["common_n"],
+                "results": len(results), "labels": modelcompare.human_labels(labels), "common_n": sc["common_n"],
                 "closed_reference": closed,
                 "cells": cells_out, "modes": sc.get("modes"), "repeat_floor": floor, "cost": cost}
     return snapshot, "\n".join(lines)

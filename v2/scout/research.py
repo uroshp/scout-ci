@@ -113,11 +113,17 @@ def cost(records: list) -> dict:
             "seconds_per_item": round(secs / n, 1) if n else None, "items_with_search": searched}
 
 
-def report(records: list | None = None, results: list | None = None) -> dict:
+def report(records: list | None = None, results: list | None = None, labels: dict | None = None) -> dict:
     records = arbiter.load_records() if records is None else records
     results = modelcompare.load_results() if results is None else results
-    return {"variance": variance(results), "outcomes": outcomes(records), "causes": causes(records),
-            "review": review(records), "by_period": by_period(records), "by_size": by_size(records), "cost": cost(records)}
+    # A card place counts once per run (arbiter.settle_places, 2026-12-26): a ruling on another draft
+    # of a place is set aside here too, so the months before the rule are read the way the months
+    # after it are. The money was spent either way, so the cost line keeps every ruling.
+    labels = modelcompare.load_labels() if labels is None else labels
+    kept = [r for r in records if not (labels.get(r.get("delta_id")) or {}).get("repeat_of")]
+    return {"variance": variance(results), "outcomes": outcomes(kept), "causes": causes(kept),
+            "review": review(kept), "by_period": by_period(kept), "by_size": by_size(kept), "cost": cost(records),
+            "set_aside_drafts": len(records) - len(kept)}
 
 
 def render(rep: dict) -> str:
@@ -141,4 +147,6 @@ def render(rep: dict) -> str:
         L.append(f"- {b}: " + ", ".join(f"{w} {v['right']}/{v['right'] + v['wrong']}" for w, v in sorted(arms.items())))
     c = rep["cost"]
     L.append(f"\n## Cost: {c['items']} items, ${c['usd']} (${c['usd_per_item']}/item, {c['seconds_per_item']} s/item, {c['items_with_search']} used web search)")
+    if rep.get("set_aside_drafts"):
+        L.append(f"\n{rep['set_aside_drafts']} ruling(s) on another draft of a card place are set aside above: a place counts once per run. The cost line keeps them.")
     return "\n".join(L)

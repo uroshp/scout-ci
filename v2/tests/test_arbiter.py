@@ -69,6 +69,102 @@ class Arbitrate(unittest.TestCase):
         self.assertEqual(labels, [("m_abc", "reject"), ("m_abc", "confirm")])
 
 
+def _judge_call(call_id, seq, ops, run_ts="2026-12-25T12:01:00", slug="a__vs__b__c"):
+    user = USER[:USER.index("PROPOSED OPS TO JUDGE")] + "PROPOSED OPS TO JUDGE (confirm or reject each by op_index):\n" + json.dumps(ops)
+    return {"call_id": call_id, "role": "judge", "run_ts": run_ts, "slug": slug, "seq": seq, "user": user}
+
+
+def _op(index, key, section="battlecard", claim="text"):
+    return {"op_index": index, "operation": "revise", "section": section, "target_subject_key": key, "claim": claim, "derived_from": "c_1"}
+
+
+def _row(delta, call_id, item="0", role="judge", label=None, slug="a__vs__b__c"):
+    return {"delta_id": delta, "call_id": call_id, "role": role, "slug": slug, "item_id": item,
+            "reference": "reject", "candidates": {"ollama": "confirm"}, "label": label}
+
+
+class OneRulingPerCardPlace(unittest.TestCase):
+    """Uroš, 2026-12-26: the same update produced 17 things to grade; a card place is ruled on, read
+    and counted once per run."""
+    def setUp(self):
+        self.bundles = {
+            "c1": _judge_call("c1", 10, [_op(0, "k1", claim="draft one"), _op(1, "k2")]),
+            "c2": _judge_call("c2", 14, [_op(0, "k1", claim="draft two")]),
+            "c3": _judge_call("c3", 19, [_op(0, "k1", claim="draft three")]),
+            "c9": _judge_call("c9", 3, [_op(0, "k1", claim="next morning")], run_ts="2026-12-26T12:01:00"),
+            "cm": {"call_id": "cm", "role": "materiality", "run_ts": "2026-12-25T12:01:00", "seq": 5, "user": "x"},
+        }
+
+    def test_the_place_is_read_from_the_captured_call(self):
+        self.assertEqual(arbiter.place_of(self.bundles["c1"], "0"), ("2026-12-25T12:01:00", "a__vs__b__c", "battlecard", "k1"))
+        self.assertEqual(arbiter.place_of(self.bundles["c1"], "1")[3], "k2")
+        self.assertIsNone(arbiter.place_of(self.bundles["c1"], "7"), "no such edit in the call")
+        self.assertIsNone(arbiter.place_of({}, "0"))
+
+    def test_three_drafts_of_one_place_are_one_item_the_last_one(self):
+        rows = [_row("m_1", "c1"), _row("m_2", "c2"), _row("m_3", "c3"), _row("m_k2", "c1", item="1")]
+        stand, repeats = arbiter.settle_places(rows, self.bundles, set())
+        self.assertEqual(sorted(r["delta_id"] for r in stand), ["m_3", "m_k2"])
+        self.assertEqual(sorted((r["delta_id"], s) for r, s in repeats), [("m_1", "m_3"), ("m_2", "m_3")])
+
+    def test_a_place_already_ruled_on_stays_closed(self):
+        rows = [_row("m_1", "c1"), _row("m_2", "c2"), _row("m_3", "c3")]
+        stand, repeats = arbiter.settle_places(rows, self.bundles, {"m_1"})
+        self.assertEqual([r["delta_id"] for r in stand], ["m_1"], "a later night's disagreement on a later draft does not reopen it")
+        self.assertEqual(sorted(r["delta_id"] for r, _s in repeats), ["m_2", "m_3"])
+        truth = {"truth": "reject", "note": "n", "labeled_at": "2026-12-26T14:00:00"}
+        stand, repeats = arbiter.settle_places([_row("m_1", "c1"), _row("m_2", "c2", label=truth), _row("m_3", "c3")], self.bundles, {"m_1"})
+        self.assertEqual([r["delta_id"] for r in stand], ["m_2"], "a human truth stands over a ruling")
+
+    def test_another_run_another_card_another_job_are_other_places(self):
+        rows = [_row("m_1", "c1"), _row("m_9", "c9"), _row("m_m", "cm", role="materiality"), _row("m_gone", "missing-call")]
+        stand, repeats = arbiter.settle_places(rows, self.bundles, set())
+        self.assertEqual((sorted(r["delta_id"] for r in stand), repeats), (["m_1", "m_9", "m_gone", "m_m"], []))
+
+    def test_the_drafts_labelled_before_the_rule_are_counted_the_same_way(self):
+        def truth(v):
+            return {"truth": v, "note": "agreed the arbiter", "labeled_at": "2026-12-26T14:00:00"}
+        rows = [_row("m_1", "c1", label=truth("reject")), _row("m_2", "c2", label=truth("reject")), _row("m_3", "c3", label=truth("confirm"))]
+        stand, repeats = arbiter.settle_places(rows, self.bundles, {"m_1", "m_2", "m_3"})
+        self.assertEqual([r["delta_id"] for r in stand], ["m_3"])
+        written = []
+        with mock.patch.object(arbiter.selfserve, "append_data", side_effect=lambda path, line, msg: written.append((path, line, msg))):
+            marks = arbiter.mark_repeats(repeats)
+        self.assertEqual(len(written), 1, "one store write for all of them")
+        self.assertEqual(written[0][0], "shadow_models/labels.jsonl")
+        self.assertEqual([json.loads(line)["delta_id"] for line in written[0][1].splitlines()], ["m_1", "m_2"])
+        for m in marks:
+            self.assertEqual((m["truth"], m["repeat_of"], m["set_aside"]["truth"]), (None, "m_3", "reject"), "his truth is kept inside the marker")
+        # a second pass over the marked file changes nothing
+        again = [_row("m_1", "c1", label=marks[0]), _row("m_2", "c2", label=marks[1]), _row("m_3", "c3", label=truth("confirm"))]
+        self.assertEqual(arbiter.settle_places(again, self.bundles, {"m_1", "m_2", "m_3"})[1], [])
+
+    def test_a_marked_draft_is_neither_pending_nor_counted(self):
+        from scout import adjudicate_models, modelcompare
+        mark = arbiter.repeat_row(_row("m_1", "c1"), "m_3")
+        labels = {"m_1": mark, "m_3": {"delta_id": "m_3", "truth": "confirm"}}
+        results = [{"call_id": c, "backend": "ollama", "role": "judge", "slug": "a__vs__b__c", "mode": "exact", "rep": 0, "status": "ok",
+                    "comparison": {"items": [{"delta_id": d, "item_id": "0", "status": "disagree", "reference": "reject", "candidate": "confirm"}]}}
+                   for c, d in (("c1", "m_1"), ("c2", "m_2"), ("c3", "m_3"))]
+        with mock.patch.object(modelcompare, "load_labels", return_value=labels), mock.patch.object(adjudicate_models, "_load", return_value=results):
+            self.assertEqual([p["delta_id"] for p in adjudicate_models.pending()], ["m_2"])
+            self.assertNotIn("label", adjudicate_models.pending()[0])
+            self.assertEqual([(d["delta_id"], bool(d["label"])) for d in adjudicate_models.disagreements()], [("m_1", True), ("m_2", False), ("m_3", True)])
+        cell = modelcompare._score_cell(results, labels)
+        self.assertEqual((cell["adjudicated"], cell["candidate_right"], [d["delta_id"] for d in cell["pending_disagreements"]]), (1, 1, ["m_2"]))
+        self.assertEqual(modelcompare.human_labels(labels), 1)
+
+    def test_the_research_digest_reads_every_month_by_the_same_rule(self):
+        recs = [{"delta_id": d, "run_ts": "2026-12-25", "cost_usd": 0.1, "duration_ms": 1000, "searches_used": 0, "prompt_chars": 100,
+                 "review": {"status": "pending"}, "verdict": "reject", "grades": {"ollama": {"right": False, "modes": ["overreach"]}}}
+                for d in ("m_1", "m_2", "m_3")]
+        labels = {"m_1": {"repeat_of": "m_3", "truth": None}, "m_2": {"repeat_of": "m_3", "truth": None}}
+        rep = research.report(recs, [], labels)
+        self.assertEqual((rep["set_aside_drafts"], rep["cost"]["items"], rep["outcomes"]["ollama"]["arbitrated"]), (2, 3, 1))
+        self.assertIn("2 ruling(s) on another draft of a card place are set aside", research.render(rep))
+        self.assertEqual(research.report(recs, [], {})["set_aside_drafts"], 0)
+
+
 class Research(unittest.TestCase):
     def test_aggregates(self):
         recs = [{"run_ts": "2026-10-01", "cost_usd": 0.1, "duration_ms": 30000, "searches_used": 0, "prompt_chars": 40000,

@@ -14,6 +14,19 @@ ones stay a separate line. Decided with Uroš on 2026-10-01 after a three-item c
 - Records: `research/arbiter/<YYYY-MM>/<delta_id>.json` in the private store.
 - Runs: on the mini at the end of the nightly replay (`~/scout-replay/run.sh`, fires 23:00 PT, "--- arbiter ---").
 - Review: `~/scout-tools/scout-labels` queue 0 (Enter = agree; `overrule confirm|reject <why>`).
+- One ruling per card place per run (2026-12-26, `arbiter.settle_places`). Every rewrite of the same
+  place on a card is its own judge call, and until this date each call a local model disagreed on
+  was ruled on and read by Uroš: the 12/25 and 12/26 runs gave him 9 rulings on 4 places, all on
+  one source, and in December 68 of 177 rulings ($6.07 of $15.33) were another draft of a place
+  already ruled on in the same run. Now a place (run, card, section, key) is settled by one item:
+  its latest draft with a human truth, else the latest draft already ruled on, else the latest draft
+  anyone disagreed on. The other drafts get a marker row in `shadow_models/labels.jsonl` with no
+  truth and `repeat_of` naming the item that stands for them, so they are never ruled on, never
+  pending and never counted (`_score_cell` counts a row only when it has a truth). The rule is
+  applied to drafts labelled before it existed too: a truth on a draft that no longer stands is
+  kept inside its marker (`set_aside`) and stops counting, so one period is never counted two ways.
+  `research.report` sets rulings on marked drafts aside in every month and keeps them in the cost
+  line. What it does not change: the agreement rate still counts every judge call.
 - Digest: `~/scout-tools/scout-research`; the check-in brief carries the short form (card 4).
 
 What is tracked (an AI lab's view): variance (how often each arm disagrees with the live model,
