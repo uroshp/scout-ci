@@ -224,6 +224,11 @@ live escalation; materiality missed material.
   unparsed reference yields no judged item. The label queue and the arbiter's list
   (`adjudicate_models.pending`) and the research digest (`research.variance`) still read every
   stored result.
+- A card place counts once per run on the judge's labelled numbers (2026-12-26): the arbiter
+  rules on one draft per place, the other drafts are marked in the label file with no truth, and
+  `adjudicated`, `precision` and the pending list read only the item that stands for the place
+  (`arbiter.settle_places`; details in `research-layer.md`). `items_judged` and `agreement_rate`
+  still count every judge call.
 
 ## Verdict vocabulary
 

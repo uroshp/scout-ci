@@ -433,6 +433,13 @@ def load_labels() -> dict:
     return evalrule.load_label_rows(LABELS_PATH)
 
 
+def human_labels(labels: dict | None = None) -> int:
+    """How many items carry a human truth. A row with no truth is the marker of an earlier draft of a
+    card place that counts once (arbiter.mark_repeats, 2026-12-26): on record, never counted."""
+    labels = load_labels() if labels is None else labels
+    return sum(1 for row in labels.values() if row.get("truth") is not None)
+
+
 def current_period(results: list) -> tuple[list, dict]:
     """Rows written under each Ollama arm's CURRENT settings, plus how many earlier-period rows were
     set aside per backend. Results are never pooled across settings periods (the doc's rule since

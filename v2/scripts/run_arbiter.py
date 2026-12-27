@@ -25,21 +25,22 @@ def main() -> int:
     args = ap.parse_args()
     print(selfserve.mirror_note())                  # bulk reads from the local clone when SCOUT_STORE_MIRROR is set
 
-    pend = adjudicate_models.pending(role=None if args.role == "all" else args.role)
-    pend.sort(key=lambda p: (p.get("slug") or "", p.get("delta_id")))
-    done = set()
-    for p in pend:
-        done |= arbiter.existing(str(p.get("run_ts") or "")[:7]) if p.get("run_ts") else set()
+    rows = adjudicate_models.disagreements(role=None if args.role == "all" else args.role)
     results = modelcompare.load_results()
     bundles = adjudicate_models._bundle_index()
-    todo = []
-    for p in pend:
-        rec = bundles.get(p["call_id"]) or {}
-        month = str(rec.get("run_ts") or "")[:7]
-        if p["delta_id"] in arbiter.existing(month):
-            continue
-        todo.append((p, rec))
+    ruled = set()
+    for month in {str((bundles.get(r["call_id"]) or {}).get("run_ts") or "")[:7] for r in rows}:
+        ruled |= arbiter.existing(month) if month else set()
+    # One ruling per card place per run (2026-12-26): the other drafts of a place are set aside and
+    # marked, so they are neither ruled on nor left pending.
+    stand, repeats = arbiter.settle_places(rows, bundles, ruled)
+    pend = sorted((r for r in stand if r["label"] is None), key=lambda p: (p.get("slug") or "", p.get("delta_id")))
+    todo = [(p, bundles.get(p["call_id"]) or {}) for p in pend if p["delta_id"] not in ruled]
     print(f"[arbiter] pending {len(pend)}, not yet arbitrated {len(todo)}, this run up to {args.limit}")
+    if repeats:
+        print(f"[arbiter] {len(repeats)} other draft(s) of a card place set aside: a place is ruled on once per run")
+        if not args.dry:
+            arbiter.mark_repeats(repeats)
     if args.dry:
         for p, rec in todo[:args.limit]:
             print(f"  {p['delta_id']}  {p['role']}  {p.get('slug')}  arms={sorted(p['candidates'])}")

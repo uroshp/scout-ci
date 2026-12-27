@@ -226,6 +226,82 @@ def arbitrate(row: dict, record: dict, results: list, *, searches: int = ARBITER
     return rec
 
 
+# --- one ruling per card place per run (Uroš, 2026-12-26) -------------------------------------------
+# One news item used to reach him as many items: every rewrite of the same place on a card is its own
+# judge call, each call a local model disagreed on was ruled on, and each ruling was his to read (the
+# 12/25 and 12/26 runs: 9 rulings on 4 places, all on one source). In December 68 of 177 rulings
+# ($6.07 of $15.33) were another draft of a place already ruled on in the same run. Uroš: "this is
+# efficiency improvement. the evals need to adjusted to that somehow ... why would we keep an
+# inefficiency in a system." So a card place counts ONCE per run, everywhere: one ruling, one item
+# to read, one label. The other drafts are marked in the label file with no truth, which every reader
+# already treats as "on record, not counted and not pending". The same rule is applied to the drafts
+# labelled before it existed, so one period is never counted two ways.
+def place_of(record: dict, item_id) -> tuple | None:
+    """(run, card, section, key): the card place a judged edit touches, or None when the captured
+    call carries no readable edit for the item."""
+    op = judge_context(record or {}, str(item_id)).get("op") or {}
+    key = op.get("target_subject_key") or op.get("subject_key")
+    if not ((record or {}).get("run_ts") and key):
+        return None
+    return (record.get("run_ts"), record.get("slug"), op.get("section"), key)
+
+
+def _draft_order(record: dict, row: dict) -> tuple:
+    item = str(row.get("item_id"))
+    return (int(record.get("seq") or 0), int(item) if item.isdigit() else 0, row["delta_id"])
+
+
+def settle_places(rows: list, bundles: dict, ruled: set) -> tuple[list, list]:
+    """(the rows that stand for their card place, [(row, the delta_id standing for it)] for the other
+    drafts of that place). `rows` come from adjudicate_models.disagreements(). A place is settled by
+    its latest draft that carries a human truth; with none, by the latest draft the arbiter already
+    ruled on; with none, by the latest draft anyone disagreed on. So a place that has been ruled on
+    stays closed when a later night adds a disagreement on another of its drafts. A row of another
+    role, or one whose edit cannot be read, stands for itself, and a row already marked is left out."""
+    stand, repeats, places = [], [], {}
+    for row in rows:
+        label = row.get("label") or {}
+        if label.get("repeat_of"):
+            continue
+        record = bundles.get(row["call_id"]) or {}
+        place = place_of(record, row["item_id"]) if row.get("role") == "judge" else None
+        if place is None:
+            stand.append(row)
+            continue
+        places.setdefault(place, []).append((_draft_order(record, row), row))
+    for drafts in places.values():
+        drafts = [row for _order, row in sorted(drafts, key=lambda d: d[0])]
+        truth = [r for r in drafts if (r.get("label") or {}).get("truth") is not None]
+        was_ruled = [r for r in drafts if r["delta_id"] in ruled]
+        keep = (truth or was_ruled or drafts)[-1]
+        stand.append(keep)
+        repeats += [(r, keep["delta_id"]) for r in drafts if r is not keep]
+    return stand, repeats
+
+
+def repeat_row(row: dict, standing: str, now: datetime | None = None) -> dict:
+    """The label-file row that sets an earlier draft aside. No truth: scoring does not count it and
+    nothing lists it as pending. A human truth the draft already carried is kept inside the row."""
+    label = row.get("label") or {}
+    out = {"delta_id": row["delta_id"], "call_id": row["call_id"], "role": row["role"], "slug": row.get("slug"),
+           "item_id": row["item_id"], "truth": None, "repeat_of": standing, "reference_right": None,
+           "candidates_right": {}, "human_verdict": {},
+           "note": "another draft of a card place that counts once per run",
+           "labeled_at": (now or datetime.now()).isoformat(timespec="seconds")}
+    if label.get("truth") is not None:
+        out["set_aside"] = {"truth": label["truth"], "note": label.get("note"), "labeled_at": label.get("labeled_at")}
+    return out
+
+
+def mark_repeats(repeats: list, persist: bool = True) -> list:
+    """Write the markers for the drafts settle_places set aside, in one store write."""
+    rows = [repeat_row(row, standing) for row, standing in repeats]
+    if rows and persist:
+        selfserve.append_data(modelcompare.LABELS_PATH, "\n".join(json.dumps(r, ensure_ascii=False) for r in rows),
+                              f"shadow-models: {len(rows)} other draft(s) of a card place set aside (one ruling per place)")
+    return rows
+
+
 def load_records() -> list[dict]:
     out = []
     for month in (selfserve.list_data(ARBITER_DIR, include_dirs=True) or []):
