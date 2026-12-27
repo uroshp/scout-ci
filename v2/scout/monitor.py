@@ -2765,6 +2765,28 @@ def _run_total(cost: dict) -> float:
     return round(sum(v or 0 for v in (cost or {}).values()), 6)
 
 
+def _runtime(env=None) -> dict:
+    """The Agent SDK installed where this run executes and the Claude Code binary it bundles, read
+    from the environment itself and never from the pins (2026-12-26: the model watch moves the SDK
+    by itself, and the next morning run is confirmed from what that run recorded). The binary's
+    version costs one subprocess, so it is read only on a runner or when asked, like the preflight
+    check. Never raises."""
+    env = os.environ if env is None else env
+    out = {"sdk": None, "cli": None}
+    try:
+        from importlib.metadata import version
+        out["sdk"] = version("claude-agent-sdk")
+    except Exception:
+        pass
+    try:
+        if (env.get("GITHUB_REF_NAME") or "").strip() or (env.get("SCOUT_CHECK_CLI") or "") == "1":
+            from scout import sdkcheck
+            out["cli"] = sdkcheck.cli_version()
+    except Exception:
+        pass
+    return out
+
+
 def _persist_run_cost(started, rows: list, write: bool) -> None:
     """Persist ONE cost record per monitor run to the private store, for later review of spend.
     One file per run (costs/<stamp>.json), like the propagation decision logs. Carries the full
@@ -2791,6 +2813,8 @@ def _persist_run_cost(started, rows: list, write: bool) -> None:
             # Run-level token totals per role (input/output/cache_read/cache_creation/messages):
             # makes cache behavior and per-phase input weight measurable across runs.
             "by_role": dict(generate.ROLE_TOTALS),
+            # What ran the models (2026-12-26): the model watch confirms a move from this record.
+            "runtime": _runtime(),
         }
         selfserve.write_data(
             f"{COST_DIR}/{stamp}.json",

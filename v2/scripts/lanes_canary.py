@@ -15,6 +15,9 @@ Checks (all skipped on a monitor skip day, i.e. Sunday, except the app probe):
      advanced within 30 h, its "newest bundle" line is that day's capture or the day before's (a backlog
      scored instead is a finding), every arm left an exit line, the arbiter ruled, the mirror pulled.
   4. app: the viewer and the engine answer their health checks.
+  5. model watch (2026-12-26): the hourly job that moves Scout to a newer model or SDK ran in the
+     last few hours and could read both lists. It is silent when nothing is newer, so only this
+     tells a quiet week from a job that stopped.
 Usage: python scripts/lanes_canary.py [--dry] [--date YYYY-MM-DD]
 """
 from __future__ import annotations
@@ -23,7 +26,7 @@ import json
 import os
 import re
 import sys
-from datetime import date, datetime
+from datetime import date, datetime, timezone
 
 import httpx
 
@@ -32,6 +35,7 @@ from scout import config, modelcompare, notify, selfserve
 VIEWER = os.environ.get("SCOUT_CANARY_VIEWER", "https://agent-scout.ai/healthcheck")
 ENGINE = os.environ.get("SCOUT_CANARY_ENGINE", "https://scout-engine-y5fw7otaqa-uw.a.run.app/healthcheck")
 REPLAY_DIR = os.path.expanduser(os.environ.get("SCOUT_REPLAY_DIR", "~/scout-replay"))
+MODELWATCH_STATE = os.path.expanduser(os.environ.get("SCOUT_MODELWATCH_STATE", "~/scout-modelwatch/state.json"))
 _now = datetime.now          # patched by tests
 
 
@@ -325,6 +329,37 @@ def arbiter_problems(today_log: str) -> list[str]:
     return []
 
 
+def check_modelwatch(now: datetime | None = None, path: str | None = None) -> list[str]:
+    """The model watch runs every hour on the mini and says nothing when nothing is newer, so a job
+    that stopped running looks exactly like a quiet week. Its state file carries the time of its last
+    tick and of its last successful read of the two lists. No state file means the job is not
+    installed on this machine (a runner, or before its first tick): no opinion. A move waiting for its
+    morning run and a stop both skip the read by design, and both were already emailed."""
+    path = path or MODELWATCH_STATE
+    if not os.path.exists(path):
+        return []
+    try:
+        with open(path) as f:
+            state = json.load(f)
+    except Exception as e:
+        return [f"model watch: its state file is unreadable ({type(e).__name__})"]
+    now = now or datetime.now(timezone.utc)
+
+    def hours(key):
+        try:
+            d = datetime.fromisoformat(str(state.get(key)).replace("Z", "+00:00"))
+            return (now - (d if d.tzinfo else d.replace(tzinfo=timezone.utc))).total_seconds() / 3600
+        except Exception:
+            return None
+    ticked, read = hours("last_tick"), hours("last_ok_check")
+    if ticked is None or ticked > 3:
+        return ["model watch: the hourly job last ran " + (f"{ticked:.0f} hours ago" if ticked is not None else "at an unknown time")]
+    if not state.get("pending") and not state.get("stopped") and (read is None or read > 8):
+        return ["model watch: it runs, but has not read Anthropic's model list and the SDK's releases "
+                + (f"for {read:.0f} hours" if read is not None else "yet") + " (see ~/scout-modelwatch/watch.log)"]
+    return []
+
+
 def check_app() -> list[str]:
     problems = []
     for name, url in (("viewer", VIEWER), ("engine", ENGINE)):
@@ -350,6 +385,7 @@ def main(argv=None) -> int:
         problems += check_capture(day)
         problems += check_replay(day)
     problems += check_app()
+    problems += check_modelwatch()
     sensor_checkpoint(day, dry)
     print(f"[canary] {day} skip_day={skip_day} problems={len(problems)}")
     for p in problems:

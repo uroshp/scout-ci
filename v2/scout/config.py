@@ -8,6 +8,8 @@ import os
 
 from dotenv import load_dotenv
 
+from scout import models_pinned
+
 load_dotenv()
 
 # --- Paths -------------------------------------------------------------------
@@ -22,9 +24,11 @@ REPO_SUBDIR = "v2"
 # with old models". Eval periods are keyed on the model per role, so the switch opens new periods
 # by construction. The CHALLENGER pin below is the one deliberate exception: it is the measuring
 # stick and must not move with the thing it measures.) --------------------------------------------
+# 2026-12-26: the current id of each family lives in scout/models_pinned.py, the one file the model
+# watch rewrites (scripts/model_watch.py). The notes below are the history of the moves made by hand.
 # Orchestrator: judgment — routing, materiality, the judge, the election. Opus 5.6 since 2026-12-24
 # (Uroš: "update to opus 5.6 and sonnet 5.6"); Opus 5.5 ran here from 2026-10-03. Same price ($4/$20).
-ORCHESTRATOR_MODEL = os.environ.get("ORCHESTRATOR_MODEL", "claude-opus-5-6")
+ORCHESTRATOR_MODEL = os.environ.get("ORCHESTRATOR_MODEL", models_pinned.OPUS)
 # Subagents: legwork — research, authoring, quick answers. Sonnet 5.6 since 2026-12-24; Sonnet 5.5
 # ran here from 2026-10-03. Same price ($2/$10).
 # What the 5.6 move changed for Scout (both released 2026-12-21):
@@ -36,7 +40,7 @@ ORCHESTRATOR_MODEL = os.environ.get("ORCHESTRATOR_MODEL", "claude-opus-5-6")
 #   - Opus 5.6 needs an account with standard data retention (a zero-retention account gets a 400);
 #   - every eval role whose reference is one of these models starts a new period at the first run
 #     (rolespecs.reference_eligible accepts a stored call only on the role's current model).
-SUBAGENT_MODEL = os.environ.get("SUBAGENT_MODEL", "claude-sonnet-5-6")
+SUBAGENT_MODEL = os.environ.get("SUBAGENT_MODEL", models_pinned.SONNET)
 # Triage gate: cheap "is there anything here at all?" check (§6). Runs on EVERY check, so
 # it uses Haiku — the cheapest model — to keep the no-news floor low (lever A).
 # Haiku 5.5 since 2026-12-20 (Uroš: "using old models is not simulating real world"); Haiku 4.5 ran
@@ -46,7 +50,7 @@ SUBAGENT_MODEL = os.environ.get("SUBAGENT_MODEL", "claude-sonnet-5-6")
 #   - a newer tokenizer: the same text is about 30% more tokens, so a cap sized on 4.5 holds less;
 #   - it thinks unless a tool call is forced, and it can decline a request (stop_reason "refusal");
 #   - it needs Claude Code 2.1.293 or newer (see MODEL_MIN_CLI below).
-FAST_MODEL = os.environ.get("FAST_MODEL", "claude-haiku-5-5")
+FAST_MODEL = os.environ.get("FAST_MODEL", models_pinned.HAIKU)
 # LOCKSTEP (Uroš, 2026-10-03: "latest models and latest SDK, updated in lockstep"): the models run
 # through the Claude Code binary the Agent SDK bundles, and a new model id can need a newer binary
 # (Opus 5.5 needs 2.1.280+; the pinned SDK of 10/3 bundled 2.1.179 and every Opus call failed with
@@ -59,7 +63,9 @@ FAST_MODEL = os.environ.get("FAST_MODEL", "claude-haiku-5-5")
 # 2.1.334 (2026-12-20): Haiku 5.5 runs from 2.1.293, and from 2.1.334 the binary prices its long
 # prompts on the higher rate card; Scout's cost numbers for the search step come from the binary.
 # 2.1.354 (2026-12-24): the first binary that knows Opus 5.6 and Sonnet 5.6.
-MODEL_MIN_CLI = "2.1.354"
+# Since 2026-12-26 the floor lives in models_pinned.MIN_CLI: a move made by the model watch sets it
+# to the binary of the SDK it pins, the one its tests ran on.
+MODEL_MIN_CLI = models_pinned.MIN_CLI
 
 # --- Analytics ----------------------------------------------------------------
 # GA4 Measurement ID for the viewer. This is a CLIENT-side id (it ships in every
@@ -221,7 +227,7 @@ JUDGE_MAX_BUDGET_USD = float(os.environ.get("SCOUT_JUDGE_MAX_BUDGET_USD", "0.75"
 # and must not move with ops concerns). Empty string disables the fallback. A fallback verdict
 # gates the proposals EMAIL only — it never auto-applies to a card and never scores the Opus
 # judge's promotion gate (adjudicate excludes it).
-JUDGE_FALLBACK_MODEL = os.environ.get("SCOUT_JUDGE_FALLBACK_MODEL", "claude-sonnet-5-6")
+JUDGE_FALLBACK_MODEL = os.environ.get("SCOUT_JUDGE_FALLBACK_MODEL", models_pinned.SONNET)
 # Rewrite loop (2026-07-01 Sonnet-5 silent drop; materiality-first cure 2026-07-31): a judge-rejected
 # op the judge deems MATERIAL (its point would move a deal) gets up to N guided cure rounds — the
 # judge's reason fed back — then a blind re-judge each round. A `cure:"prose"` reject fixes wording;
@@ -311,7 +317,7 @@ MY_FACTS_MAX_BUDGET_USD = float(os.environ.get("SCOUT_MY_FACTS_MAX_BUDGET_USD", 
 # so its model must not move — changing it would break the running comparison against the accumulated
 # data. Decoupled from SUBAGENT_MODEL on 2026-06-30 when that moved to Sonnet 5. Revisit once the
 # current eval concludes.
-CHALLENGER_MODEL = os.environ.get("CHALLENGER_MODEL", "claude-sonnet-5-6")   # Sonnet 4.6 until 2026-11-02 (Uroš: latest), Sonnet 5.5 until 2026-12-24; period boundaries in challenger.PERIODS
+CHALLENGER_MODEL = os.environ.get("CHALLENGER_MODEL", models_pinned.SONNET)   # Sonnet 4.6 until 2026-11-02 (Uroš: latest), Sonnet 5.5 until 2026-12-24; period boundaries in challenger.PERIODS
 CHALLENGER_MAX_TURNS = int(os.environ.get("SCOUT_CHALLENGER_MAX_TURNS", "4"))
 CHALLENGER_MAX_BUDGET_USD = float(os.environ.get("SCOUT_CHALLENGER_MAX_BUDGET_USD", "0.50"))
 # Propagation mode (step 5) — the shadow-first ladder for the AUTHORSHIP judge (spec §17):

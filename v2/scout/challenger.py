@@ -31,7 +31,7 @@ from datetime import datetime
 
 from claude_agent_sdk import ClaudeAgentOptions
 
-from scout import config, selfserve
+from scout import config, modelwatch, selfserve
 from scout.generate import _drive, _extract_json
 from scout import judgment
 
@@ -333,6 +333,9 @@ PERIODS = [
     ("sonnet_5_5", "2026-11-03T00:00:00"),              # challenger model claude-sonnet-4-6 -> claude-sonnet-5-5
     ("sonnet_5_6", "2026-12-25T00:00:00"),              # challenger model claude-sonnet-5-5 -> claude-sonnet-5-6
 ]
+# Every later Sonnet move opens its own period at the moment it was made (2026-12-26: the model watch
+# moves the model by itself and records the move in models_pinned.HISTORY).
+PERIODS = modelwatch.periods_with_moves(PERIODS)
 
 
 def period_of(judged_at: str | None) -> str:

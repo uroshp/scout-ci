@@ -9,7 +9,8 @@ counted per model over time. Uroš reads three things per item (content, resolut
 ratifies or overrules; ratified verdicts become labels, unread ones stay a separate line.
 
 Records: research/arbiter/<YYYY-MM>/<delta_id>.json in the private store (each carries its
-`arbiter_model`). Model: Opus 5.6 (claude-opus-5-6) since 2026-12-24, Opus 5.5 before. When it was
+`arbiter_model`). Model: the current Opus (models_pinned.OPUS; Opus 5.6 since 2026-12-24, Opus 5.5
+before; the model watch moves it with the judge). When it was
 built the live judge was Opus 4.8, a different model; since 2026-10-03 the live judge is the same
 Opus as the arbiter, which rules at high effort, with web search, on anonymised arms.
 Spend: per-call cap + a daily ledger (research/arbiter_state.json).
@@ -23,10 +24,10 @@ import re
 import time
 from datetime import datetime
 
-from scout import adjudicate_models, config, modelcompare, rolespecs, selfserve
+from scout import adjudicate_models, config, modelcompare, models_pinned, modelwatch, rolespecs, selfserve
 from scout import judgment
 
-ARBITER_MODEL = os.environ.get("SCOUT_ARBITER_MODEL", "claude-opus-5-6")
+ARBITER_MODEL = os.environ.get("SCOUT_ARBITER_MODEL", models_pinned.OPUS)
 ARBITER_DIR = "research/arbiter"
 ARBITER_STATE = "research/arbiter_state.json"
 ARBITER_MAX_USD = float(os.environ.get("SCOUT_ARBITER_MAX_USD", "0.75"))        # per item, hard stop
@@ -136,7 +137,8 @@ def _prompt(ctx: dict, labelled: list[dict]) -> str:
 
 # --- the call -----------------------------------------------------------------------------------------
 def _usd(usage, model: str) -> float:
-    pin, pout = PRICE.get(model, (5.0, 25.0))
+    # a model the watch just moved to has no line above yet: it is priced as the model it replaced
+    pin, pout = PRICE.get(modelwatch.priced_as(model, PRICE), (5.0, 25.0))
     i = getattr(usage, "input_tokens", 0) or 0
     o = getattr(usage, "output_tokens", 0) or 0
     cr = getattr(usage, "cache_read_input_tokens", 0) or 0
