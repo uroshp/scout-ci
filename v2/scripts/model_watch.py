@@ -1,34 +1,44 @@
 #!/usr/bin/env python3
-"""The model watch's hourly job (Uroš, 2026-12-26: "keep exact names, automatically check for model
+"""The model watch's nightly job (Uroš, 2026-12-26: "keep exact names, automatically check for model
 recency and sdk recency, update without any gate, notify me when updated, tests only ... the day
-after, the run needs to be confirmed as successful with the new models/sdk").
+after, the run needs to be confirmed as successful with the new models/sdk"; then: "check every
+midnight ... once a day is plenty. always update sdk regardless. i dont need sdk update emails").
 
-scout/modelwatch.py holds the rules. This file does the work around them, in this order, and stops
-at the first step that does not hold:
+scout/modelwatch.py holds the rules. This file does the work around them. Once a night (`tick`), in
+this order, stopping at the first step that does not hold:
 
-  1. a move still waiting for its morning run is confirmed from what that run stored, or rolled back;
-  2. Anthropic's model list and the SDK's release list are read (both free);
-  3. a newer model in a family Scout uses, or a due SDK release, is built in a clean copy of main:
+  1. Anthropic's model list and the SDK's release list are read (both free);
+  2. a newer model in a family Scout uses, or a newer SDK release, is built in a clean copy of main:
      the pinned files are rewritten, a fresh environment is installed from the pins, the SDK's
      bundled binary must name every model Scout uses, the unit suite must pass;
-  4. the commit is pushed to main, the mini's environment is brought to the new pin, the site build
+  3. the commit is pushed to main, the mini's environment is brought to the new pin, the site build
      is watched and the Ask engine is rebuilt;
-  5. Uroš gets one email.
+  4. a model move is emailed. An SDK release alone is not: it is in the log.
+
+Once a morning (`confirm`), after the 4 AM run: the move is confirmed from what that run stored. A
+model move gets a second email. A run that did not hold is rolled back the same way the move went
+out, the watch stops, and Uroš is told, whatever moved.
 
 Usage (from v2/):
   python scripts/model_watch.py check       what is pinned, what is out, what would move. Changes nothing.
   python scripts/model_watch.py check --list   every model Anthropic lists, as the rules read it.
   python scripts/model_watch.py selftest    every outside dependency, read-only.
-  python scripts/model_watch.py tick        the hourly job. It moves something only with SCOUT_MODELWATCH_LIVE=1.
+  python scripts/model_watch.py tick        the nightly job. It moves something only with SCOUT_MODELWATCH_LIVE=1.
+  python scripts/model_watch.py confirm     the morning job: confirm or roll back the move that is waiting.
   python scripts/model_watch.py release     clear a stop and the hold list, on Uroš's word.
 
 A dry tick can prove the build on a made-up model:
   python scripts/model_watch.py tick --build --skip-binary --pretend opus=claude-opus-9-9
 
-It moves nothing between 2 and 6 AM Pacific (the morning run) or while the on-device lane holds its
-lock. Levers: SCOUT_MODELWATCH_SDK_DAYS (an SDK release with no model move is taken at most this
-often, default 7; 0 = every release), SCOUT_MODELWATCH_SDK_SOAK_HOURS (and only once it has been out
-this long, default 24). To stop the job: `launchctl bootout gui/$(id -u)/com.urosh.scout-modelwatch`."""
+When it runs (launchd on the mini): the check at 10:30 PM Pacific, the confirmation at 8:20 AM. The
+check sits before the on-device lane (11 PM to about 7 AM) and not at midnight, inside it: the lane
+and the 4 AM run then both start on the new setup, and nothing is installed under a running arm. It
+moves nothing between 2 and 6 AM Pacific or while the lane holds its lock.
+
+Levers: SCOUT_MODELWATCH_SDK_DAYS (an SDK release with no model move is taken at most this often;
+default 0 = every night), SCOUT_MODELWATCH_SDK_SOAK_HOURS (and only once it has been out this long;
+default 6, so a release that is replaced the same afternoon is skipped; a model move takes the newest
+SDK at once). To stop the job: `launchctl bootout gui/$(id -u)/com.urosh.scout-modelwatch`."""
 from __future__ import annotations
 
 import json
@@ -63,8 +73,9 @@ IMAGE = f"{REGION}-docker.pkg.dev/{PROJECT}/cloud-run-source-deploy/{ENGINE}"
 SITE = "https://agent-scout.ai"
 PINNED = "v2/scout/models_pinned.py"
 PINS = ("v2/requirements.txt", "v2/requirements-engine.txt")
-SDK_DAYS = float(os.environ.get("SCOUT_MODELWATCH_SDK_DAYS") or 7)
-SDK_SOAK_H = float(os.environ.get("SCOUT_MODELWATCH_SDK_SOAK_HOURS") or 24)
+SDK_DAYS = float(os.environ.get("SCOUT_MODELWATCH_SDK_DAYS") or 0)
+SDK_SOAK_H = float(os.environ.get("SCOUT_MODELWATCH_SDK_SOAK_HOURS") or 6)
+SDK_STUCK_DAYS = 7           # an SDK that could not move for this long is said once
 SUITE_SECONDS = 300          # the suite takes about 30 s; minutes mean it reached the network
 STATE, LOG = os.path.join(HOME, "state.json"), os.path.join(HOME, "watch.log")
 WORK, VENV, LOCK = os.path.join(HOME, "work"), os.path.join(HOME, "venv"), os.path.join(HOME, "lock")
@@ -165,7 +176,7 @@ def lane_running() -> bool:
 
 
 def blocked(now: datetime) -> str | None:
-    """Why nothing may move this hour, or None."""
+    """Why nothing may move right now, or None."""
     if 2 <= now.astimezone(PT).hour < 6:
         return "the morning run's window (2 to 6 AM Pacific)"
     if lane_running():
@@ -539,10 +550,64 @@ def handle_pending(state: dict, now: datetime) -> None:
             move["told_partly"] = verdict["stamp"]
             save_state(state)
         return
-    email(*confirmed_email(move, verdict, partly=False))
-    state.setdefault("done", []).append({**move, "confirmed": verdict["stamp"]})
+    if move.get("models"):
+        email(*confirmed_email(move, verdict, partly=False))
+    else:                                               # "i dont need sdk update emails": the log has it
+        log(f"confirmed without an email: {mw.headline(move)}, run {verdict['stamp']}")
+    state["done"] = (state.get("done") or [])[-30:] + [{**move, "confirmed": verdict["stamp"]}]
     state["pending"] = None
     save_state(state)
+
+
+def sdk_stuck(state: dict, p: dict, now: datetime, why: str) -> None:
+    """An SDK release alone that could not move is not emailed (Uroš: no SDK update emails), but an
+    SDK that has not been able to move for a week is a different thing and is said once."""
+    if p.get("models") or not live():
+        return
+    since = state.get("sdk_behind_since") or now.isoformat(timespec="seconds")
+    state["sdk_behind_since"] = since
+    days = (now - (mw._when(since) or now)).total_seconds() / 86400
+    if days >= SDK_STUCK_DAYS and not state.get("sdk_stuck_told"):
+        state["sdk_stuck_told"] = True
+        email("Scout's SDK has not been able to move for a week",
+              [f"Scout pins SDK {p['sdk'][0]} and newer releases are out, but none has passed since {pacific(since)} Pacific.",
+               f"- The latest try, to {p['sdk'][1]}: {why}.", "",
+               "Nothing is broken: Scout keeps running on the pinned SDK and tries each new release by itself."])
+    save_state(state)
+
+
+def confirm_cmd() -> int:
+    """The morning job: the move that is waiting is confirmed from the run that followed it, or rolled
+    back. It never looks for anything new. A hand run reads and prints the verdict and changes nothing."""
+    os.makedirs(HOME, exist_ok=True)
+    state, now = load_state(), now_utc()
+    move = state.get("pending")
+    if not move:
+        log("confirm: no move is waiting")
+        return 0
+    if not live():
+        git("pull", "-q", "--ff-only", cwd=STORE)
+        verdict = mw.confirm(move, STORE)
+        print(json.dumps({k: verdict.get(k) for k in ("state", "stamp", "problems", "notes", "seen", "unseen")}, indent=2))
+        return 0
+    if os.path.exists(LOCK) and _alive(LOCK):
+        log("confirm: the nightly job is still running; nothing done")
+        return 0
+    with open(LOCK, "w") as f:
+        f.write(str(os.getpid()))
+    try:
+        state["last_confirm"] = now.isoformat(timespec="seconds")
+        save_state(state)
+        handle_pending(state, now)
+        return 0
+    except Exception as e:
+        log(f"confirm: the waiting move could not be read ({type(e).__name__}: {e})")
+        return 1
+    finally:
+        try:
+            os.remove(LOCK)
+        except Exception:
+            pass
 
 
 def survey(state: dict, now: datetime, pretend: dict | None = None) -> dict:
@@ -593,7 +658,7 @@ def _tick(argv: list) -> int:
         log(f"stopped since {pacific(state['stopped']['at'])}: {state['stopped']['why']} (release to restart)")
         return 0
     if state.get("pending"):
-        log("a move is waiting for its morning run; nothing else moves until it is confirmed")
+        log(f"{mw.headline(state['pending'])} is waiting for its morning run; nothing else moves until it is confirmed")
         return 0
     try:
         s = survey(state, now, pretend)
@@ -620,9 +685,11 @@ def _tick(argv: list) -> int:
     what, key = mw.headline(p), mw.target_key(p)
     if key in (state.get("held") or {}):
         log(f"held: {what} ({state['held'][key]['why']})")
+        sdk_stuck(state, p, now, state["held"][key]["why"])
         return 0
     if state.get("lacks") == key:
-        log(f"waiting: the newest SDK does not name the new model yet ({what})")
+        log(f"waiting: the newest SDK does not name every model yet ({what})")
+        sdk_stuck(state, p, now, "its bundled binary does not name every model Scout uses")
         return 0
     why = blocked(now)
     if why and not (do_build and not live()):
@@ -639,6 +706,7 @@ def _tick(argv: list) -> int:
             if live():                                  # a dry proof leaves no hold behind
                 state["lacks"] = key
                 save_state(state)
+                sdk_stuck(state, p, now, f"its bundled binary does not name {str(e)[5:]}")
             log(f"waiting: the newest SDK does not name {str(e)[5:]} yet; tried again when a newer SDK is out")
             return 0
         log(f"the build did not finish: {e}")
@@ -649,11 +717,15 @@ def _tick(argv: list) -> int:
         if live():                                      # a dry proof leaves no hold behind
             state.setdefault("held", {})[key] = {"at": now.isoformat(timespec="seconds"), "why": f"tests failed: {suite['last']}"}
             save_state(state)
-        email(f"Scout did not move to {mw.target(p)}: its tests failed",
-              [f"The move ({what}) was built and tested at {pacific()} Pacific. Nothing was pushed.",
-               f"- {suite['ran']:,} tests ran in {suite['seconds']} s: {suite['last']}"]
-              + [f"- {name}" for name in suite["failed"]]
-              + ["", "Scout tries again by itself when a newer model or SDK is out. This exact move stays on hold."])
+        if p["models"] or not live():
+            email(f"Scout did not move to {mw.target(p)}: its tests failed",
+                  [f"The move ({what}) was built and tested at {pacific()} Pacific. Nothing was pushed.",
+                   f"- {suite['ran']:,} tests ran in {suite['seconds']} s: {suite['last']}"]
+                  + [f"- {name}" for name in suite["failed"]]
+                  + ["", "Scout tries again by itself when a newer model or SDK is out. This exact move stays on hold."])
+        else:                                           # an SDK release alone: no email, the next release is tried by itself
+            log(f"held without an email: {what} ({', '.join(suite['failed'][:3]) or suite['last']})")
+            sdk_stuck(state, p, now, f"its tests failed ({suite['last']})")
         return 0
     if not live():
         log(f"dry: the build of {what} passed; nothing pushed")
@@ -668,18 +740,18 @@ def _tick(argv: list) -> int:
             state["push_failed"] = key
             save_state(state)
             email(f"Scout did not move to {mw.target(p)}: the push did not go through",
-                  [f"The move ({what}) passed its tests, then: {e}.", "Nothing changed. Scout tries again next hour."])
+                  [f"The move ({what}) passed its tests, then: {e}.", "Nothing changed. Scout tries again tomorrow night."])
         return 1
     log(f"pushed {sha[:7]}: {what}")
     move = {"at": built["at"], "commit": sha, "models": {f: list(v) for f, v in p["models"].items()},
             "sdk": list(p["sdk"]) if p.get("sdk") else None, "cli": built["cli"]}
     state.update(pending=move, lacks=None, push_failed=None)
     if p.get("sdk"):
-        state["sdk_changed_at"] = built["at"]
+        state.update(sdk_changed_at=built["at"], sdk_behind_since=None, sdk_stuck_told=None)
     save_state(state)                                   # on record before anything else can fail
     held, lines = follow_up(sha, sdk_want)
     if p["models"] or not held:
-        email(*moved_email(move, built, lines, held))   # an SDK-only move is reported once, with its confirmation
+        email(*moved_email(move, built, lines, held))   # an SDK release alone is emailed only when a step did not hold
     return 0
 
 
@@ -792,7 +864,7 @@ def selftest() -> int:
 
 def release() -> int:
     state = load_state()
-    cleared = [k for k in ("stopped", "held", "lacks", "push_failed") if state.get(k)]
+    cleared = [k for k in ("stopped", "held", "lacks", "push_failed", "sdk_behind_since", "sdk_stuck_told") if state.get(k)]
     for k in cleared:
         state[k] = None
     save_state(state)
@@ -809,6 +881,8 @@ def main(argv: list | None = None) -> int:
         return selftest()
     if cmd == "tick":
         return tick(argv[1:])
+    if cmd == "confirm":
+        return confirm_cmd()
     if cmd == "release":
         return release()
     print(__doc__)

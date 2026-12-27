@@ -120,27 +120,33 @@ everything else.
   enforce it; never revert a model to dodge the bump.
 - **The model watch moves the models and the SDK by itself** (v2, 2026-12-26, `scout/modelwatch.py`,
   `scripts/model_watch.py`; Uroš: "keep exact names, automatically check for model recency and sdk
-  recency, update without any gate, notify me when updated, tests only", and the next morning run
-  confirms the move). Every hour on the mini (launchd `com.urosh.scout-modelwatch`, launcher
-  `~/scout-tools/scout-modelwatch`, state and log in `~/scout-modelwatch/`) it reads Anthropic's
-  model list and the SDK's release list, both free. A higher version in a family Scout uses (Opus,
-  Sonnet, Haiku; never a higher tier, never backwards, never a name it cannot parse) is built in a
-  clean copy of main: `models_pinned.py` and the two SDK pins are rewritten, a fresh environment is
-  installed from the pins, the SDK's bundled binary must name every model, the unit suite must pass.
-  Then it pushes to main with no approval, re-pips the mini's venv, watches the site build, rebuilds
-  the production Ask engine and emails him. An SDK release with no model move is taken at most every
-  `SCOUT_MODELWATCH_SDK_DAYS` (7) and only once it is `SCOUT_MODELWATCH_SDK_SOAK_HOURS` (24) old,
-  and is reported once, with its confirmation. Nothing moves between 2 and 6 AM Pacific or while the
-  on-device lane holds its lock, and nothing else moves while a move waits for its run. The
-  confirmation reads what the run STORED (`modelwatch.confirm`): the calls and who answered them, the
-  step table, the audit, the SDK the run recorded (`runtime` in `costs/<stamp>.json`), the search
-  arguments. A hard failure (a failed step, an old model still asked for, every call on the new
-  model failing, the wrong SDK, no run by 8 AM) is rolled back the same way it went out and the watch
-  stops until `scout-modelwatch release`; a RED audit or a new search argument is a line to read,
-  never a rollback. A move opens a new eval period for every role on the moved model, adds a
-  challenger period for a Sonnet move, and prices a model that has no price line yet as the one it
-  replaced (`modelwatch.priced_as`; add the real line when it lands). Dry proof of the whole build on
-  a made-up model: `scout-modelwatch tick --build --skip-binary --pretend opus=claude-opus-9-9` with
+  recency, update without any gate, notify me when updated, tests only", "once a day is plenty.
+  always update sdk regardless. i dont need sdk update emails", and the next morning run confirms the
+  move). Two launchd jobs on the mini run the launcher `~/scout-tools/scout-modelwatch` (state and
+  log in `~/scout-modelwatch/`): `com.urosh.scout-modelwatch` at 10:30 PM Pacific (`tick`) and
+  `com.urosh.scout-modelwatch-confirm` at 8:20 AM (`confirm`). The check sits before the on-device
+  lane and not at midnight, inside it, so the lane and the 4 AM run both start on the new setup and
+  nothing is installed under a running arm. The nightly check reads Anthropic's model list and the
+  SDK's release list, both free. A higher version in a family Scout uses (Opus, Sonnet, Haiku; never
+  a higher tier, never backwards, never a name it cannot parse) or a newer SDK release (every night;
+  a release less than `SCOUT_MODELWATCH_SDK_SOAK_HOURS`, 6, old waits a night; a model move takes the
+  newest at once) is built in a clean copy of main: `models_pinned.py` and the two SDK pins are
+  rewritten, a fresh environment is installed from the pins, the SDK's bundled binary must name every
+  model, the unit suite must pass. Then it pushes to main with no approval, re-pips the mini's venv,
+  watches the site build and rebuilds the production Ask engine. Nothing moves between 2 and 6 AM
+  Pacific or while the lane holds its lock, and nothing else moves while a move waits for its run.
+  The morning job reads what the run STORED (`modelwatch.confirm`): the calls and who answered them,
+  the step table, the audit, the SDK the run recorded (`runtime` in `costs/<stamp>.json`), the search
+  arguments. Email: a model move is emailed when it goes live and again when its run confirms it; an
+  SDK release alone is never emailed while it holds (the log has it), only when a step after the
+  push did not hold, when it is rolled back, or once when the SDK has been unable to move for a week.
+  A hard failure (a failed step, an old model still asked for, every call on the new model failing,
+  the wrong SDK, no run by 8 AM) is rolled back the same way it went out and the watch stops until
+  `scout-modelwatch release`; a RED audit or a new search argument is a line to read, never a
+  rollback. A move opens a new eval period for every role on the moved model, adds a challenger
+  period for a Sonnet move, and prices a model that has no price line yet as the one it replaced
+  (`modelwatch.priced_as`; add the real line when it lands). Dry proof of the whole build on a
+  made-up model: `scout-modelwatch tick --build --skip-binary --pretend opus=claude-opus-9-9` with
   `SCOUT_MODELWATCH_HOME` pointed at a scratch folder. A hand run never moves anything (live needs
   `SCOUT_MODELWATCH_LIVE=1`, which only launchd sets). The canary reports a watch that stopped running
   or reading (`lanes_canary.check_modelwatch`). To stop it: `launchctl bootout

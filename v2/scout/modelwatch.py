@@ -222,7 +222,7 @@ def sdk_only_due(last_change: str | None, now: datetime, every_days: float) -> b
 
 def plan(pinned: dict, sdk_pin: str, models: list, pypi: dict, now: datetime, *,
          last_sdk_change: str | None = None, every_days: float = 7, soak_hours: float = 24) -> dict:
-    """What to move this hour: {'models': {family: (from, to)}, 'sdk': (from, to) | None,
+    """What to move tonight: {'models': {family: (from, to)}, 'sdk': (from, to) | None,
     'unread': [...]}. A model move takes the newest SDK at once (a new model can need it); an SDK
     release by itself waits out the soak and the cadence."""
     listed, unread = newest_listed(models, now)

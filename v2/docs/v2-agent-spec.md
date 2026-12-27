@@ -60,7 +60,7 @@ FAST_MODEL=claude-haiku-5-5            # cheap triage gate (the values on 2026-1
 ```
 
 Since 2026-12-26 the current id of each family lives in `scout/models_pinned.py`, and the model watch
-(`scripts/model_watch.py`, hourly on the mini) moves it to a newer model of the same family by itself;
+(`scripts/model_watch.py`, nightly on the mini) moves it to a newer model of the same family by itself;
 the file's `HISTORY` lists every move. The block above is not updated on a move.
 
 |Role                                          |Default                  |Why                                                       |
