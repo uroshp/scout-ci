@@ -3024,5 +3024,44 @@
       }
     ],
     "source_class": "news"
+  },
+  {
+    "subject_key": "perplexity | pricing-change | free-orchestrator-models-jan2027",
+    "claim": "**Through January 31, 2027, paid subscribers pay no token charges when DeepSeek V4.1 Flash or Amazon Ergo 1.0 leads a task in Perplexity's desktop apps or command line tool.**\n\nPerplexity announced the offer on December 27, 2026. It covers the Mac app, the Windows app and the CLI when one of these two models is the orchestrator, the model that runs the job. It does not apply to the web product or to users without a paid subscription. The announcement does not say how work handed to a different model is billed. Check the plan before quoting Ergo to an enterprise buyer: Sulat reports that Perplexity's help page says Ergo is not available in Computer on Enterprise plans. The waiver is in addition to an earlier $1,000 holiday credit grant, which expires on January 2, 2027.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://news.sulat.com/2026/12/28/perplexity-free-open-models/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "making DeepSeek Flash and Amazon Ergo free on usage-based pricing when used inside Perplexity Mac/Windows App and CLI for paying subscribers until Jan 31st",
+    "as_of": "2026-12-27",
+    "confidence": "high",
+    "id": "c_311466808ee8",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-28",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://tokenpost.com/news/technology/82797",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://cryptobriefing.com/perplexity-free-deepseek-v4-1-flash-amazon-ergo/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
   }
 ]

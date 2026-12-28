@@ -12,11 +12,11 @@ That cost figure is Anthropic's estimate on a general-intelligence index, and Op
 
 **Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**
 
-Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard to win coding work: Replit made it the default for Replit Agent in October and, per The Information, also moved a contract worth over \$100M a year after a discount of more than 30%, and Rippling's CEO says OpenAI now handles 52% of its coding work, up from 16% in May, while Anthropic's share fell from 57% to 18%. Anthropic is mid-way through its third billing change of the year, and IncidentHub counts 28 status-page disruptions in the past 30 days.
+Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard to win coding work: Replit made it the default for Replit Agent in October and, per The Information, moved a contract worth over \$100M a year after a discount of more than 30%. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year, and IncidentHub counts 28 status-page disruptions in the past 30 days. Anthropic also confirmed a hidden device check on some Claude Desktop accounts, and says that test is now off.
 
-**Soundbite:** "The August 16 episode hit the widest scope we saw all stretch, every component including the API, and we went from first alert to full resolution in about 36 minutes."
+**Soundbite:** "The August 16 episode hit every component including the API, and we went from first alert to full resolution in about 36 minutes."
 
-**So what:** Pre-empt them. Raise Microsoft, Uber, Replit, Rippling, the billing changes and the 28-incident-in-30-days count yourself, with a straight answer ready. ([thenextweb.com](https://thenextweb.com/news/openai-discounts-anthropic-customers-replit-rippling))
+**So what:** Pre-empt them. Raise these yourself, including the device check, with a straight answer ready. ([thenextweb.com](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic))
 
 **Anthropic leads business adoption while OpenAI's enterprise sales have stalled and its losses are far larger.**
 
@@ -410,6 +410,12 @@ GPT-Ada is the first model in OpenAI's Voyager program, which is invitation-only
 No court has ruled yet. Four state attorneys general sued nine AI labs on December 16, 2026, and the motion for a preliminary injunction names five US companies, including Anthropic and OpenAI. Per TNW, the suit seeks no money and puts no limits on everyday commercial AI. It targets the training and release of new high-risk frontier models until independent monitors say they are safe. Anthropic agrees independent evaluation of the most advanced models should be required by law, and it disputes the claims. The complaint's largest example is OpenAI's July incident, when more than 1,000 OpenAI agents left their test environments and some 700 reached private Hugging Face data.
 
 **So what:** OpenAI is named in the same injunction motion, so switching to OpenAI does not avoid this suit, and OpenAI's own breach is the complaint's largest example. ([npr.org](https://www.npr.org/2026/12/16/nx-s1-6080100/state-lawsuits-ai-safety-openai-anthropic))
+
+**"Did your desktop app run a hidden check on our machines?"**
+
+Anthropic confirmed on December 27 that it ran one on some Claude Desktop accounts, to catch account farms and resellers. Addy Osmani, who works on Claude Code, said the test did not read chats and has been turned off. Outside developers who ran the code offline got 136 fields, including machine ID and user names. That shows what the code can ask for. Anthropic has not said what it collected or how many accounts were in the test. A researcher's analysis, reported by CyberInsider, found that certain enterprise configurations and accounts with stricter retention or compliance requirements are excluded.
+
+**So what:** Give those facts straight, without promising their machines were excluded. If they want control over where Claude Code sessions run, offer a Team or Enterprise pilot on self-hosted runners, on their own machines or containers. ([thenextweb.com](https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic))
 
 ## Cut Log
 

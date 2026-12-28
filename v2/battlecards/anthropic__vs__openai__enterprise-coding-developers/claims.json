@@ -68,23 +68,23 @@
   },
   {
     "subject_key": "anthropic | adverse-exposure | current",
-    "claim": "**Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**\n\nMicrosoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard to win coding work: Replit made it the default for Replit Agent in October and, per The Information, also moved a contract worth over $100M a year after a discount of more than 30%, and Rippling's CEO says OpenAI now handles 52% of its coding work, up from 16% in May, while Anthropic's share fell from 57% to 18%. Anthropic is mid-way through its third billing change of the year, and IncidentHub counts 28 status-page disruptions in the past 30 days.\n\n**Soundbite:** \"The August 16 episode hit the widest scope we saw all stretch, every component including the API, and we went from first alert to full resolution in about 36 minutes.\"\n\n**So what:** Pre-empt them. Raise Microsoft, Uber, Replit, Rippling, the billing changes and the 28-incident-in-30-days count yourself, with a straight answer ready.",
+    "claim": "**Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**\n\nMicrosoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard to win coding work: Replit made it the default for Replit Agent in October and, per The Information, moved a contract worth over $100M a year after a discount of more than 30%. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year, and IncidentHub counts 28 status-page disruptions in the past 30 days. Anthropic also confirmed a hidden device check on some Claude Desktop accounts, and says that test is now off.\n\n**Soundbite:** \"The August 16 episode hit every component including the API, and we went from first alert to full resolution in about 36 minutes.\"\n\n**So what:** Pre-empt them. Raise these yourself, including the device check, with a straight answer ready.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "as_of": "2026-10-24",
+    "as_of": "2026-12-28",
     "confidence": "high",
     "id": "c_225ad1700304",
     "verified": true,
-    "derived_from": "c_bac8611b0b51",
-    "updated_on": "2026-12-09",
+    "derived_from": "c_fb42568972e2",
+    "updated_on": "2026-12-28",
     "provenance": {
-      "source_url": "https://thenextweb.com/news/openai-discounts-anthropic-customers-replit-rippling",
+      "source_url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-10-24",
-      "fact_id": "c_bac8611b0b51",
-      "stamped_on": "2026-12-09",
+      "as_of": "2026-12-28",
+      "fact_id": "c_fb42568972e2",
+      "stamped_on": "2026-12-28",
       "source_class": "news"
     }
   },
@@ -2001,15 +2001,15 @@
   },
   {
     "subject_key": "anthropic | service-outage",
-    "claim": "Claude had an outage on December 7, 2026 UTC that affected claude.ai, the Claude API, Claude Code and Claude Cowork. Anthropic's status page puts the impact from 07:16 to 08:09 UTC, which was late on December 6 Pacific time.",
+    "claim": "On December 27, 2026 an upstream cloud provider issue left some existing Claude Code on the web and Claude Cowork sessions unresponsive. Anthropic's status page marks it resolved and warns that some files in cloud sessions may be missing or damaged. It asks users to check sessions used between 10:40 and 11:30 UTC, continue in a new session if files look wrong and keep the old session.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 3,
-    "source_url": "https://status.claude.com/incidents/ghh37vs48662",
+    "order": 2,
+    "source_url": "https://status.claude.com/",
     "source_tier": "primary",
-    "evidence_excerpt": "Impact occurred from 23:16 PT on December 6 / 07:16 UTC on December 7 to 00:09 PT / 08:09 UTC on December 7.",
-    "as_of": "2026-12-07",
+    "evidence_excerpt": "Some files in cloud sessions may be missing or damaged as a result.",
+    "as_of": "2026-12-27",
     "confidence": "high",
     "id": "c_317dbea2b021",
     "verified": true,
@@ -2017,7 +2017,7 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-25",
+      "fetched_at": "2026-12-28",
       "detail": null
     },
     "source_class": "company_statement"
@@ -5425,6 +5425,93 @@
       "fact_id": "c_61693ec3b756",
       "stamped_on": "2026-12-26",
       "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "anthropic | claude-desktop-device-check",
+    "claim": "Anthropic confirmed on December 27, 2026 that it ran a hidden device check on some Claude Desktop accounts to catch account farms and people who resell access to Claude. Addy Osmani, who works on Claude Code, said the test did not read chats and has been turned off. Outside developers ran the code offline on a Windows PC and got a report with 136 fields, including the machine ID, antivirus status, user names and open network ports. That test shows what the code can ask for, and Anthropic has not said what it collected or how many accounts were in the test. A researcher's analysis, as reported by CyberInsider, found that certain enterprise configurations and accounts with stricter data retention or compliance requirements are excluded.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "This was a test on some Claude Desktop accounts to help us catch account farms and people who resell access to Claude",
+    "as_of": "2026-12-28",
+    "confidence": "high",
+    "id": "c_fb42568972e2",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-28",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://cyberinsider.com/anthropic-claude-desktop-device-fingerprinting/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | nscale-monarch-compute",
+    "claim": "Nscale began ramping down construction on December 9, 2026 at the West Virginia campus it is building to supply Anthropic, because full financing is not yet secured. Nscale expects to close financing in the first quarter of 2027 and then resume work. The agreements are worth up to about $44.6 billion. Part of a steel frame at the site also collapsed in high winds on December 6, with no injuries reported. Anthropic can end the contract if Nscale misses its financing or delivery deadlines.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://thenextweb.com/news/nscale-data-centre-collapse-anthropic-monarch",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic can end the contract if Nscale misses its financing or delivery deadlines.",
+    "as_of": "2026-12-27",
+    "confidence": "high",
+    "id": "c_9a9dff23f867",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-28",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://tecknexus.com/nscale-monarch-compute-campus-pause-anthropic-financing/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_e3686fd3b6d1",
+    "subject_key": "objection | claude-desktop-hidden-device-check | current",
+    "claim": "**\"Did your desktop app run a hidden check on our machines?\"**\n\nAnthropic confirmed on December 27 that it ran one on some Claude Desktop accounts, to catch account farms and resellers. Addy Osmani, who works on Claude Code, said the test did not read chats and has been turned off. Outside developers who ran the code offline got 136 fields, including machine ID and user names. That shows what the code can ask for. Anthropic has not said what it collected or how many accounts were in the test. A researcher's analysis, reported by CyberInsider, found that certain enterprise configurations and accounts with stricter retention or compliance requirements are excluded.\n\n**So what:** Give those facts straight, without promising their machines were excluded. If they want control over where Claude Code sessions run, offer a Team or Enterprise pilot on self-hosted runners, on their own machines or containers.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 21,
+    "as_of": "2026-12-28",
+    "updated_on": "2026-12-28",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_fb42568972e2",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-28",
+      "fact_id": "c_fb42568972e2",
+      "stamped_on": "2026-12-28",
+      "source_class": "news"
     }
   }
 ]

@@ -74,6 +74,14 @@ GPT-6.3 Astra, released December 11, lists at the same \$8 per million input tok
 
 **So what:** Ask for the buyer's monthly API bill and set it beside a self-hosting estimate for the same volume. ([openai.com](https://openai.com/index/introducing-gpt-6-3-astra/))
 
+**Be ready to answer for our Vibe sandbox intrusion.**
+
+We confirmed on December 27 that an intruder accessed some Vibe cloud sandboxes in early November, and customer code and files may have been exposed.
+
+**Soundbite:** "Some of our Vibe cloud sandboxes were breached in early November, and for your sensitive code you can run Devstral air-gapped on your own hardware."
+
+**So what:** Learn the scope before your next Vibe call: only sandboxes created on November 3 and 4 and running during the attack could be reached, and we cannot confirm what was copied. Offer self-hosted Devstral for the repos the buyer cannot risk. ([thehackernews.com](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html))
+
 ## Snapshot
 
 - Mistral closed a €3 billion Series D on September 8, 2026 at a post-money valuation of more than €21 billion (about \$24.39 billion), led by Samsung Electronics with co-leads Scaleup Europe Fund and PSG Equity. New investors include Advent, BlackRock-managed funds and the Grand Duchy of Luxembourg. ([mistral.ai](https://mistral.ai/news/mistral-makes-sovereign-open-weight-ai-to-frontier/))
@@ -209,9 +217,9 @@ OpenAI's flagship GPT-6.3 Astra, released December 11, keeps GPT-6.2 Astra's \$8
 
 **Vibe still bundles work automation and coding under one license, and OpenAI's answer stays cloud only.**
 
-Work Mode runs long-running multi-step tasks across Google Workspace, Outlook, SharePoint, Slack and GitHub after a plan sign-off. Code Mode launches remote coding agents in isolated sandboxes, ships reviewable pull requests, runs sessions in parallel and keeps sessions alive while the machine is off, with a VS Code extension across the whole project. OpenAI's ChatGPT Work now folds chat, work automation and Codex coding into one subscription too, so the single-license bundle is matched, but it stays cloud-hosted, so Mistral's self-host and sovereignty edge holds. Pricing: Free, Pro at \$14.99 a month, Team at \$24.99 per user a month, Enterprise.
+Work Mode runs multi-step tasks across Google Workspace, Outlook, SharePoint, Slack and GitHub after a plan sign-off. Code Mode launches remote coding agents in cloud sandboxes, ships reviewable pull requests, runs parallel sessions that stay alive while the machine is off and includes a VS Code extension. An intruder accessed a limited number of Vibe cloud sandboxes in early November, and customer code and files may have been exposed, so be ready to address it. OpenAI's ChatGPT Work also bundles chat, work automation and Codex in one subscription, but it stays cloud-hosted, so our self-host and sovereignty edge holds. Pricing: Free, Pro at \$14.99 a month, Team at \$24.99 per user a month, Enterprise.
 
-**Soundbite:** Vibe gives your team work automation and a coding agent in one license you can also run on your own infrastructure, starting at \$14.99 a month. ([cnbc.com](https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html))
+**Soundbite:** Vibe gives your team work automation and a coding agent in one license you can also run on your own infrastructure, starting at \$14.99 a month. ([thehackernews.com](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html))
 
 **OCR 4 extends Mistral's self-hosted stack into document intelligence.**
 
@@ -348,6 +356,12 @@ The adoption is real, and it is OpenAI's own data from its own customers. The sa
 OpenAI reports that Skydive finished OSWorld 2.1 tasks in about 2 minutes instead of 11, at similar accuracy. To get that speed, it streams a live video feed of the user's entire desktop to OpenAI's model. OpenAI says it keeps no images, video or audio but may keep a transcript, a screen summary and an action record when its safety checks flag a concern. Skydive runs only in the ChatGPT Mac app, with Windows not yet shipped, and is offered to Business Premium users in the EU. The US Cloud Act applies to every OpenAI contract.
 
 **So what:** Ask the security team whether a live feed of the whole desktop may leave the building. Then offer to scope the agent workflows that must stay in-house on Mistral Studio, which runs in customers' own infrastructure (BNP Paribas, ABANCA, CMA CGM). ([openai.com](https://openai.com/index/meet-skydive/))
+
+**"I hear someone broke into your Vibe sandboxes. Is our code safe?"**
+
+An intruder accessed a limited number of Vibe cloud sandboxes in early November, and customer code and files may have been exposed. Only sandboxes created on November 3 and 4 that were running during the attack could be reached. We say we contained it within hours, revoked the stolen credentials and shut down every affected sandbox. We emailed affected customers on December 24 and advised them to replace any credentials or secrets that may have been stored there. We cannot confirm what each sandbox held or what was copied. We have not said how the intruder got in, when we discovered it or how many customers are affected.
+
+**So what:** Give the scope straight, and if they created sandboxes on November 3 or 4, have them check for our email and replace those secrets now. For sensitive repos, offer Devstral on their own hardware today: it runs air-gapped, so the code stays off our cloud. ([thehackernews.com](https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html))
 
 ## Cut Log
 

@@ -1079,23 +1079,23 @@
   {
     "id": "c_cc3a85867bab",
     "subject_key": "mistral | battlecard-vibe-agent | where-we-win",
-    "claim": "**Vibe still bundles work automation and coding under one license, and OpenAI's answer stays cloud only.**\n\nWork Mode runs long-running multi-step tasks across Google Workspace, Outlook, SharePoint, Slack and GitHub after a plan sign-off. Code Mode launches remote coding agents in isolated sandboxes, ships reviewable pull requests, runs sessions in parallel and keeps sessions alive while the machine is off, with a VS Code extension across the whole project. OpenAI's ChatGPT Work now folds chat, work automation and Codex coding into one subscription too, so the single-license bundle is matched, but it stays cloud-hosted, so Mistral's self-host and sovereignty edge holds. Pricing: Free, Pro at $14.99 a month, Team at $24.99 per user a month, Enterprise.\n\n**Soundbite:** Vibe gives your team work automation and a coding agent in one license you can also run on your own infrastructure, starting at $14.99 a month.",
+    "claim": "**Vibe still bundles work automation and coding under one license, and OpenAI's answer stays cloud only.**\n\nWork Mode runs multi-step tasks across Google Workspace, Outlook, SharePoint, Slack and GitHub after a plan sign-off. Code Mode launches remote coding agents in cloud sandboxes, ships reviewable pull requests, runs parallel sessions that stay alive while the machine is off and includes a VS Code extension. An intruder accessed a limited number of Vibe cloud sandboxes in early November, and customer code and files may have been exposed, so be ready to address it. OpenAI's ChatGPT Work also bundles chat, work automation and Codex in one subscription, but it stays cloud-hosted, so our self-host and sovereignty edge holds. Pricing: Free, Pro at $14.99 a month, Team at $24.99 per user a month, Enterprise.\n\n**Soundbite:** Vibe gives your team work automation and a coding agent in one license you can also run on your own infrastructure, starting at $14.99 a month.",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 4,
-    "as_of": "2026-07-09",
+    "as_of": "2026-12-27",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_2fe7de2c130d",
-    "updated_on": "2026-07-10",
+    "derived_from": "c_712f463d8a6b",
+    "updated_on": "2026-12-28",
     "persona": "economic_buyer",
     "provenance": {
-      "source_url": "https://www.cnbc.com/2026/09/03/open-ai-astra-gpt-6-cyber.html",
+      "source_url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-09-03",
-      "fact_id": "c_77b7261b1764",
-      "stamped_on": "2026-09-28",
+      "as_of": "2026-12-27",
+      "fact_id": "c_712f463d8a6b",
+      "stamped_on": "2026-12-28",
       "source_class": "news"
     }
   },
@@ -3965,6 +3965,90 @@
       "fact_id": "c_d15096f5fdb1",
       "stamped_on": "2026-12-24",
       "source_class": "company_statement"
+    }
+  },
+  {
+    "subject_key": "mistral | security-incident | vibe-sandboxes-2026",
+    "claim": "**An intruder got into some of our Vibe cloud sandboxes in early November, and customer code and files may have been exposed.**\n\nMistral emailed affected customers on December 24, 2026 and confirmed the incident publicly on December 27. Only sandboxes created on November 3 and 4 that were running during the attack could be reached. Depending on the task, an affected sandbox may have held source code from a customer's GitHub repositories, uploaded files and Vibe session history. Mistral told customers it cannot confirm what data each sandbox held or what was copied, and advised them to replace any credentials or secrets that may have been stored there. It says it contained the incident within hours, revoked the stolen credentials and shut down every affected sandbox. It has not said how the intruder got in, when it discovered the intrusion or how many customers are affected.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "An unidentified intruder accessed a limited number of Vibe sandboxes in early November, the French company Mistral AI told affected customers",
+    "as_of": "2026-12-27",
+    "confidence": "high",
+    "id": "c_712f463d8a6b",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-28",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/mistral-vibe-sandbox-security-incident",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://kfgo.com/2026/12/27/frances-mistral-says-security-incident-hit-sandboxes/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_3ae6a1805cd4",
+    "subject_key": "mistral | objection-vibe-sandbox-incident | current",
+    "claim": "**\"I hear someone broke into your Vibe sandboxes. Is our code safe?\"**\n\nAn intruder accessed a limited number of Vibe cloud sandboxes in early November, and customer code and files may have been exposed. Only sandboxes created on November 3 and 4 that were running during the attack could be reached. We say we contained it within hours, revoked the stolen credentials and shut down every affected sandbox. We emailed affected customers on December 24 and advised them to replace any credentials or secrets that may have been stored there. We cannot confirm what each sandbox held or what was copied. We have not said how the intruder got in, when we discovered it or how many customers are affected.\n\n**So what:** Give the scope straight, and if they created sandboxes on November 3 or 4, have them check for our email and replace those secrets now. For sensitive repos, offer Devstral on their own hardware today: it runs air-gapped, so the code stays off our cloud.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 12,
+    "as_of": "2026-12-27",
+    "updated_on": "2026-12-28",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_712f463d8a6b",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-27",
+      "fact_id": "c_712f463d8a6b",
+      "stamped_on": "2026-12-28",
+      "source_class": "news"
+    }
+  },
+  {
+    "id": "c_06a2dad05a36",
+    "subject_key": "mistral | vibe-sandbox-incident-risk | current",
+    "claim": "**Be ready to answer for our Vibe sandbox intrusion.**\n\nWe confirmed on December 27 that an intruder accessed some Vibe cloud sandboxes in early November, and customer code and files may have been exposed.\n\n**Soundbite:** \"Some of our Vibe cloud sandboxes were breached in early November, and for your sensitive code you can run Devstral air-gapped on your own hardware.\"\n\n**So what:** Learn the scope before your next Vibe call: only sandboxes created on November 3 and 4 and running during the attack could be reached, and we cannot confirm what was copied. Offer self-hosted Devstral for the repos the buyer cannot risk.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 10,
+    "as_of": "2026-12-27",
+    "updated_on": "2026-12-28",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_712f463d8a6b",
+    "provenance": {
+      "source_url": "https://thehackernews.com/2026/12/intruder-breached-mistral-ais-vibe.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-27",
+      "fact_id": "c_712f463d8a6b",
+      "stamped_on": "2026-12-28",
+      "source_class": "news"
     }
   }
 ]
