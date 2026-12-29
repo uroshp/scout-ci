@@ -3063,5 +3063,67 @@
       }
     ],
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "google | security-incident | gemini-code-theft",
+    "claim": "Alphabet disclosed in an SEC filing on December 29, 2026 that an attacker copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon on December 24 and 25. The attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment. Alphabet filed it as a material cybersecurity incident. Google says it blocked the access, sees no signs that customer, user or training data was accessed, and is operating normally. The filing does not say whether model weights were taken.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models",
+    "as_of": "2026-12-29",
+    "confidence": "high",
+    "id": "c_d43252525e37",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "filing"
+  },
+  {
+    "id": "c_ae0a16f755fa",
+    "subject_key": "perplexity-vs-google | battlecard | vendor-security-review",
+    "claim": "**Google has a material cybersecurity filing of its own, so a vendor security review should put the same questions to both sides.**\n\nAlphabet told the SEC on December 29 that an attacker copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon on December 24 and 25. The attacker exploited a vulnerability involving an employee credential to get into a standalone cloud testing environment. Google says it blocked the access and sees no signs that customer, user or training data was accessed. The filing does not say whether model weights were taken.\n\n**So what:** When a buyer calls Google the safe default, cite the filing and give Google's statement about customer data in the same breath. Then suggest one set of security questions for both vendors, including the model weights question the filing leaves open. Expect our connector incident to come up, and answer it with the objection response already on this card.",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "contested",
+    "order": 2,
+    "as_of": "2026-12-29",
+    "updated_on": "2026-12-29",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_d43252525e37",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "source_tier": "primary",
+      "as_of": "2026-12-29",
+      "fact_id": "c_d43252525e37",
+      "stamped_on": "2026-12-29",
+      "source_class": "filing"
+    }
   }
 ]

@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-29T12:17:47",
+  "last_checked": "2026-12-29T19:18:39",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -74,7 +74,8 @@
     "f_e52b5014bbb0",
     "f_9a905388b903",
     "f_251549b4110a",
-    "f_57b35aaaa32d"
+    "f_57b35aaaa32d",
+    "f_77d9c063976e"
   ],
   "monitored": true,
   "lead_election": {
@@ -92,7 +93,7 @@
       }
     ]
   },
-  "last_check_reason": "scheduled",
+  "last_check_reason": "signal",
   "catchup_done": [
     "f_60c0539a6a8e",
     "f_6407d0a0bce5",
@@ -112,19 +113,19 @@
   "search_mode": "extended",
   "play_rank": {
     "movers": [
+      "perplexity-vs-google | battlecard | vendor-security-review",
       "perplexity | battlecard | multi-model-coding-agent",
-      "google | battlecard | gemini-benchmark-strength",
       "google | battlecard | workspace-lockin"
     ],
     "kinds": {
+      "perplexity-vs-google | battlecard | vendor-security-review": "angle",
       "perplexity | battlecard | multi-model-coding-agent": "play",
-      "google | battlecard | gemini-benchmark-strength": "warning",
       "google | battlecard | workspace-lockin": "warning"
     },
-    "lead": "perplexity | battlecard | multi-model-coding-agent",
-    "lead_kind": "play",
-    "lead_since": "2026-12-18",
-    "lead_as_of": "2026-12-17",
+    "lead": "perplexity-vs-google | battlecard | vendor-security-review",
+    "lead_kind": "angle",
+    "lead_since": "2026-12-29",
+    "lead_as_of": "2026-12-29",
     "order": [
       "perplexity | battlecard | multi-model-coding-agent",
       "perplexity | battlecard | multi-model-orchestration",
@@ -133,8 +134,8 @@
       "perplexity | battlecard | ad-free-cited",
       "perplexity | battlecard | portable-computer-on-device"
     ],
-    "ranked_on": "2026-12-25",
-    "basis": "5fa6c11c0892c110",
+    "ranked_on": "2026-12-29",
+    "basis": "ba95255be387371b",
     "seen": {
       "perplexity | battlecard | multi-model-orchestration": "7e01c379c7",
       "perplexity-vs-google | battlecard | agentic-race": "cda046bf50",
@@ -144,6 +145,7 @@
       "google | battlecard | gemini-benchmark-strength": "3679cdf38c",
       "perplexity | battlecard | fedramp-gov-neutrality": "38e0a4c8b2",
       "google | battlecard | workspace-lockin": "eb54cebb66",
+      "perplexity-vs-google | battlecard | vendor-security-review": "469106836a",
       "perplexity | battlecard | portable-computer-on-device": "166aa8f2da",
       "perplexity | battlecard | hybrid-compute-privacy-mac": "112f95b335",
       "perplexity | battlecard | multi-model-coding-agent": "0fcc8ce491",
@@ -153,11 +155,11 @@
       "perplexity-vs-google | accuracy-trust-wedge | 2026": "c04c834440"
     },
     "reasons": {
-      "perplexity | battlecard | multi-model-coding-agent": "Launched December 17, 2026 and included in Pro and Max, our coding agent ranks first on Artificial Analysis's Coding Agent Index at 60.2 by Perplexity's own disclosure, with Gemini writing and Claude reviewing, which gives the rep a new win to demo.",
-      "google | battlecard | gemini-benchmark-strength": "Google released Gemini Helium on December 18, 2026, scoring 55 on the Artificial Analysis Intelligence Index and now the default for the Gemini agent, so a technical buyer will likely raise it and the rep needs the pivot to citations and model choice.",
-      "google | battlecard | workspace-lockin": "Google's Gemini agent became generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9, 2026, so the rep must be ready to position Perplexity as the neutral layer on top of Workspace and not a replacement."
+      "perplexity-vs-google | battlecard | vendor-security-review": "Alphabet's own SEC filing, dated today, December 29, says an attacker copied Gemini 4 code on December 24 and 25, so the rep can challenge the 'safe default' claim and ask both vendors the same security questions, while being ready for our own connector incident.",
+      "perplexity | battlecard | multi-model-coding-agent": "Launched December 17 and included in Pro and Max, our coding agent ranks first on Artificial Analysis's Coding Agent Index at 60.2 per Perplexity's disclosures, which gives the rep a fresh win to show in the call.",
+      "google | battlecard | workspace-lockin": "Google's agent became generally available inside Gmail, Docs, Sheets, Slides and Chat on December 9, so a rep needs the 'layer alongside Workspace' answer ready for any buyer already standardized on Google."
     },
-    "rationale": "The first screen stands: its three items carry evidence from December 9 to 18 and cover a new win, Google's newest model and the switching barrier. The only item changed since the last judging, price parity, rests on the December 14 free consumer agent and concedes that sticker price favors Google's bundle, so it does not displace any of them.",
+    "rationale": "Google's December 29 security filing goes straight to first place because it is today's news, comes from the competitor's own disclosure and bears on vendor risk. The coding agent and Workspace lock-in stay, and the Gemini benchmark warning drops off because its answer, using the best model for each task, is largely carried by the coding agent play.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
