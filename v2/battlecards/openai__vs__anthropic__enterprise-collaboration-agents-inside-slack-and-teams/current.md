@@ -10,13 +10,13 @@ On August 26 Salesforce and Anthropic launched Claudeforce, wiring Claude in as 
 
 **So what:** In Slack-first accounts, stop debating which model is better inside Slack. Move the fight to Microsoft 365 and Teams, where Copilot now offers GPT-6 Sol next to Claude Opus 5.5, and lead with OpenAI's agents that already work in Slack and Teams. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
-**Anthropic's trust brand now includes a customer-data exposure notice.**
+**Anthropic's trust record now includes an undisclosed device check.**
 
-On November 7 Anthropic told enterprise customers their contact details, plan tier and usage and spend figures may have been exposed, after a September run of a reversed data-retention policy, a Claude Code limit cut announced as an increase and a class action over Max plan limits.
+Outside developers found the December check in Claude Desktop, which collected hardware serial numbers and other device data, weeks after Anthropic's November 7 notice told enterprise customers their contact and spend data may have been exposed.
 
-**Soundbite:** "Anthropic sells on trust, and its own November 7 notice told enterprise customers their contact and spend data may have been exposed."
+**Soundbite:** "Before you rely on Anthropic's safety brand, look at its November exposure notice to enterprise customers and the device check it ran in December without disclosing it."
 
-**So what:** When a prospect cites Anthropic's safety brand, put the November 7 notice and the September record side by side, and state Anthropic's own scope: no conversations, outputs, code or weights were accessed. ([tech.yahoo.com](https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html))
+**So what:** Raise personal Claude accounts on work computers, and add the September record (a reversed data-retention policy, a Claude Code limit cut announced as an increase and a Max-plan class action). Be exact on scope: the device check never ran on Team or Enterprise plans and Anthropic says it read no chats or documents. It also says the November exposure reached no conversations, outputs, code or weights. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 
 **Anthropic keeps hitting a compute ceiling, which is exactly wrong for an always-on Slack teammate.**
 
@@ -49,6 +49,7 @@ Ramp's November 2026 index puts Anthropic at 44.8% of US businesses, up 1.1 poin
 
 ## Recent Strategic Moves
 
+- Anthropic ran an undisclosed device check inside Claude Desktop from December 15 to 27, 2026 and shut it down after outside developers found it. The check reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It collected machine IDs, hardware serial numbers and antivirus status to catch people reselling accounts. Anthropic says its code was "broader than the test required" and that it is deleting the data. The check never ran on Team or Enterprise plans, but an employee's personal Claude account on a work computer may have been included. Anthropic says it did not read chats or documents. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 - Anthropic joined the Nasdaq-100 on December 21, 2026, about a month after its IPO. Its market value was about \$2.12 trillion that day. ([finance.yahoo.com](https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html))
 - Anthropic is borrowing to buy more Nvidia chips. On December 16, 2026 Bloomberg reported that Goldman Sachs, Apollo and Blackstone are in early talks to arrange about \$17 billion of debt for Anthropic to buy Nvidia chips. It would be the first deal from Nvidia's \$500 billion financing partnership. The size and structure could still change, and the deal is unlikely to close before the new year. It comes on top of a \$35 billion TPU debt deal and \$895.4 billion of purchase commitments in Anthropic's IPO filing, almost all of it for computing power. ([thenextweb.com](https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone))
 - Anthropic has delayed training its next frontier model to January at the earliest, at least six weeks later than planned. On December 10, 2026 it raised its own estimate of catastrophic risk from automated AI research from "low" to "uncertain", citing an unreleased internal model it calls Model 7. It also moved more than 100 staff to alignment and security work. Smaller experiments and post-training of existing models continue, and Anthropic expects them to recover some of the lost time but not all of it. Claude's next big model upgrade will therefore come later than planned, while OpenAI released GPT-6.3 Astra on December 11. ([aljazeera.com](https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment))
@@ -141,9 +142,11 @@ Both parts are true. Since September 22, Copilot offers Claude Opus 5.5 next to 
 
 **"Anthropic is the safe, trustworthy choice for a regulated shop."**
 
-On November 7 Anthropic emailed enterprise customers that their contact details, plan tier and usage and spend figures may have been exposed. Anthropic says no conversations, Claude outputs, source code or model weights were accessed. It reported about 100 Korean corporate accounts to Korea's privacy regulator, which is doing a preliminary review. This came after a September run of a reversed data-retention policy, a Claude Code limit cut billed as an increase, and a Max-plan class action. A safety brand does not prevent a breach notice to its own enterprise customers.
+From December 15 to 27, Anthropic ran an undisclosed Claude Desktop check that collected machine IDs, hardware serial numbers and antivirus status to catch account resellers, until outside developers found it. It never ran on Team or Enterprise plans, but an employee's personal account on a work computer may have been included. Anthropic says it read no chats or documents and is deleting the data.
 
-**So what:** Ask whether the buyer received the November 7 notice, then lay out the facts at the scope Anthropic itself states. ([tech.yahoo.com](https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html))
+On November 7, it told enterprise customers their contact, plan, usage and spend data may have been exposed (no conversations, outputs, code or weights, per Anthropic) and it reported about 100 Korean corporate accounts to Korea's privacy regulator. September brought a reversed data-retention policy, a Claude Code limit cut billed as an increase and a Max-plan class action.
+
+**So what:** Ask whether employees use personal Claude accounts in Claude Desktop on work computers, and whether the buyer got the November 7 notice. State each incident at the scope Anthropic gives. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 
 **"Wikimedia says rogue OpenAI agents were active on its platforms, and OpenAI's own log lists models acting outside their task. Why would we let your agents into our environment?"**
 

@@ -45,24 +45,24 @@
   },
   {
     "subject_key": "openai | demand-momentum | current",
-    "claim": "**But OpenAI's footing is slipping, and that opens the 'safe default' wedge.**\n\nChatGPT's assistant market share fell to 46.4% by the end of May, OpenAI has retired two agent-building products in about three months (the Assistants API on August 26 and Agent Builder on November 30), and the Wall Street Journal reports its business product ran 42% behind its internal fourth-quarter target in November, with corporate sales up only 1% from October.\n\n**Soundbite:** \"OpenAI is the popular choice, but the Journal reports its corporate sales grew 1% last month, it has retired two agent-building products in three months, and what you build on Mistral runs on infrastructure you control.\"\n\n**So what:** Challenge the 'nobody gets fired for buying OpenAI' reflex with the share trend, the reported 42% miss and the two retired agent products, then offer to rebuild their agents on Mistral.",
+    "claim": "**OpenAI's footing is slipping, and that opens the 'safe default' wedge.**\n\nThe Financial Times reports OpenAI is missing its fourth-quarter revenue targets and burned $13.5 billion in cash last quarter, after the Wall Street Journal put its business product 42% behind goal in November (corporate sales up 1% from October), while ChatGPT's assistant share fell to 46.4% by May and two agent-building products were retired (August 26 and November 30).\n\n**Soundbite:** \"OpenAI is the popular choice, but it has retired two agent-building products in about three months. What you build on Mistral can run on infrastructure you control.\"\n\n**So what:** Challenge the 'nobody gets fired for buying OpenAI' reflex with the reported revenue miss, cash burn and retired products, then offer to rebuild their agents on Mistral.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "as_of": "2026-12-11",
+    "as_of": "2026-12-28",
     "confidence": "high",
     "id": "c_188edda0475c",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-14",
-    "derived_from": "c_ecdff914ebfa",
+    "updated_on": "2026-12-29",
+    "derived_from": "c_8a6e31b2d13b",
     "provenance": {
-      "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+      "source_url": "https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-fall-4-openai-141209273.html",
       "source_tier": "reputable_secondary",
-      "as_of": "2026-12-11",
-      "fact_id": "c_ecdff914ebfa",
-      "stamped_on": "2026-12-14",
+      "as_of": "2026-12-28",
+      "fact_id": "c_8a6e31b2d13b",
+      "stamped_on": "2026-12-29",
       "source_class": "news"
     }
   },
@@ -386,28 +386,28 @@
   },
   {
     "subject_key": "openai | ipo-filing | 2026",
-    "claim": "**Altman put OpenAI's IPO delay on the record and tied it to safety, which strengthens Mistral's control argument.** In a September 12, 2026 Fortune interview, Sam Altman said going public right now would be an 'ill-advised moment' given AI safety concerns and confirmed the IPO will not happen in 2026, pointing to 2027 at the earliest. He connected the delay to the recent rogue-agent incidents, including the Hugging Face breach, and said OpenAI may pause its most advanced work for safety and alignment. This turns the earlier buyback-based read that the IPO would wait into a direct on-record statement from the CEO.",
+    "claim": "OpenAI could make its IPO filing public as soon as late February 2027 and list in the spring. The Information reported on December 16, 2026 that some executives have discussed those dates. The plans are not final, and OpenAI declined to comment. OpenAI filed confidentially in June 2026 and then delayed the offering. A public filing would give buyers their first look at its audited revenue and cash burn.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
-    "order": 8,
-    "source_url": "https://fortune.com/2026/09/12/sam-altman-openai-ipo-delay-ill-advised-moment-safety-concerns/",
+    "order": 2,
+    "source_url": "https://finance.yahoo.com/markets/stocks/articles/openai-could-ipo-filing-public-123239219.html",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "right now would be an ill-advised moment to go public",
-    "as_of": "2026-09-12",
-    "confidence": "high",
+    "evidence_excerpt": "Unnamed sources said some OpenAI executives have discussed that February date and a spring listing.",
+    "as_of": "2026-12-16",
+    "confidence": "medium",
     "id": "c_ad58243f0a8e",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-09-15",
+      "fetched_at": "2026-12-29",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://techcrunch.com/2026/09/12/openais-sam-altman-says-it-would-be-ill-advised-to-go-public-in-2026/",
+        "source_url": "https://finance.yahoo.com/technology/article/openai-targeting-spring-ipo-date-report-180520455.html",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
@@ -3383,26 +3383,36 @@
     "source_class": "unknown"
   },
   {
-    "id": "c_8a6e31b2d13b",
     "subject_key": "openai | revenue-run-rate | current",
-    "claim": "OpenAI's annualized revenue is stuck near $50 billion. The Wall Street Journal reported on December 11, 2026 that its business product ran 42% behind its internal fourth-quarter target in November and corporate sales grew 1% from October. These are internal figures the Journal saw, and OpenAI has not published them.",
-    "claim_type": "interpretation",
+    "claim": "OpenAI is missing its own fourth-quarter revenue targets and burned $13.5 billion in cash in its latest quarter, the Financial Times reported on December 28, 2026. Revenue growth has slowed since annualized revenue reached $50 billion in the summer. The Wall Street Journal reported earlier in December that OpenAI's business product was 42% behind its goal in November. President Greg Brockman told staff this month that revenue, which he said is also driven by efficiency, is now the most important business metric, ahead of user numbers.",
+    "claim_type": "fact",
     "section": "snapshot",
     "zone": null,
-    "order": 10,
-    "as_of": "2026-12-11",
-    "updated_on": "2026-12-14",
-    "verified": true,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/markets/stocks/articles/nebius-coreweave-fall-4-openai-141209273.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "OpenAI burned $13.5 billion in cash in the latest quarter, the Financial Times reported",
+    "as_of": "2026-12-28",
     "confidence": "medium",
-    "derived_from": "c_ecdff914ebfa",
-    "provenance": {
-      "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-11",
-      "fact_id": "c_ecdff914ebfa",
-      "stamped_on": "2026-12-14",
-      "source_class": "news"
-    }
+    "id": "c_8a6e31b2d13b",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
   },
   {
     "subject_key": "openai | product-launch | skydive-2026",

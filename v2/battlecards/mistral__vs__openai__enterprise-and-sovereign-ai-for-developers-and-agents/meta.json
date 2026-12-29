@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-28T12:09:09",
+  "last_checked": "2026-12-29T12:12:02",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -130,7 +130,9 @@
     "f_06926c9e2fb5",
     "f_19b4aa0dc1d8",
     "f_5f5f098adf3e",
-    "f_50fc9296da59"
+    "f_50fc9296da59",
+    "f_b176baff038b",
+    "f_b30f7e55d8ad"
   ],
   "monitored": true,
   "lead_election": {
@@ -159,12 +161,12 @@
     "movers": [
       "mistral | vibe-sandbox-incident-risk | current",
       "mistral | battlecard-fine-tuning-rebuild | where-we-win",
-      "openai | battlecard-frontier-quality | where-they-win"
+      "openai | demand-momentum | current"
     ],
     "kinds": {
       "mistral | vibe-sandbox-incident-risk | current": "angle",
       "mistral | battlecard-fine-tuning-rebuild | where-we-win": "play",
-      "openai | battlecard-frontier-quality | where-they-win": "warning"
+      "openai | demand-momentum | current": "angle"
     },
     "lead": "mistral | vibe-sandbox-incident-risk | current",
     "lead_kind": "angle",
@@ -180,8 +182,8 @@
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-28",
-    "basis": "6b8a92787084926c",
+    "ranked_on": "2026-12-29",
+    "basis": "47e28e3c51905eff",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "206de3e33c",
@@ -199,16 +201,16 @@
       "mistral | sovereign-self-host-edge | current": "1a0c3736a9",
       "openai | eu-sovereignty-exposure | current": "9338cff88c",
       "openai | scale-leadership | current": "99254faa61",
-      "openai | demand-momentum | current": "507aed62b6",
+      "openai | demand-momentum | current": "a8b64a1f5b",
       "mistral | scale-gap-risk | current": "1c1c9c0b62",
       "mistral | vibe-sandbox-incident-risk | current": "2b9cd5f9c4"
     },
     "reasons": {
-      "mistral | vibe-sandbox-incident-risk | current": "Mistral confirmed on December 27 that an intruder accessed Vibe cloud sandboxes in early November and may have exposed customer code, so a rep selling on control and security needs the scope and the self-hosted Devstral answer before the buyer or OpenAI raises it.",
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down the GPT-5 and o3 models and their tuned versions on December 11, closed new self-serve fine-tuning on December 15 and pulled GPT-5.6 Sol from ChatGPT on December 23, which forces affected customers to rebuild and makes weights nobody can switch off a concrete reason to choose us.",
-      "openai | battlecard-frontier-quality | where-they-win": "OpenAI released GPT-6.3 Astra on December 11 with a claimed Terminal-Bench 4.1 lead and launched the invitation-only GPT-Ada program on December 21, so the rep needs to concede the frontier and move to a trial on the buyer's own codebase."
+      "mistral | vibe-sandbox-incident-risk | current": "Mistral confirmed on December 27 that an intruder accessed some Vibe cloud sandboxes in early November and may have exposed customer code, so a rep without the scope and the self-hosted Devstral answer loses ground on security.",
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down tuned GPT-5 and o3 models on December 11, closed new self-serve fine-tuning on December 15 and pulled GPT-5.6 Sol from ChatGPT on December 23, which gives affected customers a dated reason to move to open weights nobody can switch off.",
+      "openai | demand-momentum | current": "The Financial Times report, on the card as of December 28, that OpenAI is missing fourth-quarter revenue targets and burned $13.5 billion in cash last quarter lets the rep challenge the 'safe default' reflex with fresh independent reporting."
     },
-    "rationale": "The Vibe sandbox intrusion, confirmed yesterday and new to the card today, takes first place because it strikes at our core security and control argument and the rep cannot walk in without an answer. The fine-tuning shutdown and the frontier warning each move down one place on strong December evidence, and the cost play drops off because its list-price comparison is less urgent this morning.",
+    "rationale": "The rewritten OpenAI momentum item enters at third because the reported revenue miss and cash burn are fresh news that bears on an executive's vendor-risk decision, and it replaces the December 21 frontier-model warning. The Vibe intrusion and the fine-tuning shutdown hold first and second because they are recent, hard to dispute and give the rep something specific to do in the call.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

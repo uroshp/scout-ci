@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise coding/developers",
   "baseline_date": "2026-06-04",
-  "last_checked": "2026-12-28T12:04:34",
+  "last_checked": "2026-12-29T12:04:40",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_e5e52edeb211",
@@ -159,7 +159,13 @@
     "f_8ab8a3c45380",
     "f_01b07b8dbc88",
     "f_a42f565d0c8e",
-    "f_0a69a88f5d70"
+    "f_0a69a88f5d70",
+    "f_24a6d2c9a304",
+    "f_0c522d2c93b5",
+    "f_df6f8a24d88f",
+    "f_651916def741",
+    "f_ca0cbdef7db6",
+    "f_b537e4c1fc98"
   ],
   "monitored": true,
   "lead_election": {
@@ -244,12 +250,12 @@
   "play_rank": {
     "movers": [
       "battlecard | opus-56-coding-lead | where_we_win",
-      "battlecard | codex-review-disable-alerting | where_we_win",
+      "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | token-price-undercut | contested"
     ],
     "kinds": {
       "battlecard | opus-56-coding-lead | where_we_win": "play",
-      "battlecard | codex-review-disable-alerting | where_we_win": "play",
+      "battlecard | vendor-financial-stability | where_we_win": "play",
       "battlecard | token-price-undercut | contested": "angle"
     },
     "lead": "battlecard | opus-56-coding-lead | where_we_win",
@@ -258,10 +264,10 @@
     "lead_as_of": "2026-12-21",
     "order": [
       "battlecard | opus-56-coding-lead | where_we_win",
+      "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | codex-review-disable-alerting | where_we_win",
       "battlecard | openai-fine-tuning-shutdown-migration | where_we_win",
       "battlecard | openai-agent-containment-breach | where_we_win",
-      "battlecard | vendor-financial-stability | where_we_win",
       "battlecard | business-customer-lead | where_we_win",
       "battlecard | barclays-regulated-bank-reference | where_we_win",
       "battlecard | developer-loyalty-adoption | where_we_win",
@@ -273,8 +279,8 @@
       "battlecard | frontier-academy-si-enablement | where_we_win",
       "battlecard | openai-incident-disclosure-lag | where_we_win"
     ],
-    "ranked_on": "2026-12-28",
-    "basis": "e5c00b80e15d494e",
+    "ranked_on": "2026-12-29",
+    "basis": "5f124504e4a97a4d",
     "seen": {
       "battlecard | developer-loyalty-adoption | where_we_win": "66b4ae7164",
       "battlecard | codex-scale-distribution | where_they_win": "c81508983b",
@@ -292,20 +298,20 @@
       "battlecard | frontier-academy-si-enablement | where_we_win": "cc0c99bfdd",
       "battlecard | barclays-regulated-bank-reference | where_we_win": "6336c0451c",
       "battlecard | openai-incident-disclosure-lag | where_we_win": "5b5d58432b",
-      "battlecard | vendor-financial-stability | where_we_win": "8a7eb72ada",
+      "battlecard | vendor-financial-stability | where_we_win": "373b0edb94",
       "battlecard | openai-fine-tuning-shutdown-migration | where_we_win": "f869072b00",
       "battlecard | opus-56-coding-lead | where_we_win": "0a842dbfa6",
       "battlecard | codex-review-disable-alerting | where_we_win": "9eb0fe688c",
-      "anthropic | adverse-exposure | current": "d4b94d7bf4",
-      "anthropic-vs-openai | enterprise-coding-position | current": "e6f6988763",
+      "anthropic | adverse-exposure | current": "01b4c25206",
+      "anthropic-vs-openai | enterprise-coding-position | current": "0b9773ad4a",
       "github-copilot | billing-backlash | 2026-06": "d199626745"
     },
     "reasons": {
-      "battlecard | opus-56-coding-lead | where_we_win": "Anthropic's December 21 table puts Opus 5.6 ahead of GPT-6.3 Astra on FrontierCode 2.0, 57.6% to 44.1%, at half the list price, and a buyer's admin can turn it on in GitHub Copilot today.",
-      "battlecard | codex-review-disable-alerting | where_we_win": "OpenAI's own December 23 update says its monitor saw Codex automatic review switched off and alerted no person, which gives the rep a pointed security question to ask on the call.",
-      "battlecard | token-price-undercut | contested": "OpenAI's rep can cite independent tests, including the December 8 Vals Index at $3.18 per test for Sol against $16.18 for Sonnet 5.5, so the rep needs the card's answer: concede routine work and use the December 21 coding scores where wrong answers are expensive."
+      "battlecard | opus-56-coding-lead | where_we_win": "Anthropic's December 21 table has Opus 5.6 ahead of GPT-6.3 Astra on FrontierCode 2.0 (57.6% to 44.1%) at half the list price, and an eligible buyer's admin can turn it on in GitHub Copilot today.",
+      "battlecard | vendor-financial-stability | where_we_win": "The Financial Times reported on December 28 that OpenAI is behind its fourth-quarter targets and burned $13.5 billion in cash last quarter, which gives the rep a fresh, independent reason to question a multi-year commitment.",
+      "battlecard | token-price-undercut | contested": "Artificial Analysis puts OpenAI's Sol at $1.01 per task against $10.02 for Sonnet 5.5, and the December 8 Vals Index shows a similar gap, so a rep needs the answer ready: concede routine volume and move to Opus 5.6 where wrong answers are expensive."
     },
-    "rationale": "The first screen stands. The one item that changed, today's rewrite on Anthropic's exposure, raises serious points such as OpenAI's discount of more than 30% to Replit and Rippling's shift to OpenAI, but it spreads across many issues and its only ready answer covers an August outage, so the token-price warning remains the more usable one on cost.",
+    "rationale": "The Financial Times report of December 28 brings OpenAI's finances onto the first screen in second place, replacing the Codex review incident, which was internal to OpenAI with no evidence of outside impact. The Opus 5.6 coding lead stays first because it bears most directly on the tool decision, and the cost gap stays as the objection most likely to lose ground if unanswered.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

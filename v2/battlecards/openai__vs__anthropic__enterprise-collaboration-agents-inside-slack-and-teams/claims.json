@@ -47,25 +47,25 @@
   },
   {
     "subject_key": "anthropic | trust-brand-erosion | current",
-    "claim": "**Anthropic's trust brand now includes a customer-data exposure notice.**\n\nOn November 7 Anthropic told enterprise customers their contact details, plan tier and usage and spend figures may have been exposed, after a September run of a reversed data-retention policy, a Claude Code limit cut announced as an increase and a class action over Max plan limits.\n\n**Soundbite:** \"Anthropic sells on trust, and its own November 7 notice told enterprise customers their contact and spend data may have been exposed.\"\n\n**So what:** When a prospect cites Anthropic's safety brand, put the November 7 notice and the September record side by side, and state Anthropic's own scope: no conversations, outputs, code or weights were accessed.",
+    "claim": "**Anthropic's trust record now includes an undisclosed device check.**\n\nOutside developers found the December check in Claude Desktop, which collected hardware serial numbers and other device data, weeks after Anthropic's November 7 notice told enterprise customers their contact and spend data may have been exposed.\n\n**Soundbite:** \"Before you rely on Anthropic's safety brand, look at its November exposure notice to enterprise customers and the device check it ran in December without disclosing it.\"\n\n**So what:** Raise personal Claude accounts on work computers, and add the September record (a reversed data-retention policy, a Claude Code limit cut announced as an increase and a Max-plan class action). Be exact on scope: the device check never ran on Team or Enterprise plans and Anthropic says it read no chats or documents. It also says the November exposure reached no conversations, outputs, code or weights.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 2,
-    "as_of": "2026-11-07",
+    "as_of": "2026-12-29",
     "confidence": "high",
     "id": "c_0d58fdaf35ad",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_048c05e9afcb",
+    "updated_on": "2026-12-29",
+    "derived_from": "c_45a1891c3a4c",
     "provenance": {
-      "source_url": "https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-07",
-      "fact_id": "c_048c05e9afcb",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source_tier": "primary",
+      "as_of": "2026-12-29",
+      "fact_id": "c_45a1891c3a4c",
+      "stamped_on": "2026-12-29",
+      "source_class": "company_statement"
     }
   },
   {
@@ -801,26 +801,26 @@
   },
   {
     "subject_key": "anthropic | objection | safety-brand",
-    "claim": "**\"Anthropic is the safe, trustworthy choice for a regulated shop.\"**\n\nOn November 7 Anthropic emailed enterprise customers that their contact details, plan tier and usage and spend figures may have been exposed. Anthropic says no conversations, Claude outputs, source code or model weights were accessed. It reported about 100 Korean corporate accounts to Korea's privacy regulator, which is doing a preliminary review. This came after a September run of a reversed data-retention policy, a Claude Code limit cut billed as an increase, and a Max-plan class action. A safety brand does not prevent a breach notice to its own enterprise customers.\n\n**So what:** Ask whether the buyer received the November 7 notice, then lay out the facts at the scope Anthropic itself states.",
+    "claim": "**\"Anthropic is the safe, trustworthy choice for a regulated shop.\"**\n\nFrom December 15 to 27, Anthropic ran an undisclosed Claude Desktop check that collected machine IDs, hardware serial numbers and antivirus status to catch account resellers, until outside developers found it. It never ran on Team or Enterprise plans, but an employee's personal account on a work computer may have been included. Anthropic says it read no chats or documents and is deleting the data.\n\nOn November 7, it told enterprise customers their contact, plan, usage and spend data may have been exposed (no conversations, outputs, code or weights, per Anthropic) and it reported about 100 Korean corporate accounts to Korea's privacy regulator. September brought a reversed data-retention policy, a Claude Code limit cut billed as an increase and a Max-plan class action.\n\n**So what:** Ask whether employees use personal Claude accounts in Claude Desktop on work computers, and whether the buyer got the November 7 notice. State each incident at the scope Anthropic gives.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 4,
-    "as_of": "2026-11-07",
+    "as_of": "2026-12-29",
     "persona": "security_regulated",
     "confidence": "high",
     "id": "c_df35bb3b8298",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-09",
-    "derived_from": "c_048c05e9afcb",
+    "updated_on": "2026-12-29",
+    "derived_from": "c_45a1891c3a4c",
     "provenance": {
-      "source_url": "https://tech.yahoo.com/cybersecurity/articles/ai-startup-claims-hacked-anthropic-152500776.html",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-07",
-      "fact_id": "c_048c05e9afcb",
-      "stamped_on": "2026-12-09",
-      "source_class": "unknown"
+      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source_tier": "primary",
+      "as_of": "2026-12-29",
+      "fact_id": "c_45a1891c3a4c",
+      "stamped_on": "2026-12-29",
+      "source_class": "company_statement"
     }
   },
   {
@@ -1923,5 +1923,44 @@
       "detail": null
     },
     "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | security-incident | claude-desktop-device-check",
+    "claim": "Anthropic ran an undisclosed device check inside Claude Desktop from December 15 to 27, 2026 and shut it down after outside developers found it. The check reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It collected machine IDs, hardware serial numbers and antivirus status to catch people reselling accounts. Anthropic says its code was \"broader than the test required\" and that it is deleting the data. The check never ran on Team or Enterprise plans, but an employee's personal Claude account on a work computer may have been included. Anthropic says it did not read chats or documents.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+    "source_tier": "primary",
+    "evidence_excerpt": "The test ran in Claude Desktop from December 15 to 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app.",
+    "as_of": "2026-12-29",
+    "confidence": "high",
+    "id": "c_45a1891c3a4c",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://www.businesstoday.in/technology/news/story/were-sorry-anthropic-apologises-after-claude-privacy-backlash-disables-device-tracking-test-for-all-users-576128-2026-12-29",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

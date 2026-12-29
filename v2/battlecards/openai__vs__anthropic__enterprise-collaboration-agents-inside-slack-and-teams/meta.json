@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-28T12:11:58",
+  "last_checked": "2026-12-29T12:15:15",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -63,7 +63,8 @@
     "f_de8867123385",
     "f_c8f32cffe736",
     "f_1aaf2fe36688",
-    "f_cbeadbe63048"
+    "f_cbeadbe63048",
+    "f_f6d87b0977cb"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -79,26 +80,26 @@
   "search_mode": "extended",
   "play_rank": {
     "movers": [
+      "anthropic | trust-brand-erosion | current",
       "coding-benchmarks | comparison | current",
-      "openai | differentiator | multi-surface",
-      "anthropic | capacity-ceiling | current"
+      "openai | differentiator | multi-surface"
     ],
     "kinds": {
+      "anthropic | trust-brand-erosion | current": "angle",
       "coding-benchmarks | comparison | current": "angle",
-      "openai | differentiator | multi-surface": "play",
-      "anthropic | capacity-ceiling | current": "angle"
+      "openai | differentiator | multi-surface": "play"
     },
-    "lead": "coding-benchmarks | comparison | current",
+    "lead": "anthropic | trust-brand-erosion | current",
     "lead_kind": "angle",
-    "lead_since": "2026-12-22",
-    "lead_as_of": "2026-12-21",
+    "lead_since": "2026-12-29",
+    "lead_as_of": "2026-12-29",
     "order": [
       "openai | differentiator | multi-surface",
       "openai | differentiator | federal-defense-procurement",
       "openai | differentiator | office-agent-work"
     ],
-    "ranked_on": "2026-12-25",
-    "basis": "74ff97dfbdae5efe",
+    "ranked_on": "2026-12-29",
+    "basis": "6228f25c2fac4484",
     "seen": {
       "coding-benchmarks | comparison | current": "054fd0ddff",
       "anthropic | differentiator | slack-default": "8231d4f5ae",
@@ -107,16 +108,16 @@
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
       "openai | differentiator | office-agent-work": "71ec40de8a",
       "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
-      "anthropic | trust-brand-erosion | current": "0b114a8837",
+      "anthropic | trust-brand-erosion | current": "439af62901",
       "anthropic | capacity-ceiling | current": "5504cd4076",
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "coding-benchmarks | comparison | current": "Buyers have just seen the Claude 5.6 launch, and with Opus 5.6 at 57.6% against 44.1% for GPT-6.3 Astra on FrontierCode 2.0 (evidence dated December 21), a rep needs the concession and the move to the prospect's own eval ready.",
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 as a Slack-only product, while OpenAI's Dots agents have worked in ChatGPT, Slack and Teams since September 29, a shipped difference the rep can show in the call.",
-      "anthropic | capacity-ceiling | current": "Anthropic's own S-1 says its cloud providers would not supply all the compute it asked for, and Nscale paused the West Virginia site meant for Anthropic on December 9, which gives the rep a reliability risk to press."
+      "anthropic | trust-brand-erosion | current": "The undisclosed device check in Claude Desktop, updated on the card today (December 29), follows Anthropic's own November 7 exposure notice to enterprise customers, so the rep can challenge its safety brand while staying exact that the check never ran on Team or Enterprise plans.",
+      "coding-benchmarks | comparison | current": "Anthropic's own table (evidence dated December 21) puts Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, so a rep without the concede-and-test-on-your-own-code answer loses ground in any technical evaluation.",
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 as a Slack-only release, while OpenAI's Dots agents have worked in ChatGPT, Slack and Teams since September 29, a shipped difference the rep can show in the call."
     },
-    "rationale": "The first screen stands. The rewritten office-work play is fresh (December 21), but it rests on one benchmark, beats only Sonnet 5.6 and not Opus 5.6, and comes from the same launch the lead already covers, so it does not displace the broader agent-reach or capacity points.",
+    "rationale": "The trust item was rewritten today with the December device check and goes straight to first, because it is the freshest news a buyer may raise and it touches security and vendor risk. The coding answer and the Slack-and-Teams play each move down one place, and the capacity ceiling drops off because its December 9 evidence is less pressing than the other three.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
