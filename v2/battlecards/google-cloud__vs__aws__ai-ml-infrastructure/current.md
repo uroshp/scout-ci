@@ -24,11 +24,13 @@ Google's 8th-gen TPU 8i (announced April 22, 2026) is purpose-built for inferenc
 
 **So what:** Ask the prospect what share of their AI bill is inference. Above ~60%, the TPU cost-per-token story is your strongest close: build the TCO model on the spot. ([blog.google](https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/))
 
-**Be honest about where we're exposed: reliability and capacity are live objections the rep will be asked.**
+**Be straight about our exposure: buyers will ask about security, reliability and capacity.**
 
-Google Cloud's June 2025 global outage (70+ services) and Pichai's own "compute constrained" admission are both real and will surface in deals. AWS has its own outages, but our reps must own ours, not duck them.
+Reps will have to answer for the December 2026 theft of Gemini model code, the June 2025 global outage (70+ services) and Pichai's own "compute constrained" admission, even though AWS has had outages too.
 
-**So what:** Don't lead with reliability. Lead with AI economics and roadmap control, and have a rehearsed, evidence-based answer ready for the outage and capacity objections (see Objection Handling). A prepared answer beats a defensive one. ([cnbc.com](https://www.cnbc.com/2025/06/16/google-cloud-outage-apology.html))
+**Soundbite:** "We had a security incident and Alphabet filed it with the SEC. The filing reports no signs of unauthorized access to customer data, and you can read it yourself."
+
+**So what:** Lead with AI economics and roadmap control, and have an evidence-based answer rehearsed for the security, outage and capacity questions (see Objection Handling). ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm))
 
 **Gemini 3.8 Flash scores 73.7% on long-horizon software engineering, up from 65.3%, and is generally available today.**
 
@@ -58,6 +60,7 @@ On August 24, 2026, Google Cloud announced a strategic partnership with Verizon.
 
 ## Recent Strategic Moves
 
+- On December 24 and 25, 2026, an attacker broke into a standalone Google cloud testing environment and copied code from versions of two Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker exploited a vulnerability involving an employee credential. Alphabet disclosed it on December 29 in an SEC 8-K filed as a material cybersecurity incident. Per the filing, there are no signs of model tampering, insider involvement or unauthorized access to customer, user or training data. Google has blocked the attacker's access to the environment and is working with law enforcement. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm))
 - On December 16, 2026, STMicroelectronics announced a second multi-year, multi-billion-dollar agreement to supply Amazon Web Services with indium phosphide lasers for the optical interconnects in its AI data centers. ST also issued AWS warrants to buy up to 13.6 million ST shares, which vest mostly as AWS pays for the lasers. AWS is locking in supply for the fiber links between its AI servers years ahead. It gives a rep nothing to say in a deal yet, but it supports AWS's case that it can keep adding AI capacity on parts it controls. ([finance.yahoo.com](https://finance.yahoo.com/technology/articles/stmicroelectronics-further-expands-strategic-engagement-061500383.html))
 - On December 11, 2026, AWS made OpenAI's GPT-6.3 Astra generally available on Amazon Bedrock on the day it launched. OpenAI calls it its new flagship model. It replaces GPT-6.2 Astra, which reached Bedrock less than a month earlier, and costs the same: \$8 per million input tokens and \$40 per million output tokens on Bedrock's global profile, or \$8.80 and \$44 in a single region. It reads up to 1,050,000 tokens and writes up to 130,000. One gap: OpenAI's new persistent mode, where the model works on a problem for up to a day, was rejected on Bedrock in Classmethod's December 13 test. ([aws.amazon.com](https://aws.amazon.com/about-aws/whats-new/2026/12/openai-gpt-6-3-astra-on-amazon-bedrock/))
 - On December 9, 2026, IBM and AWS launched the IBM AWS Transformation Group. IBM Consulting will build, train and certify industry-specific AI agents on Amazon Bedrock, Bedrock AgentCore and Amazon Connect, drawing on its 6,000 pre-built agents, and sell them through AWS Marketplace. IBM's forward-deployed teams will work alongside AWS engineers inside customer environments, aimed at government, healthcare, energy and utilities and industrial firms. The group also modernizes mainframe and SAP systems so agents can reach that data, and it offers post-quantum cryptography migration on AWS. IBM Consulting already holds 24,000 AWS certifications. IBM is now building enterprise AI delivery on both clouds, so a rep can no longer present the June 2026 IBM and Google Cloud joint practice as something only Google has. ([press.aboutamazon.com](https://press.aboutamazon.com/aws/2026/12/ibm-and-aws-launch-new-transformation-group-to-help-enterprises-scale-certified-ai-agents-and-prepare-for-quantum-risks))
@@ -239,6 +242,12 @@ The buyer is right about the numbers. Flash is \$0.75 input and \$3.75 output pe
 That speed is Amazon's own figure for its Ergo model, on a system that entered limited preview on December 1, 2026. AWS has not published the price of the faster tier or how many systems that speed takes, so the buyer cannot compare cost per token yet. Google's TPU 8i runs on the same hardware family that trains Gemini.
 
 **So what:** Offer to build the cost-per-token model on the buyer's real workload on TPU 8i today, and add AWS's fast tier to the same model once its price per million tokens is published. ([aboutamazon.com](https://www.aboutamazon.com/news/aws/aws-trainium3sr-ai-inference-chip))
+
+**"Someone broke in and copied Gemini code. Why should we trust it with our data?"**
+
+On December 24 and 25, an attacker used a vulnerability involving an employee credential to get into a standalone cloud testing environment and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Per Alphabet's 8-K, there are no signs of model tampering or unauthorized access to customer, user or training data. Google has blocked the attacker's access, is working with law enforcement and says products continue to run normally.
+
+**So what:** Send the security team the 8-K today and walk them through what was copied and what the filing says about their data. Keep the Gemini evaluation moving while they review it. ([sec.gov](https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm))
 
 ## Cut Log
 

@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-29T12:10:50",
+  "last_checked": "2026-12-29T20:18:39",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -72,7 +72,11 @@
     "f_24d4af4195da",
     "f_f9705f5a6859",
     "f_7000998ccebd",
-    "f_e38b0892bccf"
+    "f_e38b0892bccf",
+    "f_696c05c9f359",
+    "f_0dd7f4eddfa5",
+    "f_41f2f5a68591",
+    "f_44e3dc233ea7"
   ],
   "monitored": true,
   "watch": {
@@ -82,7 +86,7 @@
     ],
     "job_boards": []
   },
-  "last_check_reason": "scheduled",
+  "last_check_reason": "signal",
   "catchup_done": [
     "f_1e37ac633454",
     "f_4558d92f54d9",
@@ -102,19 +106,19 @@
   },
   "play_rank": {
     "movers": [
+      "google-cloud | reliability-objection | current",
       "google-cloud vs aws | ai-infra-growth | q1-2026",
-      "battlecard | contested | model-breadth",
-      "battlecard | contested | delivery-deployment-muscle"
+      "battlecard | contested | model-breadth"
     ],
     "kinds": {
+      "google-cloud | reliability-objection | current": "angle",
       "google-cloud vs aws | ai-infra-growth | q1-2026": "angle",
-      "battlecard | contested | model-breadth": "angle",
-      "battlecard | contested | delivery-deployment-muscle": "angle"
+      "battlecard | contested | model-breadth": "angle"
     },
-    "lead": "google-cloud vs aws | ai-infra-growth | q1-2026",
+    "lead": "google-cloud | reliability-objection | current",
     "lead_kind": "angle",
-    "lead_since": "2026-12-09",
-    "lead_as_of": "2026-12-02",
+    "lead_since": "2026-12-29",
+    "lead_as_of": "2026-12-29",
     "order": [
       "battlecard | win | bnp-paribas-financial-services-reference",
       "battlecard | win | verizon-gemini-enterprise-reference",
@@ -124,8 +128,8 @@
       "battlecard | win | clearlake-pe-portfolio-reference",
       "battlecard | win | gemini-flash-first-party-velocity"
     ],
-    "ranked_on": "2026-12-25",
-    "basis": "77ae801667379e7a",
+    "ranked_on": "2026-12-29",
+    "basis": "a9d43dc8f516a861",
     "seen": {
       "battlecard | win | tpu-silicon-scale": "57027e7a30",
       "battlecard | contested | model-breadth": "785955dd63",
@@ -144,14 +148,14 @@
       "google-cloud vs aws | ai-infra-growth | q1-2026": "b3c931c3e7",
       "google-cloud vs aws | vertical-integration-edge | current": "98432f9bd2",
       "google-cloud | tpu-inference-economics | 2026": "bedcc383be",
-      "google-cloud | reliability-objection | current": "57711318a8"
+      "google-cloud | reliability-objection | current": "043c853b78"
     },
     "reasons": {
-      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash doubles to $1.50 and $7.50 on January 1, 2027, one week from today, while Bedrock lists GPT-5.6 Luna at $0.20 and $1.20 and, since December 1, Amazon's Ergo at $1 and $3, so the rep must raise the price gap first and move the talk to total workload cost.",
-      "battlecard | contested | model-breadth": "Bedrock made OpenAI's new flagship GPT-6.3 Astra generally available on its launch day, December 11, 2026, while GPT-6 on Google is still a private preview, so a rep without an answer loses the OpenAI-standardized buyer.",
-      "battlecard | contested | delivery-deployment-muscle": "Since December 9, 2026 IBM builds and certifies industry agents on Bedrock and AgentCore with forward-deployed teams, so the rep should ask early which cloud the IBM team plans to build on and answer with Verizon in production."
+      "google-cloud | reliability-objection | current": "The December 2026 theft of Gemini model code, which Alphabet disclosed in an SEC filing, is the freshest thing a buyer will raise, and the rep can answer by pointing to the filing's statement that there are no signs of unauthorized access to customer data.",
+      "google-cloud vs aws | ai-infra-growth | q1-2026": "Gemini Flash doubles to $1.50 and $7.50 on January 1, 2027, three days from now, while Bedrock lists Luna at $0.20 and $1.20 and, since December 1, Ergo at $1 and $3, so the rep must raise price first and move the talk to total workload cost.",
+      "battlecard | contested | model-breadth": "Bedrock made GPT-6.3 Astra generally available on its launch day, December 11, 2026, while OpenAI models on Google are still in private preview, so an OpenAI-standardized buyer will press the rep on it."
     },
-    "rationale": "The rewritten model-breadth item enters at second because the December 11 GPT-6.3 Astra launch on Bedrock is the newest development a buyer will raise; it replaces the Claude depth warning, which covers similar ground on partner models in Bedrock. Pricing stays first with the Flash increase a week away, and the IBM delivery point holds third as separate, recent ground.",
+    "rationale": "The reliability item, rewritten today around the December theft of Gemini model code, takes first place because it touches security and trust and a rep without an answer loses ground at once. Flash pricing and model breadth each move down one place, and delivery muscle drops off because its December 9 IBM news matters only in deals where a services partner is involved.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

@@ -69,26 +69,26 @@
   },
   {
     "subject_key": "google-cloud | reliability-objection | current",
-    "claim": "**Be honest about where we're exposed: reliability and capacity are live objections the rep will be asked.**\n\nGoogle Cloud's June 2025 global outage (70+ services) and Pichai's own \"compute constrained\" admission are both real and will surface in deals. AWS has its own outages, but our reps must own ours, not duck them.\n\n**So what:** Don't lead with reliability. Lead with AI economics and roadmap control, and have a rehearsed, evidence-based answer ready for the outage and capacity objections (see Objection Handling). A prepared answer beats a defensive one.",
+    "claim": "**Be straight about our exposure: buyers will ask about security, reliability and capacity.**\n\nReps will have to answer for the December 2026 theft of Gemini model code, the June 2025 global outage (70+ services) and Pichai's own \"compute constrained\" admission, even though AWS has had outages too.\n\n**Soundbite:** \"We had a security incident and Alphabet filed it with the SEC. The filing reports no signs of unauthorized access to customer data, and you can read it yourself.\"\n\n**So what:** Lead with AI economics and roadmap control, and have an evidence-based answer rehearsed for the security, outage and capacity questions (see Objection Handling).",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 3,
-    "source_url": "https://www.cnbc.com/2025/06/16/google-cloud-outage-apology.html",
-    "source_tier": "reputable_secondary",
-    "evidence_excerpt": "We deeply apologize for the impact this outage has had",
-    "as_of": "2025-06-16",
+    "as_of": "2026-12-29",
     "confidence": "high",
     "id": "c_60804619db58",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-06-05",
-      "detail": null
-    },
-    "source_class": "news"
+    "source_class": "news",
+    "updated_on": "2026-12-29",
+    "derived_from": "c_f6620f016b42",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "source_tier": "primary",
+      "as_of": "2026-12-29",
+      "fact_id": "c_f6620f016b42",
+      "stamped_on": "2026-12-29",
+      "source_class": "filing"
+    }
   },
   {
     "subject_key": "aws | q-revenue | q1-2026",
@@ -2714,5 +2714,161 @@
       "detail": null
     },
     "source_class": "unknown"
+  },
+  {
+    "subject_key": "google-cloud | security-incident | gemini-4-code-theft-2026-12",
+    "claim": "On December 24 and 25, 2026, an attacker broke into a standalone Google cloud testing environment and copied code from versions of two Gemini models, Gemini 4 Hydrogen and Gemini 4 Carbon. The attacker exploited a vulnerability involving an employee credential. Alphabet disclosed it on December 29 in an SEC 8-K filed as a material cybersecurity incident. Per the filing, there are no signs of model tampering, insider involvement or unauthorized access to customer, user or training data. Google has blocked the attacker's access to the environment and is working with law enforcement.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models - Gemini 4 Hydrogen and Gemini 4 Carbon.",
+    "as_of": "2026-12-29",
+    "confidence": "high",
+    "id": "c_7d8f2302c7be",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.cbsnews.com/news/alphabet-gemini-code-stolen-cloud-breach/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://thehackernews.com/2026/12/google-confirms-hackers-stole-gemini-4.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "filing"
+  },
+  {
+    "subject_key": "google-cloud | security-incident | gemini-code-exfiltration-2026-12",
+    "claim": "On December 29, 2026, Alphabet reported a material cybersecurity incident in an 8-K. On December 24 and 25, an attacker got into a standalone cloud testing environment hosting Gemini models. The attacker exploited a vulnerability involving an employee credential and copied code from versions of two widely available models, Gemini 4 Hydrogen and Gemini 4 Carbon. Google says it blocked the access and sees no signs of model tampering, insider involvement or unauthorized access to customer, user or training data. It has seen no indication that the attacker reached its other models, including unreleased ones. Products and operations continue to run normally, and Google is working with law enforcement.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+    "source_tier": "primary",
+    "evidence_excerpt": "The attacker exploited a vulnerability involving an employee credential to obtain copies of code from versions of two widely available AI models",
+    "as_of": "2026-12-29",
+    "confidence": "high",
+    "id": "c_f6620f016b42",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://9to5google.com/2026/12/29/google-intrusion-gemini-copied/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "filing"
+  },
+  {
+    "subject_key": "google-cloud | launch | agent-substrate-gke-rl-2026-12",
+    "claim": "On December 17, 2026, Google Cloud expanded Agent Substrate on GKE for large-scale agentic reinforcement learning and evaluations, and introduced env-rl, a rollout stack built on it. In Google's burst benchmark, one GKE cluster launched 1 million concurrent sandboxes in under 28 seconds with zero failures, which Google says is 1.9x faster than the nearest public benchmark. That burst run used ephemeral database settings.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://cloud.google.com/blog/topics/ai-infrastructure/scaling-agent-substrate-on-gke-1m-rl-sandboxes-in-28s",
+    "source_tier": "primary",
+    "evidence_excerpt": "Agent Substrate on a single GKE cluster launched 1M concurrent sandboxes in under 28 seconds with zero failures",
+    "as_of": "2026-12-17",
+    "confidence": "high",
+    "id": "c_2a74b7afc5b4",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://cloud.google.com/blog/topics/ai-infrastructure/whats-new-in-ai-infrastructure-this-month",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "google-cloud | partnership | thales-germany-sovereign-cloud-2026-12",
+    "claim": "On December 16, 2026, Google Cloud and Thales started early access for Google Cloud Dedicated in Germany, with general availability planned for 2027. Operational custody of the isolated data centers in the Berlin-Brandenburg region is moving to Thales Secure Cloud Deutschland GmbH, and customers contract with that company under German law. Planned services at launch include GKE Autopilot, BigQuery, Cloud Run, GPUs and open-weight models such as Gemma. Gemini platform is on the roadmap.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://cloud.google.com/blog/products/identity-security/advancing-sovereign-hyperscaler-innovation-in-germany",
+    "source_tier": "primary",
+    "evidence_excerpt": "Google Cloud Dedicated has entered its operational transition phase, initiating early-access operations ahead of general availability in 2027.",
+    "as_of": "2026-12-16",
+    "confidence": "high",
+    "id": "c_43fda7f1d093",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-29",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_a3ca97bdaa6e",
+    "subject_key": "objection | gemini-4-code-theft-2026-12 | current",
+    "claim": "**\"Someone broke in and copied Gemini code. Why should we trust it with our data?\"**\n\nOn December 24 and 25, an attacker used a vulnerability involving an employee credential to get into a standalone cloud testing environment and copied code from versions of Gemini 4 Hydrogen and Gemini 4 Carbon. Per Alphabet's 8-K, there are no signs of model tampering or unauthorized access to customer, user or training data. Google has blocked the attacker's access, is working with law enforcement and says products continue to run normally.\n\n**So what:** Send the security team the 8-K today and walk them through what was copied and what the filing says about their data. Keep the Gemini evaluation moving while they review it.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 8,
+    "as_of": "2026-12-29",
+    "updated_on": "2026-12-29",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_f6620f016b42",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+      "source_tier": "primary",
+      "as_of": "2026-12-29",
+      "fact_id": "c_f6620f016b42",
+      "stamped_on": "2026-12-29",
+      "source_class": "filing"
+    }
   }
 ]
