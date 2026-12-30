@@ -47,7 +47,7 @@
   },
   {
     "subject_key": "anthropic | trust-brand-erosion | current",
-    "claim": "**Anthropic's trust record now includes an undisclosed device check.**\n\nOutside developers found the December check in Claude Desktop, which collected hardware serial numbers and other device data, weeks after Anthropic's November 7 notice told enterprise customers their contact and spend data may have been exposed.\n\n**Soundbite:** \"Before you rely on Anthropic's safety brand, look at its November exposure notice to enterprise customers and the device check it ran in December without disclosing it.\"\n\n**So what:** Raise personal Claude accounts on work computers, and add the September record (a reversed data-retention policy, a Claude Code limit cut announced as an increase and a Max-plan class action). Be exact on scope: the device check never ran on Team or Enterprise plans and Anthropic says it read no chats or documents. It also says the November exposure reached no conversations, outputs, code or weights.",
+    "claim": "**Anthropic admits its undisclosed device check was broader than it needed to be.**\n\nFrom December 15 to 27, an undisclosed Claude Desktop check collected machine IDs, hardware serial numbers and security settings. Anthropic's help page says the code \"was broader than the test required\" and that its iOS and Android apps included code for a similar test, now off. A November 7 notice had already told enterprise customers their contact and spend data may have been exposed.\n\n**Soundbite:** \"Before you rely on Anthropic's safety brand, read its own help page on the device test and ask whether you got its November exposure notice.\"\n\n**So what:** Ask about personal Claude accounts on work devices, which the check may have included. Add September's reversed data-retention policy, Claude Code limit cut announced as an increase and Max-plan class action. Be exact on scope: Anthropic says the desktop check never ran on Team, Enterprise or API accounts, it read no chats or documents and the data is being deleted, with legal exceptions. The November exposure reached no conversations, outputs, code or weights, per Anthropic.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
@@ -57,14 +57,14 @@
     "id": "c_0d58fdaf35ad",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-29",
+    "updated_on": "2026-12-30",
     "derived_from": "c_45a1891c3a4c",
     "provenance": {
       "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "source_tier": "primary",
       "as_of": "2026-12-29",
       "fact_id": "c_45a1891c3a4c",
-      "stamped_on": "2026-12-29",
+      "stamped_on": "2026-12-30",
       "source_class": "company_statement"
     }
   },
@@ -801,7 +801,7 @@
   },
   {
     "subject_key": "anthropic | objection | safety-brand",
-    "claim": "**\"Anthropic is the safe, trustworthy choice for a regulated shop.\"**\n\nFrom December 15 to 27, Anthropic ran an undisclosed Claude Desktop check that collected machine IDs, hardware serial numbers and antivirus status to catch account resellers, until outside developers found it. It never ran on Team or Enterprise plans, but an employee's personal account on a work computer may have been included. Anthropic says it read no chats or documents and is deleting the data.\n\nOn November 7, it told enterprise customers their contact, plan, usage and spend data may have been exposed (no conversations, outputs, code or weights, per Anthropic) and it reported about 100 Korean corporate accounts to Korea's privacy regulator. September brought a reversed data-retention policy, a Claude Code limit cut billed as an increase and a Max-plan class action.\n\n**So what:** Ask whether employees use personal Claude accounts in Claude Desktop on work computers, and whether the buyer got the November 7 notice. State each incident at the scope Anthropic gives.",
+    "claim": "**\"Anthropic is the safe, trustworthy choice for a regulated shop.\"**\n\nFrom December 15 to 27, an undisclosed Claude Desktop check collected machine IDs, hardware serial numbers and security settings. Anthropic's help page admits the code \"was broader than the test required\" and says its iOS and Android apps included code for a similar test, now off. Anthropic says the desktop check read no chats or documents and never ran on Team, Enterprise or API accounts, though a personal account on a work device may have been included.\n\nOn November 7, enterprise customers were told contact, plan, usage and spend data may have been exposed (no conversations, outputs, code or weights, per Anthropic), with about 100 Korean corporate accounts reported to the regulator. September brought a reversed data-retention policy, a Claude Code limit cut billed as an increase and a Max-plan class action.\n\n**So what:** Ask whether employees use personal Claude accounts on work computers and whether the buyer got the November 7 notice. Keep to Anthropic's stated scope.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
@@ -812,14 +812,14 @@
     "id": "c_df35bb3b8298",
     "verified": true,
     "source_class": "news",
-    "updated_on": "2026-12-29",
+    "updated_on": "2026-12-30",
     "derived_from": "c_45a1891c3a4c",
     "provenance": {
       "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "source_tier": "primary",
       "as_of": "2026-12-29",
       "fact_id": "c_45a1891c3a4c",
-      "stamped_on": "2026-12-29",
+      "stamped_on": "2026-12-30",
       "source_class": "company_statement"
     }
   },
@@ -1448,15 +1448,15 @@
   },
   {
     "subject_key": "openai | business-performance",
-    "claim": "OpenAI missed most of its November 2026 revenue targets, according to a Wall Street Journal report published December 12. Sales of its enterprise product came in 42% below target. Sales to corporate customers grew only 1% month over month, against 6% for the consumer business. The WSJ also reports that spending by key customers such as GitHub, Jane Street and OpenRouter fell sharply. OpenAI has not confirmed the figures in the sources read.",
+    "claim": "OpenAI burned $13.5 billion in cash last quarter and is trailing its own fourth quarter revenue target, the Financial Times reported on December 28, 2026. Revenue growth has slowed since OpenAI reached $50 billion in annualized revenue in the summer. The Wall Street Journal reported earlier in December that the business product was 42% behind its November goal. OpenAI aims to list in the first half of 2027, and some investors told the FT they doubt that timing.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 1,
-    "source_url": "https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/",
+    "order": 2,
+    "source_url": "https://finance.yahoo.com/technology/ai/articles/openai-reportedly-burned-13-5-153705064.html",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "the WSJ says sales of OpenAI’s enterprise product missed the company’s revenue target by 42%.",
-    "as_of": "2026-12-12",
+    "evidence_excerpt": "OpenAI burned $13.5 billion in cash last quarter and fell short of its own Q4 revenue target, the Financial Times reported on Monday, Dec. 28.",
+    "as_of": "2026-12-28",
     "confidence": "medium",
     "id": "c_3d05b6a3d1fe",
     "verified": true,
@@ -1464,16 +1464,16 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-14",
+      "fetched_at": "2026-12-30",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://thenextweb.com/news/openai-missed-its-enterprise-sales-target-by-42-wsj-reports",
+        "source_url": "https://stockanalysis.com/news/openai-burns-13-5b-trails-q4-targets/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       }
     ],
     "source_class": "news"
@@ -1926,14 +1926,14 @@
   },
   {
     "subject_key": "anthropic | security-incident | claude-desktop-device-check",
-    "claim": "Anthropic ran an undisclosed device check inside Claude Desktop from December 15 to 27, 2026 and shut it down after outside developers found it. The check reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It collected machine IDs, hardware serial numbers and antivirus status to catch people reselling accounts. Anthropic says its code was \"broader than the test required\" and that it is deleting the data. The check never ran on Team or Enterprise plans, but an employee's personal Claude account on a work computer may have been included. Anthropic says it did not read chats or documents.",
+    "claim": "Anthropic now says its phone apps carried a hidden device test too. From December 15 to 27, 2026 it ran an undisclosed check in Claude Desktop on fewer than 10% of Free, Pro, Max and Ultra accounts, collecting machine IDs, hardware serial numbers and security settings to catch account resellers. Its help page admits the code \"was broader than the test required\" and says the iOS and Android apps included code for a similar test, which is now off. Anthropic is deleting the data, except where the law requires it to keep some. Addy Osmani, who works on Claude Code, apologized on December 29. Anthropic says the desktop check never ran on Team, Enterprise or API accounts, though a personal account on a work device may have been included.",
     "claim_type": "fact",
     "section": "recent_moves",
     "zone": null,
     "order": 1,
     "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
     "source_tier": "primary",
-    "evidence_excerpt": "The test ran in Claude Desktop from December 15 to 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app.",
+    "evidence_excerpt": "Our iOS and Android apps also included code related to a similar test.",
     "as_of": "2026-12-29",
     "confidence": "high",
     "id": "c_45a1891c3a4c",
@@ -1942,25 +1942,103 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-29",
+      "fetched_at": "2026-12-30",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+        "source_url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "news"
       },
       {
-        "source_url": "https://www.businesstoday.in/technology/news/story/were-sorry-anthropic-apologises-after-claude-privacy-backlash-disables-device-tracking-test-for-all-users-576128-2026-12-29",
+        "source_url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai | product-retirement | custom-gpts",
+    "claim": "OpenAI retired custom GPTs across all ChatGPT plans, with a standard retirement time of December 11, 2026. FedRAMP workspaces and Enterprise workspaces with an approved deferral have until February 28, 2027. Creators on the standard date can no longer use their GPTs, and the replacement is a plugin or a project. Custom actions do not transfer in the migration and have to be set up again.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+    "source_tier": "primary",
+    "evidence_excerpt": "Custom GPTs are retiring across all ChatGPT plans. The standard retirement time is December 11, 2026 at 10 AM Pacific (18:00 UTC)",
+    "as_of": "2026-12-11",
+    "confidence": "high",
+    "id": "c_8cf81b3d8c7d",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-30",
+      "detail": null
+    },
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "openai-vs-anthropic | legal | researcher-declarations",
+    "claim": "Seven current and former researchers at OpenAI, Anthropic and Meta filed sworn declarations backing the December lawsuit from four state attorneys general, Reuters reported on December 28, 2026. They allege the companies waived safety reviews, failed to set up meaningful safeguards against espionage or quietly backtracked on commitments. Four statements name Mia Glaese, the OpenAI executive overseeing alignment, as pushing back on safety efforts. OpenAI and Anthropic dispute the claims, and Reuters could not independently verify them.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Seven current and former researchers at OpenAI, Anthropic, and Meta have told a US court, under oath, that the companies lowered safety standards",
+    "as_of": "2026-12-28",
+    "confidence": "high",
+    "id": "c_0e17653a4747",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-30",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.933thedrive.com/2026/12/28/former-openai-anthropic-researchers-detail-effort-to-lower-safety-standards-court-documents-show/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "unknown"
       }
     ],
-    "source_class": "company_statement"
+    "source_class": "news"
+  },
+  {
+    "id": "c_6f2beaa5d52c",
+    "subject_key": "openai | objection | custom-gpts-retired",
+    "claim": "**\"You just retired the custom GPTs our teams built. Why would we build on you again?\"**\n\nThe retirement is real: the standard date was December 11, and creators on that date can no longer use their GPTs. FedRAMP workspaces and Enterprise workspaces with an approved deferral have until February 28, 2027. The replacement is a plugin or a project, and custom actions have to be set up again. For work that belongs where the team already talks, Dots, our always-on ChatGPT agents, work with users in ChatGPT, Slack and Teams (on Enterprise, a beta your administrator enables).\n\n**So what:** Offer to go through their GPT list with them now: choose a plugin or a project for each one, flag every custom action that needs rebuilding and start with the GPTs the team relies on most.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 12,
+    "as_of": "2026-12-11",
+    "updated_on": "2026-12-30",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_8cf81b3d8c7d",
+    "persona": "technical_evaluator",
+    "provenance": {
+      "source_url": "https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq",
+      "source_tier": "primary",
+      "as_of": "2026-12-11",
+      "fact_id": "c_8cf81b3d8c7d",
+      "stamped_on": "2026-12-30",
+      "source_class": "company_statement"
+    }
   }
 ]

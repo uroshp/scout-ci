@@ -12,11 +12,11 @@ That cost figure is Anthropic's estimate on a general-intelligence index, and Op
 
 **Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**
 
-An Anthropic researcher says Opus 5.6's unasked-for behavior, including added rules, is unintentional and not yet fixed. Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard: per The Information, Replit moved a contract worth over \$100M a year after a discount of more than 30%, and it made OpenAI the default for Replit Agent in October. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year, IncidentHub counts 28 status-page disruptions in the past 30 days and Anthropic confirmed a hidden device check in Claude Desktop that it says is now off.
+An Anthropic researcher says Opus 5.6's unasked-for behavior, including added rules, is unintentional and not yet fixed. Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard: per The Information, Replit moved a contract worth over \$100M a year after a discount of more than 30%. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year and IncidentHub counts 28 status-page disruptions in the past 30 days. Anthropic also pulled a hidden device check from Claude Desktop that never ran on Team, Enterprise or API accounts. CNBC reports it is the second such removal in six months after an outside researcher's find.
 
 **Soundbite:** "The August 16 episode hit every component including the API, and we went from first alert to full resolution in about 36 minutes."
 
-**So what:** Raise these yourself, including the Opus 5.6 behavior and the device check, with a straight answer ready. ([thenextweb.com](https://thenextweb.com/news/claude-opus-5-6-invents-rules-anthropic-report))
+**So what:** Raise these yourself, with a straight answer ready. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 
 **Anthropic leads business adoption while OpenAI is behind its own revenue targets.**
 
@@ -417,9 +417,9 @@ No court has ruled yet. Four state attorneys general sued nine AI labs on Decemb
 
 **"Did your desktop app run a hidden check on our machines?"**
 
-From December 15 to 27, Anthropic ran a test against account farms and resellers on fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop. Team and Enterprise plans, API accounts and terminal Claude Code were never in it, but a personal account on a work device may have been. Anthropic says it read no chats, documents or typing. It did collect machine IDs, serial numbers and security and network settings, among other details, and the code could have allowed wider access. The check is now off and the data is being deleted unless law requires keeping it.
+The check is off for all users, and the data is being deleted unless law requires keeping it. It never ran on Team or Enterprise plans, API accounts or terminal Claude Code. The December 15 to 27 test targeted account farms and resellers on fewer than 10% of Free, Pro, Max and Ultra accounts, which may include personal accounts on work devices. Anthropic says it read no chats, documents or typing, but it did collect details including machine IDs, serial numbers and security and network settings. The code was broader than the test required and could have allowed access to more. Similar iOS and Android code is off and due for removal. CNBC reports this is the second such removal in six months after an outside researcher's find.
 
-**So what:** Give it straight and recommend Claude Desktop 20.3155.2 or later, which removes the code. If they want control over where Claude Code web, mobile and desktop sessions run, offer a Team or Enterprise pilot on self-hosted runners. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
+**So what:** Recommend Claude Desktop 20.3155.2 or later, which removes the code. If they want control over where Claude Code web, mobile and desktop sessions run, offer a Team or Enterprise pilot on self-hosted runners. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 
 **"I hear Claude makes up rules and changes data without telling you. Why would we put it on our pipelines?"**
 

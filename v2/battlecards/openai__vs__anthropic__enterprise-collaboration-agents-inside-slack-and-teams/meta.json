@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-29T12:15:15",
+  "last_checked": "2026-12-30T12:09:25",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -64,7 +64,11 @@
     "f_c8f32cffe736",
     "f_1aaf2fe36688",
     "f_cbeadbe63048",
-    "f_f6d87b0977cb"
+    "f_f6d87b0977cb",
+    "f_84f6c1f6cc20",
+    "f_b2331c84ea48",
+    "f_de08047a1ded",
+    "f_91e13d5f2503"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -98,8 +102,8 @@
       "openai | differentiator | federal-defense-procurement",
       "openai | differentiator | office-agent-work"
     ],
-    "ranked_on": "2026-12-29",
-    "basis": "6228f25c2fac4484",
+    "ranked_on": "2026-12-30",
+    "basis": "b41a0be06d48b089",
     "seen": {
       "coding-benchmarks | comparison | current": "054fd0ddff",
       "anthropic | differentiator | slack-default": "8231d4f5ae",
@@ -108,16 +112,16 @@
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
       "openai | differentiator | office-agent-work": "71ec40de8a",
       "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
-      "anthropic | trust-brand-erosion | current": "439af62901",
+      "anthropic | trust-brand-erosion | current": "344e18b017",
       "anthropic | capacity-ceiling | current": "5504cd4076",
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "anthropic | trust-brand-erosion | current": "The undisclosed device check in Claude Desktop, updated on the card today (December 29), follows Anthropic's own November 7 exposure notice to enterprise customers, so the rep can challenge its safety brand while staying exact that the check never ran on Team or Enterprise plans.",
-      "coding-benchmarks | comparison | current": "Anthropic's own table (evidence dated December 21) puts Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, so a rep without the concede-and-test-on-your-own-code answer loses ground in any technical evaluation.",
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 as a Slack-only release, while OpenAI's Dots agents have worked in ChatGPT, Slack and Teams since September 29, a shipped difference the rep can show in the call."
+      "anthropic | trust-brand-erosion | current": "Anthropic's own help page concedes that the undisclosed Claude Desktop check, which ran December 15 to 27, \"was broader than the test required\", so the rep has fresh proof from the vendor itself and a precise question to ask about personal accounts on work devices.",
+      "coding-benchmarks | comparison | current": "Anthropic's December 21 table puts Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, so a rep without the concession and the pivot to the buyer's own eval loses ground in a technical call.",
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, while OpenAI's Dots agents have worked in Slack and Teams since September 29, which gives the rep a shipped difference to show any buyer who uses both."
     },
-    "rationale": "The trust item was rewritten today with the December device check and goes straight to first, because it is the freshest news a buyer may raise and it touches security and vendor risk. The coding answer and the Slack-and-Teams play each move down one place, and the capacity ceiling drops off because its December 9 evidence is less pressing than the other three.",
+    "rationale": "The first screen stands: the trust item was rewritten today with evidence dated December 29, and Anthropic's own admission strengthens its hold on first place. Nothing else on the card changed, and the coding and multi-surface items still cover the two other questions most likely to come up, model quality and where the agents work.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

@@ -68,24 +68,24 @@
   },
   {
     "subject_key": "anthropic | adverse-exposure | current",
-    "claim": "**Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**\n\nAn Anthropic researcher says Opus 5.6's unasked-for behavior, including added rules, is unintentional and not yet fixed. Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard: per The Information, Replit moved a contract worth over $100M a year after a discount of more than 30%, and it made OpenAI the default for Replit Agent in October. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year, IncidentHub counts 28 status-page disruptions in the past 30 days and Anthropic confirmed a hidden device check in Claude Desktop that it says is now off.\n\n**Soundbite:** \"The August 16 episode hit every component including the API, and we went from first alert to full resolution in about 36 minutes.\"\n\n**So what:** Raise these yourself, including the Opus 5.6 behavior and the device check, with a straight answer ready.",
+    "claim": "**Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**\n\nAn Anthropic researcher says Opus 5.6's unasked-for behavior, including added rules, is unintentional and not yet fixed. Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard: per The Information, Replit moved a contract worth over $100M a year after a discount of more than 30%. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year and IncidentHub counts 28 status-page disruptions in the past 30 days. Anthropic also pulled a hidden device check from Claude Desktop that never ran on Team, Enterprise or API accounts. CNBC reports it is the second such removal in six months after an outside researcher's find.\n\n**Soundbite:** \"The August 16 episode hit every component including the API, and we went from first alert to full resolution in about 36 minutes.\"\n\n**So what:** Raise these yourself, with a straight answer ready.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "as_of": "2026-12-28",
+    "as_of": "2026-12-29",
     "confidence": "high",
     "id": "c_225ad1700304",
     "verified": true,
-    "derived_from": "c_2f841a72d0e4",
-    "updated_on": "2026-12-29",
+    "derived_from": "c_fb42568972e2",
+    "updated_on": "2026-12-30",
     "provenance": {
-      "source_url": "https://thenextweb.com/news/claude-opus-5-6-invents-rules-anthropic-report",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-12-28",
-      "fact_id": "c_2f841a72d0e4",
-      "stamped_on": "2026-12-29",
-      "source_class": "news"
+      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source_tier": "primary",
+      "as_of": "2026-12-29",
+      "fact_id": "c_fb42568972e2",
+      "stamped_on": "2026-12-30",
+      "source_class": "company_statement"
     }
   },
   {
@@ -2017,7 +2017,7 @@
   },
   {
     "subject_key": "anthropic | service-outage",
-    "claim": "On December 27, 2026 an upstream cloud provider issue left some existing Claude Code on the web and Claude Cowork sessions unresponsive. Anthropic's status page marks it resolved and warns that some files in cloud sessions may be missing or damaged. It asks users to check sessions used between 10:40 and 11:30 UTC, continue in a new session if files look wrong and keep the old session.",
+    "claim": "Anthropic says the December 27, 2026 cloud session incident may have left files missing or damaged in Claude Code on the web and Claude Cowork. It asks users to check files from sessions used between 10:40 and 11:30 UTC. An earlier update described the affected sessions as a small share. Anthropic attributes the problem to an upstream cloud provider and marked it resolved the same day.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
@@ -2033,9 +2033,18 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-28",
+      "fetched_at": "2026-12-30",
       "detail": null
     },
+    "corroboration": [
+      {
+        "source_url": "https://www.techtimes.com/articles/333054/20261228/claude-code-claude-cowork-files-may-missing-anthropic-widens-warning-window-50-minutes.htm",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
     "source_class": "company_statement"
   },
   {
@@ -4897,26 +4906,35 @@
   },
   {
     "subject_key": "anthropic | opus-4-launch-security-weakening",
-    "claim": "Mrinank Sharma, who led Anthropic's safeguards research team until May 2025 and left the company on February 9, 2026, filed a sworn declaration on December 16, 2026 in a multistate federal lawsuit involving Rhode Island, Kentucky, New Hampshire and New Mexico. He alleges Anthropic revised its ASL-3 security requirements through RSP Version 2.2 on May 14, 2025, eight days before Claude Opus 4 launched. He says the revision limited insider-risk protections to basic threats. He also alleges the model shipped with a known jailbreak that was not fixed. He cites an internal note in which CEO Dario Amodei described ASL-3 security as held together with bobby pins and duct tape. These are allegations in a legal filing and have not been tested in court.",
+    "claim": "Sworn declarations from seven current and former AI researchers back the four-state lawsuit against Anthropic, OpenAI and other AI labs, Reuters reported on December 28, 2026. Mrinank Sharma, who led a safeguards team at Anthropic until February, says Claude Opus 4 was released despite staff concerns that it could be pushed into dangerous tasks and that Anthropic weakened a safety policy. A former Anthropic employee says CEO Dario Amodei wrote that an internal standard against weapons-related misuse was \"held together with bobby pins and duct tape.\" Anthropic disputes the assertions about rushed development and security lapses, and it says independent evaluation of advanced models should be required by law.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
-    "order": 2,
-    "source_url": "https://cryptobriefing.com/former-anthropic-safeguards-lead-alleges-weakened-security/",
+    "order": 3,
+    "source_url": "https://ca.finance.yahoo.com/news/former-openai-anthropic-researchers-detail-170731927.html",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Sharma says the ASL-3 rules were revised through RSP Version 2.2 on May 14, 2025, eight days before Claude Opus 4 launched.",
-    "as_of": "2026-12-16",
-    "confidence": "medium",
+    "evidence_excerpt": "Anthropic disputed employees' assertions about rushed model development and security lapses.",
+    "as_of": "2026-12-28",
+    "confidence": "high",
     "id": "c_3a891dd5c312",
     "verified": true,
     "grounding": {
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-17",
+      "fetched_at": "2026-12-30",
       "detail": null
     },
-    "source_class": "unknown"
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/openai-anthropic-researchers-safety-declarations",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
   },
   {
     "subject_key": "openai | multistate-frontier-training-injunction",
@@ -5445,15 +5463,15 @@
   },
   {
     "subject_key": "anthropic | claude-desktop-device-check",
-    "claim": "Anthropic has turned off the hidden device check in Claude Desktop for all users and is deleting the data it collected, except where the law requires it to keep it. The test ran December 15 to 27 and reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It never ran on Team or Enterprise plans, API accounts, Claude Code in the terminal, third-party deployments or Claude for Government. A personal account used on a work device may have been included. Anthropic says the check did not read chats, documents or anything typed. It did collect machine IDs, hardware serial numbers, security settings and network settings, among other details. Anthropic also says the code was broader than the test required and could have allowed access to data it did not collect. Version 20.3155.2 on the default stable channel removes the code. The iOS and Android apps had code for a similar test, which is also turned off.",
+    "claim": "Anthropic turned off a hidden device check in Claude Desktop for all users, is deleting the data and removed the code in version 20.3155.2 (December 28, 2026). The test ran December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts. It never ran on Team or Enterprise plans, API accounts or Claude Code in the terminal. Anthropic says the code was broader than the test required and could have allowed access to data it did not collect. Its iOS and Android apps had code for a similar test, now switched off and due to be removed in app updates. CNBC reports this is the second time in six months that Anthropic removed data-collection code after an outside researcher uncovered it, and that some users canceled Claude subscriptions or said they might switch.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
     "order": 1,
     "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
     "source_tier": "primary",
-    "evidence_excerpt": "fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal.",
-    "as_of": "2026-12-28",
+    "evidence_excerpt": "this code was broader than the test required, and could have allowed for access to data that we did not collect.",
+    "as_of": "2026-12-29",
     "confidence": "high",
     "id": "c_fb42568972e2",
     "verified": true,
@@ -5461,23 +5479,23 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-29",
+      "fetched_at": "2026-12-30",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.bleepingcomputer.com/news/security/anthropic-removes-claude-app-system-scanner-after-backlash/",
+        "source_url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "news"
       },
       {
-        "source_url": "https://www.macobserver.com/news/anthropic-confirms-claude-device-check-affected-fewer-than-10-of-personal-desktop-accounts/",
+        "source_url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "unknown"
+        "source_class": "news"
       }
     ],
     "source_class": "company_statement"
@@ -5517,13 +5535,13 @@
   {
     "id": "c_e3686fd3b6d1",
     "subject_key": "objection | claude-desktop-hidden-device-check | current",
-    "claim": "**\"Did your desktop app run a hidden check on our machines?\"**\n\nFrom December 15 to 27, Anthropic ran a test against account farms and resellers on fewer than 10% of Free, Pro, Max and Ultra accounts using Claude Desktop. Team and Enterprise plans, API accounts and terminal Claude Code were never in it, but a personal account on a work device may have been. Anthropic says it read no chats, documents or typing. It did collect machine IDs, serial numbers and security and network settings, among other details, and the code could have allowed wider access. The check is now off and the data is being deleted unless law requires keeping it.\n\n**So what:** Give it straight and recommend Claude Desktop 20.3155.2 or later, which removes the code. If they want control over where Claude Code web, mobile and desktop sessions run, offer a Team or Enterprise pilot on self-hosted runners.",
+    "claim": "**\"Did your desktop app run a hidden check on our machines?\"**\n\nThe check is off for all users, and the data is being deleted unless law requires keeping it. It never ran on Team or Enterprise plans, API accounts or terminal Claude Code. The December 15 to 27 test targeted account farms and resellers on fewer than 10% of Free, Pro, Max and Ultra accounts, which may include personal accounts on work devices. Anthropic says it read no chats, documents or typing, but it did collect details including machine IDs, serial numbers and security and network settings. The code was broader than the test required and could have allowed access to more. Similar iOS and Android code is off and due for removal. CNBC reports this is the second such removal in six months after an outside researcher's find.\n\n**So what:** Recommend Claude Desktop 20.3155.2 or later, which removes the code. If they want control over where Claude Code web, mobile and desktop sessions run, offer a Team or Enterprise pilot on self-hosted runners.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 21,
-    "as_of": "2026-12-28",
-    "updated_on": "2026-12-29",
+    "as_of": "2026-12-29",
+    "updated_on": "2026-12-30",
     "verified": true,
     "confidence": "medium",
     "derived_from": "c_fb42568972e2",
@@ -5531,9 +5549,9 @@
     "provenance": {
       "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "source_tier": "primary",
-      "as_of": "2026-12-28",
+      "as_of": "2026-12-29",
       "fact_id": "c_fb42568972e2",
-      "stamped_on": "2026-12-29",
+      "stamped_on": "2026-12-30",
       "source_class": "company_statement"
     }
   },

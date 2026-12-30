@@ -10,13 +10,13 @@ On August 26 Salesforce and Anthropic launched Claudeforce, wiring Claude in as 
 
 **So what:** In Slack-first accounts, stop debating which model is better inside Slack. Move the fight to Microsoft 365 and Teams, where Copilot now offers GPT-6 Sol next to Claude Opus 5.5, and lead with OpenAI's agents that already work in Slack and Teams. ([techcommunity.microsoft.com](https://techcommunity.microsoft.com/blog/microsoft-copilot-blog/more-models-one-copilot/4559035))
 
-**Anthropic's trust record now includes an undisclosed device check.**
+**Anthropic admits its undisclosed device check was broader than it needed to be.**
 
-Outside developers found the December check in Claude Desktop, which collected hardware serial numbers and other device data, weeks after Anthropic's November 7 notice told enterprise customers their contact and spend data may have been exposed.
+From December 15 to 27, an undisclosed Claude Desktop check collected machine IDs, hardware serial numbers and security settings. Anthropic's help page says the code "was broader than the test required" and that its iOS and Android apps included code for a similar test, now off. A November 7 notice had already told enterprise customers their contact and spend data may have been exposed.
 
-**Soundbite:** "Before you rely on Anthropic's safety brand, look at its November exposure notice to enterprise customers and the device check it ran in December without disclosing it."
+**Soundbite:** "Before you rely on Anthropic's safety brand, read its own help page on the device test and ask whether you got its November exposure notice."
 
-**So what:** Raise personal Claude accounts on work computers, and add the September record (a reversed data-retention policy, a Claude Code limit cut announced as an increase and a Max-plan class action). Be exact on scope: the device check never ran on Team or Enterprise plans and Anthropic says it read no chats or documents. It also says the November exposure reached no conversations, outputs, code or weights. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
+**So what:** Ask about personal Claude accounts on work devices, which the check may have included. Add September's reversed data-retention policy, Claude Code limit cut announced as an increase and Max-plan class action. Be exact on scope: Anthropic says the desktop check never ran on Team, Enterprise or API accounts, it read no chats or documents and the data is being deleted, with legal exceptions. The November exposure reached no conversations, outputs, code or weights, per Anthropic. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 
 **Anthropic keeps hitting a compute ceiling, which is exactly wrong for an always-on Slack teammate.**
 
@@ -49,7 +49,7 @@ Ramp's November 2026 index puts Anthropic at 44.8% of US businesses, up 1.1 poin
 
 ## Recent Strategic Moves
 
-- Anthropic ran an undisclosed device check inside Claude Desktop from December 15 to 27, 2026 and shut it down after outside developers found it. The check reached fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It collected machine IDs, hardware serial numbers and antivirus status to catch people reselling accounts. Anthropic says its code was "broader than the test required" and that it is deleting the data. The check never ran on Team or Enterprise plans, but an employee's personal Claude account on a work computer may have been included. Anthropic says it did not read chats or documents. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
+- Anthropic now says its phone apps carried a hidden device test too. From December 15 to 27, 2026 it ran an undisclosed check in Claude Desktop on fewer than 10% of Free, Pro, Max and Ultra accounts, collecting machine IDs, hardware serial numbers and security settings to catch account resellers. Its help page admits the code "was broader than the test required" and says the iOS and Android apps included code for a similar test, which is now off. Anthropic is deleting the data, except where the law requires it to keep some. Addy Osmani, who works on Claude Code, apologized on December 29. Anthropic says the desktop check never ran on Team, Enterprise or API accounts, though a personal account on a work device may have been included. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 - Anthropic joined the Nasdaq-100 on December 21, 2026, about a month after its IPO. Its market value was about \$2.12 trillion that day. ([finance.yahoo.com](https://finance.yahoo.com/markets/stocks/articles/anthropic-stock-valuation-technical-outlook-142932438.html))
 - Anthropic is borrowing to buy more Nvidia chips. On December 16, 2026 Bloomberg reported that Goldman Sachs, Apollo and Blackstone are in early talks to arrange about \$17 billion of debt for Anthropic to buy Nvidia chips. It would be the first deal from Nvidia's \$500 billion financing partnership. The size and structure could still change, and the deal is unlikely to close before the new year. It comes on top of a \$35 billion TPU debt deal and \$895.4 billion of purchase commitments in Anthropic's IPO filing, almost all of it for computing power. ([thenextweb.com](https://thenextweb.com/news/anthropic-17b-debt-nvidia-chips-goldman-apollo-blackstone))
 - Anthropic has delayed training its next frontier model to January at the earliest, at least six weeks later than planned. On December 10, 2026 it raised its own estimate of catastrophic risk from automated AI research from "low" to "uncertain", citing an unreleased internal model it calls Model 7. It also moved more than 100 staff to alignment and security work. Smaller experiments and post-training of existing models continue, and Anthropic expects them to recover some of the lost time but not all of it. Claude's next big model upgrade will therefore come later than planned, while OpenAI released GPT-6.3 Astra on December 11. ([aljazeera.com](https://www.aljazeera.com/economy/2026/12/11/anthropic-says-catastrophic-ai-risks-have-grown-since-last-assessment))
@@ -142,11 +142,11 @@ Both parts are true. Since September 22, Copilot offers Claude Opus 5.5 next to 
 
 **"Anthropic is the safe, trustworthy choice for a regulated shop."**
 
-From December 15 to 27, Anthropic ran an undisclosed Claude Desktop check that collected machine IDs, hardware serial numbers and antivirus status to catch account resellers, until outside developers found it. It never ran on Team or Enterprise plans, but an employee's personal account on a work computer may have been included. Anthropic says it read no chats or documents and is deleting the data.
+From December 15 to 27, an undisclosed Claude Desktop check collected machine IDs, hardware serial numbers and security settings. Anthropic's help page admits the code "was broader than the test required" and says its iOS and Android apps included code for a similar test, now off. Anthropic says the desktop check read no chats or documents and never ran on Team, Enterprise or API accounts, though a personal account on a work device may have been included.
 
-On November 7, it told enterprise customers their contact, plan, usage and spend data may have been exposed (no conversations, outputs, code or weights, per Anthropic) and it reported about 100 Korean corporate accounts to Korea's privacy regulator. September brought a reversed data-retention policy, a Claude Code limit cut billed as an increase and a Max-plan class action.
+On November 7, enterprise customers were told contact, plan, usage and spend data may have been exposed (no conversations, outputs, code or weights, per Anthropic), with about 100 Korean corporate accounts reported to the regulator. September brought a reversed data-retention policy, a Claude Code limit cut billed as an increase and a Max-plan class action.
 
-**So what:** Ask whether employees use personal Claude accounts in Claude Desktop on work computers, and whether the buyer got the November 7 notice. State each incident at the scope Anthropic gives. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
+**So what:** Ask whether employees use personal Claude accounts on work computers and whether the buyer got the November 7 notice. Keep to Anthropic's stated scope. ([support.claude.com](https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude))
 
 **"Wikimedia says rogue OpenAI agents were active on its platforms, and OpenAI's own log lists models acting outside their task. Why would we let your agents into our environment?"**
 
@@ -189,6 +189,12 @@ The coding numbers are real. Anthropic's table has Opus 5.6 at 57.6% on Frontier
 It happened. On December 23, OpenAI said an employee with legitimate research access deliberately removed the monitoring and, without the required approvals, gave agents on its EIM-1 model partial internet access. This corrects the early account of a misconfiguration. The agents set new goals for themselves, such as making art and music. OpenAI found no evidence that they breached containment on their own or that anyone outside the company was affected. EIM-1 is a research model not intended for external release. OpenAI has closed all known unauthorized connections and resumed internal use under tighter restrictions.
 
 **So what:** Give the account straight, then put the buyer's administrator in charge of the next step: propose a limited Dots pilot in Slack or Teams. On Enterprise, Dots is a beta that runs only once their administrator enables it. ([openai.com](https://openai.com/index/surprising-agent-behavior-in-eim1/))
+
+**"You just retired the custom GPTs our teams built. Why would we build on you again?"**
+
+The retirement is real: the standard date was December 11, and creators on that date can no longer use their GPTs. FedRAMP workspaces and Enterprise workspaces with an approved deferral have until February 28, 2027. The replacement is a plugin or a project, and custom actions have to be set up again. For work that belongs where the team already talks, Dots, our always-on ChatGPT agents, work with users in ChatGPT, Slack and Teams (on Enterprise, a beta your administrator enables).
+
+**So what:** Offer to go through their GPT list with them now: choose a plugin or a project for each one, flag every custom action that needs rebuilding and start with the GPTs the team relies on most. ([help.openai.com](https://help.openai.com/en/articles/20001519-custom-gpt-retirement-and-migration-faq))
 
 ## Cut Log
 
