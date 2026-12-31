@@ -427,6 +427,12 @@ Users report that Claude Opus 5.6 adds rules nobody asked for. A Stanford resear
 
 **So what:** Say plainly that it is still open. Offer a pilot on a copy of their data, clear out the rules the model writes for itself (Douglas's advice) and compare input with output before anything reaches production. ([thenextweb.com](https://thenextweb.com/news/claude-opus-5-6-invents-rules-anthropic-report))
 
+**"Could Anthropic cut off our access or audit us, the way it went with SpaceX and Tesla?"**
+
+The complaint reported by the New York Times was specific: SpaceX was training Grok, a rival model, on Claude. Anthropic prohibits competitors from using Claude's answers to train rival models. Tesla employees had access back within days, and Elon Musk says Tesla signed a long-term deal to use Anthropic's AI in the week before December 30. SpaceX engineers who worked on Grok training stayed cut off, and Anthropic gained the right to audit SpaceX's use of its models. Musk says he suspended access himself over data ownership.
+
+**So what:** State the rule at its exact scope: competitors may not train rival models on Claude's answers. Ask whether the buyer is building a model that competes with Claude. If the answer is no, use Tesla as the proof point: back within days and, per Musk, now signed to a long-term deal. ([finance.yahoo.com](https://finance.yahoo.com/technology/article/musk-reveals-long-term-tesla-deal-with-anthropic-after-report-spacex-secretly-used-its-ai-to-train-grok-185059921.html))
+
 ## Cut Log
 
 This is what verification removed or corrected during fact-checking, and why.

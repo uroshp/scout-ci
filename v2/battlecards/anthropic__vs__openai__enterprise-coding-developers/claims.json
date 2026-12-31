@@ -5703,5 +5703,99 @@
       "stamped_on": "2026-12-29",
       "source_class": "news"
     }
+  },
+  {
+    "subject_key": "anthropic | spacex-tesla-access-cutoff",
+    "claim": "**Claude access at SpaceX and Tesla was shut off in November after Anthropic complained that SpaceX was training Grok on Claude.** The New York Times reported on December 30, 2026 that SpaceX shut down projects involving hundreds of workers after complaints from Anthropic executives. Tesla employees got access back within days, SpaceX engineers who worked on Grok training stayed cut off, and Anthropic gained the right to audit SpaceX's use of its models. Anthropic prohibits competitors from using Claude's answers to train rival models. Elon Musk says he suspended access himself in a dispute over data ownership that was resolved within days, and that Tesla signed a long-term deal to use Anthropic's AI in the week before December 30.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://finance.yahoo.com/technology/article/musk-reveals-long-term-tesla-deal-with-anthropic-after-report-spacex-secretly-used-its-ai-to-train-grok-185059921.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Following complaints from Anthropic executives last month, SpaceX shut down projects involving hundreds of workers training Grok on Anthropic's AI",
+    "as_of": "2026-12-30",
+    "confidence": "medium",
+    "id": "c_0edc8739fe17",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-31",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://decrypt.co/385814/spacex-stock-sinks-musk-engineers-secretly-using-claude-train-grok",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://seekingalpha.com/news/4687601-anthropic-cuts-off-spacex-tesla-access-to-ai-models-over-alleged-misuse-report",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | blocked-intrusion-attempts",
+    "claim": "Anthropic blocked attempts to break into its systems in the last week of December 2026. CEO Dario Amodei wrote on X on December 30 that the company avoided being compromised, and said it will greatly increase security investment even if that slows model development. Reuters, citing a person familiar with the matter, reported that source code, models, model weights, customer data and employee data were unaffected.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Anthropic’s source code, models and model weights were reportedly unaffected, with customer and employee data also left untouched.",
+    "as_of": "2026-12-30",
+    "confidence": "high",
+    "id": "c_de17c894eec9",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-31",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://www.france24.com/en/live-news/20261231-anthropic-ceo-says-hack-prevented-days-after-google-code-stolen",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "id": "c_4b4c37c109f4",
+    "subject_key": "objection | spacex-tesla-access-cutoff | current",
+    "claim": "**\"Could Anthropic cut off our access or audit us, the way it went with SpaceX and Tesla?\"**\n\nThe complaint reported by the New York Times was specific: SpaceX was training Grok, a rival model, on Claude. Anthropic prohibits competitors from using Claude's answers to train rival models. Tesla employees had access back within days, and Elon Musk says Tesla signed a long-term deal to use Anthropic's AI in the week before December 30. SpaceX engineers who worked on Grok training stayed cut off, and Anthropic gained the right to audit SpaceX's use of its models. Musk says he suspended access himself over data ownership.\n\n**So what:** State the rule at its exact scope: competitors may not train rival models on Claude's answers. Ask whether the buyer is building a model that competes with Claude. If the answer is no, use Tesla as the proof point: back within days and, per Musk, now signed to a long-term deal.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 23,
+    "as_of": "2026-12-30",
+    "updated_on": "2026-12-31",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_0edc8739fe17",
+    "persona": "exec_top_down",
+    "provenance": {
+      "source_url": "https://finance.yahoo.com/technology/article/musk-reveals-long-term-tesla-deal-with-anthropic-after-report-spacex-secretly-used-its-ai-to-train-grok-185059921.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-30",
+      "fact_id": "c_0edc8739fe17",
+      "stamped_on": "2026-12-31",
+      "source_class": "news"
+    }
   }
 ]

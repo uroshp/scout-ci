@@ -4,7 +4,7 @@
   "competitor": "Atlassian",
   "focus": "AI features",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-30T12:08:58",
+  "last_checked": "2026-12-31T12:12:10",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_af44b318b691",
@@ -117,7 +117,7 @@
       "battlecard | model-choice | where-we-win",
       "battlecard | cross-functional-buyers | where-we-win"
     ],
-    "ranked_on": "2026-12-24",
+    "ranked_on": "2026-12-31",
     "basis": "0fc03aa5752414ca",
     "seen": {
       "battlecard | cross-functional-buyers | where-we-win": "2f25d969dd",
@@ -134,11 +134,12 @@
       "notion | adverse-readiness-verdict | current": "a89d799d78"
     },
     "reasons": {
-      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian's 3% to 10% Cloud price rise on October 13 and its shared-pool metering of chats, automations and code reviews from December 3, 2026 are new costs the buyer is seeing now, and the rep can put them against Notion's unchanged $20 seat with a known monthly allowance.",
-      "battlecard | engineering-sdlc | where-they-win": "Bitbucket's Code Reviewer and Agentic Pipelines shipped December 8, 2026, along with Atlassian's claim of a 31% cut in pull request cycle time, so Atlassian's rep will lead with them this week and our rep needs the line that moves the talk to specs, docs and cross-team work."
+      "notion-vs-atlassian | ai-pricing-verdict | current": "Atlassian's 3% to 10% list price rise on October 13, 2026 and its metering from December 3, 2026 are reaching buyers' budgets now, and the rep can set them against Notion's unchanged $20 seat with a fixed monthly AI allowance.",
+      "battlecard | engineering-sdlc | where-they-win": "Atlassian added Code Reviewer and Agentic Pipelines to Bitbucket on December 8, 2026 and cites a 31% drop in its own median pull request cycle time, so the rep needs the prepared line that concedes the pipeline and moves the deal to the work around the code.",
+      "notion | adverse-readiness-verdict | current": "The Fireworks AI vendor breach Notion disclosed in November 2026 and the November 2 move to AI credit allowances are recent points a competitor can raise, and the rep has a specific answer to each."
     },
-    "rationale": "Nothing on the card has changed since the December 17 judgment, and no item outranks the current three, so the first screen stands. It covers the newest cost story, the newest competitor launch and the recent Notion news the buyer may raise.",
-    "judged_by": "claude-opus-5-5"
+    "rationale": "The first screen stands: no item has changed since it was last judged on December 24, and these three hold the card's most recent deal-moving evidence across price, product and trust. The data governance play is the closest challenger, but its evidence dates from July 31 and its August 17 deadline has passed, so it does not displace the November breach and credit changes.",
+    "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {
     "2026-12-09": [

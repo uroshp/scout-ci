@@ -371,26 +371,26 @@
   },
   {
     "subject_key": "anthropic | positioning | enterprise-trust",
-    "claim": "Anthropic positions Claude as the safe, trusted enterprise choice; CEO Dario Amodei's line in the Claudeforce announcement is that the world's leading businesses turn to Claude for their most important work. This is a company claim, and it is the exact ground where the recent trust stumbles hurt most.",
+    "claim": "Anthropic positions Claude as the safe, trusted enterprise choice. CEO Dario Amodei's line in the Claudeforce announcement is that the world's leading businesses turn to Claude for their most important work, a company claim on the exact ground where the recent trust stumbles hurt most. On December 30 Anthropic said it had blocked an attempted hack (Reuters reported no evidence that code, customer data or model weights were taken), and Amodei said its security needs to get \"much, much stronger\".",
     "claim_type": "interpretation",
     "section": "positioning",
     "zone": null,
     "order": 0,
-    "source_url": "https://www.salesforce.com/news/press-releases/2026/08/26/salesforce-and-anthropic-announce-claudeforce/",
-    "source_tier": "primary",
-    "evidence_excerpt": "which is why the world's leading businesses turn to Claude for their most important work",
-    "as_of": "2026-08-26",
+    "as_of": "2026-12-30",
     "confidence": "medium",
     "id": "c_b9936e5f424b",
     "verified": true,
-    "grounding": {
-      "checked": true,
-      "match": true,
-      "method": "substring",
-      "fetched_at": "2026-09-15",
-      "detail": null
-    },
-    "source_class": "unknown"
+    "source_class": "unknown",
+    "updated_on": "2026-12-31",
+    "derived_from": "c_b19d3fbb6909",
+    "provenance": {
+      "source_url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-30",
+      "fact_id": "c_b19d3fbb6909",
+      "stamped_on": "2026-12-31",
+      "source_class": "news"
+    }
   },
   {
     "subject_key": "openai | positioning | distribution",
@@ -2040,5 +2040,131 @@
       "stamped_on": "2026-12-30",
       "source_class": "company_statement"
     }
+  },
+  {
+    "subject_key": "anthropic | security-incident | blocked-intrusion-dec-2026",
+    "claim": "Anthropic says it blocked an attempted hack of its systems in the last week of December 2026. CEO Dario Amodei disclosed it on December 30, a day after Google said hackers had copied code from two of its Gemini 4 models. Reuters, citing a person familiar with the matter, reported no evidence that code, customer data or model weights were taken. Amodei said Anthropic's security needs to get \"much, much stronger\" and that he would spend more on it even if model development slows. It is unclear whether the same attacker hit both companies.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The AI behemoth detected and successfully blocked attempts to breach its systems, Reuters reported",
+    "as_of": "2026-12-30",
+    "confidence": "high",
+    "id": "c_b19d3fbb6909",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-31",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://tech.yahoo.com/ai/claude/articles/anthropic-foils-attempt-steal-ai-095438318.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://dailysabah.com/business/tech/anthropic-says-hack-thwarted-pledges-to-improve-security",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | security-incident | claude-sift-chat-titles",
+    "claim": "A researcher says Claude's desktop app sent private chat titles to an outside fraud-detection company. David Bellamy published cache files that he says show Sift Science receiving a chat title in plain text, along with his account ID and device details, on September 11, 2026. He says the message text was not in that transmission. Anthropic lists Sift publicly as a fraud and abuse detection vendor. The Hacker News covered the claim on December 31. We found no Anthropic response to it and no independent confirmation that titles were sent.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://thehackernews.com/2026/12/anthropic-also-faced-cyberattack.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "the tracker sends users' account IDs, device fingerprints, and plaintext chat titles to Sift Science for fraud detection.",
+    "as_of": "2026-12-31",
+    "confidence": "medium",
+    "id": "c_5fcbe3d72661",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-31",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://github.com/DavidBellamy/claude-sift-beacon-evidence",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai | exec | safety-leadership",
+    "claim": "OpenAI reorganized its safety teams and confirmed the change, Fortune reported on December 22, 2026. Mia Glaese, vice president of research, no longer oversees safety work, and safety lead Saachi Jain now reports directly to chief research officer Mark Chen. Glaese still reports to Chen and keeps other research areas, including alignment. The change followed sworn statements by former employees, filed with the state attorneys general lawsuit, that questioned Glaese's commitment to safety. CEO Sam Altman publicly defended Glaese.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://fortune.com/2026/12/22/a-fast-rising-openai-executive-is-under-fire-after-safety-related-lawsuit-questions-her-leadership/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "The reorganization removed Amelia “Mia” Glaese, its vice president of research, from overseeing safety work.",
+    "as_of": "2026-12-22",
+    "confidence": "high",
+    "id": "c_745643eea2a5",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-31",
+      "detail": null
+    },
+    "source_class": "news"
+  },
+  {
+    "subject_key": "openai | compute-financing | oracle-jalapeno",
+    "claim": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI's custom Jalapeño chips, The Information reported on December 29, 2026. Under the arrangement, Oracle could buy the chips and lease them to OpenAI. Oracle and Broadcom disclosed matching loan terms in separate filings, though neither filing names the other company or the chips.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://www.cnbc.com/2026/12/30/oracle-broadcom-financing-openai-chips.html",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Oracle has arranged to borrow up to $15.7 billion from Broadcom to buy OpenAI 's custom Jalapeño chips",
+    "as_of": "2026-12-30",
+    "confidence": "medium",
+    "id": "c_f5b13a94453b",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2026-12-31",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/oracle-broadcom-loan-openai-jalapeno-chips",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "news"
   }
 ]

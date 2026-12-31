@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-29T19:18:39",
+  "last_checked": "2026-12-31T12:19:03",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -93,7 +93,7 @@
       }
     ]
   },
-  "last_check_reason": "signal",
+  "last_check_reason": "scheduled",
   "catchup_done": [
     "f_60c0539a6a8e",
     "f_6407d0a0bce5",

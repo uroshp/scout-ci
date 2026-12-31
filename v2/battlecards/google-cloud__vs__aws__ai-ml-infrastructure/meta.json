@@ -4,7 +4,7 @@
   "competitor": "AWS",
   "focus": "AI/ML infrastructure",
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-29T20:18:39",
+  "last_checked": "2026-12-31T12:10:20",
   "cadence_hours": 23,
   "alerted_fingerprints": [
     "f_7934fd0608d8",
@@ -86,7 +86,7 @@
     ],
     "job_boards": []
   },
-  "last_check_reason": "signal",
+  "last_check_reason": "scheduled",
   "catchup_done": [
     "f_1e37ac633454",
     "f_4558d92f54d9",

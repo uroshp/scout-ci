@@ -4,7 +4,7 @@
   "competitor": "Superman",
   "focus": null,
   "baseline_date": "2026-06-05",
-  "last_checked": "2026-12-24T12:10:35",
+  "last_checked": "2026-12-31T12:09:36",
   "cadence_hours": 72,
   "cadence_days": 7,
   "alerted_fingerprints": [
@@ -66,7 +66,7 @@
       "superman | key-person-concentration | current",
       "the batman | franchise-standalone-strength | current"
     ],
-    "ranked_on": "2026-12-24",
+    "ranked_on": "2026-12-31",
     "basis": "4c0c37072d25477b",
     "seen": {
       "the batman | franchise-standalone-strength | current": "079a64a929",
@@ -81,12 +81,12 @@
       "competitive-verdict | superman-key-person-risk | current": "0c7ac61b0b"
     },
     "reasons": {
-      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as DC Studios head on December 1, 2026, and the DCU rests on a 2023 slate that lost an estimated $1.1 to 1.2B, so this is the freshest and highest-stakes risk point the rep can put to the buyer.",
-      "competitive-verdict | sequel-gap-exposure | current": "Our biggest exposure is the dated release gap, Man of Tomorrow in July 2027 against The Batman Part II on February 18, 2028, after the October 5 pause; the rep has to raise it before the buyer does and say filming has resumed with the date unchanged.",
-      "superman | dcu-momentum-reset | current": "Superman's $125M opening and A- CinemaScore are the competitor's strongest card, and the rep needs the answer ready: Supergirl ended its run in August 2026 at $125.9M worldwide on a reported $170M budget."
+      "superman | inherited-franchise-damage | current": "Skydance removed Gunn as studio head on December 1, 2026, on top of a 2023 slate that cost an estimated $1.1 to 1.2B and collapsed, so the rep opens with the freshest public event on the card and a large money risk for the buyer.",
+      "competitive-verdict | sequel-gap-exposure | current": "Superman's next film is dated July 2027 against February 18, 2028 for Batman Part II, whose filming paused on October 5, 2026 and has since resumed, so the rep needs to raise the gap first and has the answer in hand.",
+      "superman | dcu-momentum-reset | current": "The buyer will hear about Superman's $125M opening and strong reviews, and the rep can concede it and counter with Supergirl ending its run in August 2026 at $125.9M worldwide against a reported $170M budget."
     },
-    "rationale": "Nothing on the card has changed since it was judged on December 17, so the first screen stays as it is. The December 1 leadership change still leads, and the two key-person items tell that same story, so they stay off the first screen to leave room for our own calendar exposure and the competitor's strongest point.",
-    "judged_by": "claude-opus-5-5"
+    "rationale": "The first screen stands: nothing on the card has changed since it was judged on December 24, and these three cover separate ground in the leadership upheaval, our own calendar exposure and Superman's momentum. The other two items on the December 1 leadership change tell the same story as the lead, and the remaining box-office points rest on evidence from 2025 or earlier.",
+    "judged_by": "claude-opus-5-6"
   },
   "recheck": {
     "c_d810d74b6dac": {
