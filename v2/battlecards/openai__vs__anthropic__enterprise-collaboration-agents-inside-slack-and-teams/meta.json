@@ -4,7 +4,7 @@
   "competitor": "Anthropic",
   "focus": "Enterprise collaboration agents (inside Slack and Teams)",
   "baseline_date": "2026-09-15",
-  "last_checked": "2026-12-31T12:12:59",
+  "last_checked": "2027-01-01T12:16:44",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_ea588c53a3d1",
@@ -72,7 +72,8 @@
     "f_a5c6026b38c2",
     "f_f1b967fcc2de",
     "f_b2e5c49fb024",
-    "f_83ddb16394af"
+    "f_83ddb16394af",
+    "f_f6e7a5fb31bc"
   ],
   "monitored": true,
   "last_check_reason": "scheduled",
@@ -100,14 +101,14 @@
     "lead": "anthropic | trust-brand-erosion | current",
     "lead_kind": "angle",
     "lead_since": "2026-12-29",
-    "lead_as_of": "2026-12-29",
+    "lead_as_of": "2026-12-31",
     "order": [
       "openai | differentiator | multi-surface",
       "openai | differentiator | federal-defense-procurement",
       "openai | differentiator | office-agent-work"
     ],
-    "ranked_on": "2026-12-30",
-    "basis": "b41a0be06d48b089",
+    "ranked_on": "2027-01-01",
+    "basis": "739c6eb3b9740905",
     "seen": {
       "coding-benchmarks | comparison | current": "054fd0ddff",
       "anthropic | differentiator | slack-default": "8231d4f5ae",
@@ -116,16 +117,16 @@
       "openai | differentiator | federal-defense-procurement": "e758630e7b",
       "openai | differentiator | office-agent-work": "71ec40de8a",
       "openai-vs-anthropic | slack-default-verdict | current": "7c8b1cec87",
-      "anthropic | trust-brand-erosion | current": "344e18b017",
+      "anthropic | trust-brand-erosion | current": "863194cd4a",
       "anthropic | capacity-ceiling | current": "5504cd4076",
       "openai | distribution-moat | current": "f0f1586361"
     },
     "reasons": {
-      "anthropic | trust-brand-erosion | current": "Anthropic's own help page concedes that the undisclosed Claude Desktop check, which ran December 15 to 27, \"was broader than the test required\", so the rep has fresh proof from the vendor itself and a precise question to ask about personal accounts on work devices.",
-      "coding-benchmarks | comparison | current": "Anthropic's December 21 table puts Opus 5.6 at 57.6% on FrontierCode 2.0 against 44.1% for GPT-6.3 Astra, so a rep without the concession and the pivot to the buyer's own eval loses ground in a technical call.",
-      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 for Slack only, while OpenAI's Dots agents have worked in Slack and Teams since September 29, which gives the rep a shipped difference to show any buyer who uses both."
+      "anthropic | trust-brand-erosion | current": "Anthropic's own December 31 notice says Claude chat titles across all plans went to the outside vendor Sift from June 2024 to December 2026, a one-day-old admission the buyer can check and the rep can raise as a security question.",
+      "coding-benchmarks | comparison | current": "The December 21 Claude releases lead GPT-6.3 Astra on FrontierCode 2.0 (57.6% and 52.1% against 44.1%) and Opus 5.6 ranks first on Artificial Analysis, so the rep needs the concession and the move to the buyer's own eval ready.",
+      "openai | differentiator | multi-surface": "Claude Tag left beta on December 8 as a Slack-only product, while OpenAI's Dots agents work in both Slack and Teams, with Salesforce confirming on December 2 that teams can assign them work in Slack shared channels."
     },
-    "rationale": "The first screen stands: the trust item was rewritten today with evidence dated December 29, and Anthropic's own admission strengthens its hold on first place. Nothing else on the card changed, and the coding and multi-surface items still cover the two other questions most likely to come up, model quality and where the agents work.",
+    "rationale": "The first screen stands: the only changed item, the trust verdict, was rewritten today around Anthropic's December 31 disclosure and strengthens its hold on first place. The coding warning and the Slack-and-Teams play remain the strongest recent movers on separate ground, ahead of the narrower December 21 office-work result and the older Slack-default and market-share items.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

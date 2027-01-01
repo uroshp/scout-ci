@@ -4,7 +4,7 @@
   "competitor": "OpenAI",
   "focus": "enterprise and sovereign AI for developers and agents",
   "baseline_date": "2026-06-17",
-  "last_checked": "2026-12-31T12:11:32",
+  "last_checked": "2027-01-01T12:12:54",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_911e9a6938ba",
@@ -132,7 +132,8 @@
     "f_5f5f098adf3e",
     "f_50fc9296da59",
     "f_b176baff038b",
-    "f_b30f7e55d8ad"
+    "f_b30f7e55d8ad",
+    "f_080bf1fcd8c2"
   ],
   "monitored": true,
   "lead_election": {
@@ -159,36 +160,36 @@
   "search_mode": "extended",
   "play_rank": {
     "movers": [
+      "mistral | battlecard-self-host | where-we-win",
       "mistral | vibe-sandbox-incident-risk | current",
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win",
-      "openai | demand-momentum | current"
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win"
     ],
     "kinds": {
+      "mistral | battlecard-self-host | where-we-win": "play",
       "mistral | vibe-sandbox-incident-risk | current": "angle",
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "play",
-      "openai | demand-momentum | current": "angle"
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "play"
     },
-    "lead": "mistral | vibe-sandbox-incident-risk | current",
-    "lead_kind": "angle",
-    "lead_since": "2026-12-28",
-    "lead_as_of": "2026-12-27",
+    "lead": "mistral | battlecard-self-host | where-we-win",
+    "lead_kind": "play",
+    "lead_since": "2027-01-01",
+    "lead_as_of": "2026-12-31",
     "order": [
+      "mistral | battlecard-self-host | where-we-win",
       "mistral | battlecard-fine-tuning-rebuild | where-we-win",
       "mistral | battlecard-cost | where-we-win",
       "mistral | battlecard-agent-builder-rebuild | where-we-win",
-      "mistral | battlecard-self-host | where-we-win",
       "mistral | battlecard-sovereignty | where-we-win",
       "mistral | battlecard-sovereign-wins | where-we-win",
       "mistral | battlecard-vibe-agent | where-we-win",
       "mistral | ocr4-product-launch | 2026"
     ],
-    "ranked_on": "2026-12-29",
-    "basis": "47e28e3c51905eff",
+    "ranked_on": "2027-01-01",
+    "basis": "8b7ec34677b67ef7",
     "seen": {
       "mistral | battlecard-sovereignty | where-we-win": "380885dbc6",
       "mistral | battlecard-coding-capability | contested": "206de3e33c",
       "openai | battlecard-frontier-quality | where-they-win": "7bcc299df5",
-      "mistral | battlecard-self-host | where-we-win": "5aa51b6be3",
+      "mistral | battlecard-self-host | where-we-win": "d50dbe1aec",
       "mistral | battlecard-si-channel | contested": "2041f19e8a",
       "openai | battlecard-enterprise-scale | where-they-win": "03308c891c",
       "mistral | battlecard-sovereign-wins | where-we-win": "ecef5344b0",
@@ -206,11 +207,11 @@
       "mistral | vibe-sandbox-incident-risk | current": "2b9cd5f9c4"
     },
     "reasons": {
-      "mistral | vibe-sandbox-incident-risk | current": "Mistral confirmed on December 27 that an intruder accessed some Vibe cloud sandboxes in early November and may have exposed customer code, so a rep without the scope and the self-hosted Devstral answer loses ground on security.",
-      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down tuned GPT-5 and o3 models on December 11, closed new self-serve fine-tuning on December 15 and pulled GPT-5.6 Sol from ChatGPT on December 23, which gives affected customers a dated reason to move to open weights nobody can switch off.",
-      "openai | demand-momentum | current": "The Financial Times report, on the card as of December 28, that OpenAI is missing fourth-quarter revenue targets and burned $13.5 billion in cash last quarter lets the rep challenge the 'safe default' reflex with fresh independent reporting."
+      "mistral | battlecard-self-host | where-we-win": "On December 31 OpenAI confirmed that its desktop coding app could send local code with analytics off, which gives the rep a fresh, competitor-admitted reason to offer Devstral running air-gapped on the buyer's own hardware.",
+      "mistral | vibe-sandbox-incident-risk | current": "We confirmed on December 27 that an intruder accessed some Vibe cloud sandboxes in early November, so a rep without the scope and the self-hosted answer will lose ground when the buyer or OpenAI raises it.",
+      "mistral | battlecard-fine-tuning-rebuild | where-we-win": "OpenAI shut down the tuned GPT-5 and o3 models on December 11, closed new self-serve fine-tuning jobs on December 15 and pulled GPT-5.6 Sol from ChatGPT on December 23, so affected customers must rebuild now and can move to weights no vendor can switch off."
     },
-    "rationale": "The rewritten OpenAI momentum item enters at third because the reported revenue miss and cash burn are fresh news that bears on an executive's vendor-risk decision, and it replaces the December 21 frontier-model warning. The Vibe intrusion and the fine-tuning shutdown hold first and second because they are recent, hard to dispute and give the rep something specific to do in the call.",
+    "rationale": "The rewritten self-host play takes first place because OpenAI's December 31 confirmation is the newest event on the card and gives the rep both an opener and a counter to our own Vibe incident, which moves to second. The fine-tuning shutdown holds third because it forces a customer decision now, and the OpenAI revenue-miss angle drops off because it rests on press reports and gives the buyer less to act on.",
     "judged_by": "claude-opus-5-6"
   },
   "backfill_done": {

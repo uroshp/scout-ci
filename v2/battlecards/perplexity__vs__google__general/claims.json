@@ -3125,5 +3125,37 @@
       "stamped_on": "2026-12-29",
       "source_class": "filing"
     }
+  },
+  {
+    "subject_key": "google | pricing-change | gemini-flash-intro-pricing-ends",
+    "claim": "On January 1, 2027 Google's introductory API pricing for Gemini 3.8 Flash and Gemini 3.7 Flash ended and the rates doubled. Input went from $0.75 to $1.50 per million tokens and output from $3.75 to $7.50. Google had published the end date in advance. Gemini 3.6 Flash doubled to the same rates on the same day on Google Cloud's price list.",
+    "claim_type": "fact",
+    "section": "pricing",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://cloud.google.com/vertex-ai/generative-ai/pricing",
+    "source_tier": "primary",
+    "evidence_excerpt": "Starting January 1, 2027, standard pricing of $1.5 / $7.5 per 1M tokens input / output will apply.",
+    "as_of": "2027-01-01",
+    "confidence": "high",
+    "id": "c_44f7820ba6fd",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2027-01-01",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://blog.google/innovation-and-ai/models-and-research/gemini-models/3-8-flash-and-3-8-flash-cyber/",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      }
+    ],
+    "source_class": "company_statement"
   }
 ]

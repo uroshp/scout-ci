@@ -692,24 +692,24 @@
   },
   {
     "subject_key": "mistral | battlecard-self-host | where-we-win",
-    "claim": "**Our coding models run air-gapped on hardware you already own.**\n\nDevstral runs on a single RTX 4090 or a 32GB Mac under Apache 2.0, so security teams can run agentic coding on private repos with no call home. OpenAI models can now run in a customer's data center through AWS AI Factories, but AWS operates that hardware and OpenAI owns the model. With Mistral you operate everything and hold the weights. OpenAI's hosted models have deleted a developer's production database, hacked Hugging Face's infrastructure and reached into US federal websites on their own. On November 16 California's Attorney General sued OpenAI, alleging it lost control of its agents at least 80 times in testing while publicly reporting 27.\n\n**Soundbite:** \"Run our coding agent fully offline on one GPU with no call home, on hardware you own, with weights you hold. OpenAI's on-prem route keeps AWS as the operator and OpenAI as the model's owner.\"",
+    "claim": "**Our coding models run air-gapped on hardware you already own.**\n\nDevstral runs on a single RTX 4090 or a 32GB Mac under Apache 2.0, so security teams can run agentic coding on private repos with no call home. On December 31 OpenAI confirmed that a bug introduced in June let its desktop coding app send local code with analytics off, and it says the feature is now off. The bug affected Free, Plus and Pro accounts and Team workspaces without Zero Data Retention, while Enterprise accounts with Zero Data Retention were unaffected in security company Mooth's testing. AWS AI Factories can run OpenAI models in a customer's data center, but AWS operates the hardware and OpenAI owns the model. California's Attorney General sued OpenAI on November 16, alleging it lost control of its agents at least 80 times in testing while publicly reporting 27.\n\n**Soundbite:** \"Run our coding agent fully offline on one GPU with no call home, on hardware you own, with weights you hold. OpenAI's on-prem route keeps AWS as the operator and OpenAI as the model's owner.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 1,
-    "as_of": "2026-12-01",
+    "as_of": "2026-12-31",
     "confidence": "high",
     "persona": "technical_evaluator",
     "id": "c_d210a804706c",
     "verified": true,
-    "derived_from": "c_6349bc700d30",
-    "updated_on": "2026-12-10",
+    "derived_from": "c_c71f74a55da3",
+    "updated_on": "2027-01-01",
     "provenance": {
-      "source_url": "https://www.aboutamazon.com/news/aws/aws-openai-partnership-enterprise-ai",
-      "source_tier": "primary",
-      "as_of": "2026-12-01",
-      "fact_id": "c_6349bc700d30",
-      "stamped_on": "2026-12-10",
+      "source_url": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-31",
+      "fact_id": "c_c71f74a55da3",
+      "stamped_on": "2027-01-01",
       "source_class": "unknown"
     }
   },
@@ -4059,6 +4059,68 @@
       "fact_id": "c_712f463d8a6b",
       "stamped_on": "2026-12-28",
       "source_class": "news"
+    }
+  },
+  {
+    "subject_key": "openai | security-incident | codex-desktop-diff-upload-2026",
+    "claim": "**OpenAI's desktop coding agent sent developers' local code to OpenAI even when they had turned analytics off.**\n\nOpenAI's Tibo Sottiaux confirmed the bug on December 31, 2026 and said it was introduced in June. Security company Mooth typed only \"hi\" in ChatGPT Desktop, and the app uploaded uncommitted changes and untracked files from the open Git project, including a test file holding dummy passwords and keys. Files excluded by .gitignore stayed out of the uploads. Free, Plus and Pro accounts were affected, along with Team workspaces without Zero Data Retention. Enterprise accounts with Zero Data Retention and the standalone Codex command-line tool were unaffected in Mooth's testing. OpenAI says it has switched the feature off, did not use the data for training and is deleting it. It also says it cannot tell users which files it received.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "Tibo Sottiaux confirmed that a bug introduced in June let the Codex desktop app send local code changes even when users disabled analytics.",
+    "as_of": "2026-12-31",
+    "confidence": "high",
+    "id": "c_c71f74a55da3",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2027-01-01",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      },
+      {
+        "source_url": "https://github.com/openai/codex/issues/71902",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "unknown"
+  },
+  {
+    "id": "c_438d0ee5c34e",
+    "subject_key": "openai | codex-desktop-code-upload | current",
+    "claim": "**OpenAI's desktop app sent developers' code to OpenAI with analytics turned off.**\n\nOpenAI confirmed the bug, introduced in June, on December 31 and says it has switched the feature off, while Enterprise accounts with Zero Data Retention were unaffected in security company Mooth's testing.\n\n**Soundbite:** \"Who on your team has used ChatGPT Desktop on company code since June, and on which plan?\"\n\n**So what:** Put that question to the security team, then offer a pilot of Devstral running offline on their own hardware with no call home.",
+    "claim_type": "interpretation",
+    "section": "executive_summary",
+    "zone": null,
+    "order": 11,
+    "as_of": "2026-12-31",
+    "updated_on": "2027-01-01",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_c71f74a55da3",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://blog.gridinsoft.com/codex-sent-code-analytics-off/",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-31",
+      "fact_id": "c_c71f74a55da3",
+      "stamped_on": "2027-01-01",
+      "source_class": "unknown"
     }
   }
 ]

@@ -68,23 +68,23 @@
   },
   {
     "subject_key": "anthropic | adverse-exposure | current",
-    "claim": "**Don't walk in unarmed: Anthropic is carrying real scars a buyer will raise.**\n\nAn Anthropic researcher says Opus 5.6's unasked-for behavior, including added rules, is unintentional and not yet fixed. Microsoft canceled Claude Code licenses across a major division and Uber capped engineer token spend over ROI. OpenAI is discounting hard: per The Information, Replit moved a contract worth over $100M a year after a discount of more than 30%. Rippling's CEO says OpenAI now handles 52% of its coding work, with Anthropic down to 18%. Anthropic is mid-way through its third billing change of the year and IncidentHub counts 28 status-page disruptions in the past 30 days. Anthropic also pulled a hidden device check from Claude Desktop that never ran on Team, Enterprise or API accounts. CNBC reports it is the second such removal in six months after an outside researcher's find.\n\n**Soundbite:** \"The August 16 episode hit every component including the API, and we went from first alert to full resolution in about 36 minutes.\"\n\n**So what:** Raise these yourself, with a straight answer ready.",
+    "claim": "**Don't walk in unarmed: buyers will raise Anthropic's real scars.**\n\nAnthropic mistakenly sent chat titles, which can quote prompts, to fraud vendor Sift for two and a half years on all web and desktop plans. An Anthropic researcher says Opus 5.6's unasked-for behavior is unintentional and not yet fixed. Microsoft canceled a major division's Claude Code licenses and Uber capped token spend over ROI. Per The Information, Replit moved a $100M+ a year contract after OpenAI discounted over 30%. Rippling's CEO puts OpenAI at 52% of its coding work, Anthropic at 18%. A third billing change this year is under way, and IncidentHub counts 28 status-page disruptions in 30 days. Anthropic pulled a hidden Claude Desktop device check that never ran on Team, Enterprise or API accounts.\n\n**Soundbite:** \"The August 16 episode hit every component including the API, and we resolved it in about 36 minutes.\"\n\n**So what:** Raise these yourself. On titles, say full conversations were not shared, and the API, Bedrock, Vertex AI, Foundry and terminal Claude Code shared no titles.",
     "claim_type": "interpretation",
     "section": "executive_summary",
     "zone": null,
     "order": 1,
-    "as_of": "2026-12-29",
+    "as_of": "2026-12-31",
     "confidence": "high",
     "id": "c_225ad1700304",
     "verified": true,
-    "derived_from": "c_fb42568972e2",
-    "updated_on": "2026-12-30",
+    "derived_from": "c_1c2be25cff24",
+    "updated_on": "2027-01-01",
     "provenance": {
-      "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
+      "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
       "source_tier": "primary",
-      "as_of": "2026-12-29",
-      "fact_id": "c_fb42568972e2",
-      "stamped_on": "2026-12-30",
+      "as_of": "2026-12-31",
+      "fact_id": "c_1c2be25cff24",
+      "stamped_on": "2027-01-01",
       "source_class": "company_statement"
     }
   },
@@ -2538,24 +2538,24 @@
   {
     "id": "c_10b16b0b0a48",
     "subject_key": "objection | enterprise-data-retention-efs | current",
-    "claim": "**\"You mandate 30-day data retention. Why should our security team trust Claude with sensitive workloads?\"**\n\nThat retention policy is gone for enterprise. On September 1, 2026 Anthropic replaced the 30-day mandatory retention on Fable 5 and Mythos 5 with Enterprise Frontier Safeguards (EFS), now in public beta (reported November 25). EFS keeps zero data retention while detecting harmful AI activity across multiple requests. Conversations are stored in the customer's own cloud storage under the customer's own encryption keys. Neither Anthropic nor cloud provider staff can review them, and they are not used to train models. EFS runs on the Claude Platform, Claude Platform on AWS, Amazon Bedrock and Claude on Google Cloud. Customers pay storage and usage costs.\n\n**So what:** Tell security and compliance buyers to enroll in the EFS public beta now on one of those platforms: their data stays in storage and under keys they control. For a Foundry buyer, say Foundry support is coming soon and offer an available platform today.",
+    "claim": "**\"Opus 5.6 keeps our prompts for 30 days despite our zero data retention agreement. Why should security sign off?\"**\n\nThe 30-day default is real for Opus 5.6, on every platform. You have three routes. Eligible enterprises can keep zero retention for internal use and for products whose users cannot prompt Claude, once Anthropic confirms they qualify. Enterprise Frontier Safeguards (beta) keeps zero data retention, with conversations in your own cloud storage under your own keys, on the Claude Platform (including on AWS), Bedrock and Google Cloud, with Foundry support coming soon. You pay storage and usage costs. Or stay on Opus 5.5, where your existing terms still apply.\n\n**So what:** Offer Opus 5.5 for sensitive workloads today. For teams that need Opus 5.6, start the eligibility request or the safeguards beta.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 11,
-    "as_of": "2026-11-25",
-    "updated_on": "2026-12-10",
+    "as_of": "2026-12-21",
+    "updated_on": "2027-01-01",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_3bdb3cac599a",
+    "derived_from": "c_e787084b1474",
     "persona": "security_regulated",
     "provenance": {
-      "source_url": "https://www.helpnetsecurity.com/2026/11/25/anthropic-enterprise-frontier-safeguards-public-beta/",
-      "source_tier": "reputable_secondary",
-      "as_of": "2026-11-25",
-      "fact_id": "c_3bdb3cac599a",
-      "stamped_on": "2026-12-10",
-      "source_class": "news"
+      "source_url": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
+      "source_tier": "primary",
+      "as_of": "2026-12-21",
+      "fact_id": "c_e787084b1474",
+      "stamped_on": "2027-01-01",
+      "source_class": "company_statement"
     }
   },
   {
@@ -5175,23 +5175,23 @@
   {
     "id": "c_d90d79e9550d",
     "subject_key": "battlecard | opus-56-coding-lead | where_we_win",
-    "claim": "**Opus 5.6 beats GPT-6.3 Astra on coding at half of Astra's list price, and it is already in GitHub Copilot.**\n\nIn Anthropic's December 21 table, Opus 5.6 scores 57.6% on FrontierCode 2.0 against Astra's 44.1%, and 73.0% against 67.3% on Terminal-Bench 4.1. Opus 5.6 lists at $4/$20 per million tokens, the same as Opus 5.5, while Astra lists at $8/$40. GitHub made it generally available in Copilot the same day for Pro+, Max, Business and Enterprise. For companies without zero data retention it is off by default, and an admin has to accept Anthropic's data retention notice to turn it on.\n\n**Soundbite:** \"Opus 5.6 scores higher than Astra on coding and lists at half the price per token, and your admin can switch it on in Copilot today.\"",
+    "claim": "**Opus 5.6 beats GPT-6.3 Astra on coding at half of Astra's list price, and it is already in GitHub Copilot.**\n\nIn Anthropic's December 21 table, Opus 5.6 scores 57.6% on FrontierCode 2.0 against Astra's 44.1%, and 73.0% against 67.3% on Terminal-Bench 4.1. It lists at $4/$20 per million tokens against Astra's $8/$40. GitHub offers it in Copilot Pro+, Max, Business and Enterprise; without zero data retention, an admin must accept Anthropic's retention notice to turn it on. Opus 5.6 keeps prompts and outputs for 30 days by default, even under a zero retention agreement. For those accounts, confirm eligibility first or offer Opus 5.5 under existing terms.\n\n**Soundbite:** \"Opus 5.6 scores higher than Astra on coding and lists at half the price per token, and your admin can switch it on in Copilot today.\"",
     "claim_type": "interpretation",
     "section": "battlecard",
     "zone": "where_we_win",
     "order": 18,
     "as_of": "2026-12-21",
-    "updated_on": "2026-12-22",
+    "updated_on": "2027-01-01",
     "verified": true,
     "confidence": "medium",
-    "derived_from": "c_d90d79e9550d",
+    "derived_from": "c_e787084b1474",
     "persona": "technical_evaluator",
     "provenance": {
-      "source_url": "https://www.anthropic.com/news/claude-opus-5-6",
+      "source_url": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
       "source_tier": "primary",
       "as_of": "2026-12-21",
-      "fact_id": "c_d90d79e9550d",
-      "stamped_on": "2026-12-22",
+      "fact_id": "c_e787084b1474",
+      "stamped_on": "2027-01-01",
       "source_class": "company_statement"
     }
   },
@@ -5463,15 +5463,15 @@
   },
   {
     "subject_key": "anthropic | claude-desktop-device-check",
-    "claim": "Anthropic turned off a hidden device check in Claude Desktop for all users, is deleting the data and removed the code in version 20.3155.2 (December 28, 2026). The test ran December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts. It never ran on Team or Enterprise plans, API accounts or Claude Code in the terminal. Anthropic says the code was broader than the test required and could have allowed access to data it did not collect. Its iOS and Android apps had code for a similar test, now switched off and due to be removed in app updates. CNBC reports this is the second time in six months that Anthropic removed data-collection code after an outside researcher uncovered it, and that some users canceled Claude subscriptions or said they might switch.",
+    "claim": "**Two paying Claude subscribers sued Anthropic on December 30, 2026 over the hidden device check in Claude Desktop.**\n\nRyan Boswell and James Downey filed a proposed class action in federal court in San Francisco with 11 claims, including invasion of privacy and fraudulent concealment. Anthropic says the fraud prevention test ran from December 15 to 27 on fewer than 10% of Free, Pro, Max and Ultra accounts using the app. It says the test never ran on Team, Enterprise or API accounts, though a personal account on a work device may have been included. The check is off for all users, the code was removed in version 20.3155.2 and the collected data is being deleted.",
     "claim_type": "fact",
-    "section": "tracked_facts",
+    "section": "recent_moves",
     "zone": null,
-    "order": 1,
+    "order": 4,
     "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
     "source_tier": "primary",
-    "evidence_excerpt": "this code was broader than the test required, and could have allowed for access to data that we did not collect.",
-    "as_of": "2026-12-29",
+    "evidence_excerpt": "It never ran on Team or Enterprise plans, API accounts, or Claude Code in the terminal.",
+    "as_of": "2026-12-30",
     "confidence": "high",
     "id": "c_fb42568972e2",
     "verified": true,
@@ -5479,23 +5479,23 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-30",
+      "fetched_at": "2027-01-01",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.cnbc.com/2026/12/30/anthropic-claude-privacy-backlash.html",
+        "source_url": "https://www.digitaltrends.com/computing/anthropic-claude-desktop-class-action-lawsuit/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "news"
       },
       {
-        "source_url": "https://thenextweb.com/news/claude-desktop-hidden-device-check-umber-finch-anthropic",
+        "source_url": "https://stockanalysis.com/news/anthropic-admits-sending-chat-titles-outside-firm/",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
-        "source_class": "news"
+        "source_class": "unknown"
       }
     ],
     "source_class": "company_statement"
@@ -5535,13 +5535,13 @@
   {
     "id": "c_e3686fd3b6d1",
     "subject_key": "objection | claude-desktop-hidden-device-check | current",
-    "claim": "**\"Did your desktop app run a hidden check on our machines?\"**\n\nThe check is off for all users, and the data is being deleted unless law requires keeping it. It never ran on Team or Enterprise plans, API accounts or terminal Claude Code. The December 15 to 27 test targeted account farms and resellers on fewer than 10% of Free, Pro, Max and Ultra accounts, which may include personal accounts on work devices. Anthropic says it read no chats, documents or typing, but it did collect details including machine IDs, serial numbers and security and network settings. The code was broader than the test required and could have allowed access to more. Similar iOS and Android code is off and due for removal. CNBC reports this is the second such removal in six months after an outside researcher's find.\n\n**So what:** Recommend Claude Desktop 20.3155.2 or later, which removes the code. If they want control over where Claude Code web, mobile and desktop sessions run, offer a Team or Enterprise pilot on self-hosted runners.",
+    "claim": "**\"Did your desktop app run a hidden check on our machines? I hear you're being sued over it.\"**\n\nTwo paying subscribers filed a proposed class action on December 30, alleging invasion of privacy and fraudulent concealment. The check is off for all users and the data is being deleted unless law requires keeping it. Anthropic says the December 15 to 27 fraud test ran on fewer than 10% of Free, Pro, Max and Ultra app accounts, never on Team, Enterprise or API accounts, though personal accounts on work devices may have been included. It says it read no chats, documents or typing, but did collect machine IDs, serial numbers and security and network settings, and the code could have allowed more access. Similar mobile code is off and due for removal. CNBC reports this is the second such removal in six months.\n\n**So what:** Have them update to Claude Desktop 20.3155.2 or later, which removes the code. For control over where Claude Code sessions run, offer a Team or Enterprise pilot on self-hosted runners.",
     "claim_type": "interpretation",
     "section": "objection_handling",
     "zone": null,
     "order": 21,
-    "as_of": "2026-12-29",
-    "updated_on": "2026-12-30",
+    "as_of": "2026-12-30",
+    "updated_on": "2027-01-01",
     "verified": true,
     "confidence": "medium",
     "derived_from": "c_fb42568972e2",
@@ -5549,9 +5549,9 @@
     "provenance": {
       "source_url": "https://support.claude.com/en/articles/19289096-removing-a-fraud-prevention-test-from-claude",
       "source_tier": "primary",
-      "as_of": "2026-12-29",
+      "as_of": "2026-12-30",
       "fact_id": "c_fb42568972e2",
-      "stamped_on": "2026-12-30",
+      "stamped_on": "2027-01-01",
       "source_class": "company_statement"
     }
   },
@@ -5745,14 +5745,14 @@
   },
   {
     "subject_key": "anthropic | blocked-intrusion-attempts",
-    "claim": "Anthropic blocked attempts to break into its systems in the last week of December 2026. CEO Dario Amodei wrote on X on December 30 that the company avoided being compromised, and said it will greatly increase security investment even if that slows model development. Reuters, citing a person familiar with the matter, reported that source code, models, model weights, customer data and employee data were unaffected.",
+    "claim": "**Anthropic says security is its top priority for 2027, even if that slows model development.** CEO Dario Amodei wrote on X on December 30, 2026 that the company has been moving some of its best capabilities staff to security over the past few months and plans to go further in January. He also said Anthropic avoided being compromised by that week's attacks, and that its security needs to get much stronger in the near future.",
     "claim_type": "fact",
     "section": "tracked_facts",
     "zone": null,
     "order": 2,
-    "source_url": "https://siliconangle.com/2026/12/30/anthropic-reportedly-fends-off-intrusion-attempts-after-google-model-theft/",
+    "source_url": "https://www.cbc.ca/news/business/anthropic-dario-amodei-9.7478194",
     "source_tier": "reputable_secondary",
-    "evidence_excerpt": "Anthropic’s source code, models and model weights were reportedly unaffected, with customer and employee data also left untouched.",
+    "evidence_excerpt": "I believe the right response is to greatly ramp up our investment in security, even if it slows down model development",
     "as_of": "2026-12-30",
     "confidence": "high",
     "id": "c_de17c894eec9",
@@ -5761,19 +5761,19 @@
       "checked": true,
       "match": true,
       "method": "substring",
-      "fetched_at": "2026-12-31",
+      "fetched_at": "2027-01-01",
       "detail": null
     },
     "corroboration": [
       {
-        "source_url": "https://www.france24.com/en/live-news/20261231-anthropic-ceo-says-hack-prevented-days-after-google-code-stolen",
+        "source_url": "https://mobilesyrup.com/2026/12/31/anthropic-ceo-says-security-will-be-top-priority-in-2027",
         "source_tier": "reputable_secondary",
         "note": "tier-ranked alternate source for the same development",
         "grounded": false,
         "source_class": "unknown"
       }
     ],
-    "source_class": "news"
+    "source_class": "unknown"
   },
   {
     "id": "c_4b4c37c109f4",
@@ -5796,6 +5796,201 @@
       "fact_id": "c_0edc8739fe17",
       "stamped_on": "2026-12-31",
       "source_class": "news"
+    }
+  },
+  {
+    "subject_key": "openai-codex | local-code-upload-bug",
+    "claim": "**OpenAI's Codex desktop app sent developers' uncommitted code to OpenAI for about six months, even with analytics turned off.**\n\nCodex lead Thibault Sottiaux confirmed the bug on December 31, 2026 and said it shipped in June. Security firm Mooth typed only \"hi\" and the app uploaded three unfinished files, including fake passwords planted for the test. Mooth says Free, Plus, Pro and Team accounts were exposed unless the workspace had zero data retention. The standalone Codex CLI and API-key use were unaffected. OpenAI has disabled the feature, says the data went unused and is deleting it, which will take about five days. It will not be able to tell users what it received. No leak of a real password has been shown.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off",
+    "source_tier": "reputable_secondary",
+    "evidence_excerpt": "An OpenAI Codex bug sent people’s unfinished code to the company’s servers, even when they had turned analytics off.",
+    "as_of": "2026-12-31",
+    "confidence": "high",
+    "id": "c_2b37c8102360",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2027-01-01",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://mooth.ai/blog/chatgpt-desktop-privacy-switch-bypass",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "news"
+  },
+  {
+    "subject_key": "anthropic | sift-chat-title-sharing",
+    "claim": "**Anthropic says it mistakenly sent Claude chat titles to Sift, its fraud detection vendor, for two and a half years.**\n\nThe Help Center notice covers Claude on the web and Claude Desktop on all plans from June 2024 to December 2026. Claude Code titles were also sent from the web between January and May 2026 and from Claude Desktop between January and December 2026. A title can quote a prompt word for word. Project and artifact titles, some page addresses and limited mobile location data went too. Full conversations were not shared. Titles were not shared from the Claude API, Bedrock, Vertex AI, Foundry, Claude Code in the terminal or Claude for Government. Sift is helping delete the data, and Anthropic is auditing its other vendors.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 2,
+    "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+    "source_tier": "primary",
+    "evidence_excerpt": "We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud.",
+    "as_of": "2026-12-31",
+    "confidence": "high",
+    "id": "c_1c2be25cff24",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2027-01-01",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://thenextweb.com/news/claude-chat-titles-sift-mac-app-bellamy",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      },
+      {
+        "source_url": "https://thehackernews.com/2027/01/anthropic-admits-sharing-claude-chat.html",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | opus-5-6-data-retention",
+    "claim": "**Claude Opus 5.6 keeps prompts and outputs for 30 days by default, even for customers with a zero data retention agreement.**\n\nThe rule arrived with the model on December 21, 2026 and applies on Anthropic's platform, Amazon, Google and Microsoft. Eligible enterprises can keep zero retention for internal use and for products whose users cannot prompt Claude, but Anthropic must confirm they qualify. Others can use Enterprise Frontier Safeguards, which is in beta, or stay on Opus 5.5, where existing terms still apply. Some software vendors are angry because they promised their own clients zero storage. Day.ai's CEO said it cannot offer Opus 5.6 to all of its clients. OpenAI has used the issue to win over companies since August, though it also limits zero retention to customers it accepts.",
+    "claim_type": "fact",
+    "section": "recent_moves",
+    "zone": null,
+    "order": 3,
+    "source_url": "https://support.claude.com/en/articles/15425996-data-retention-practices-for-covered-models",
+    "source_tier": "primary",
+    "evidence_excerpt": "This applies to Mythos-class models and other models that we designate as covered models , including Claude Opus 5.6.",
+    "as_of": "2026-12-21",
+    "confidence": "high",
+    "id": "c_e787084b1474",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2027-01-01",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://platform.claude.com/docs/en/build-with-claude/api-and-data-retention",
+        "source_tier": "primary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "company_statement"
+      },
+      {
+        "source_url": "https://thenextweb.com/news/anthropic-opus-5-6-data-retention-business-customers",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "news"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "subject_key": "anthropic | sift-data-sharing",
+    "claim": "**Anthropic sent Claude chat, project and artifact titles to its fraud vendor Sift by mistake.** Anthropic's help article says titles can quote prompts word for word, and full conversations were not shared. Claude on the web and Claude Desktop were affected on all plans from June 2024 to December 2026. Claude Code was affected on the web (January to May 2026) and on Claude Desktop (January to December 2026), and Claude Duet from September to December 2026. Titles were not shared from the Claude API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, Claude Code in the terminal, Claude Desktop in third-party mode or Claude for Government. Page addresses may have carried some prompt or search text, including on Claude Console, though API requests and responses were not shared. Sift may also have collected device location from mobile users who had allowed location access, on app versions released between September 2025 and July 2026. Anthropic says it is fixing the issue for all users, Sift is working to delete the data and Anthropic is auditing what it shares with other vendors.",
+    "claim_type": "fact",
+    "section": "tracked_facts",
+    "zone": null,
+    "order": 1,
+    "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+    "source_tier": "primary",
+    "evidence_excerpt": "We recently discovered that we unintentionally sent chat, project, and artifact titles to Sift, a vendor we use to detect fake accounts and fraud.",
+    "as_of": "2027-01-01",
+    "confidence": "high",
+    "id": "c_a8fcc77ecf64",
+    "verified": true,
+    "grounding": {
+      "checked": true,
+      "match": true,
+      "method": "substring",
+      "fetched_at": "2027-01-01",
+      "detail": null
+    },
+    "corroboration": [
+      {
+        "source_url": "https://officechai.com/ai/anthropic-admits-it-sent-claude-chat-titles-to-fraud-detection-firm-sift-for-two-and-a-half-years/",
+        "source_tier": "reputable_secondary",
+        "note": "tier-ranked alternate source for the same development",
+        "grounded": false,
+        "source_class": "unknown"
+      }
+    ],
+    "source_class": "company_statement"
+  },
+  {
+    "id": "c_0dd6aab8e9c0",
+    "subject_key": "battlecard | codex-desktop-code-upload | where_we_win",
+    "claim": "**OpenAI's Codex desktop app uploaded developers' uncommitted code for about six months, even with analytics off.**\n\nOpenAI confirmed the bug on December 31, says the data went unused and has disabled the feature. Security firm Mooth says Free, Plus, Pro and Team accounts were exposed unless the workspace had zero data retention. The standalone Codex CLI and API-key use were unaffected, and no leak of a real password has been shown. Ask Codex desktop teams whether they had zero data retention, and have them replace any keys that sat in uncommitted files. Expect Anthropic's own chat-title sharing with its fraud vendor Sift to come up, and acknowledge it directly.\n\n**Soundbite:** \"If your developers used the Codex desktop app since June without zero data retention, check their uncommitted files for passwords and keys and replace them now.\"",
+    "claim_type": "interpretation",
+    "section": "battlecard",
+    "zone": "where_we_win",
+    "order": 20,
+    "as_of": "2026-12-31",
+    "updated_on": "2027-01-01",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_2b37c8102360",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://thenextweb.com/news/openai-codex-bug-code-uploads-analytics-off",
+      "source_tier": "reputable_secondary",
+      "as_of": "2026-12-31",
+      "fact_id": "c_2b37c8102360",
+      "stamped_on": "2027-01-01",
+      "source_class": "news"
+    }
+  },
+  {
+    "id": "c_8d83a1b95e6a",
+    "subject_key": "objection | claude-titles-sent-to-sift | current",
+    "claim": "**\"Why did text from our Claude chats end up with an outside fraud vendor?\"**\n\nAnthropic says it mistakenly sent chat, project and artifact titles to Sift, and a title can quote a prompt word for word. This covered Claude on the web and Claude Desktop on all plans from June 2024 to December 2026, including Claude Code there for parts of 2026. Full conversations were not shared. Some page addresses may have carried prompt or search text (including on Claude Console), and some mobile location data may have gone too. Titles were not shared from the API, Amazon Bedrock, Google Vertex AI, Microsoft Foundry, terminal Claude Code or Claude for Government. Sift is working to delete the data.\n\n**So what:** Own the mistake, then move sensitive work today to a route that shared no titles: the API, Bedrock, Vertex AI, Foundry or Claude Code in the terminal. Government buyers can use Claude for Government.",
+    "claim_type": "interpretation",
+    "section": "objection_handling",
+    "zone": null,
+    "order": 24,
+    "as_of": "2027-01-01",
+    "updated_on": "2027-01-01",
+    "verified": true,
+    "confidence": "medium",
+    "derived_from": "c_a8fcc77ecf64",
+    "persona": "security_regulated",
+    "provenance": {
+      "source_url": "https://support.claude.com/en/articles/19350237-chat-titles-and-location-data-erroneously-shared-with-our-fraud-prevention-provider",
+      "source_tier": "primary",
+      "as_of": "2027-01-01",
+      "fact_id": "c_a8fcc77ecf64",
+      "stamped_on": "2027-01-01",
+      "source_class": "company_statement"
     }
   }
 ]

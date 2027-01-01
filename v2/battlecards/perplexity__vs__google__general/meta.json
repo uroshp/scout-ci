@@ -4,7 +4,7 @@
   "competitor": "Google",
   "focus": null,
   "baseline_date": "2026-06-06",
-  "last_checked": "2026-12-31T12:19:03",
+  "last_checked": "2027-01-01T12:19:06",
   "cadence_hours": 24,
   "alerted_fingerprints": [
     "f_9ea436272f2a",
@@ -75,7 +75,8 @@
     "f_9a905388b903",
     "f_251549b4110a",
     "f_57b35aaaa32d",
-    "f_77d9c063976e"
+    "f_77d9c063976e",
+    "f_c335b8b23f2c"
   ],
   "monitored": true,
   "lead_election": {
